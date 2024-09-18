@@ -14,12 +14,24 @@ DBD += example.dbd
 
 # example.dbd will be made up from these files:
 example_DBD += base.dbd
+example_DBD += asyn.dbd
+example_DBD += ADSupport.dbd
+example_DBD += NDPluginSupport.dbd
+example_DBD += NDPluginPva.dbd
+example_DBD += NDFileTIFF.dbd
+example_DBD += ADtED.dbd
 
-# Include dbd files from all support applications:
-#example_DBD += xxx.dbd
+example_DBD += PVAServerRegister.dbd
+example_DBD += qsrv.dbd
 
 # Add all the support libraries needed by this IOC
-#example_LIBS += xxx
+example_LIBS += asyn
+example_LIBS += ADBase
+example_LIBS += NDPlugin
+example_LIBS += ADtED
+
+example_LIBS += qsrv
+example_LIBS += $(EPICS_BASE_PVA_CORE_LIBS)
 
 # example_registerRecordDeviceDriver.cpp derives from example.dbd
 example_SRCS += example_registerRecordDeviceDriver.cpp

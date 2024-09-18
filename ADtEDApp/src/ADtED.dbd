@@ -1,5 +1,2 @@
-registrar("ADnEDRegister")
-registrar("ADnEDPixelROIRegister")
-registrar("NDMaskRegister")
-registrar("ADnEDProcessRegister")
-registrar("ADnEDAxis")
+registrar("ADtEDRegister")
+
