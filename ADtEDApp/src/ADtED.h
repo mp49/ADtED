@@ -68,9 +68,6 @@
 #define ADtEDPixelNumEndParamString     "ADTED_PIXEL_NUM_END"
 #define ADtEDPixelNumSizeParamString    "ADTED_PIXEL_NUM_SIZE"
 #define ADtEDTOFNumBinsParamString      "ADTED_TOF_NUM_BINS"
-#define ADtEDEventRateParamString       "ADTED_EVENT_RATE"
-#define ADtEDEventTotalParamString      "ADTED_EVENT_TOTAL"
-#define ADtEDEventTotalManualParamString      "ADTED_EVENT_TOTAL_MANUAL"
 #define ADtEDEnabledParamString           "ADTED_DET_ENABLED"
 #define ADtEDPixelOffsetParamString       "ADTED_PIXEL_OFFSET"
 
@@ -80,6 +77,9 @@
 #define ADtEDPixelMapFileParamString    "ADTED_PIXEL_MAP_FILE"
 #define ADtEDPixelMapPrintParamString   "ADTED_DET_PIXEL_MAP_PRINT"
 #define ADtEDPixelMapEnableParamString  "ADTED_DET_PIXEL_MAP_ENABLE"
+
+#define ADtEDCheckTimestampParamString     "ADtED_CHECK_TIMESTAMP"
+#define ADtEDCheckTimeWinParamString       "ADtED_CHECK_TIMEWIN"
 
 #define ADtEDTOFMaxParamString          "ADTED_DET_TOF_MAX"
 #define ADtEDAllocSpaceParamString         "ADTED_ALLOC_SPACE"

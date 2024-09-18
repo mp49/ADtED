@@ -1,7 +1,7 @@
 
 #define ADTED_MAX_STRING_SIZE 256
 #define ADTED_MAX_DETS 4
-#define ADTED_MAX_CHANNELS 4
+#define ADTED_MAX_CHANNELS 1
 
 //PVAccess related params. Used in ADnED.cpp.
 #define ADTED_PV_TIMEOUT 2.0

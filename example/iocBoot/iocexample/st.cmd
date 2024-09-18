@@ -30,5 +30,3 @@ epicsEnvSet PORT "T1"
 cd "${TOP}/iocBoot/${IOC}"
 iocInit
 
-## Start any sequence programs
-#seq sncxxx,"user=mkp"

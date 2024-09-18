@@ -127,6 +127,7 @@ ADtED::ADtED(const char *portName, int maxBuffers, size_t maxMemory, int debug)
   createParam(ADtEDPulseCounterParamString,       asynParamInt32,    &ADtEDPulseCounterParam);
   createParam(ADtEDEventRateParamString,          asynParamInt32,    &ADtEDEventRateParam);
   createParam(ADtEDEventTotalParamString,          asynParamFloat64,    &ADtEDEventTotalParam);
+
   createParam(ADtEDSeqIDParamString,              asynParamInt32,    &ADtEDSeqIDParam);
   createParam(ADtEDSeqIDMissingParamString,       asynParamInt32,    &ADtEDSeqIDMissingParam);
   createParam(ADtEDSeqIDNumMissingParamString,    asynParamInt32,    &ADtEDSeqIDNumMissingParam);
@@ -148,9 +149,6 @@ ADtED::ADtED(const char *portName, int maxBuffers, size_t maxMemory, int debug)
   // createParam(ADtEDNDArraySizeParamString,     asynParamInt32,    &ADtEDNDArraySizeParam);
   // createParam(ADtEDNDArrayTOFStartParamString, asynParamInt32,    &ADtEDNDArrayTOFStartParam);
   // createParam(ADtEDNDArrayTOFEndParamString,   asynParamInt32,    &ADtEDNDArrayTOFEndParam);
-  createParam(ADtEDEventRateParamString,       asynParamInt32,    &ADtEDEventRateParam);
-  createParam(ADtEDEventTotalParamString,      asynParamFloat64,  &ADtEDEventTotalParam);
-  createParam(ADtEDEventTotalManualParamString,      asynParamFloat64,  &ADtEDEventTotalManualParam);
   //  createParam(ADtEDTOFROIStartParamString,     asynParamInt32,    &ADtEDTOFROIStartParam);
   // createParam(ADtEDTOFROISizeParamString,      asynParamInt32,    &ADtEDTOFROISizeParam);
   //createParam(ADtEDTOFROIEnableParamString,    asynParamInt32,    &ADtEDTOFROIEnableParam);
@@ -163,6 +161,9 @@ ADtED::ADtED(const char *portName, int maxBuffers, size_t maxMemory, int debug)
  
   createParam(ADtEDTOFTransOffsetParamString,  asynParamFloat64,  &ADtEDTOFTransOffsetParam);
   createParam(ADtEDTOFTransScaleParamString,   asynParamFloat64,  &ADtEDTOFTransScaleParam);
+
+  createParam(ADtEDCheckTimestampParamString,     asynParamInt32,    &ADtEDCheckTimestampParam);
+  createParam(ADtEDCheckTimeWinParamString,       asynParamFloat64,  &ADtEDCheckTimeWinParam);
 
  
   //
@@ -285,41 +286,31 @@ ADtED::ADtED(const char *portName, int maxBuffers, size_t maxMemory, int debug)
   paramStatus = ((setDoubleParam(ADtEDPChargeIntParam, 0.0) == asynSuccess) && paramStatus);
   paramStatus = ((setIntegerParam(ADtEDNumDetParam, 0) == asynSuccess) && paramStatus);
   paramStatus = ((setIntegerParam(ADtEDNumChannelsParam, 0) == asynSuccess) && paramStatus);
-  //Loop over asyn addresses for detector and channel specific params. We create both here because
-  //we are using the Asyn address to handle both the detector and channel params. 
+
+  //Channel params (0-based)
+  for (int chan=0; chan<s_ADTED_MAX_CHANNELS; chan++) {
+    paramStatus = ((setIntegerParam(chan, ADtEDSeqCounterParam, 0) == asynSuccess) && paramStatus);
+    paramStatus = ((setDoubleParam(chan, ADtEDSeqRateParam, 0) == asynSuccess) && paramStatus);
+    paramStatus = ((setIntegerParam(chan, ADtEDSeqIDParam, 0) == asynSuccess) && paramStatus);
+    paramStatus = ((setStringParam(chan, ADtEDPVNameParam, " ") == asynSuccess) && paramStatus);
+    paramStatus = ((setIntegerParam(chan, ADtEDSeqIDMissingParam, 0) == asynSuccess) && paramStatus);
+    paramStatus = ((setIntegerParam(chan, ADtEDSeqIDNumMissingParam, 0) == asynSuccess) && paramStatus);
+    paramStatus = ((setIntegerParam(chan, ADtEDCheckTimestampParam, 0) == asynSuccess) && paramStatus);
+    paramStatus = ((setDoubleParam(chan, ADtEDCheckTimeWinParam, 0) == asynSuccess) && paramStatus);
+    paramStatus = ((setIntegerParam(chan, ADtEDBadTimeStampParam, 0) == asynSuccess) && paramStatus);
+    paramStatus = ((setIntegerParam(chan, ADtEDReqTypeParam, 0) == asynSuccess) && paramStatus);
+  }
+
+  //Detector params (0-based)
   for (int det=0; det<=s_ADTED_MAX_DETS; det++) {
-
-    //Channel params (0-based)
-    paramStatus = ((setIntegerParam(det, ADtEDSeqCounterParam, 0) == asynSuccess) && paramStatus);
-    paramStatus = ((setDoubleParam(det, ADtEDSeqRateParam, 0) == asynSuccess) && paramStatus);
-    paramStatus = ((setIntegerParam(det, ADtEDSeqIDParam, 0) == asynSuccess) && paramStatus);
-    paramStatus = ((setStringParam(det, ADtEDPVNameParam, " ") == asynSuccess) && paramStatus);
-    paramStatus = ((setIntegerParam(det, ADtEDSeqIDMissingParam, 0) == asynSuccess) && paramStatus);
-    paramStatus = ((setIntegerParam(det, ADtEDSeqIDNumMissingParam, 0) == asynSuccess) && paramStatus);
-    paramStatus = ((setIntegerParam(det, ADtEDCheckTimestampParam, 0) == asynSuccess) && paramStatus);
-    paramStatus = ((setDoubleParam(det, ADtEDCheckTimeWinParam, 0) == asynSuccess) && paramStatus);
-    paramStatus = ((setIntegerParam(det, ADtEDBadTimeStampParam, 0) == asynSuccess) && paramStatus);
-    paramStatus = ((setIntegerParam(det, ADtEDReqTypeParam, 0) == asynSuccess) && paramStatus);
-
-    //Detector params (0-based)
     paramStatus = ((setIntegerParam(det, ADtEDPixelNumStartParam, 0) == asynSuccess) && paramStatus);
     paramStatus = ((setIntegerParam(det, ADtEDPixelNumEndParam, 0) == asynSuccess) && paramStatus);
     paramStatus = ((setIntegerParam(det, ADtEDPixelNumSizeParam, 0) == asynSuccess) && paramStatus);
-    paramStatus = ((setIntegerParam(det, ADtEDNDArrayStartParam, 0) == asynSuccess) && paramStatus);
-    paramStatus = ((setIntegerParam(det, ADtEDNDArrayEndParam, 0) == asynSuccess) && paramStatus);
-    paramStatus = ((setIntegerParam(det, ADtEDNDArraySizeParam, 0) == asynSuccess) && paramStatus);
-    paramStatus = ((setIntegerParam(det, ADtEDNDArrayTOFStartParam, 0) == asynSuccess) && paramStatus);
-    paramStatus = ((setIntegerParam(det, ADtEDNDArrayTOFEndParam, 0) == asynSuccess) && paramStatus);
-    paramStatus = ((setIntegerParam(det, ADtEDEventRateParam, 0) == asynSuccess) && paramStatus);
-    paramStatus = ((setDoubleParam(det, ADtEDEventTotalParam, 0) == asynSuccess) && paramStatus);
-   
     paramStatus = ((setDoubleParam(det, ADtEDTOFTransOffsetParam, 0) == asynSuccess) && paramStatus);
     paramStatus = ((setDoubleParam(det, ADtEDTOFTransScaleParam, 1) == asynSuccess) && paramStatus);
   
     paramStatus = ((setStringParam(det, ADtEDPixelMapFileParam, " ") == asynSuccess) && paramStatus);
     paramStatus = ((setIntegerParam(det, ADtEDPixelMapEnableParam, 0) == asynSuccess) && paramStatus);
-   
-    paramStatus = ((setIntegerParam(det, ADtEDPixelSizeXParam, 1) == asynSuccess) && paramStatus);
     callParamCallbacks(det);
   }
   paramStatus = ((setIntegerParam(ADtEDAllocSpaceParam, 0) == asynSuccess) && paramStatus);
