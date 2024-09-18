@@ -10,13 +10,13 @@ include $(TOP)/configure/CONFIG
 
 LIBRARY_IOC += ADtED
 
-# xxxRecord.h will be created from xxxRecord.dbd
-#DBDINC += xxxRecord
 # install ADtED.dbd into <top>/dbd
 DBD += ADtED.dbd
 
 # specify all source files to be compiled and added to the library
-#ADtED_SRCS += xxx
+ADtED_SRCS += tEDChannel.cpp
+ADtED_SRCS += ADtEDFile.cpp
+ADtED_SRCS += ADtED.cpp
 
 ADtED_LIBS += $(EPICS_BASE_IOC_LIBS)
 
