@@ -44,6 +44,7 @@ using std::cout;
 using std::cerr;
 using std::endl;
 using std::hex;
+using std::string;
 
 //Note: we need this to compile with V7
 #if EPICS_PVA_MAJOR_VERSION >=6
@@ -58,9 +59,8 @@ using tEDChannel::tEDMonitorRequester;
 const epicsInt32 ADtED::s_ADTED_MAX_STRING_SIZE = ADTED_MAX_STRING_SIZE;
 const epicsInt32 ADtED::s_ADTED_MAX_DETS = ADTED_MAX_DETS;
 const epicsInt32 ADtED::s_ADTED_MAX_CHANNELS = ADTED_MAX_CHANNELS;
-const epicsUInt32 ADtED::s_ADTED_ALLOC_STATUS_OK = 0;
-const epicsUInt32 ADtED::s_ADTED_ALLOC_STATUS_REQ = 1;
-const epicsUInt32 ADtED::s_ADTED_ALLOC_STATUS_FAIL = 2;
+
+const string ADtED::s_className = "ADtED";
 
 //C Function prototypes to tie in with EPICS
 static void ADtEDEventTaskC(void *drvPvt);
@@ -143,6 +143,9 @@ ADtED::ADtED(const char *portName, int maxBuffers, size_t maxMemory, int debug)
   createParam(ADtEDPixelNumStartParamString,   asynParamInt32,    &ADtEDPixelNumStartParam);
   createParam(ADtEDPixelNumEndParamString,     asynParamInt32,    &ADtEDPixelNumEndParam);
   createParam(ADtEDPixelNumSizeParamString,    asynParamInt32,    &ADtEDPixelNumSizeParam);
+  createParam(ADtEDTSStartParamString,      asynParamInt32,    &ADtEDTSStartParam);
+  createParam(ADtEDTSSizeParamString,      asynParamInt32,    &ADtEDTSSizeParam);
+  createParam(ADtEDTSNumParamString,      asynParamInt32,    &ADtEDTSNumParam);
   createParam(ADtEDTOFNumBinsParamString,      asynParamInt32,    &ADtEDTOFNumBinsParam);
   //  createParam(ADtEDNDArrayStartParamString,    asynParamInt32,    &ADtEDNDArrayStartParam);
   // createParam(ADtEDNDArrayEndParamString,      asynParamInt32,    &ADtEDNDArrayEndParam);
@@ -189,7 +192,7 @@ ADtED::ADtED(const char *portName, int maxBuffers, size_t maxMemory, int debug)
   m_nowTimeSecs = 0.0;
   m_startTimeSecs = 0.0;
   m_lastTimeSecs = 0.0;
-  p_Data = NULL;
+  
   m_dataAlloc = true;
   m_dataMaxSize = 0;
   m_bufferMaxSize = 0;
@@ -301,20 +304,21 @@ ADtED::ADtED(const char *portName, int maxBuffers, size_t maxMemory, int debug)
     paramStatus = ((setIntegerParam(chan, ADtEDReqTypeParam, 0) == asynSuccess) && paramStatus);
   }
 
-  //Detector params (0-based)
-  for (int det=0; det<=s_ADTED_MAX_DETS; det++) {
-    paramStatus = ((setIntegerParam(det, ADtEDPixelNumStartParam, 0) == asynSuccess) && paramStatus);
-    paramStatus = ((setIntegerParam(det, ADtEDPixelNumEndParam, 0) == asynSuccess) && paramStatus);
-    paramStatus = ((setIntegerParam(det, ADtEDPixelNumSizeParam, 0) == asynSuccess) && paramStatus);
-    paramStatus = ((setDoubleParam(det, ADtEDTOFTransOffsetParam, 0) == asynSuccess) && paramStatus);
-    paramStatus = ((setDoubleParam(det, ADtEDTOFTransScaleParam, 1) == asynSuccess) && paramStatus);
+  paramStatus = ((setIntegerParam(ADtEDPixelNumStartParam, 0) == asynSuccess) && paramStatus);
+  paramStatus = ((setIntegerParam(ADtEDPixelNumEndParam, 0) == asynSuccess) && paramStatus);
+  paramStatus = ((setIntegerParam(ADtEDPixelNumSizeParam, 0) == asynSuccess) && paramStatus);
+  paramStatus = ((setIntegerParam(ADtEDTSStartParam, 0) == asynSuccess) && paramStatus);
+  paramStatus = ((setIntegerParam(ADtEDTSSizeParam, 0) == asynSuccess) && paramStatus);
+  paramStatus = ((setIntegerParam(ADtEDTSNumParam, 0) == asynSuccess) && paramStatus);
+  paramStatus = ((setDoubleParam(ADtEDTOFNumBinsParam, 0) == asynSuccess) && paramStatus);
+  paramStatus = ((setDoubleParam(ADtEDTOFTransOffsetParam, 0) == asynSuccess) && paramStatus);
+  paramStatus = ((setDoubleParam(ADtEDTOFTransScaleParam, 1) == asynSuccess) && paramStatus);
   
-    paramStatus = ((setStringParam(det, ADtEDPixelMapFileParam, " ") == asynSuccess) && paramStatus);
-    paramStatus = ((setIntegerParam(det, ADtEDPixelMapEnableParam, 0) == asynSuccess) && paramStatus);
-    callParamCallbacks(det);
-  }
+  paramStatus = ((setStringParam(ADtEDPixelMapFileParam, " ") == asynSuccess) && paramStatus);
+  paramStatus = ((setIntegerParam(ADtEDPixelMapEnableParam, 0) == asynSuccess) && paramStatus);
+  
   paramStatus = ((setIntegerParam(ADtEDAllocSpaceParam, 0) == asynSuccess) && paramStatus);
-  paramStatus = ((setIntegerParam(ADtEDAllocSpaceStatusParam, s_ADTED_ALLOC_STATUS_OK) == asynSuccess) && paramStatus);
+  paramStatus = ((setIntegerParam(ADtEDAllocSpaceStatusParam, static_cast<epicsUInt32>(e_alloc_status::ok)) == asynSuccess) && paramStatus);
   paramStatus = ((setStringParam (ADManufacturer, "SNS") == asynSuccess) && paramStatus);
   paramStatus = ((setStringParam (ADModel, "tED areaDetector") == asynSuccess) && paramStatus);
 
@@ -408,7 +412,7 @@ asynStatus ADtED::writeInt32(asynUser *pasynUser, epicsInt32 value)
     epicsTimeGetCurrent(&currentTime);
     currentTimeSecs = currentTime.secPastEpoch + (currentTime.nsec / 1.e9);
     m_lastTimeSecs = currentTimeSecs;
-    if (clearParams() != asynSuccess) {
+    if (clearData() != asynSuccess) {
       asynPrint(this->pasynUserSelf, ASYN_TRACE_ERROR, "%s: ERROR: Failed to run clearParams on Reset.\n", functionName);
     }
   } else if (function == ADtEDPauseParam) {
@@ -425,7 +429,7 @@ asynStatus ADtED::writeInt32(asynUser *pasynUser, epicsInt32 value)
     if (value) {
       if ((adStatus == ADStatusIdle) || (adStatus == ADStatusError) || (adStatus == ADStatusAborted)) {
         cout << "Start Acqusition & Reset Data." << endl;
-        if (clearParams() != asynSuccess) {
+        if (clearData() != asynSuccess) {
           asynPrint(this->pasynUserSelf, ASYN_TRACE_ERROR, "%s: ERROR: Failed to run clearParams on start.\n", functionName);
         }
         asynPrint(this->pasynUserSelf, ASYN_TRACE_FLOW, "%s Start Reading Events.\n", functionName);
@@ -509,7 +513,7 @@ asynStatus ADtED::writeInt32(asynUser *pasynUser, epicsInt32 value)
     if (adStatus != ADStatusAcquire) {
       if (allocArray() != asynSuccess) {
         asynPrint(this->pasynUserSelf, ASYN_TRACE_ERROR, "%s: ERROR: Failed to allocate array.\n", functionName);
-        setIntegerParam(ADtEDAllocSpaceStatusParam, s_ADTED_ALLOC_STATUS_FAIL);
+        setIntegerParam(ADtEDAllocSpaceStatusParam, static_cast<epicsUInt32>(e_alloc_status::failed));
         setStringParam(ADStatusMessage, "allocArray Error");
         setIntegerParam(ADStatus, ADStatusError);
         callParamCallbacks();
@@ -546,7 +550,7 @@ asynStatus ADtED::writeInt32(asynUser *pasynUser, epicsInt32 value)
   }
 
   if (m_dataAlloc) {
-    setIntegerParam(ADtEDAllocSpaceStatusParam, s_ADTED_ALLOC_STATUS_REQ);
+    setIntegerParam(ADtEDAllocSpaceStatusParam, static_cast<epicsUInt32>(e_alloc_status::required));
     callParamCallbacks();
   }
 
@@ -687,6 +691,109 @@ asynStatus ADtED::writeOctet(asynUser *pasynUser, const char *value,
 }
 
 /**
+ * Allocate local storage for event handler. This is only done when any of the detector
+ * sizes, time-slicing or TOF range has changed. The function allocates several arrays 
+ * according to this scheme:
+ *
+ * m_DataInt1D - Array for 1D TOF spectrum (single 1D array)
+ * m_DataInt2D - Array for fully integrated 2D image (single 1D array large enough to hold the 2D image)
+ * m_DataIntND - Array for N 2D images according to the time-slice scheme (single 1D array large enough 
+ *               to hold the entire series of 2D images)
+ */
+asynStatus ADtED::allocArray(void) 
+{
+  asynStatus status = asynSuccess;
+  string functionName(s_className + "::" + __func__);
+  
+  asynPrint(this->pasynUserSelf, ASYN_TRACE_FLOW, "%s", functionName.c_str());
+ 
+  if (m_dataAlloc != true) {
+    //Nothing has changed
+    return asynSuccess;
+  }
+
+  int detStart = 0;
+  int detEnd = 0;
+  int detSize = 0;
+  int tofBins = 0;
+  int tsNum = 0;
+
+  getIntegerParam(ADtEDPixelNumStartParam, &detStart);
+  getIntegerParam(ADtEDPixelNumEndParam, &detEnd);
+  getIntegerParam(ADtEDPixelNumSizeParam, &detSize);
+  getIntegerParam(ADtEDTOFNumBinsParam, &tofBins);
+  getIntegerParam(ADtEDTSNumParam, &tsNum);
+
+  tsNum = std::max(1, tsNum);
+  
+  printf("%s: PixelNumStart: %d, PixelNumEnd: %d, PixelNumSize: %d, TOFBins: %d, TSNum: %d\n", 
+	 functionName.c_str(), detStart, detEnd, detSize, tofBins, tsNum);
+
+  //Calculate sizes and do sanity checks
+  if (detStart <= detEnd) {
+    //If user has left detSize 0, just set equal to pixel ID range.
+    if (detSize == 0) {
+      detSize = detEnd-detStart+1;
+      setIntegerParam(ADtEDPixelNumSizeParam, detSize);
+    }
+  } else {
+    asynPrint(this->pasynUserSelf, ASYN_TRACE_ERROR, "%s detStart > detEnd.\n", functionName.c_str());
+    setIntegerParam(ADtEDAllocSpaceStatusParam, static_cast<epicsUInt32>(e_alloc_status::failed));
+    return asynError;
+  }
+
+  printf("%s: PixelNumSize: %d\n", functionName.c_str(), detSize);
+  
+  printf("%s: Allocating data memory...\n", functionName.c_str());
+  try {
+  m_DataInt1D.resize(tofBins, 0);
+  m_DataInt1D.shrink_to_fit();
+  printf("%s: m_DataInt1D.size(): %ld\n", functionName.c_str(), m_DataInt1D.size());
+  m_DataInt2D.resize(detSize, 0);
+  m_DataInt2D.shrink_to_fit();
+  printf("%s: m_DataInt2D.size(): %ld\n", functionName.c_str(), m_DataInt2D.size());
+  m_DataIntND.resize(tsNum*detSize, 0);
+  m_DataIntND.shrink_to_fit();
+  printf("%s: m_DataIntND.size(): %ld\n", functionName.c_str(), m_DataIntND.size());
+  } catch (std::exception &e) {
+    asynPrint(this->pasynUserSelf, ASYN_TRACE_ERROR,
+	      "%s exception when allocating memory. %s\n",
+	      functionName.c_str(), e.what());
+    status = asynError;
+  }
+
+  if (status == asynSuccess) {
+    m_dataAlloc = false;
+    setIntegerParam(ADtEDAllocSpaceStatusParam, static_cast<epicsUInt32>(e_alloc_status::ok));
+  }
+    
+  return status;
+}
+
+/**
+ * Check the data arrays are non-zero sizes
+ */
+asynStatus ADtED::checkArrays(void)
+{
+  asynStatus status = asynSuccess;
+  string functionName(s_className + "::" + __func__);
+  
+  asynPrint(this->pasynUserSelf, ASYN_TRACE_FLOW, "%s", functionName.c_str());
+  
+  if (m_DataInt1D.empty()) {
+    status = asynError;
+  }
+  if (m_DataInt2D.empty()) {
+    status = asynError;
+  }
+  if (m_DataIntND.empty()) {
+    status = asynError;
+  }
+
+  return status;
+}
+
+/**
  * For debug purposes, print pixel map array to stdout.
  */
 void ADtED::printPixelMap()
@@ -744,49 +851,6 @@ asynStatus ADtED::checkPixelMap()
 
   return status;
 }
-
-/**
- * Reset the TOF array for a specific detector
- */
-/*void ADtED::resetTOFArray()
-{ 
-  int tofStart = 0;
-  epicsUInt32 *p_tof;
- 
-  if (m_detTofMax > 0) {
-    getIntegerParam(ADtEDNDArrayTOFStartParam, &tofStart);
-    if ((p_Data != NULL) && (tofStart > 0)) {
-      //printf("ADtED::resetTOFArray.\n");
-      p_tof = p_Data + tofStart;
-      memset(p_tof, 0, (m_detTofMax)*sizeof(epicsUInt32));
-    }
-  } else {
-    //printf("ADtED::resetTOFArray. Need to alloc memory first.\n");
-  }
-  }*/
-
-/**
- * Reset the 2D array for a specific detector
- * @param det The detector number (1 based)
- */
-/*void ADtED::reset2DArray(epicsUInt32 det)
-{ 
-  int NDArrayStart = 0;
-  int NDArraySize = 0;
-  epicsUInt32 *p_2d = NULL;
-
-  getIntegerParam(det, ADtEDNDArrayStartParam, &NDArrayStart);
-  getIntegerParam(det, ADtEDNDArraySizeParam, &NDArraySize);
-
-  if ((p_Data != NULL) && (NDArraySize > 0)) {
-    //printf("ADtED::reset2DArray. det: %d\n", det);
-    p_2d = p_Data + NDArrayStart;
-    memset(p_2d, 0, (NDArraySize)*sizeof(epicsUInt32));
-  } else {
-    //printf("ADtED::reset2DArray. Need to alloc memory first.\n");
-  }
-  }*/
-
 
 void ADtED::updateEvents(){
   epicsUInt32 eventRate = 0;
@@ -1026,6 +1090,7 @@ void ADtED::eventHandler(shared_ptr<epics::pvData::PVStructure> const &pv_struct
   }
   unlock();
 
+  // Get pCharge data
   epics::pvData::PVDoublePtr pChargePtr = pv_struct->getSubField<epics::pvData::PVDouble>(ADTED_PV_PCHARGE);
   if (!pChargePtr) {
     if (eventUpdate) {
@@ -1034,7 +1099,9 @@ void ADtED::eventHandler(shared_ptr<epics::pvData::PVStructure> const &pv_struct
     return;
   }
 
-  if ((p_Data == NULL) || (m_dataMaxSize == 0)) {
+  // Sanity check arrays before adding data
+  if (checkArrays() != asynSuccess) {
+    asynPrint(this->pasynUserSelf, ASYN_TRACE_ERROR, "%s Invalid data arrays.\n", functionName);
     return;
   }
 
@@ -1291,132 +1358,32 @@ void ADtED::eventHandler(shared_ptr<epics::pvData::PVStructure> const &pv_struct
 }
 
 /**
- * Allocate local storage for event handler. This is only done when any of the detector
- * sizes or TOF range has changed. It then publishes the start and end points of
- * the detector and TOF data in the NDArray object. 
+ * Clear arrays.
  */
-asynStatus ADtED::allocArray(void) 
+asynStatus ADtED::clearArrays(void)
 {
-  asynStatus status = asynSuccess;
-  const char* functionName = "ADtED::allocArray";
-  asynPrint(this->pasynUserSelf, ASYN_TRACE_FLOW, "%s", functionName);
-  /*
-  if (m_dataAlloc != true) {
-    //Nothing has changed
-    return asynSuccess;
-  }
+  string functionName(s_className + "::" + __func__);
 
-  int numDet = 0;
-  int detStart = 0;
-  int detEnd = 0;
-  int detSize = 0;
-  int tofMax = 0;
-  getIntegerParam(ADtEDNumDetParam, &numDet);
-
-  if (numDet == 0) {
-    asynPrint(this->pasynUserSelf, ASYN_TRACE_ERROR, "%s No detectors.\n", functionName);
+  try {
+  std::fill(m_DataInt1D.begin(), m_DataInt1D.end(), 0);
+  std::fill(m_DataInt2D.begin(), m_DataInt2D.end(), 0);
+  std::fill(m_DataIntND.begin(), m_DataIntND.end(), 0);
+  } catch (std::exception &e) {
+    asynPrint(this->pasynUserSelf, ASYN_TRACE_ERROR, 
+	      "%s: ERROR: exception caught zeroing arrays. %s\n", 
+	      functionName.c_str(), e.what());
     return asynError;
   }
-
-  m_dataMaxSize = 0;
-
-  for (int det=1; det<=numDet; det++) {
-    
-    getIntegerParam(det, ADtEDPixelNumStartParam, &detStart);
-    getIntegerParam(det, ADtEDPixelNumEndParam, &detEnd);
-    getIntegerParam(det, ADtEDPixelNumSizeParam, &detSize);
-
-    getIntegerParam(det, ADtEDTOFMaxParam, &tofMax);
-    m_detTofMax[det] = tofMax;
-    
-    printf("ADtED::allocArray: det: %d, detStart: %d, detEnd: %d, detSize: %d, tofMax: %d\n", 
-           det, detStart, detEnd, detSize, tofMax);
-
-    //Calculate sizes and do sanity checks
-    if (detStart <= detEnd) {
-      //If user has left detSize 0, just set equal to pixel ID range.
-      if (detSize == 0) {
-        detSize = detEnd-detStart+1;
-        setIntegerParam(det, ADtEDPixelNumSizeParam, detSize);
-      }
-    } else {
-      asynPrint(this->pasynUserSelf, ASYN_TRACE_ERROR, "%s detStart > detEnd.\n", functionName);
-      setIntegerParam(ADtEDAllocSpaceStatusParam, s_ADTED_ALLOC_STATUS_FAIL);
-      return asynError;
-    }
-    
-    printf("ADtED::allocArray: m_dataMaxSize: %d\n", m_dataMaxSize);
-    printf("ADtED::allocArray: detSize: %d\n", detSize);
-
-    setIntegerParam(det, ADtEDNDArrayStartParam, m_dataMaxSize);
-    setIntegerParam(det, ADtEDNDArrayEndParam, m_dataMaxSize+detSize-1);
-    setIntegerParam(det, ADtEDNDArraySizeParam, detSize);
-    callParamCallbacks(det);
-    
-    m_dataMaxSize += detSize;
-    
-  }
-  
-  printf("ADtED::allocArray: final m_dataMaxSize: %d\n", m_dataMaxSize);
-
-  epicsUInt32 tofStart = m_dataMaxSize;
-  epicsUInt32 tofEnd = 0;
-  epicsUInt32 tofTotalSize = 0;
-  for (int det=1; det<=numDet; det++) {
-    tofEnd = tofStart+m_detTofMax[det];
-    printf("ADtED::allocArray: det %d, TOF start: %d, TOF end: %d\n", det, tofStart, tofEnd);
-    setIntegerParam(det, ADtEDNDArrayTOFStartParam, tofStart);
-    setIntegerParam(det, ADtEDNDArrayTOFEndParam, tofEnd);
-    tofStart = tofEnd+1;
-    callParamCallbacks(det);
-    tofTotalSize = tofTotalSize + m_detTofMax[det] + 1;
-  }
-
-  printf("ADtED::allocArray: TOF Total Size: %d\n", tofTotalSize);
-
-  if (p_Data) {
-    free(p_Data);
-    p_Data = NULL;
-  }
-  
-  if (!p_Data) {
-    if (m_dataMaxSize != 0) {
-      m_bufferMaxSize = m_dataMaxSize+tofTotalSize;
-      p_Data = static_cast<epicsUInt32*>(calloc(m_bufferMaxSize, sizeof(epicsUInt32)));
-      p_Data_lock = static_cast<omp_lock_t*>(calloc(m_bufferMaxSize, sizeof(omp_lock_t)));
-      for(int i=0; i<m_bufferMaxSize; ++i)
-        omp_init_lock(&p_Data_lock[i]);
-    } else {
-      asynPrint(this->pasynUserSelf, ASYN_TRACE_ERROR, "%s Not allocating zero sized array.\n", functionName);
-      setIntegerParam(ADtEDAllocSpaceStatusParam, s_ADTED_ALLOC_STATUS_FAIL);
-      status = asynError;
-    }
-  } else {
-    asynPrint(this->pasynUserSelf, ASYN_TRACE_ERROR, "%s pData already allocated.\n", functionName);
-    setIntegerParam(ADtEDAllocSpaceStatusParam, s_ADTED_ALLOC_STATUS_FAIL);
-    status = asynError;
-  }
-  if (!p_Data) {
-    asynPrint(this->pasynUserSelf, ASYN_TRACE_ERROR, "%s pData failed to allocate.\n", functionName);
-    setIntegerParam(ADtEDAllocSpaceStatusParam, s_ADTED_ALLOC_STATUS_FAIL);
-    status = asynError;
-  }
-
-  if (status == asynSuccess) {
-    m_dataAlloc = false;
-    setIntegerParam(ADtEDAllocSpaceStatusParam, s_ADTED_ALLOC_STATUS_OK);
-  }
-  */  
-  return status;
+  return asynSuccess;
 }
 
 /**
- * Clear parameters and data members on a acqusition start.
+ * Clear parameters, arrays and data members on a acqusition start.
  */
-asynStatus ADtED::clearParams(void)
+asynStatus ADtED::clearData(void)
 {
   bool status = true;
-  const char* functionName = "ADtED::clearParams";
+  string functionName(s_className + "::" + __func__);
 
   status = ((setIntegerParam(ADtEDPulseCounterParam, 0) == asynSuccess) && status);
   status = ((setDoubleParam(ADtEDPChargeParam, 0.0) == asynSuccess) && status);
@@ -1427,10 +1394,8 @@ asynStatus ADtED::clearParams(void)
   m_pulseCounter = 0;
   m_eventsSinceLastUpdate = 0;
 
-  if (p_Data != NULL) {
-    memset(p_Data, 0, m_bufferMaxSize*sizeof(epicsUInt32));
-  }
-
+  status = (clearArrays() == asynSuccess) && status;
+  
   for (int chan=0; chan<s_ADTED_MAX_CHANNELS; ++chan) {
     status = ((setIntegerParam(chan, ADtEDSeqCounterParam, 0) == asynSuccess) && status);
     status = ((setDoubleParam(chan, ADtEDSeqRateParam, 0.0) == asynSuccess) && status);
@@ -1452,7 +1417,9 @@ asynStatus ADtED::clearParams(void)
   callParamCallbacks();
 
   if (!status) {
-    asynPrint(this->pasynUserSelf, ASYN_TRACE_ERROR, "%s: ERROR: Failed to clear params.\n", functionName);
+    asynPrint(this->pasynUserSelf, ASYN_TRACE_ERROR,
+	      "%s: ERROR: failed to clear data.\n",
+	      functionName.c_str());
     return asynError;
   }
   
@@ -1516,9 +1483,7 @@ void ADtED::eventTask(void)
       } else {
       
         //Clear arrays at start of acquire every time.
-        if (p_Data != NULL) {
-          memset(p_Data, 0, m_bufferMaxSize*sizeof(epicsUInt32));
-        }
+	clearArrays();
 
         //Get the start time
         epicsTimeGetCurrent(&m_startTime);
@@ -1753,23 +1718,25 @@ void ADtED::frameTask(void)
   epicsTimeStamp nowTime;
   NDArray *pNDArray = NULL;
   int detArrayReset = 0;
-  const char* functionName = "ADtED::frameTask";
- 
-  asynPrint(this->pasynUserSelf, ASYN_TRACE_FLOW, "%s Started Frame Thread.\n", functionName);
+  string functionName(s_className + "::" + __func__);  
+  
+  asynPrint(this->pasynUserSelf, ASYN_TRACE_FLOW, "%s entry.\n", functionName.c_str());
 
   while (1) {
 
     //Wait for a stop event, with a short timeout, to catch any that were done during last read.
     eventStatus = epicsEventWaitWithTimeout(m_stopFrame, 0.01);          
     if (eventStatus == epicsEventWaitOK) {
-      asynPrint(this->pasynUserSelf, ASYN_TRACE_FLOW, "%s Got Stop Frame Event Before Start Frame Event.\n", functionName);
+      asynPrint(this->pasynUserSelf, ASYN_TRACE_FLOW,
+		"%s stop frame event before start frame event.\n",
+		functionName.c_str());
     }
     
     callParamCallbacks();
 
     eventStatus = epicsEventWait(m_startFrame);          
     if (eventStatus == epicsEventWaitOK) {
-      asynPrint(this->pasynUserSelf, ASYN_TRACE_FLOW, "%s Got Start Frame Event.\n", functionName);
+      asynPrint(this->pasynUserSelf, ASYN_TRACE_FLOW, "%s start frame event.\n", functionName.c_str());
       acquire = true;
       arrayCounter = 0;
       lock();
@@ -1789,33 +1756,26 @@ void ADtED::frameTask(void)
       //Wait for a stop event
       eventStatus = epicsEventWaitWithTimeout(m_stopFrame, timeout);
       if (eventStatus == epicsEventWaitOK) {
-        asynPrint(this->pasynUserSelf, ASYN_TRACE_FLOW, "%s Got Stop Frame Event.\n", functionName);
+        asynPrint(this->pasynUserSelf, ASYN_TRACE_FLOW, "%s stop frame event.\n", functionName.c_str());
         acquire = false;
       }
 
-      int numDet = 0;
-      getIntegerParam(ADtEDNumDetParam, &numDet);
-      if (numDet > s_ADTED_MAX_DETS) {
-        numDet = s_ADTED_MAX_DETS;
-      }
-
       if (acquire) {
-        //Copy p_Data here into an NDArray of the same size. Do array callbacks.
         getIntegerParam(NDArrayCallbacks, &arrayCallbacks);
         if (arrayCallbacks) {
           ++arrayCounter;
-          size_t dims[1] = {m_bufferMaxSize};
+          size_t dims[1] = {m_DataInt1D.size()};
           if ((pNDArray = this->pNDArrayPool->alloc(1, dims, NDUInt32, 0, NULL)) == NULL) {
-            asynPrint(this->pasynUserSelf, ASYN_TRACE_ERROR, "%s: ERROR: pNDArrayPool->alloc failed.\n", functionName);
+            asynPrint(this->pasynUserSelf, ASYN_TRACE_ERROR, "%s: ERROR: pNDArrayPool->alloc failed.\n", functionName.c_str());
           } else {
             epicsTimeGetCurrent(&nowTime);
             pNDArray->uniqueId = arrayCounter;
             pNDArray->timeStamp = nowTime.secPastEpoch + nowTime.nsec / 1.e9;
             pNDArray->pAttributeList->add("TIMESTAMP", "Host Timestamp", NDAttrFloat64, &(pNDArray->timeStamp));
             lock();
-            memcpy(pNDArray->pData, p_Data, m_bufferMaxSize * sizeof(epicsUInt32));
+            memcpy(pNDArray->pData, m_DataInt1D.data(), m_DataInt1D.size() * sizeof(epicsUInt32));
             unlock();
-            asynPrint(this->pasynUserSelf, ASYN_TRACE_FLOW, "%s: Calling NDArray callback\n", functionName);
+            asynPrint(this->pasynUserSelf, ASYN_TRACE_FLOW, "%s calling NDArray callback\n", functionName.c_str());
             doCallbacksGenericPointer(pNDArray, NDArrayData, 0);
           }
 
@@ -1834,7 +1794,7 @@ void ADtED::frameTask(void)
 
   } // End of while(1)
 
-  asynPrint(this->pasynUserSelf, ASYN_TRACE_ERROR, "%s: ERROR: Exiting ADtEDFrameTask main loop.\n", functionName);
+  asynPrint(this->pasynUserSelf, ASYN_TRACE_ERROR, "%s: ERROR: exiting ADtEDFrameTask main loop.\n", functionName.c_str());
 
 }
 

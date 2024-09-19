@@ -64,24 +64,28 @@
 #define ADtEDPVNameParamString             "ADTED_PV_NAME"
 #define ADtEDReqTypeParamString            "ADTED_REQ_TYPE"
 #define ADtEDNumDetParamString             "ADTED_NUM_DET"
-#define ADtEDPixelNumStartParamString   "ADTED_PIXEL_NUM_START"
-#define ADtEDPixelNumEndParamString     "ADTED_PIXEL_NUM_END"
-#define ADtEDPixelNumSizeParamString    "ADTED_PIXEL_NUM_SIZE"
-#define ADtEDTOFNumBinsParamString      "ADTED_TOF_NUM_BINS"
-#define ADtEDEnabledParamString           "ADTED_DET_ENABLED"
-#define ADtEDPixelOffsetParamString       "ADTED_PIXEL_OFFSET"
+#define ADtEDPixelNumStartParamString      "ADTED_PIXEL_NUM_START"
+#define ADtEDPixelNumEndParamString        "ADTED_PIXEL_NUM_END"
+#define ADtEDPixelNumSizeParamString       "ADTED_PIXEL_NUM_SIZE"
+#define ADtEDEnabledParamString            "ADTED_DET_ENABLED"
+#define ADtEDPixelOffsetParamString        "ADTED_PIXEL_OFFSET"
 
-#define ADtEDTOFTransOffsetParamString  "ADTED_TOF_TRANS_OFFSET"
-#define ADtEDTOFTransScaleParamString   "ADTED_TOF_TRANS_SCALE"
+#define ADtEDTSStartParamString            "ADTED_TS_START"
+#define ADtEDTSSizeParamString             "ADTED_TS_SIZE"
+#define ADtEDTSNumParamString              "ADTED_TS_NUM"
 
-#define ADtEDPixelMapFileParamString    "ADTED_PIXEL_MAP_FILE"
-#define ADtEDPixelMapPrintParamString   "ADTED_DET_PIXEL_MAP_PRINT"
-#define ADtEDPixelMapEnableParamString  "ADTED_DET_PIXEL_MAP_ENABLE"
+#define ADtEDTOFNumBinsParamString         "ADTED_TOF_NUM_BINS"
+#define ADtEDTOFTransOffsetParamString     "ADTED_TOF_TRANS_OFFSET"
+#define ADtEDTOFTransScaleParamString      "ADTED_TOF_TRANS_SCALE"
+
+#define ADtEDPixelMapFileParamString       "ADTED_PIXEL_MAP_FILE"
+#define ADtEDPixelMapPrintParamString      "ADTED_DET_PIXEL_MAP_PRINT"
+#define ADtEDPixelMapEnableParamString     "ADTED_DET_PIXEL_MAP_ENABLE"
 
 #define ADtEDCheckTimestampParamString     "ADtED_CHECK_TIMESTAMP"
 #define ADtEDCheckTimeWinParamString       "ADtED_CHECK_TIMEWIN"
 
-#define ADtEDTOFMaxParamString          "ADTED_DET_TOF_MAX"
+#define ADtEDTOFMaxParamString             "ADTED_DET_TOF_MAX"
 #define ADtEDAllocSpaceParamString         "ADTED_ALLOC_SPACE"
 #define ADtEDAllocSpaceStatusParamString   "ADTED_ALLOC_SPACE_STATUS"
 
@@ -114,11 +118,16 @@ class ADtED : public ADDriver {
   void eventTask(void);
   void frameTask(void);
   void eventHandler(std::tr1::shared_ptr<epics::pvData::PVStructure> const &pv_struct, epicsUInt32 channelID);
-  asynStatus allocArray(void); 
-  asynStatus clearParams(void);
+  asynStatus allocArray(void);
+  asynStatus checkArrays(void);
+  asynStatus clearArrays(void);
+  asynStatus clearData(void);
 
   void updateEvents();
 
+  
+
+  
  private:
 
   //Put private functions here
@@ -132,9 +141,15 @@ class ADtED : public ADDriver {
   static const epicsInt32 s_ADTED_MAX_STRING_SIZE;
   static const epicsInt32 s_ADTED_MAX_DETS;
   static const epicsInt32 s_ADTED_MAX_CHANNELS;
-  static const epicsUInt32 s_ADTED_ALLOC_STATUS_OK;
-  static const epicsUInt32 s_ADTED_ALLOC_STATUS_REQ;
-  static const epicsUInt32 s_ADTED_ALLOC_STATUS_FAIL;
+  static const std::string s_className;
+
+  // Status for alloc memory.
+  // The order needs to match the mbbi in the database. 
+  enum class e_alloc_status {
+    ok = 0,
+    required,
+    failed
+  };
   
   //Put private dynamic here
   epicsUInt32 m_acquiring; 
@@ -149,7 +164,9 @@ class ADtED : public ADDriver {
   double m_nowTimeSecs;
   double m_startTimeSecs;
   double m_lastTimeSecs;
-  epicsUInt32 *p_Data;
+  std::vector<epicsUInt32> m_DataInt1D;
+  std::vector<epicsUInt32> m_DataInt2D;
+  std::vector<epicsUInt32> m_DataIntND;
   epicsUInt32 *p_PixelMap;
   epicsUInt32 m_PixelMapSize;
   bool m_dataAlloc;
@@ -216,6 +233,9 @@ class ADtED : public ADDriver {
   int ADtEDPixelNumStartParam;
   int ADtEDPixelNumEndParam;
   int ADtEDPixelNumSizeParam;
+  int ADtEDTSStartParam;
+  int ADtEDTSSizeParam;
+  int ADtEDTSNumParam;
   int ADtEDTOFNumBinsParam;
   int ADtED2DTypeParam;
   int ADtED2DDebugParam;
