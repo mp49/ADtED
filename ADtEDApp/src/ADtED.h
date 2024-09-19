@@ -66,8 +66,9 @@
 #define ADtEDNumDetParamString             "ADTED_NUM_DET"
 #define ADtEDPixelNumStartParamString      "ADTED_PIXEL_NUM_START"
 #define ADtEDPixelNumEndParamString        "ADTED_PIXEL_NUM_END"
-#define ADtEDPixelNumSizeParamString       "ADTED_PIXEL_NUM_SIZE"
-#define ADtEDEnabledParamString            "ADTED_DET_ENABLED"
+#define ADtED2DSizeXParamString            "ADTED_2D_SIZE_X"
+#define ADtED2DSizeYParamString            "ADTED_2D_SIZE_Y"
+#define ADtED2DSizeParamString             "ADTED_2D_SIZE"
 #define ADtEDPixelOffsetParamString        "ADTED_PIXEL_OFFSET"
 
 #define ADtEDTSStartParamString            "ADTED_TS_START"
@@ -89,8 +90,17 @@
 #define ADtEDAllocSpaceParamString         "ADTED_ALLOC_SPACE"
 #define ADtEDAllocSpaceStatusParamString   "ADTED_ALLOC_SPACE_STATUS"
 
+// Parameters to control overall data integration, memory allocation and
+// NDArray callbacks for each type of data (1D, 2D and ND, as well as single
+// plot extraction from the ND array which we call N1).
+#define ADtEDData1DEnabledParamString      "ADTED_DATA_1D_ENABLED"
+#define ADtEDData2DEnabledParamString      "ADTED_DATA_2D_ENABLED"
+#define ADtEDDataNDEnabledParamString      "ADTED_DATA_ND_ENABLED"
+#define ADtEDDataN1EnabledParamString      "ADTED_DATA_N1_ENABLED"
+
 extern "C" {
-  asynStatus ADtEDConfig(const char *portName, int maxBuffers, size_t maxMemory, int debug);
+  asynStatus ADtEDConfig(const char *portName, int maxSizeX, int maxSizeY, int maxSizeTOF, int maxSizeTS,
+			 int maxBuffers, size_t maxMemory);
   asynStatus ADtEDCreateFactory();
 }
 
@@ -103,7 +113,8 @@ namespace epics {
 class ADtED : public ADDriver {
 
  public:
-  ADtED(const char *portName, int maxBuffers, size_t maxMemory, int debug);
+  ADtED(const char *portName, int maxSizeX, int maxSizeY, int maxSizeTOF, int maxSizeTS,
+	int maxBuffers, size_t maxMemory);
   virtual ~ADtED();
 
   /* These are the methods that we override from asynPortDriver */
@@ -136,10 +147,11 @@ class ADtED : public ADDriver {
   asynStatus setupChannelMonitor(const char *pvName, int channel);
   void resetTOFArray();
   void reset2DArray();
+  void calculate2DSize(int sizeX, int sizeY);
  
   //Put private static data members here
   static const epicsInt32 s_ADTED_MAX_STRING_SIZE;
-  static const epicsInt32 s_ADTED_MAX_DETS;
+  static const epicsInt32 s_ADTED_MAX_ADDR;
   static const epicsInt32 s_ADTED_MAX_CHANNELS;
   static const std::string s_className;
 
@@ -150,7 +162,7 @@ class ADtED : public ADDriver {
     required,
     failed
   };
-  
+
   //Put private dynamic here
   epicsUInt32 m_acquiring; 
   epicsUInt32 m_seqCounter[ADTED_MAX_CHANNELS];
@@ -187,7 +199,6 @@ class ADtED : public ADDriver {
   epicsFloat64 m_totalEvents;
   epicsFloat64 m_detTotalEvents;
   double timeDiffSecs = 0.0;
-  int m_detEnabled[ADTED_MAX_DETS];
   int m_pixelOffset;
 
   epics::pvAccess::ChannelProvider::shared_pointer p_ChannelProvider;
@@ -196,8 +207,11 @@ class ADtED : public ADDriver {
   epics::pvData::Monitor::shared_pointer p_Monitor[ADTED_MAX_CHANNELS];
   epics::pvAccess::Channel::shared_pointer p_Channel[ADTED_MAX_CHANNELS];
 
-  //Constructor parameters.
-  const epicsUInt32 m_debug;
+  //These are initialized once as constructor arguments
+  const epicsUInt32 m_maxSizeX;
+  const epicsUInt32 m_maxSizeY;
+  const epicsUInt32 m_maxSizeTOF;
+  const epicsUInt32 m_maxSizeTS;
 
   epicsEventId m_startEvent;
   epicsEventId m_stopEvent;
@@ -205,8 +219,6 @@ class ADtED : public ADDriver {
   epicsEventId m_stopFrame;
   
   //Values used for pasynUser->reason, and indexes into the parameter library.
-  int ADtEDFirstParam;
-  #define ADTED_FIRST_DRIVER_COMMAND ADtEDFirstParam
   int ADtEDResetParam;
   int ADtEDStartParam;
   int ADtEDStopParam;
@@ -232,7 +244,9 @@ class ADtED : public ADDriver {
   int ADtEDNumDetParam;
   int ADtEDPixelNumStartParam;
   int ADtEDPixelNumEndParam;
-  int ADtEDPixelNumSizeParam;
+  int ADtED2DSizeXParam;
+  int ADtED2DSizeYParam;
+  int ADtED2DSizeParam;
   int ADtEDTSStartParam;
   int ADtEDTSSizeParam;
   int ADtEDTSNumParam;
@@ -272,6 +286,11 @@ class ADtED : public ADDriver {
   int ADtEDISDetectorParam;
   int ADtEDCheckTimestampParam;
   int ADtEDCheckTimeWinParam;
+
+  int ADtEDData1DEnabledParam;
+  int ADtEDData2DEnabledParam;
+  int ADtEDDataNDEnabledParam;
+  int ADtEDDataN1EnabledParam;
 
 };
 
