@@ -183,7 +183,8 @@ ADtED::ADtED(const char *portName, int maxSizeX, int maxSizeY, int maxSizeTOF, i
   createParam(ADtEDData2DCountParamString,           asynParamInt32,  &ADtEDData2DCountParam);
   createParam(ADtEDDataNDCountParamString,           asynParamInt32,  &ADtEDDataNDCountParam);
   createParam(ADtEDDataN1CountParamString,           asynParamInt32,  &ADtEDDataN1CountParam);
-
+  createParam(ADtEDDataNDTriggerParamString,         asynParamInt32,  &ADtEDDataNDTriggerParam);
+  
   //Initialize non static, non const, data members
   m_acquiring = 0;
   for (int chan=0; chan<s_ADTED_MAX_CHANNELS; ++chan) {
@@ -331,6 +332,7 @@ ADtED::ADtED(const char *portName, int maxSizeX, int maxSizeY, int maxSizeTOF, i
   paramStatus = ((setIntegerParam(ADtEDData2DCountParam, 0) == asynSuccess) && paramStatus);
   paramStatus = ((setIntegerParam(ADtEDDataNDCountParam, 0) == asynSuccess) && paramStatus);
   paramStatus = ((setIntegerParam(ADtEDDataN1CountParam, 0) == asynSuccess) && paramStatus);
+  paramStatus = ((setIntegerParam(ADtEDDataNDTriggerParam, 0) == asynSuccess) && paramStatus);
   
   paramStatus = ((setIntegerParam(ADtEDAllocSpaceParam, 0) == asynSuccess) && paramStatus);
   paramStatus = ((setIntegerParam(ADtEDAllocSpaceStatusParam, static_cast<epicsUInt32>(e_alloc_status::ok)) == asynSuccess) && paramStatus);
@@ -571,6 +573,8 @@ asynStatus ADtED::writeInt32(asynUser *pasynUser, epicsInt32 value)
     if (value == 0) {
       setIntegerParam(addr, ADtEDBadTimeStampParam, 0);
     }
+  } else if (function == ADtEDDataNDTriggerParam) {
+    printf("%s. time slices arrays output request.\n", functionName.c_str());
   }
 
   if (m_dataAlloc) {
@@ -1749,6 +1753,7 @@ void ADtED::frameTask(void)
   int arrayCounter = 0;
   int arrayCallbacks = 0;
   int count = 0;
+  int trigger = 0;
   epicsFloat64 updatePeriod = 0.0;
   epicsTimeStamp nowTime;
   NDArray *pNDArray = NULL;
@@ -1758,6 +1763,8 @@ void ADtED::frameTask(void)
   size_t dims[2] = {0};
   int sizeX = 0;
   int sizeY = 0;
+  int size_2d = 0;
+  int offset_ts = 0;
   string functionName(s_className + "::" + __func__);  
   
   asynPrint(this->pasynUserSelf, ASYN_TRACE_FLOW, "%s entry.\n", functionName.c_str());
@@ -1824,7 +1831,7 @@ void ADtED::frameTask(void)
 	      pNDArray->timeStamp = nowTime.secPastEpoch + nowTime.nsec / 1.e9;
 	      pNDArray->pAttributeList->add("TIMESTAMP", "Host Timestamp", NDAttrFloat64, &(pNDArray->timeStamp));
 	      updateTimeStamp(&pNDArray->epicsTS);
-	      //setDoubleParam(NDTimeStamp, pNDArray->timeStamp);
+	      setDoubleParam(NDTimeStamp, pNDArray->timeStamp);
 	      
 	      lock();
 	      memcpy(pNDArray->pData, m_DataInt1D.data(), m_DataInt1D.size() * sizeof(epicsUInt32));
@@ -1851,7 +1858,7 @@ void ADtED::frameTask(void)
 	      pNDArray->timeStamp = nowTime.secPastEpoch + nowTime.nsec / 1.e9;
 	      pNDArray->pAttributeList->add("TIMESTAMP", "Host Timestamp", NDAttrFloat64, &(pNDArray->timeStamp));
 	      updateTimeStamp(&pNDArray->epicsTS);
-	      //setDoubleParam(NDTimeStamp, pNDArray->timeStamp);
+	      setDoubleParam(NDTimeStamp, pNDArray->timeStamp);
 	      
 	      lock();
 	      memcpy(pNDArray->pData, m_DataInt2D.data(), m_DataInt2D.size() * sizeof(epicsUInt32));
@@ -1861,6 +1868,50 @@ void ADtED::frameTask(void)
 			functionName.c_str(), addr);
 	      doCallbacksGenericPointer(pNDArray, NDArrayData, addr);
 	      pNDArray->release();
+	    }
+	    
+	    lock();
+	    setIntegerParam(NDArrayCounter, arrayCounter);          
+	    callParamCallbacks();
+	    unlock();
+	  }
+	  //Time slices image data (addr 2)
+	  getIntegerParam(ADtEDDataNDCountParam, &count);
+	  getIntegerParam(ADtEDDataNDTriggerParam, &trigger);
+	  if (count) {
+	    addr = 2;
+	    ndims = 2;
+	    getIntegerParam(ADtED2DSizeXParam, &sizeX);
+	    getIntegerParam(ADtED2DSizeYParam, &sizeY);
+	    getIntegerParam(ADtED2DSizeParam, &size_2d);
+	    dims[0] = sizeX;
+	    dims[1] = sizeY;
+	    
+	    // Loop over the time slices
+	    int size_ts = 0;
+	    getIntegerParam(ADtEDTSNumParam, &size_ts);
+	    for (int ts=0; ts<size_ts; ++ts) {
+	      offset_ts = ts * size_2d;
+	      if ((pNDArray = this->pNDArrayPool->alloc(ndims, dims, NDUInt32, 0, NULL)) == NULL) {
+		asynPrint(this->pasynUserSelf, ASYN_TRACE_ERROR, "%s: ERROR: pNDArrayPool->alloc failed.\n", functionName.c_str());
+	      } else {	
+		pNDArray->uniqueId = arrayCounter;
+		pNDArray->pAttributeList->add("TIMESLICE", "Time Slice", NDAttrInt32, &ts);
+		pNDArray->pAttributeList->add("NUMTIMESLICE", "Num Time Slice", NDAttrInt32, &size_ts);
+		pNDArray->timeStamp = nowTime.secPastEpoch + nowTime.nsec / 1.e9;
+		pNDArray->pAttributeList->add("TIMESTAMP", "Host Timestamp", NDAttrFloat64, &(pNDArray->timeStamp));
+		updateTimeStamp(&pNDArray->epicsTS);
+		setDoubleParam(NDTimeStamp, pNDArray->timeStamp);
+		
+		lock();
+		memcpy(pNDArray->pData, m_DataIntND.data()+offset_ts, size_2d * sizeof(epicsUInt32));
+		unlock();
+		asynPrint(this->pasynUserSelf, ASYN_TRACE_FLOW,
+			  "%s calling NDArray callback addr %d\n",
+			  functionName.c_str(), addr);
+		doCallbacksGenericPointer(pNDArray, NDArrayData, addr);
+		pNDArray->release();
+	      }
 	    }
 	    
 	    lock();

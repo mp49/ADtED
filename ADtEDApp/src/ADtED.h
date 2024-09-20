@@ -100,6 +100,7 @@
 #define ADtEDData2DCountParamString      "ADTED_DATA_2D_COUNT"
 #define ADtEDDataNDCountParamString      "ADTED_DATA_ND_COUNT"
 #define ADtEDDataN1CountParamString      "ADTED_DATA_N1_COUNT"
+#define ADtEDDataNDTriggerParamString    "ADTED_DATA_ND_TRIGGER"
 
 extern "C" {
   asynStatus ADtEDConfig(const char *portName, int maxSizeX, int maxSizeY, int maxSizeTOF, int maxSizeTS,
@@ -299,6 +300,7 @@ class ADtED : public ADDriver {
   int ADtEDData2DCountParam;
   int ADtEDDataNDCountParam;
   int ADtEDDataN1CountParam;
+  int ADtEDDataNDTriggerParam;
 
 };
 
