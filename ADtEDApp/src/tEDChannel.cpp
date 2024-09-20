@@ -1,5 +1,4 @@
 
-
 #include <iostream>
 #include <string>
 #include <stdexcept>
@@ -35,7 +34,7 @@ namespace tEDChannel {
   tEDChannelRequester::tEDChannelRequester(std::string &requester_name) : ChannelRequester(), m_requesterName(requester_name)
   {
     cout << "tEDChannelRequester constructor." << endl;
-    cout << "m_requesterName: " << m_requesterName << endl;
+    cout << " m_requesterName: " << m_requesterName << endl;
   }
 
   tEDChannelRequester::~tEDChannelRequester() 
@@ -82,9 +81,9 @@ namespace tEDChannel {
     MonitorRequester(), m_requesterName(requester_name), p_tED(tED), m_channelID(channelID)
   {
     cout << "tEDMonitorRequester constructor." << endl;
-    cout << "m_requesterName: " << m_requesterName << endl;
-    cout << "p_tED: " << std::hex << p_tED << std::dec << endl;
-    cout << "m_channeID: " << m_channelID << endl;
+    cout << " m_requesterName: " << m_requesterName << endl;
+    //cout << "p_tED: " << std::hex << p_tED << std::dec << endl;
+    cout << " m_channeID: " << m_channelID << endl;
   }
 
   tEDMonitorRequester::~tEDMonitorRequester() 

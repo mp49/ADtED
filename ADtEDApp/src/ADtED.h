@@ -63,7 +63,6 @@
 #define ADtEDNumChannelsParamString        "ADTED_NUM_CHANNELS"
 #define ADtEDPVNameParamString             "ADTED_PV_NAME"
 #define ADtEDReqTypeParamString            "ADTED_REQ_TYPE"
-#define ADtEDNumDetParamString             "ADTED_NUM_DET"
 #define ADtEDPixelNumStartParamString      "ADTED_PIXEL_NUM_START"
 #define ADtEDPixelNumEndParamString        "ADTED_PIXEL_NUM_END"
 #define ADtED2DSizeXParamString            "ADTED_2D_SIZE_X"
@@ -86,7 +85,6 @@
 #define ADtEDCheckTimestampParamString     "ADtED_CHECK_TIMESTAMP"
 #define ADtEDCheckTimeWinParamString       "ADtED_CHECK_TIMEWIN"
 
-#define ADtEDTOFMaxParamString             "ADTED_DET_TOF_MAX"
 #define ADtEDAllocSpaceParamString         "ADTED_ALLOC_SPACE"
 #define ADtEDAllocSpaceStatusParamString   "ADTED_ALLOC_SPACE_STATUS"
 
@@ -200,11 +198,8 @@ class ADtED : public ADDriver {
   int m_detSizeValues;
   int m_detPixelMappingEnabled;
   epicsUInt32 m_eventsSinceLastUpdate;
-  epicsUInt32 m_detEventsSinceLastUpdate;
   epicsFloat64 m_totalEvents;
-  epicsFloat64 m_detTotalEvents;
   double timeDiffSecs = 0.0;
-  int m_pixelOffset;
 
   epics::pvAccess::ChannelProvider::shared_pointer p_ChannelProvider;
   std::tr1::shared_ptr<tEDChannel::tEDChannelRequester> p_ChannelRequester;
@@ -246,7 +241,6 @@ class ADtED : public ADDriver {
   int ADtEDNumChannelsParam;
   int ADtEDPVNameParam;
   int ADtEDReqTypeParam;
-  int ADtEDNumDetParam;
   int ADtEDPixelNumStartParam;
   int ADtEDPixelNumEndParam;
   int ADtED2DSizeXParam;

@@ -1,9 +1,9 @@
 
 /**
- * @brief tED V4 channel code to subscribe to V4 PV updates
+ * \brief tED V4 channel code to subscribe to PVAccess updates (based on ADnED version)
  *
- * @author Matt Pearson
- * @date Sept 2014
+ * \author Matt Pearson
+ * \date Sept 2024
  */
 
 #ifndef TEDCHANNEL_H
