@@ -803,19 +803,32 @@ asynStatus ADtED::allocArray(void)
  */
 asynStatus ADtED::checkArrays(void)
 {
+  int alloc_1d = 0;
+  int alloc_2d = 0;
+  int alloc_nd = 0;
   asynStatus status = asynSuccess;
   string functionName(s_className + "::" + __func__);
   
   asynPrint(this->pasynUserSelf, ASYN_TRACE_FLOW, "%s", functionName.c_str());
-  
-  if (m_DataInt1D.empty()) {
-    status = asynError;
+
+  getIntegerParam(ADtEDData1DAllocParam, &alloc_1d);
+  getIntegerParam(ADtEDData2DAllocParam, &alloc_2d);
+  getIntegerParam(ADtEDDataNDAllocParam, &alloc_nd);
+
+  if (alloc_1d == 1) {
+    if (m_DataInt1D.empty()) {
+      status = asynError;
+    }
   }
-  if (m_DataInt2D.empty()) {
-    status = asynError;
+  if (alloc_2d == 1) {
+    if (m_DataInt2D.empty()) {
+      status = asynError;
+    }
   }
-  if (m_DataIntND.empty()) {
-    status = asynError;
+  if (alloc_nd == 1) {
+    if (m_DataIntND.empty()) {
+      status = asynError;
+    }
   }
 
   return status;
@@ -880,46 +893,47 @@ asynStatus ADtED::checkPixelMap()
   return status;
 }
 
-void ADtED::updateEvents(){
+/**
+ * Update the parameters (usually called from the event handler callbacks)
+ * In the event handler function there is only one timer shared between channel 
+ * callback threads. So any of them could reset the timer and be responsible for 
+ * posting the param updates. This is why we post 
+ * the updates for all the channels each time.
+ */
+void ADtED::updateEvents()
+{
   epicsUInt32 eventRate = 0;
   int seqRate = 0;
-  //int numChanOrDet = 0;
-  //double timeDiffSecs = 0.0;
   double acquireTime = 0.0;
-  //timeDiffSecs = m_nowTimeSecs - m_lastTimeSecs;
   epicsInt32 lastSeqCounter;
   int numChan = 0;
+  string functionName(s_className + "::" + __func__);
+  
   getIntegerParam(ADtEDNumChannelsParam, &numChan);
-  if (numChan > s_ADTED_MAX_CHANNELS) {
-    numChan = s_ADTED_MAX_CHANNELS;
-  }
+  numChan = std::max(1, std::min(numChan, static_cast<int32_t>(s_ADTED_MAX_CHANNELS)));
 
- //Channel params
-      for (int chan=0; chan<numChan; ++chan) {
-        getIntegerParam(chan, ADtEDSeqCounterParam, &lastSeqCounter);
-        seqRate = (m_seqCounter[chan] - lastSeqCounter) / timeDiffSecs;
-	setIntegerParam(chan, ADtEDSeqCounterParam, m_seqCounter[chan]);
-        setDoubleParam(chan, ADtEDSeqRateParam, seqRate);
-	setIntegerParam(chan, ADtEDSeqIDParam, m_seqID[chan]);
-      }
-      //Other params
-      setIntegerParam(ADtEDPulseCounterParam, m_pulseCounter);
-      eventRate = static_cast<epicsUInt32>(floor(m_eventsSinceLastUpdate/timeDiffSecs));
-      setIntegerParam(ADtEDEventRateParam, eventRate);
-      setDoubleParam(ADtEDEventTotalParam, (double) m_totalEvents);
-      m_eventsSinceLastUpdate = 0;
-      
-     
-      setDoubleParam(ADtEDPChargeParam, m_pCharge);
-      setDoubleParam(ADtEDPChargeIntParam, m_pChargeInt);
-      acquireTime = m_nowTimeSecs - m_startTimeSecs;
-      setDoubleParam(ADtEDAcquireTimerParam, acquireTime);
-      //Callbacks for channel and det related parameters (so start at 0 rather than 1)
-      //numChanOrDet = std::max(numChan, numDet);
-      //for (int det=0; det<=numChanOrDet; det++) {
-      //  callParamCallbacks(det);
-      //}
-      callParamCallbacks();
+  // Channel params
+  for (int chan=0; chan<numChan; ++chan) {
+    getIntegerParam(chan, ADtEDSeqCounterParam, &lastSeqCounter);
+    seqRate = (m_seqCounter[chan] - lastSeqCounter) / timeDiffSecs;
+    setIntegerParam(chan, ADtEDSeqCounterParam, m_seqCounter[chan]);
+    setDoubleParam(chan, ADtEDSeqRateParam, seqRate);
+    setIntegerParam(chan, ADtEDSeqIDParam, m_seqID[chan]);
+    callParamCallbacks(chan);
+  }
+  
+  //Other params
+  setIntegerParam(ADtEDPulseCounterParam, m_pulseCounter);
+  eventRate = static_cast<epicsUInt32>(floor(m_eventsSinceLastUpdate/timeDiffSecs));
+  setIntegerParam(ADtEDEventRateParam, eventRate);
+  setDoubleParam(ADtEDEventTotalParam, m_totalEvents);
+  m_eventsSinceLastUpdate = 0;
+
+  setDoubleParam(ADtEDPChargeParam, m_pCharge);
+  setDoubleParam(ADtEDPChargeIntParam, m_pChargeInt);
+  acquireTime = m_nowTimeSecs - m_startTimeSecs;
+  setDoubleParam(ADtEDAcquireTimerParam, acquireTime);
+  callParamCallbacks();
 }
 
 
@@ -940,16 +954,17 @@ void ADtED::eventHandler(shared_ptr<epics::pvData::PVStructure> const &pv_struct
   double checkTimeWin = 0.0;
   //int lastSeqCounter = 0;
   //int seqRate = 0;
-  const char* functionName = "ADtED::eventHandler";
+  string functionName(s_className + "::" + __func__);
 
-  asynPrint(this->pasynUserSelf, ASYN_TRACE_FLOW, "%s Event Handler. Channel ID %d\n", functionName, channelID);
+  asynPrint(this->pasynUserSelf, ASYN_TRACE_FLOW,
+	    "%s event handler. channel ID %d\n", functionName.c_str(), channelID);
 
-  /* If we are paused, still do timestamp and seq number checks, 
-     otherwise we will see missing packets.*/
+  // If we are paused, still do timestamp and seq number checks, 
+  // otherwise we will see missing packets.
   int paused = 0;
   getIntegerParam(ADtEDPauseParam, &paused);
 
-  /* Get the time and decide if we update the PVs.*/
+  // Get the time and decide if we update the PVs.
   lock();
   getDoubleParam(ADtEDEventUpdatePeriodParam, &updatePeriod);
 
@@ -964,19 +979,20 @@ void ADtED::eventHandler(shared_ptr<epics::pvData::PVStructure> const &pv_struct
   }
   unlock();
 
-  //Sanity check on channelID
+  // Sanity check on channelID
   if (channelID >= static_cast<epicsUInt32>(s_ADTED_MAX_CHANNELS)) { //0 based
     if (eventUpdate) {
-      asynPrint(this->pasynUserSelf, ASYN_TRACE_ERROR, "%s Invalid channel ID %d.\n", functionName, channelID);
+      asynPrint(this->pasynUserSelf, ASYN_TRACE_ERROR,
+		"%s invalid channel ID %d.\n", functionName.c_str(), channelID);
     }
     return;
   }
 
-  int numChan = 0;
-  getIntegerParam(ADtEDNumChannelsParam, &numChan);
-  if (numChan > s_ADTED_MAX_CHANNELS) {
-    numChan = s_ADTED_MAX_CHANNELS;
-  }
+  //int numChan = 0;
+  //getIntegerParam(ADtEDNumChannelsParam, &numChan);
+  //if (numChan > s_ADTED_MAX_CHANNELS) {
+  //  numChan = s_ADTED_MAX_CHANNELS;
+  //}
   getIntegerParam(ADtEDEventDebugParam, &eventDebug);
 /*  for (int det=1; det<=numDet; det++) {
     getIntegerParam(det, ADtEDPixelNumStartParam, &m_detStartValues[det]);
@@ -1026,41 +1042,48 @@ void ADtED::eventHandler(shared_ptr<epics::pvData::PVStructure> const &pv_struct
     } 
     }*/
 
-  //Compare timeStamp to last timeStamp to detect a new pulse.
+  // Compare timeStamp to last timeStamp to detect a new pulse.
   lock();
   ++m_seqCounter[channelID];  
   try {
     if (!m_PVTimeStamp.attach(pv_struct->getSubField<epics::pvData::PVStructure>(ADTED_PV_TIMESTAMP))) {
       if (eventUpdate) {
-        asynPrint(this->pasynUserSelf, ASYN_TRACE_ERROR, "%s Failed to attach PVTimeStamp.\n", functionName);
+        asynPrint(this->pasynUserSelf, ASYN_TRACE_ERROR,
+		  "%s Failed to attach PVTimeStamp.\n", functionName.c_str());
       }
       unlock();
       return;
     }
     m_PVTimeStamp.get(m_TimeStamp[channelID]);
     
-    //Optionally check timestamp window. We want to reject packets with a timestamp too far out (either in the past
-    //or in the future). We do expect packets with some level of backwards timestamp due to packets being received out
-    //of order from newer DSPs (eg, the previous frame, 16ms). 
+    // Optionally check timestamp window. We want to reject packets with a timestamp too far out (either in the past
+    // or in the future). We do expect packets with some level of backwards timestamp due to packets being received out
+    // of order from newer DSPs (eg, the previous frame, 16ms). 
     getIntegerParam(channelID, ADtEDCheckTimestampParam, &checkTimestamp);
     if ((checkTimestamp > 0) & (m_seqCounter[channelID] > 1)) {
       getDoubleParam(channelID, ADtEDCheckTimeWinParam, &checkTimeWin);
       if (checkTimeWin > 0) {
-        //Get current wall clock time, and compare incoming timestamp to that.
+        // Get current wall clock time, and compare incoming timestamp to that.
         m_TimeStampLocal[channelID].getCurrent();
         double timeDiff =  epics::pvData::TimeStamp::diff(m_TimeStamp[channelID], m_TimeStampLocal[channelID]);
         if (fabs(timeDiff) > (checkTimeWin/1000.0)) {
           int badTimeStampState = 0;
           getIntegerParam(channelID, ADtEDBadTimeStampParam, &badTimeStampState);
           if (!badTimeStampState) {
-            asynPrint(this->pasynUserSelf, ASYN_TRACE_ERROR, "%s Initial bad timestamp detected on channel %d.\n", functionName, channelID);
-            asynPrint(this->pasynUserSelf, ASYN_TRACE_ERROR, "%s    time difference = %f.\n", functionName, timeDiff);
-            asynPrint(this->pasynUserSelf, ASYN_TRACE_ERROR, "%s    last good time (seconds since epoch) = %f.\n", 
-                                                             functionName, m_TimeStampLast[channelID].toSeconds());
-            asynPrint(this->pasynUserSelf, ASYN_TRACE_ERROR, "%s Subsequent consecutive bad timestamps will only be printed at the PV update rate.\n", functionName);
+            asynPrint(this->pasynUserSelf, ASYN_TRACE_ERROR,
+		      "%s Initial bad timestamp detected on channel %d.\n", functionName.c_str(), channelID);
+            asynPrint(this->pasynUserSelf, ASYN_TRACE_ERROR,
+		      "%s    time difference = %f.\n", functionName.c_str(), timeDiff);
+            asynPrint(this->pasynUserSelf, ASYN_TRACE_ERROR,
+		      "%s    last good time (seconds since epoch) = %f.\n",
+		      functionName.c_str(), m_TimeStampLast[channelID].toSeconds());
+            asynPrint(this->pasynUserSelf, ASYN_TRACE_ERROR,
+		      "%s Subsequent consecutive bad timestamps will only be printed at the PV update rate.\n", functionName.c_str());
           } else if (eventUpdate) {
-            asynPrint(this->pasynUserSelf, ASYN_TRACE_ERROR, "%s Bad timestamp detected on channel %d.\n", functionName, channelID);
-            asynPrint(this->pasynUserSelf, ASYN_TRACE_ERROR, "%s    time difference = %f.\n", functionName, timeDiff);
+            asynPrint(this->pasynUserSelf, ASYN_TRACE_ERROR,
+		      "%s Bad timestamp detected on channel %d.\n", functionName.c_str(), channelID);
+            asynPrint(this->pasynUserSelf, ASYN_TRACE_ERROR,
+		      "%s    time difference = %f.\n", functionName.c_str(), timeDiff);
           }
           setIntegerParam(channelID, ADtEDBadTimeStampParam, 1);
           unlock();
@@ -1073,7 +1096,7 @@ void ADtED::eventHandler(shared_ptr<epics::pvData::PVStructure> const &pv_struct
       setIntegerParam(channelID, ADtEDBadTimeStampParam, 0);
     }
 
-    //Only use channel ID 0 to integrate the proton charge
+    // Only use channel ID 0 to integrate the proton charge
     if (channelID == 0) {
       if (m_TimeStamp[0] > m_TimeStampLast[0]) {
         newPulse = true;
@@ -1084,14 +1107,15 @@ void ADtED::eventHandler(shared_ptr<epics::pvData::PVStructure> const &pv_struct
     }
 
     m_seqID[channelID] = static_cast<epicsUInt32>(m_TimeStamp[channelID].getUserTag());
-    //Detect missing packets
+    // Detect missing packets
     if (static_cast<epicsInt32>(m_lastSeqID[channelID]) != -1) {
       if (m_seqID[channelID] != (m_lastSeqID[channelID]+1) % 0x7FFFFFFF) {
         setIntegerParam(channelID, ADtEDSeqIDMissingParam, m_lastSeqID[channelID]+1);
         getIntegerParam(channelID, ADtEDSeqIDNumMissingParam, &numMissingPackets);
         setIntegerParam(channelID, ADtEDSeqIDNumMissingParam, numMissingPackets+(m_seqID[channelID]-m_lastSeqID[channelID]-1));
         if (eventUpdate) {
-          asynPrint(this->pasynUserSelf, ASYN_TRACE_ERROR, "%s: Missing seq ID numbers on channel %d.\n", functionName, channelID);
+          asynPrint(this->pasynUserSelf, ASYN_TRACE_ERROR,
+		    "%s: missing seq ID numbers on channel %d.\n", functionName.c_str(), channelID);
         }
       }
     }
@@ -1099,8 +1123,8 @@ void ADtED::eventHandler(shared_ptr<epics::pvData::PVStructure> const &pv_struct
   } catch (std::exception &e)  {
     if (eventUpdate) {
       asynPrint(this->pasynUserSelf, ASYN_TRACE_ERROR, 
-                "%s: Failed to deal with time stamp objects. Exception: %s\n", 
-                functionName, e.what());
+                "%s. ERROR: failed to deal with time stamp objects. %s\n", 
+                functionName.c_str(), e.what());
     }
     unlock();
     return;
@@ -1111,19 +1135,19 @@ void ADtED::eventHandler(shared_ptr<epics::pvData::PVStructure> const &pv_struct
   epics::pvData::PVDoublePtr pChargePtr = pv_struct->getSubField<epics::pvData::PVDouble>(ADTED_PV_PCHARGE);
   if (!pChargePtr) {
     if (eventUpdate) {
-      asynPrint(this->pasynUserSelf, ASYN_TRACE_ERROR, "%s No valid pCharge found.\n", functionName);
+      asynPrint(this->pasynUserSelf, ASYN_TRACE_ERROR, "%s. no valid pCharge found.\n", functionName.c_str());
     }
     return;
   }
 
   // Sanity check arrays before adding data
   if (checkArrays() != asynSuccess) {
-    asynPrint(this->pasynUserSelf, ASYN_TRACE_ERROR, "%s Invalid data arrays.\n", functionName);
+    asynPrint(this->pasynUserSelf, ASYN_TRACE_ERROR, "%s. invalid data arrays.\n", functionName.c_str());
     return;
   }
 
-  //Update 1/11/19 - read the channel request type (see ADtED::setupChannelMonitor). If we are ignoring
-  //                 pixel data then we just need to extract and integrate proton_charge. 
+  // Read the channel request type (see ADtED::setupChannelMonitor). If we are ignoring
+  // pixel data then we just need to extract and integrate proton_charge. 
   int channelReqType = 0;
   getIntegerParam(channelID, ADtEDReqTypeParam, &channelReqType);
   
@@ -1347,25 +1371,19 @@ void ADtED::eventHandler(shared_ptr<epics::pvData::PVStructure> const &pv_struct
       m_pChargeInt += m_pCharge;
       ++m_pulseCounter;
     }
-
-    } // end of if (!paused)
-    else{
-        //printf("stop count condition... %d\n", stop_counting);
-    }
-
-    //Update params at slower rate.
-    //There is only one timer shared between channel threads. So any of them could reset
-    //the timer and be responsible for posting the param updates. This is why we post 
-    //the updates for all the channels and detectors each time.
-    if (eventUpdate) {
-      updateEvents();
-    }
-
-    //printf("stop mode %d, time %f, threshold %f\n", stop_mode, acquireTime, threshold);
     
+  } // end of if (!paused)
+  else{
+    //printf("stop count condition... %d\n", stop_counting);
+  }
 
-    unlock();
-
+  // Update parameters at slower rate.
+  if (eventUpdate) {
+    updateEvents();
+  }
+ 
+  unlock();
+  
   if (eventDebug != 0) {
     cout << "channelID: " << channelID << endl;
     pv_struct->dumpValue(cout);
