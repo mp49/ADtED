@@ -176,10 +176,13 @@ ADtED::ADtED(const char *portName, int maxSizeX, int maxSizeY, int maxSizeTOF, i
   createParam(ADtEDAllocSpaceParamString,         asynParamInt32,    &ADtEDAllocSpaceParam);
   createParam(ADtEDAllocSpaceStatusParamString,   asynParamInt32,    &ADtEDAllocSpaceStatusParam);
 
-  createParam(ADtEDData1DEnabledParamString,           asynParamInt32,  &ADtEDData1DEnabledParam);
-  createParam(ADtEDData1DEnabledParamString,           asynParamInt32,  &ADtEDData2DEnabledParam);
-  createParam(ADtEDDataNDEnabledParamString,           asynParamInt32,  &ADtEDDataNDEnabledParam);
-  createParam(ADtEDDataN1EnabledParamString,           asynParamInt32,  &ADtEDDataN1EnabledParam);
+  createParam(ADtEDData1DAllocParamString,           asynParamInt32,  &ADtEDData1DAllocParam);
+  createParam(ADtEDData2DAllocParamString,           asynParamInt32,  &ADtEDData2DAllocParam);
+  createParam(ADtEDDataNDAllocParamString,           asynParamInt32,  &ADtEDDataNDAllocParam);
+  createParam(ADtEDData1DCountParamString,           asynParamInt32,  &ADtEDData1DCountParam);
+  createParam(ADtEDData2DCountParamString,           asynParamInt32,  &ADtEDData2DCountParam);
+  createParam(ADtEDDataNDCountParamString,           asynParamInt32,  &ADtEDDataNDCountParam);
+  createParam(ADtEDDataN1CountParamString,           asynParamInt32,  &ADtEDDataN1CountParam);
 
   //Initialize non static, non const, data members
   m_acquiring = 0;
@@ -305,7 +308,7 @@ ADtED::ADtED(const char *portName, int maxSizeX, int maxSizeY, int maxSizeTOF, i
     paramStatus = ((setIntegerParam(chan, ADtEDBadTimeStampParam, 0) == asynSuccess) && paramStatus);
     paramStatus = ((setIntegerParam(chan, ADtEDReqTypeParam, 0) == asynSuccess) && paramStatus);
   }
-
+  
   paramStatus = ((setIntegerParam(ADtEDPixelNumStartParam, 0) == asynSuccess) && paramStatus);
   paramStatus = ((setIntegerParam(ADtEDPixelNumEndParam, 0) == asynSuccess) && paramStatus);
   paramStatus = ((setIntegerParam(ADtED2DSizeXParam, 0) == asynSuccess) && paramStatus);
@@ -320,6 +323,14 @@ ADtED::ADtED(const char *portName, int maxSizeX, int maxSizeY, int maxSizeTOF, i
   
   paramStatus = ((setStringParam(ADtEDPixelMapFileParam, " ") == asynSuccess) && paramStatus);
   paramStatus = ((setIntegerParam(ADtEDPixelMapEnableParam, 0) == asynSuccess) && paramStatus);
+
+  paramStatus = ((setIntegerParam(ADtEDData1DAllocParam, 0) == asynSuccess) && paramStatus);
+  paramStatus = ((setIntegerParam(ADtEDData2DAllocParam, 0) == asynSuccess) && paramStatus);
+  paramStatus = ((setIntegerParam(ADtEDDataNDAllocParam, 0) == asynSuccess) && paramStatus);
+  paramStatus = ((setIntegerParam(ADtEDData1DCountParam, 0) == asynSuccess) && paramStatus);
+  paramStatus = ((setIntegerParam(ADtEDData2DCountParam, 0) == asynSuccess) && paramStatus);
+  paramStatus = ((setIntegerParam(ADtEDDataNDCountParam, 0) == asynSuccess) && paramStatus);
+  paramStatus = ((setIntegerParam(ADtEDDataN1CountParam, 0) == asynSuccess) && paramStatus);
   
   paramStatus = ((setIntegerParam(ADtEDAllocSpaceParam, 0) == asynSuccess) && paramStatus);
   paramStatus = ((setIntegerParam(ADtEDAllocSpaceStatusParam, static_cast<epicsUInt32>(e_alloc_status::ok)) == asynSuccess) && paramStatus);
@@ -397,18 +408,18 @@ asynStatus ADtED::writeInt32(asynUser *pasynUser, epicsInt32 value)
   int adStatus = 0;
   epicsTimeStamp currentTime;
   double currentTimeSecs = 0.0;
-  const char *functionName = "ADtED::writeInt32";
+  string functionName(s_className + "::" + __func__);
   
-  asynPrint(this->pasynUserSelf, ASYN_TRACE_FLOW, "%s Entry.\n", functionName);
+  asynPrint(this->pasynUserSelf, ASYN_TRACE_FLOW, "%s entry.\n", functionName.c_str());
 
-  //Read address (ie. det number).
+  //Read address
   status = getAddress(pasynUser, &addr); 
   if (status!=asynSuccess) {
     return(status);
   }
 
   getIntegerParam(ADStatus, &adStatus);
-
+  
   if (function == ADtEDResetParam) {
     cout << "Reset Data." << endl;
     //On a reset need to set the m_lastTimeSecs to the current time so that the next update
@@ -417,33 +428,33 @@ asynStatus ADtED::writeInt32(asynUser *pasynUser, epicsInt32 value)
     currentTimeSecs = currentTime.secPastEpoch + (currentTime.nsec / 1.e9);
     m_lastTimeSecs = currentTimeSecs;
     if (clearData() != asynSuccess) {
-      asynPrint(this->pasynUserSelf, ASYN_TRACE_ERROR, "%s: ERROR: Failed to run clearParams on Reset.\n", functionName);
+      asynPrint(this->pasynUserSelf, ASYN_TRACE_ERROR, "%s: ERROR: failed to run clearData on reset.\n", functionName.c_str());
     }
   } else if (function == ADtEDPauseParam) {
     if (value) {
-      cout << "Pause." << endl;
+      printf("%s pause.\n", functionName.c_str());
     } else {
       int paused = 0;
       getIntegerParam(ADtEDPauseParam, &paused);
       if (paused) {
-        cout << "Unpause." << endl;
+        printf("%s unpause.\n", functionName.c_str());
       }
     }
   } else if (function == ADtEDStartParam) {
     if (value) {
       if ((adStatus == ADStatusIdle) || (adStatus == ADStatusError) || (adStatus == ADStatusAborted)) {
-        cout << "Start Acqusition & Reset Data." << endl;
+	printf("%s start acqusition & clear data.\n", functionName.c_str());
         if (clearData() != asynSuccess) {
-          asynPrint(this->pasynUserSelf, ASYN_TRACE_ERROR, "%s: ERROR: Failed to run clearParams on start.\n", functionName);
+          asynPrint(this->pasynUserSelf, ASYN_TRACE_ERROR, "%s: ERROR: failed to run clearData on start.\n", functionName.c_str());
         }
-        asynPrint(this->pasynUserSelf, ASYN_TRACE_FLOW, "%s Start Reading Events.\n", functionName);
+	asynPrint(this->pasynUserSelf, ASYN_TRACE_FLOW, "%s start reading events.\n", functionName.c_str());
         setIntegerParam(ADtEDPauseParam, 0);
         epicsEventSignal(this->m_startEvent);
       } else {
         //If we have tried to Start while still acquiring, or some other state, we need
         //to clear the busy record anyway. Print an error so we know about it.
         asynPrint(this->pasynUserSelf, ASYN_TRACE_ERROR, 
-                  "%s: Tried to Start from an invalid state (ADStatus=%d).\n", functionName, adStatus);
+                  "%s: tried to Start from an invalid state (ADStatus=%d).\n", functionName.c_str(), adStatus);
         //Note: this does not work. I need to clear the busy from outside this function.
         setIntegerParam(ADtEDStartParam, 0);
         callParamCallbacks();
@@ -453,15 +464,15 @@ asynStatus ADtED::writeInt32(asynUser *pasynUser, epicsInt32 value)
   } else if (function == ADtEDStopParam) {
     if (value) {
       if (adStatus == ADStatusAcquire) {
-        cout << "Stop acqusition." << endl;
-        asynPrint(this->pasynUserSelf, ASYN_TRACE_FLOW, "%s Stop Reading Events.\n", functionName);
+        printf("%s stop acqusition.\n", functionName.c_str());
+        asynPrint(this->pasynUserSelf, ASYN_TRACE_FLOW, "%s stop reading events.\n", functionName.c_str());
         setIntegerParam(ADtEDPauseParam, 0);
         epicsEventSignal(this->m_stopEvent);
       } else {
         //If we have tried to Stop while not acquiring, or some other state, we need
         //to clear the busy record anyway. Print an error so we know about it.
         asynPrint(this->pasynUserSelf, ASYN_TRACE_ERROR, 
-                  "%s: Tried to Stop from an invalid state (ADStatus=%d).\n", functionName, adStatus);
+                  "%s: Tried to Stop from an invalid state (ADStatus=%d).\n", functionName.c_str(), adStatus);
         //Note: this does not work. I need to clear the busy from outside this function.
         setIntegerParam(ADtEDStopParam, 0);
         callParamCallbacks();
@@ -469,90 +480,83 @@ asynStatus ADtED::writeInt32(asynUser *pasynUser, epicsInt32 value)
       }
     }
   } else if (function == ADtEDReqTypeParam) {
-    if (adStatus != ADStatusAcquire) {
-      if (value == 0) {
-        printf("Setting monitor request type to Default for channel %d\n", addr);
+    if (rejectDuringAcquire(function, adStatus) == asynSuccess) {
+      if (value == 0) { 
+        printf("%s setting monitor request type to Default for channel %d\n", functionName.c_str(), addr);
       } else {
-        printf("Setting monitor request type to No Data Events for channel %d\n", addr);
+	printf("%s Setting monitor request type to No Data Events for channel %d\n", functionName.c_str(), addr);
       }
       m_newMonitor[addr] = true;
     } else {
-      asynPrint(this->pasynUserSelf, ASYN_TRACE_ERROR, "%s. Cannot configure during acqusition.\n", functionName);
       return asynError;
     }
   } else if (function == ADtEDPixelNumStartParam) {
-    if (adStatus != ADStatusAcquire) {
+    if (rejectDuringAcquire(function, adStatus) == asynSuccess) {
       m_dataAlloc = true;
     } else {
-      asynPrint(this->pasynUserSelf, ASYN_TRACE_ERROR, "%s. Cannot configure during acqusition.\n", functionName);
       return asynError;
     }
   } else if (function == ADtEDPixelNumEndParam) {
-    if (adStatus != ADStatusAcquire) {
+    if (rejectDuringAcquire(function, adStatus) == asynSuccess) {
       m_dataAlloc = true;
     } else {
-      asynPrint(this->pasynUserSelf, ASYN_TRACE_ERROR, "%s. Cannot configure during acqusition.\n", functionName);
       return asynError;
     }
   } else if (function == ADtED2DSizeXParam) {
-    if (adStatus != ADStatusAcquire) {
+    if (rejectDuringAcquire(function, adStatus) == asynSuccess) {
       m_dataAlloc = true;
-      value = std::max(1, std::min(value, static_cast<int32_t>(m_maxSizeY-1)));
+      value = std::max(1, std::min(value, static_cast<int32_t>(m_maxSizeX)));
       int sizeY = 0;
       getIntegerParam(ADtED2DSizeYParam, &sizeY);
       calculate2DSize(value, sizeY);
     } else {
-      asynPrint(this->pasynUserSelf, ASYN_TRACE_ERROR, "%s. Cannot configure during acqusition.\n", functionName);
       return asynError;
     }
   } else if (function == ADtED2DSizeYParam) {
-    if (adStatus != ADStatusAcquire) {
+    if (rejectDuringAcquire(function, adStatus) == asynSuccess) {
       m_dataAlloc = true;
-      value = std::max(1, std::min(value, static_cast<int32_t>(m_maxSizeY-1)));
+      value = std::max(1, std::min(value, static_cast<int32_t>(m_maxSizeY)));
       int sizeX = 0;
       getIntegerParam(ADtED2DSizeXParam, &sizeX);
       calculate2DSize(sizeX, value);
     } else {
-      asynPrint(this->pasynUserSelf, ASYN_TRACE_ERROR, "%s. Cannot configure during acqusition.\n", functionName);
       return asynError;
     }
   } else if (function == ADtEDTOFMaxParam) {
-    if (adStatus != ADStatusAcquire) {
+    if (rejectDuringAcquire(function, adStatus) == asynSuccess) {
       m_dataAlloc = true;
-      value = std::max(1, std::min(value, static_cast<int32_t>(m_maxSizeTOF-1)));
+      value = std::max(1, std::min(value, static_cast<int32_t>(m_maxSizeTOF)));
     } else {
-      asynPrint(this->pasynUserSelf, ASYN_TRACE_ERROR, "%s. Cannot configure during acqusition.\n", functionName);
+      return asynError;
+    }
+  } else if (function == ADtEDTSNumParam) {
+    if (rejectDuringAcquire(function, adStatus) == asynSuccess) {
+      m_dataAlloc = true;
+      value = std::max(1, std::min(value, static_cast<int32_t>(m_maxSizeTS)));
+    } else {
       return asynError;
     }
   } else if (function == ADtEDPixelOffsetParam) {
-    if (adStatus == ADStatusAcquire) {
-      asynPrint(this->pasynUserSelf, ASYN_TRACE_ERROR, "%s. Cannot configure during acqusition.\n", functionName);
+    if (rejectDuringAcquire(function, adStatus) != asynSuccess) {
       return asynError;
     }
   } else if (function == ADtEDAllocSpaceParam) {
-    if (adStatus != ADStatusAcquire) {
+    if (rejectDuringAcquire(function, adStatus) != asynSuccess) {
       if (allocArray() != asynSuccess) {
-        asynPrint(this->pasynUserSelf, ASYN_TRACE_ERROR, "%s: ERROR: Failed to allocate array.\n", functionName);
+        asynPrint(this->pasynUserSelf, ASYN_TRACE_ERROR, "%s: ERROR: failed to allocate array.\n", functionName.c_str());
         setIntegerParam(ADtEDAllocSpaceStatusParam, static_cast<epicsUInt32>(e_alloc_status::failed));
         setStringParam(ADStatusMessage, "allocArray Error");
         setIntegerParam(ADStatus, ADStatusError);
         callParamCallbacks();
         return asynError;
-      } 
-    } else {
-      asynPrint(this->pasynUserSelf, ASYN_TRACE_ERROR, "%s. Cannot configure during acqusition.\n", functionName);
-      return asynError;
-    }
-  } else if (function == ADtEDNumChannelsParam) {
-      if (adStatus != ADStatusAcquire) {
-      if (value > s_ADTED_MAX_CHANNELS) {
-        asynPrint(this->pasynUserSelf, ASYN_TRACE_ERROR, 
-                  "%s Error Setting Number Of PVAccess channels. Max: %d\n", 
-                  functionName, s_ADTED_MAX_CHANNELS);
-        return asynError;
       }
     } else {
-      asynPrint(this->pasynUserSelf, ASYN_TRACE_ERROR, "%s. Cannot configure during acqusition.\n", functionName);
+	return asynError;
+    }
+  } else if (function == ADtEDNumChannelsParam) {
+    if (rejectDuringAcquire(function, adStatus) != asynSuccess) {
+      value = std::max(1, std::min(value, static_cast<int32_t>(s_ADTED_MAX_CHANNELS)));
+    } else {
       return asynError;
     }
   } else if (function == ADtEDPixelMapPrintParam) {
@@ -582,8 +586,8 @@ asynStatus ADtED::writeInt32(asynUser *pasynUser, epicsInt32 value)
   status = (asynStatus) setIntegerParam(addr, function, value);
   if (status!=asynSuccess) {
     asynPrint(this->pasynUserSelf, ASYN_TRACE_ERROR, 
-              "%s Error Setting Parameter. Asyn addr: %d, asynUser->reason: %d, value: %d\n", 
-              functionName, addr, function, value);
+              "%s error setting parameter. addr: %d, asynUser->reason: %d, value: %d\n", 
+              functionName.c_str(), addr, function, value);
     return(status);
   }
 
@@ -604,6 +608,26 @@ void ADtED::calculate2DSize(int sizeX, int sizeY)
   int size = sizeY * sizeY;
   setIntegerParam(ADtED2DSizeParam, size);
 }
+
+/**
+ * Reject setting a parameter (by returning asynError) if we are
+ * acquiring data. This is useful when attempting to set parameters
+ * that affect the array sizes.
+ *
+ * \param paramIndex The parameter index
+ * \param acquireStatus The acquisition status
+ */
+asynStatus ADtED::rejectDuringAcquire(int paramIndex, int acquireStatus)
+{
+  string functionName(s_className + "::" + __func__);
+  if (acquireStatus == ADStatusAcquire) {
+    asynPrint(this->pasynUserSelf, ASYN_TRACE_ERROR,
+	      "%s cannot configure param %d during acquisition.\n",
+	      functionName.c_str(), paramIndex);
+    return asynError;
+  }
+  return asynSuccess;
+}
   
 
 /**
@@ -614,19 +638,20 @@ asynStatus ADtED::writeFloat64(asynUser *pasynUser, epicsFloat64 value)
   int function = pasynUser->reason;
   int addr = 0;
   asynStatus status = asynSuccess;
-  const char *functionName = "ADtED::writeFloat64";
+  string functionName(s_className + "::" + __func__);
  
-  asynPrint(this->pasynUserSelf, ASYN_TRACE_FLOW, "%s asynUser->reason: %d, value: %f, addr: %d\n", functionName, function, value, addr);
+  asynPrint(this->pasynUserSelf, ASYN_TRACE_FLOW,
+	    "%s asynUser->reason: %d, value: %f, addr: %d\n",
+	    functionName.c_str(), function, value, addr);
+
   //Read address (ie. det number).
   status = getAddress(pasynUser, &addr); 
   if (status!=asynSuccess) {
     return(status);
   }
 
-  if (function == ADtEDFrameUpdatePeriodParam) {
-    printf("Setting ADtEDFrameUpdatePeriodParam to %f\n", value);
-  }
-
+  //Add parameter handling logic here if needed
+  
   if (status != asynSuccess) {
     callParamCallbacks(addr);
     return asynError;
@@ -638,7 +663,7 @@ asynStatus ADtED::writeFloat64(asynUser *pasynUser, epicsFloat64 value)
   if (status!=asynSuccess) {
     asynPrint(this->pasynUserSelf, ASYN_TRACE_ERROR, 
               "%s Error Setting Parameter. Asyn addr: %d, asynUser->reason: %d, value: %f\n", 
-              functionName, addr, function, value);
+              functionName.c_str(), addr, function, value);
     return(status);
   }
   
@@ -659,9 +684,9 @@ asynStatus ADtED::writeOctet(asynUser *pasynUser, const char *value,
   int function = pasynUser->reason;
   int addr = 0;
   asynStatus status = asynSuccess;
-  const char *functionName = "ADtED::writeOctet";
+  string functionName(s_className + "::" + __func__);
 
-  asynPrint(this->pasynUserSelf, ASYN_TRACE_FLOW, "%s Entry.\n", functionName);
+  asynPrint(this->pasynUserSelf, ASYN_TRACE_FLOW, "%s entry.\n", functionName.c_str());
    
   //Read address (ie. det number).
   status = getAddress(pasynUser, &addr); 
@@ -671,14 +696,14 @@ asynStatus ADtED::writeOctet(asynUser *pasynUser, const char *value,
     
   if (function == ADtEDPixelMapFileParam) {
     asynPrint(this->pasynUserSelf, ASYN_TRACE_FLOW, 
-              "%s Set Det %d Pixel Map File: %s.\n", functionName, addr, value);
+              "%s Set Pixel Map File: %s.\n", functionName.c_str(), value);
     
     if (p_PixelMap) {
-        free(p_PixelMap);
-        p_PixelMap = NULL;
-        m_PixelMapSize = 0;
-      }
-
+      free(p_PixelMap);
+      p_PixelMap = NULL;
+      m_PixelMapSize = 0;
+    }
+    
     try {
       ADtEDFile file = ADtEDFile(value);
       if (file.getSize() != 0) {
@@ -696,7 +721,7 @@ asynStatus ADtED::writeOctet(asynUser *pasynUser, const char *value,
       }
     } catch (std::exception &e) {
       asynPrint(this->pasynUserSelf, ASYN_TRACE_ERROR, 
-                "%s Error parsing pixel mapping file. Det: %d. %s\n", functionName, addr, e.what());
+                "%s error parsing pixel mapping file. addr: %d. %s\n", functionName.c_str(), addr, e.what());
       free(p_PixelMap);
       p_PixelMap = NULL;
     }
@@ -715,7 +740,7 @@ asynStatus ADtED::writeOctet(asynUser *pasynUser, const char *value,
   if (status) {
     asynPrint(this->pasynUserSelf, ASYN_TRACE_ERROR, 
               "%s Error Setting Parameter. asynUser->reason: %d\n", 
-              functionName, function);
+              functionName.c_str(), function);
   }
   
   *nActual = nChars;
@@ -748,14 +773,24 @@ asynStatus ADtED::allocArray(void)
   int size_1d = 0;
   int size_2d = 0;
   int size_ts = 0;
+  int alloc_1d = 0;
+  int alloc_2d = 0;
+  int alloc_nd = 0;
   getIntegerParam(ADtEDTOFNumBinsParam, &size_1d);
   getIntegerParam(ADtED2DSizeParam, &size_2d);
   getIntegerParam(ADtEDTSNumParam, &size_ts);
+  getIntegerParam(ADtEDData1DAllocParam, &alloc_1d);
+  getIntegerParam(ADtEDData2DAllocParam, &alloc_2d);
+  getIntegerParam(ADtEDDataNDAllocParam, &alloc_nd);
   
   // enforce limits
   size_1d = std::max(1, std::min(size_1d, static_cast<int32_t>(m_maxSizeTOF)));
   size_2d = std::max(1, std::min(size_2d, static_cast<int32_t>(m_maxSizeX*m_maxSizeY)));
   size_ts = std::max(1, std::min(size_ts, static_cast<int32_t>(m_maxSizeTS)));
+
+  if (alloc_1d) size_1d = 0;
+  if (alloc_2d) size_2d = 0;
+  if (alloc_nd) size_ts = 0;
   
   printf("%s: size_1d: %d, size_2d: %d, size_ts: %d\n", functionName.c_str(), size_1d, size_2d, size_ts);
   
@@ -1375,9 +1410,9 @@ asynStatus ADtED::clearArrays(void)
   string functionName(s_className + "::" + __func__);
 
   try {
-  std::fill(m_DataInt1D.begin(), m_DataInt1D.end(), 0);
-  std::fill(m_DataInt2D.begin(), m_DataInt2D.end(), 0);
-  std::fill(m_DataIntND.begin(), m_DataIntND.end(), 0);
+    std::fill(m_DataInt1D.begin(), m_DataInt1D.end(), 0);
+    std::fill(m_DataInt2D.begin(), m_DataInt2D.end(), 0);
+    std::fill(m_DataIntND.begin(), m_DataIntND.end(), 0);
   } catch (std::exception &e) {
     asynPrint(this->pasynUserSelf, ASYN_TRACE_ERROR, 
 	      "%s: ERROR: exception caught zeroing arrays. %s\n", 
@@ -1449,9 +1484,9 @@ void ADtED::eventTask(void)
   int numChannels = 0;
   epicsFloat64 stopDelay = 0;
   char pvName[s_ADTED_MAX_CHANNELS][s_ADTED_MAX_STRING_SIZE] = {{0}};
-  const char* functionName = "ADtED::eventTask";
+  string functionName(s_className + "::" + __func__);
  
-  asynPrint(this->pasynUserSelf, ASYN_TRACE_FLOW, "%s Started Event Thread.\n", functionName);
+  asynPrint(this->pasynUserSelf, ASYN_TRACE_FLOW, "%s started event thread.\n", functionName.c_str());
 
   setStringParam(ADStatusMessage, "Startup");
 
@@ -1460,7 +1495,7 @@ void ADtED::eventTask(void)
     //Wait for a stop event, with a short timeout, to catch any that were done after last one.
     eventStatus = epicsEventWaitWithTimeout(m_stopEvent, timeout);          
     if (eventStatus == epicsEventWaitOK) {
-      asynPrint(this->pasynUserSelf, ASYN_TRACE_FLOW, "%s Got Stop Event Before Start Event.\n", functionName);
+      asynPrint(this->pasynUserSelf, ASYN_TRACE_FLOW, "%s got stop event before start event.\n", functionName.c_str());
     }
 
     lock();
@@ -1471,44 +1506,44 @@ void ADtED::eventTask(void)
     callParamCallbacks();
     unlock();
 
+    // Wait for a start event
     eventStatus = epicsEventWait(m_startEvent);          
     if (eventStatus == epicsEventWaitOK) {
-      asynPrint(this->pasynUserSelf, ASYN_TRACE_FLOW, "%s Got Start Event.\n", functionName);
+      asynPrint(this->pasynUserSelf, ASYN_TRACE_FLOW, "%s got start event.\n", functionName.c_str());
       acquire = true;
       error = false;
       lock();
 
-      //Get the number of required active PVAccess channels
+      // Get the number of required active PVAccess channels
       numChannels = 0;
       getIntegerParam(ADtEDNumChannelsParam, &numChannels);
-      if (numChannels > s_ADTED_MAX_CHANNELS) {
-        numChannels = s_ADTED_MAX_CHANNELS;
-      }
-        
+      numChannels = std::max(1, std::min(numChannels, static_cast<int32_t>(s_ADTED_MAX_CHANNELS)));
+
+      // Automatically allocate arrays
       if (allocArray() != asynSuccess) {
         setStringParam(ADStatusMessage, "allocArray Error");
-        asynPrint(this->pasynUserSelf, ASYN_TRACE_ERROR, "%s: ERROR: Failed to allocate array.\n", functionName);
+        asynPrint(this->pasynUserSelf, ASYN_TRACE_ERROR, "%s: ERROR: failed to allocate arrays.\n", functionName.c_str());
         acquire = false;
         error = true;
       } else {
-      
-        //Clear arrays at start of acquire every time.
+        // Clear data from arrays at start of acquire every time
 	clearArrays();
 
-        //Get the start time
+        // Get the start time
         epicsTimeGetCurrent(&m_startTime);
         m_startTimeSecs = m_startTime.secPastEpoch + (m_startTime.nsec / 1.e9);
-        //On a start need to set the m_lastTimeSecs to the current time so that the next update
-        //to the PVs is synchronous to the start.
+
+	// On a start need to set the m_lastTimeSecs to the current time so that the next update
+        // to the PVs is synchronous to the start.
         m_lastTimeSecs = m_startTimeSecs;
       
         setIntegerParam(ADStatus, ADStatusAcquire);
         setStringParam(ADStatusMessage, "Acquiring Events");
-        // Start frame thread
+        // Send a start frame event
         epicsEventSignal(this->m_startFrame);
         callParamCallbacks();
 
-        //Read the PV names
+        // Read the channel PV names
         for (int chan=0; chan<numChannels; ++chan) {
           getStringParam(chan, ADtEDPVNameParam, sizeof(pvName[chan]), pvName[chan]);
         }
@@ -1526,7 +1561,7 @@ void ADtED::eventTask(void)
           } catch (std::exception &e)  {
             asynPrint(this->pasynUserSelf, ASYN_TRACE_ERROR, 
                       "%s: ERROR: Problem creating monitor. Exception: %s\n", 
-                      functionName, e.what());
+                      functionName.c_str(), e.what());
             setStringParam(ADStatusMessage, "Failed To Connect To PV.");
             setIntegerParam(ADStatus, ADStatusError);
             acquire = false;
@@ -1534,7 +1569,7 @@ void ADtED::eventTask(void)
           }
         }
 
-printf("before monitor start: %d\n",(int)time(NULL));
+	// Start the monitors
         if (!error) {
           for (int channel=0; channel<numChannels; ++channel) {
             if (p_Monitor[channel]) {
@@ -1544,10 +1579,8 @@ printf("before monitor start: %d\n",(int)time(NULL));
         } else {
           epicsEventSignal(this->m_stopFrame);    
         }       
-      
-printf("after monitor start: %d\n",(int)time(NULL));
       }
-    } // end of if (eventStatus == epicsEventWaitOK)
+    } // End of if (eventStatus == epicsEventWaitOK)
     
     //If we failed to connect or setup, notify error.
     if (error) {
@@ -1555,32 +1588,28 @@ printf("after monitor start: %d\n",(int)time(NULL));
       acquire = false;
     }
 
-    //Complete Start callback
+    // Complete start callback
     callParamCallbacks();
     setIntegerParam(ADtEDStartParam, 0);
     callParamCallbacks();
     unlock();
+    
     while (acquire) {
-      //Wait for a stop event, with a short timeout.
-      //eventStatus = epicsEventWaitWithTimeout(m_stopEvent, timeout);      
+      // Wait for a stop event, with a short timeout.
       eventStatus = epicsEventWaitWithTimeout(m_stopEvent, 0.1);      
       if (eventStatus == epicsEventWaitOK) {
-        asynPrint(this->pasynUserSelf, ASYN_TRACE_FLOW, "%s Got Stop Event.\n", functionName);
+        asynPrint(this->pasynUserSelf, ASYN_TRACE_FLOW, "%s. got stop event.\n", functionName.c_str());
         acquire = false;
       }
 
       if (!acquire) {
-	epicsFloat64 updatePeriod;
-        getDoubleParam(ADtEDEventUpdatePeriodParam, &updatePeriod);
-        epicsThreadSleep(updatePeriod/1000.0);
         lock();
         setIntegerParam(ADStatus, ADStatusIdle);
         epicsEventSignal(this->m_stopFrame);
-      }
-      
-    } // End of while(acquire)
+      } 
+    }
 
-    //Stop monitor here
+    // Stop monitor here
     for (int channel=0; channel<numChannels; ++channel) {
       if (p_Monitor[channel]) {
         p_Monitor[channel]->stop();
@@ -1593,21 +1622,17 @@ printf("after monitor start: %d\n",(int)time(NULL));
     //  setIntegerParam(det, ADtEDTotalEvents, m_detTotalEvents[det]);
     //}
 
-    //Zero the event rate params and channel packet rate
+    // Zero the event rate params and channel packet rate
     int numDet = 0;
     getIntegerParam(ADtEDNumDetParam, &numDet);
     setIntegerParam(ADtEDEventRateParam, 0);
     m_eventsSinceLastUpdate = 0;
-    for (int det=0; det<=numDet; det++) {
-      //m_detEventsSinceLastUpdate[det] = 0;
-      //setIntegerParam(det, ADtEDEventRateParam, 0);
-      setDoubleParam(det, ADtEDSeqRateParam, 0.0);
-      callParamCallbacks(det);
+    for (int chan=0; chan<=numChannels; chan++) {
+      setDoubleParam(chan, ADtEDSeqRateParam, 0.0);
+      callParamCallbacks(chan);
     }
 
-    callParamCallbacks();
-
-    //Complete Stop callback
+    // Complete stop callback
     callParamCallbacks();
     getDoubleParam(ADtEDStopDelayParam, &stopDelay);
     if (stopDelay > 0) {
@@ -1620,8 +1645,7 @@ printf("after monitor start: %d\n",(int)time(NULL));
 
   } // End of while(1)
 
-  asynPrint(this->pasynUserSelf, ASYN_TRACE_ERROR, "%s: ERROR: Exiting ADtEDEventTask main loop.\n", functionName);
-
+  asynPrint(this->pasynUserSelf, ASYN_TRACE_ERROR, "%s: ERROR: exiting main loop.\n", functionName.c_str());
 }
 
 
@@ -1724,7 +1748,7 @@ void ADtED::frameTask(void)
   bool acquire = false;
   int arrayCounter = 0;
   int arrayCallbacks = 0;
-  int enabled = 0;
+  int count = 0;
   epicsFloat64 updatePeriod = 0.0;
   epicsTimeStamp nowTime;
   NDArray *pNDArray = NULL;
@@ -1786,8 +1810,8 @@ void ADtED::frameTask(void)
           this->getAttributes(pNDArray->pAttributeList);
 	  
 	  //1D TOF data (addr 0)
-	  getIntegerParam(ADtEDData1DEnabledParam, &enabled);
-	  if (enabled) {
+	  getIntegerParam(ADtEDData1DCountParam, &count);
+	  if (count) {
 	    addr = 0;
 	    ndims = 1;
 	    dims[0] = m_DataInt1D.size();
@@ -1811,8 +1835,8 @@ void ADtED::frameTask(void)
 	    }
 	  }
 	  //2D image data (addr 1)
-	  getIntegerParam(ADtEDData2DEnabledParam, &enabled);
-	  if (enabled) {
+	  getIntegerParam(ADtEDData2DCountParam, &count);
+	  if (count) {
 	    addr = 1;
 	    ndims = 2;
 	    getIntegerParam(ADtED2DSizeXParam, &sizeX);

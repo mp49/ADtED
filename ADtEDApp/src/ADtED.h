@@ -93,10 +93,13 @@
 // Parameters to control overall data integration, memory allocation and
 // NDArray callbacks for each type of data (1D, 2D and ND, as well as single
 // plot extraction from the ND array which we call N1).
-#define ADtEDData1DEnabledParamString      "ADTED_DATA_1D_ENABLED"
-#define ADtEDData2DEnabledParamString      "ADTED_DATA_2D_ENABLED"
-#define ADtEDDataNDEnabledParamString      "ADTED_DATA_ND_ENABLED"
-#define ADtEDDataN1EnabledParamString      "ADTED_DATA_N1_ENABLED"
+#define ADtEDData1DAllocParamString      "ADTED_DATA_ALLOC"
+#define ADtEDData2DAllocParamString      "ADTED_DATA_2D_ALLOC"
+#define ADtEDDataNDAllocParamString      "ADTED_DATA_ND_ALLOC"
+#define ADtEDData1DCountParamString      "ADTED_DATA_1D_COUNT"
+#define ADtEDData2DCountParamString      "ADTED_DATA_2D_COUNT"
+#define ADtEDDataNDCountParamString      "ADTED_DATA_ND_COUNT"
+#define ADtEDDataN1CountParamString      "ADTED_DATA_N1_COUNT"
 
 extern "C" {
   asynStatus ADtEDConfig(const char *portName, int maxSizeX, int maxSizeY, int maxSizeTOF, int maxSizeTS,
@@ -148,6 +151,7 @@ class ADtED : public ADDriver {
   void resetTOFArray();
   void reset2DArray();
   void calculate2DSize(int sizeX, int sizeY);
+  asynStatus rejectDuringAcquire(int paramIndex, int acquireStatus);
  
   //Put private static data members here
   static const epicsInt32 s_ADTED_MAX_STRING_SIZE;
@@ -287,10 +291,14 @@ class ADtED : public ADDriver {
   int ADtEDCheckTimestampParam;
   int ADtEDCheckTimeWinParam;
 
-  int ADtEDData1DEnabledParam;
-  int ADtEDData2DEnabledParam;
-  int ADtEDDataNDEnabledParam;
-  int ADtEDDataN1EnabledParam;
+  int ADtEDData1DAllocParam;
+  int ADtEDData2DAllocParam;
+  int ADtEDDataNDAllocParam;
+  
+  int ADtEDData1DCountParam;
+  int ADtEDData2DCountParam;
+  int ADtEDDataNDCountParam;
+  int ADtEDDataN1CountParam;
 
 };
 
