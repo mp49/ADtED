@@ -97,8 +97,8 @@
 #define ADtEDData1DCountParamString      "ADTED_DATA_1D_COUNT"
 #define ADtEDData2DCountParamString      "ADTED_DATA_2D_COUNT"
 #define ADtEDDataNDCountParamString      "ADTED_DATA_ND_COUNT"
-#define ADtEDDataN1CountParamString      "ADTED_DATA_N1_COUNT"
 #define ADtEDDataNDTriggerParamString    "ADTED_DATA_ND_TRIGGER"
+#define ADtEDDataNDSelectParamString     "ADTED_DATA_ND_SELECT"
 
 extern "C" {
   asynStatus ADtEDConfig(const char *portName, int maxSizeX, int maxSizeY, int maxSizeTOF, int maxSizeTS,
@@ -151,6 +151,7 @@ class ADtED : public ADDriver {
   void reset2DArray();
   void calculate2DSize(int sizeX, int sizeY);
   asynStatus rejectDuringAcquire(int paramIndex, int acquireStatus);
+  void updateNDArrayTimestamp(NDArray *pNDArray, const epicsTimeStamp &nowTime);
  
   //Put private static data members here
   static const epicsInt32 s_ADTED_MAX_STRING_SIZE;
@@ -293,8 +294,9 @@ class ADtED : public ADDriver {
   int ADtEDData1DCountParam;
   int ADtEDData2DCountParam;
   int ADtEDDataNDCountParam;
-  int ADtEDDataN1CountParam;
   int ADtEDDataNDTriggerParam;
+  int ADtEDDataNDSelectParam;
+  
 
 };
 

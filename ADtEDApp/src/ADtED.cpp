@@ -176,8 +176,8 @@ ADtED::ADtED(const char *portName, int maxSizeX, int maxSizeY, int maxSizeTOF, i
   createParam(ADtEDData1DCountParamString,           asynParamInt32,  &ADtEDData1DCountParam);
   createParam(ADtEDData2DCountParamString,           asynParamInt32,  &ADtEDData2DCountParam);
   createParam(ADtEDDataNDCountParamString,           asynParamInt32,  &ADtEDDataNDCountParam);
-  createParam(ADtEDDataN1CountParamString,           asynParamInt32,  &ADtEDDataN1CountParam);
   createParam(ADtEDDataNDTriggerParamString,         asynParamInt32,  &ADtEDDataNDTriggerParam);
+  createParam(ADtEDDataNDSelectParamString,          asynParamInt32,  &ADtEDDataNDSelectParam);
   
   //Initialize non static, non const, data members
   m_acquiring = 0;
@@ -303,8 +303,8 @@ ADtED::ADtED(const char *portName, int maxSizeX, int maxSizeY, int maxSizeTOF, i
   paramStatus = ((setIntegerParam(ADtEDData1DCountParam, 0) == asynSuccess) && paramStatus);
   paramStatus = ((setIntegerParam(ADtEDData2DCountParam, 0) == asynSuccess) && paramStatus);
   paramStatus = ((setIntegerParam(ADtEDDataNDCountParam, 0) == asynSuccess) && paramStatus);
-  paramStatus = ((setIntegerParam(ADtEDDataN1CountParam, 0) == asynSuccess) && paramStatus);
   paramStatus = ((setIntegerParam(ADtEDDataNDTriggerParam, 0) == asynSuccess) && paramStatus);
+  paramStatus = ((setIntegerParam(ADtEDDataNDSelectParam, 0) == asynSuccess) && paramStatus);
   
   paramStatus = ((setIntegerParam(ADtEDAllocSpaceParam, 0) == asynSuccess) && paramStatus);
   paramStatus = ((setIntegerParam(ADtEDAllocSpaceStatusParam, static_cast<epicsUInt32>(e_alloc_status::ok)) == asynSuccess) && paramStatus);
@@ -512,7 +512,17 @@ asynStatus ADtED::writeInt32(asynUser *pasynUser, epicsInt32 value)
     } else {
       return asynError;
     }
+  } else if (function == ADtEDDataNDSelectParam) {
+    int ts_num = 0;
+    getIntegerParam(ADtEDTSNumParam, &ts_num);
+    value = std::max(0, std::min(value, static_cast<int32_t>(ts_num)));
   } else if (function == ADtEDPixelOffsetParam) {
+    if (rejectDuringAcquire(function, adStatus) != asynSuccess) {
+      return asynError;
+    }
+  } else if ((function == ADtEDData1DAllocParam) ||
+	     (function == ADtEDData2DAllocParam) ||
+	     (function == ADtEDDataNDAllocParam)) {
     if (rejectDuringAcquire(function, adStatus) != asynSuccess) {
       return asynError;
     }
@@ -740,7 +750,7 @@ asynStatus ADtED::allocArray(void)
   asynStatus status = asynSuccess;
   string functionName(s_className + "::" + __func__);
   
-  asynPrint(this->pasynUserSelf, ASYN_TRACE_FLOW, "%s", functionName.c_str());
+  asynPrint(this->pasynUserSelf, ASYN_TRACE_FLOW, "%s entry.", functionName.c_str());
  
   if (m_dataAlloc != true) {
     //Nothing has changed
@@ -766,13 +776,13 @@ asynStatus ADtED::allocArray(void)
   size_2d = std::max(1, std::min(size_2d, static_cast<int32_t>(m_maxSizeX*m_maxSizeY)));
   size_ts = std::max(1, std::min(size_ts, static_cast<int32_t>(m_maxSizeTS)));
 
-  if (alloc_1d) size_1d = 0;
-  if (alloc_2d) size_2d = 0;
-  if (alloc_nd) size_ts = 0;
+  if (alloc_1d != 0) size_1d = 0;
+  if (alloc_2d != 0) size_2d = 0;
+  if (alloc_nd != 0) size_ts = 0;
   
   printf("%s: size_1d: %d, size_2d: %d, size_ts: %d\n", functionName.c_str(), size_1d, size_2d, size_ts);
   
-  printf("%s: Allocating data memory...\n", functionName.c_str());
+  printf("%s: allocating data memory...\n", functionName.c_str());
   try {
   m_DataInt1D.resize(size_1d, 0);
   m_DataInt1D.shrink_to_fit();
@@ -1649,8 +1659,7 @@ static void ADtEDEventTaskC(void *drvPvt)
  * Set up a PVAccess channel and a associated monitor.
  * This function may throw an exception.
  *
- * Updated function on 1/11/19 to be able to monitor only the timeStamp and proton_charge fields via
- * a new monitor request string. The default is as before, but can be changed via a parameter (ADtEDReqTypeParam).
+ * The monitor request type can be modified via a parameter (ADtEDReqTypeParam).
  * 
  * @param pvName The PV name to use.
  * @param channel The PVAccess channel number, because we can support more than one channel monitor.
@@ -1660,11 +1669,13 @@ asynStatus ADtED::setupChannelMonitor(const char *pvName, int channel)
 {
   bool connectStatus = false;
   int reqType = 0;
-  const char* functionName = "ADtED::setupChannelMonitor";
-  asynPrint(this->pasynUserSelf, ASYN_TRACE_FLOW, "%s. PV Name: %s, Channel: %d", functionName, pvName, channel);
+  string functionName(s_className + "::" + __func__);
+  
+  asynPrint(this->pasynUserSelf, ASYN_TRACE_FLOW,
+	    "%s. pvName: %s, channel: %d", functionName.c_str(), pvName, channel);
   
   getIntegerParam(channel, ADtEDReqTypeParam, &reqType);
-  cout << "PV Name: " << pvName << "  Channel: " << channel << "  Req Type: " << reqType << endl;
+  cout << functionName << ". pvName: " << pvName << "  channel: " << channel << "  req type: " << reqType << endl;
 
   if (channel >= s_ADTED_MAX_CHANNELS) {
     throw std::runtime_error("channel >= s_ADTED_MAX_CHANNELS.");
@@ -1736,8 +1747,6 @@ void ADtED::frameTask(void)
   bool acquire = false;
   int arrayCounter = 0;
   int arrayCallbacks = 0;
-  int count = 0;
-  int trigger = 0;
   epicsFloat64 updatePeriod = 0.0;
   epicsTimeStamp nowTime;
   NDArray *pNDArray = NULL;
@@ -1745,9 +1754,17 @@ void ADtED::frameTask(void)
   int addr = 0;
   int ndims = 0;
   size_t dims[2] = {0};
+  int count_1d = 0;
+  int count_2d = 0;
+  int count_nd = 0;
+  int alloc_1d = 0;
+  int alloc_2d = 0;
+  int alloc_nd = 0;
+  int trigger_nd = 0;
+  int select_nd = 0;
   int sizeX = 0;
   int sizeY = 0;
-  int size_2d = 0;
+  int size2d = 0;
   int offset_ts = 0;
   string functionName(s_className + "::" + __func__);  
   
@@ -1780,11 +1797,11 @@ void ADtED::frameTask(void)
 
     while (acquire) {
 
-      //Get the update period.
+      // Read the update period and adjust timeout if needed
       getDoubleParam(ADtEDFrameUpdatePeriodParam, &updatePeriod);
       timeout = updatePeriod / 1000.0;
       
-      //Wait for a stop event
+      // Wait for a stop event
       eventStatus = epicsEventWaitWithTimeout(m_stopFrame, timeout);
       if (eventStatus == epicsEventWaitOK) {
         asynPrint(this->pasynUserSelf, ASYN_TRACE_FLOW, "%s stop frame event.\n", functionName.c_str());
@@ -1794,126 +1811,130 @@ void ADtED::frameTask(void)
       if (acquire) {
         getIntegerParam(NDArrayCallbacks, &arrayCallbacks);
         if (arrayCallbacks) {
-          ++arrayCounter;
+	  ++arrayCounter;
 
 	  epicsTimeGetCurrent(&nowTime);
-
-          this->getAttributes(pNDArray->pAttributeList);
 	  
-	  //1D TOF data (addr 0)
-	  getIntegerParam(ADtEDData1DCountParam, &count);
-	  if (count) {
+	  getIntegerParam(ADtEDData1DCountParam, &count_1d);
+	  getIntegerParam(ADtEDData2DCountParam, &count_2d);
+	  getIntegerParam(ADtEDDataNDCountParam, &count_nd);
+	  getIntegerParam(ADtEDData1DAllocParam, &alloc_1d);
+	  getIntegerParam(ADtEDData2DAllocParam, &alloc_2d);
+	  getIntegerParam(ADtEDDataNDAllocParam, &alloc_nd);
+	  getIntegerParam(ADtEDDataNDTriggerParam, &trigger_nd);
+	  getIntegerParam(ADtEDDataNDSelectParam, &select_nd);
+	  getIntegerParam(ADtED2DSizeXParam, &sizeX);
+	  getIntegerParam(ADtED2DSizeYParam, &sizeY);
+	  getIntegerParam(ADtED2DSizeParam, &size2d);
+	  
+	  // 1D TOF data (addr 0)
+	  if (count_1d && alloc_1d) {
 	    addr = 0;
 	    ndims = 1;
 	    dims[0] = m_DataInt1D.size();
 	    dims[1] = 0;
 	    if ((pNDArray = this->pNDArrayPool->alloc(ndims, dims, NDUInt32, 0, NULL)) == NULL) {
-	      asynPrint(this->pasynUserSelf, ASYN_TRACE_ERROR, "%s: ERROR: pNDArrayPool->alloc failed.\n", functionName.c_str());
+	      asynPrint(this->pasynUserSelf, ASYN_TRACE_ERROR, "%s. ERROR: pNDArrayPool->alloc failed.\n", functionName.c_str());
 	    } else {
-
 	      pNDArray->uniqueId = arrayCounter;
-	      pNDArray->timeStamp = nowTime.secPastEpoch + nowTime.nsec / 1.e9;
-	      pNDArray->pAttributeList->add("TIMESTAMP", "Host Timestamp", NDAttrFloat64, &(pNDArray->timeStamp));
-	      updateTimeStamp(&pNDArray->epicsTS);
-	      setDoubleParam(NDTimeStamp, pNDArray->timeStamp);
-	      
+	      updateNDArrayTimestamp(pNDArray, nowTime);
+	      getAttributes(pNDArray->pAttributeList);
 	      lock();
 	      memcpy(pNDArray->pData, m_DataInt1D.data(), m_DataInt1D.size() * sizeof(epicsUInt32));
 	      unlock();
-	      asynPrint(this->pasynUserSelf, ASYN_TRACE_FLOW, "%s calling NDArray callback\n", functionName.c_str());
 	      doCallbacksGenericPointer(pNDArray, NDArrayData, 0);
 	      pNDArray->release();
 	    }
 	  }
-	  //2D image data (addr 1)
-	  getIntegerParam(ADtEDData2DCountParam, &count);
-	  if (count) {
+	  // 2D image data (addr 1)
+	  if (count_2d && alloc_2d) {
 	    addr = 1;
 	    ndims = 2;
-	    getIntegerParam(ADtED2DSizeXParam, &sizeX);
-	    getIntegerParam(ADtED2DSizeYParam, &sizeY);
 	    dims[0] = sizeX;
 	    dims[1] = sizeY;
 	    if ((pNDArray = this->pNDArrayPool->alloc(ndims, dims, NDUInt32, 0, NULL)) == NULL) {
-	      asynPrint(this->pasynUserSelf, ASYN_TRACE_ERROR, "%s: ERROR: pNDArrayPool->alloc failed.\n", functionName.c_str());
+	      asynPrint(this->pasynUserSelf, ASYN_TRACE_ERROR, "%s. ERROR: pNDArrayPool->alloc failed.\n", functionName.c_str());
 	    } else {
-
 	      pNDArray->uniqueId = arrayCounter;
-	      pNDArray->timeStamp = nowTime.secPastEpoch + nowTime.nsec / 1.e9;
-	      pNDArray->pAttributeList->add("TIMESTAMP", "Host Timestamp", NDAttrFloat64, &(pNDArray->timeStamp));
-	      updateTimeStamp(&pNDArray->epicsTS);
-	      setDoubleParam(NDTimeStamp, pNDArray->timeStamp);
-	      
+	      updateNDArrayTimestamp(pNDArray, nowTime);
+	      getAttributes(pNDArray->pAttributeList);
 	      lock();
 	      memcpy(pNDArray->pData, m_DataInt2D.data(), m_DataInt2D.size() * sizeof(epicsUInt32));
 	      unlock();
-	      asynPrint(this->pasynUserSelf, ASYN_TRACE_FLOW,
-			"%s calling NDArray callback addr %d\n",
-			functionName.c_str(), addr);
 	      doCallbacksGenericPointer(pNDArray, NDArrayData, addr);
 	      pNDArray->release();
-	    }
-	    
-	    lock();
-	    setIntegerParam(NDArrayCounter, arrayCounter);          
-	    callParamCallbacks();
-	    unlock();
+	    }	    
 	  }
-	  //Time slices image data (addr 2)
-	  getIntegerParam(ADtEDDataNDCountParam, &count);
-	  getIntegerParam(ADtEDDataNDTriggerParam, &trigger);
-	  if (count && trigger) {
+	  // Time sliced 2D image data (addr 2)
+	  if (count_nd && alloc_nd && trigger_nd) {
 	    addr = 2;
 	    ndims = 2;
-	    getIntegerParam(ADtED2DSizeXParam, &sizeX);
-	    getIntegerParam(ADtED2DSizeYParam, &sizeY);
-	    getIntegerParam(ADtED2DSizeParam, &size_2d);
 	    dims[0] = sizeX;
 	    dims[1] = sizeY;
 	    // Loop over the time slices
 	    int size_ts = 0;
 	    getIntegerParam(ADtEDTSNumParam, &size_ts);
 	    for (int ts=0; ts<size_ts; ++ts) {
-	      offset_ts = ts * size_2d;
+	      offset_ts = ts * size2d;
 	      if ((pNDArray = this->pNDArrayPool->alloc(ndims, dims, NDUInt32, 0, NULL)) == NULL) {
-		asynPrint(this->pasynUserSelf, ASYN_TRACE_ERROR, "%s: ERROR: pNDArrayPool->alloc failed.\n", functionName.c_str());
+		asynPrint(this->pasynUserSelf, ASYN_TRACE_ERROR, "%s. ERROR: pNDArrayPool->alloc failed.\n", functionName.c_str());
 	      } else {	
 		pNDArray->uniqueId = arrayCounter;
 		pNDArray->pAttributeList->add("TIMESLICE", "Time Slice", NDAttrInt32, &ts);
-		pNDArray->pAttributeList->add("NUMTIMESLICE", "Num Time Slice", NDAttrInt32, &size_ts);
-		pNDArray->timeStamp = nowTime.secPastEpoch + nowTime.nsec / 1.e9;
-		pNDArray->pAttributeList->add("TIMESTAMP", "Host Timestamp", NDAttrFloat64, &(pNDArray->timeStamp));
-		updateTimeStamp(&pNDArray->epicsTS);
-		setDoubleParam(NDTimeStamp, pNDArray->timeStamp);
-		
+		pNDArray->pAttributeList->add("TIMESLICENUM", "Num Time Slice", NDAttrInt32, &size_ts);
+		updateNDArrayTimestamp(pNDArray, nowTime);
+		getAttributes(pNDArray->pAttributeList);
 		lock();
-		memcpy(pNDArray->pData, m_DataIntND.data()+offset_ts, size_2d * sizeof(epicsUInt32));
+		memcpy(pNDArray->pData, m_DataIntND.data()+offset_ts, size2d * sizeof(epicsUInt32));
 		unlock();
-		asynPrint(this->pasynUserSelf, ASYN_TRACE_FLOW,
-			  "%s calling NDArray callback addr %d\n",
-			  functionName.c_str(), addr);
 		doCallbacksGenericPointer(pNDArray, NDArrayData, addr);
 		pNDArray->release();
 	      }
 	    }
-	    
-	    lock();
-	    setIntegerParam(NDArrayCounter, arrayCounter);          
-	    setIntegerParam(ADtEDDataNDTriggerParam, 0);
-	    callParamCallbacks();
-	    unlock();
 	  }
-        }
-
-      }
+	  // Single time slice from the series of 2D image data (addr 3)
+	  if (count_nd && alloc_nd) {
+	    addr = 3;
+	    ndims = 2;
+	    dims[0] = sizeX;
+	    dims[1] = sizeY;
+	    if ((pNDArray = this->pNDArrayPool->alloc(ndims, dims, NDUInt32, 0, NULL)) == NULL) {
+	      asynPrint(this->pasynUserSelf, ASYN_TRACE_ERROR, "%s. ERROR: pNDArrayPool->alloc failed.\n", functionName.c_str());
+	    } else {
+	      pNDArray->uniqueId = arrayCounter;
+	      updateNDArrayTimestamp(pNDArray, nowTime);
+	      getAttributes(pNDArray->pAttributeList);
+	      int offset = size2d * select_nd;
+	      lock();
+	      memcpy(pNDArray->pData, m_DataIntND.data()+offset, size2d * sizeof(epicsUInt32));
+	      unlock();
+	      doCallbacksGenericPointer(pNDArray, NDArrayData, addr);
+	      pNDArray->release();
+	    }	 
+	  }
+	    
+	  lock();
+	  setIntegerParam(NDArrayCounter, arrayCounter);          
+	  setIntegerParam(ADtEDDataNDTriggerParam, 0);
+	  callParamCallbacks();
+	  unlock();
+	}
       
-    } // End of while(acquire)
+      } // End of while(acquire)
 
 
-  } // End of while(1)
+    } // End of while(1)
 
-  asynPrint(this->pasynUserSelf, ASYN_TRACE_ERROR, "%s: ERROR: exiting ADtEDFrameTask main loop.\n", functionName.c_str());
+    asynPrint(this->pasynUserSelf, ASYN_TRACE_ERROR, "%s: ERROR: exiting ADtEDFrameTask main loop.\n", functionName.c_str());
 
+}
+
+void ADtED::updateNDArrayTimestamp(NDArray *pNDArray, const epicsTimeStamp &nowTime)
+{ 
+  pNDArray->timeStamp = nowTime.secPastEpoch + nowTime.nsec / 1.e9;
+  pNDArray->pAttributeList->add("TIMESTAMP", "Host Timestamp", NDAttrFloat64, &(pNDArray->timeStamp));
+  updateTimeStamp(&pNDArray->epicsTS);
+  setDoubleParam(NDTimeStamp, pNDArray->timeStamp);
 }
 
 
