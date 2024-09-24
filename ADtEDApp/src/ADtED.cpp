@@ -1919,14 +1919,13 @@ void ADtED::frameTask(void)
 	  callParamCallbacks();
 	  unlock();
 	}
-      
-      } // End of while(acquire)
+      }
+    } // End of while(acquire)
 
 
-    } // End of while(1)
+  } // End of while(1)
 
     asynPrint(this->pasynUserSelf, ASYN_TRACE_ERROR, "%s: ERROR: exiting ADtEDFrameTask main loop.\n", functionName.c_str());
-
 }
 
 void ADtED::updateNDArrayTimestamp(NDArray *pNDArray, const epicsTimeStamp &nowTime)
