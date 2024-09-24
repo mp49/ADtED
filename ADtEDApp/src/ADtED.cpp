@@ -1765,7 +1765,7 @@ void ADtED::frameTask(void)
   int sizeX = 0;
   int sizeY = 0;
   int size2d = 0;
-  int offset_ts = 0;
+  int offset = 0;
   string functionName(s_className + "::" + __func__);  
   
   asynPrint(this->pasynUserSelf, ASYN_TRACE_FLOW, "%s entry.\n", functionName.c_str());
@@ -1834,7 +1834,9 @@ void ADtED::frameTask(void)
 	    dims[0] = m_DataInt1D.size();
 	    dims[1] = 0;
 	    if ((pNDArray = this->pNDArrayPool->alloc(ndims, dims, NDUInt32, 0, NULL)) == NULL) {
-	      asynPrint(this->pasynUserSelf, ASYN_TRACE_ERROR, "%s. ERROR: pNDArrayPool->alloc failed.\n", functionName.c_str());
+	      asynPrint(this->pasynUserSelf, ASYN_TRACE_ERROR,
+			"%s. ERROR: pNDArrayPool->alloc failed. 1D data array. dims[0]: %zu, dims[1]: %zu\n",
+			functionName.c_str(), dims[0], dims[1]);
 	    } else {
 	      pNDArray->uniqueId = arrayCounter;
 	      updateNDArrayTimestamp(pNDArray, nowTime);
@@ -1853,7 +1855,9 @@ void ADtED::frameTask(void)
 	    dims[0] = sizeX;
 	    dims[1] = sizeY;
 	    if ((pNDArray = this->pNDArrayPool->alloc(ndims, dims, NDUInt32, 0, NULL)) == NULL) {
-	      asynPrint(this->pasynUserSelf, ASYN_TRACE_ERROR, "%s. ERROR: pNDArrayPool->alloc failed.\n", functionName.c_str());
+	      asynPrint(this->pasynUserSelf, ASYN_TRACE_ERROR,
+			"%s. ERROR: pNDArrayPool->alloc failed. 2D data array. dims[0]: %zu, dims[1]: %zu\n",
+			functionName.c_str(), dims[0], dims[1]);
 	    } else {
 	      pNDArray->uniqueId = arrayCounter;
 	      updateNDArrayTimestamp(pNDArray, nowTime);
@@ -1875,9 +1879,11 @@ void ADtED::frameTask(void)
 	    int size_ts = 0;
 	    getIntegerParam(ADtEDTSNumParam, &size_ts);
 	    for (int ts=0; ts<size_ts; ++ts) {
-	      offset_ts = ts * size2d;
+	      offset = ts * size2d;
 	      if ((pNDArray = this->pNDArrayPool->alloc(ndims, dims, NDUInt32, 0, NULL)) == NULL) {
-		asynPrint(this->pasynUserSelf, ASYN_TRACE_ERROR, "%s. ERROR: pNDArrayPool->alloc failed.\n", functionName.c_str());
+		asynPrint(this->pasynUserSelf, ASYN_TRACE_ERROR,
+			  "%s. ERROR: pNDArrayPool->alloc failed. 2D array (time slices). dims[0]: %zu, dims[1]: %zu, ts: %d\n",
+			  functionName.c_str(), dims[0], dims[1], ts);
 	      } else {	
 		pNDArray->uniqueId = arrayCounter;
 		pNDArray->pAttributeList->add("TIMESLICE", "Time Slice", NDAttrInt32, &ts);
@@ -1885,7 +1891,7 @@ void ADtED::frameTask(void)
 		updateNDArrayTimestamp(pNDArray, nowTime);
 		getAttributes(pNDArray->pAttributeList);
 		lock();
-		memcpy(pNDArray->pData, m_DataIntND.data()+offset_ts, size2d * sizeof(epicsUInt32));
+		memcpy(pNDArray->pData, m_DataIntND.data()+offset, size2d * sizeof(epicsUInt32));
 		unlock();
 		doCallbacksGenericPointer(pNDArray, NDArrayData, addr);
 		pNDArray->release();
@@ -1898,13 +1904,15 @@ void ADtED::frameTask(void)
 	    ndims = 2;
 	    dims[0] = sizeX;
 	    dims[1] = sizeY;
+	    offset = size2d * select_nd;
 	    if ((pNDArray = this->pNDArrayPool->alloc(ndims, dims, NDUInt32, 0, NULL)) == NULL) {
-	      asynPrint(this->pasynUserSelf, ASYN_TRACE_ERROR, "%s. ERROR: pNDArrayPool->alloc failed.\n", functionName.c_str());
+	      asynPrint(this->pasynUserSelf, ASYN_TRACE_ERROR,
+			"%s. ERROR: pNDArrayPool->alloc failed. 2D data array (single time slice). dims[0]: %zu, dims[1]: %zu\n",
+			functionName.c_str(), dims[0], dims[1]);
 	    } else {
 	      pNDArray->uniqueId = arrayCounter;
 	      updateNDArrayTimestamp(pNDArray, nowTime);
 	      getAttributes(pNDArray->pAttributeList);
-	      int offset = size2d * select_nd;
 	      lock();
 	      memcpy(pNDArray->pData, m_DataIntND.data()+offset, size2d * sizeof(epicsUInt32));
 	      unlock();
