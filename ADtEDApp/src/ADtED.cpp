@@ -948,11 +948,24 @@ void ADtED::updateEvents()
 
 
 /**
- * Event handler callback for monitor
+ * Event handler callback for monitor. This reads the events (pixel ID and TOF) and 
+ * performs the array integration. It also handles timestamp checks, proton charge 
+ * integration, event totals and pausing integration. It periodically updates parameters
+ * at a slower rate. 
+ * 
+ * If we are paused then some data is still read from the structure to ensure data integrity 
+ * between calls to this function, such as checking the timestamp.
+ *
+ * This function is called by tEDMonitorRequester::monitorEvent. For multiple channels this
+ * function may be called by multiple threads.
+ * 
+ * \param pv_struct A handle to the structure containing the data.
+ * \param channelID The channel ID number.
  */
 void ADtED::eventHandler(shared_ptr<epics::pvData::PVStructure> const &pv_struct, epicsUInt32 channelID)
 {
   int eventDebug = 0;
+  int paused = 0;
   bool eventUpdate = false;
   bool newPulse = false;
   epicsFloat64 updatePeriod = 0.0;
@@ -967,17 +980,23 @@ void ADtED::eventHandler(shared_ptr<epics::pvData::PVStructure> const &pv_struct
   string functionName(s_className + "::" + __func__);
 
   asynPrint(this->pasynUserSelf, ASYN_TRACE_FLOW,
-	    "%s event handler. channel ID %d\n", functionName.c_str(), channelID);
+	    "%s. channelID %d\n", functionName.c_str(), channelID);
 
-  // If we are paused, still do timestamp and seq number checks, 
-  // otherwise we will see missing packets.
-  int paused = 0;
+  // Sanity check on channelID (0-based)
+  if (channelID >= static_cast<epicsUInt32>(s_ADTED_MAX_CHANNELS)) { 
+    if (eventUpdate) {
+      asynPrint(this->pasynUserSelf, ASYN_TRACE_ERROR,
+		"%s. invalid channelID %d.\n", functionName.c_str(), channelID);
+    }
+    return;
+  }
+
   getIntegerParam(ADtEDPauseParam, &paused);
-
-  // Get the time and decide if we update the PVs.
+  getIntegerParam(ADtEDEventDebugParam, &eventDebug);
+  
+  // Determine the parameter update period
   lock();
   getDoubleParam(ADtEDEventUpdatePeriodParam, &updatePeriod);
-
   epicsTimeGetCurrent(&m_nowTime);
   m_nowTimeSecs = m_nowTime.secPastEpoch + (m_nowTime.nsec / 1.e9);
   if ((m_nowTimeSecs - m_lastTimeSecs) < (updatePeriod / 1000.0)) {
@@ -987,23 +1006,99 @@ void ADtED::eventHandler(shared_ptr<epics::pvData::PVStructure> const &pv_struct
     timeDiffSecs = m_nowTimeSecs - m_lastTimeSecs;
     m_lastTimeSecs = m_nowTimeSecs;
   }
-  unlock();
 
-  // Sanity check on channelID
-  if (channelID >= static_cast<epicsUInt32>(s_ADTED_MAX_CHANNELS)) { //0 based
-    if (eventUpdate) {
-      asynPrint(this->pasynUserSelf, ASYN_TRACE_ERROR,
-		"%s invalid channel ID %d.\n", functionName.c_str(), channelID);
+  // Compare timeStamp to last timeStamp to detect a new pulse.
+  ++m_seqCounter[channelID];  
+  try {
+    if (!m_PVTimeStamp.attach(pv_struct->getSubField<epics::pvData::PVStructure>(ADTED_PV_TIMESTAMP))) {
+      if (eventUpdate) {
+        asynPrint(this->pasynUserSelf, ASYN_TRACE_ERROR,
+		  "%s. failed to attach PVTimeStamp.\n", functionName.c_str());
+      }
+      unlock();
+      return;
     }
+    m_PVTimeStamp.get(m_TimeStamp[channelID]);
+    
+    // Optionally check timestamp window. We want to reject packets with a timestamp too far out (either in the past
+    // or in the future). We do expect packets with some level of backwards timestamp due to packets being received out
+    // of order from newer DSPs (eg, the previous frame, 16ms). 
+    getIntegerParam(channelID, ADtEDCheckTimestampParam, &checkTimestamp);
+    if ((checkTimestamp > 0) & (m_seqCounter[channelID] > 1)) {
+      getDoubleParam(channelID, ADtEDCheckTimeWinParam, &checkTimeWin);
+      if (checkTimeWin > 0) {
+        // Get current wall clock time, and compare incoming timestamp to that.
+        m_TimeStampLocal[channelID].getCurrent();
+        double timeDiff =  epics::pvData::TimeStamp::diff(m_TimeStamp[channelID], m_TimeStampLocal[channelID]);
+        if (fabs(timeDiff) > (checkTimeWin/1000.0)) {
+          int badTimeStampState = 0;
+          getIntegerParam(channelID, ADtEDBadTimeStampParam, &badTimeStampState);
+          if (!badTimeStampState) {
+            asynPrint(this->pasynUserSelf, ASYN_TRACE_ERROR,
+		      "%s Initial bad timestamp detected on channel %d.\n", functionName.c_str(), channelID);
+            asynPrint(this->pasynUserSelf, ASYN_TRACE_ERROR,
+		      "%s    time difference = %f.\n", functionName.c_str(), timeDiff);
+            asynPrint(this->pasynUserSelf, ASYN_TRACE_ERROR,
+		      "%s    last good time (seconds since epoch) = %f.\n",
+		      functionName.c_str(), m_TimeStampLast[channelID].toSeconds());
+            asynPrint(this->pasynUserSelf, ASYN_TRACE_ERROR,
+		      "%s Subsequent consecutive bad timestamps will only be printed at the PV update rate.\n", functionName.c_str());
+          } else if (eventUpdate) {
+            asynPrint(this->pasynUserSelf, ASYN_TRACE_ERROR,
+		      "%s Bad timestamp detected on channel %d.\n", functionName.c_str(), channelID);
+            asynPrint(this->pasynUserSelf, ASYN_TRACE_ERROR,
+		      "%s    time difference = %f.\n", functionName.c_str(), timeDiff);
+          }
+          setIntegerParam(channelID, ADtEDBadTimeStampParam, 1);
+          unlock();
+          return;
+        } else {
+          setIntegerParam(channelID, ADtEDBadTimeStampParam, 0);
+        }
+      }
+    } else {
+      setIntegerParam(channelID, ADtEDBadTimeStampParam, 0);
+    }
+    // Only use channel ID 0 to integrate the proton charge (identified by the newPulse bool).
+    if (channelID == 0) {
+      if (m_TimeStamp[0] > m_TimeStampLast[0]) {
+        newPulse = true;
+        m_TimeStampLast[0].put(m_TimeStamp[0].getSecondsPastEpoch(), m_TimeStamp[0].getNanoseconds());
+      }
+    } else {
+      m_TimeStampLast[channelID].put(m_TimeStamp[channelID].getSecondsPastEpoch(), m_TimeStamp[channelID].getNanoseconds());
+    }
+
+    m_seqID[channelID] = static_cast<epicsUInt32>(m_TimeStamp[channelID].getUserTag());
+    // Detect missing packets
+    if (static_cast<epicsInt32>(m_lastSeqID[channelID]) != -1) {
+      if (m_seqID[channelID] != (m_lastSeqID[channelID]+1) % 0x7FFFFFFF) {
+        setIntegerParam(channelID, ADtEDSeqIDMissingParam, m_lastSeqID[channelID]+1);
+        getIntegerParam(channelID, ADtEDSeqIDNumMissingParam, &numMissingPackets);
+        setIntegerParam(channelID, ADtEDSeqIDNumMissingParam, numMissingPackets+(m_seqID[channelID]-m_lastSeqID[channelID]-1));
+        if (eventUpdate) {
+          asynPrint(this->pasynUserSelf, ASYN_TRACE_ERROR,
+		    "%s. missing seq ID numbers on channel %d.\n", functionName.c_str(), channelID);
+        }
+      }
+    }
+    m_lastSeqID[channelID] = m_seqID[channelID];
+  } catch (std::exception &e)  {
+    if (eventUpdate) {
+      asynPrint(this->pasynUserSelf, ASYN_TRACE_ERROR, 
+                "%s. ERROR: failed to deal with time stamp objects. %s\n", 
+                functionName.c_str(), e.what());
+    }
+    unlock();
     return;
   }
-
+  unlock();
+  
   //int numChan = 0;
   //getIntegerParam(ADtEDNumChannelsParam, &numChan);
   //if (numChan > s_ADTED_MAX_CHANNELS) {
   //  numChan = s_ADTED_MAX_CHANNELS;
   //}
-  getIntegerParam(ADtEDEventDebugParam, &eventDebug);
 /*  for (int det=1; det<=numDet; det++) {
     getIntegerParam(det, ADtEDPixelNumStartParam, &m_detStartValues[det]);
     getIntegerParam(det, ADtEDPixelNumEndParam, &m_detEndValues[det]);
@@ -1052,94 +1147,9 @@ void ADtED::eventHandler(shared_ptr<epics::pvData::PVStructure> const &pv_struct
     } 
     }*/
 
-  // Compare timeStamp to last timeStamp to detect a new pulse.
-  lock();
-  ++m_seqCounter[channelID];  
-  try {
-    if (!m_PVTimeStamp.attach(pv_struct->getSubField<epics::pvData::PVStructure>(ADTED_PV_TIMESTAMP))) {
-      if (eventUpdate) {
-        asynPrint(this->pasynUserSelf, ASYN_TRACE_ERROR,
-		  "%s Failed to attach PVTimeStamp.\n", functionName.c_str());
-      }
-      unlock();
-      return;
-    }
-    m_PVTimeStamp.get(m_TimeStamp[channelID]);
-    
-    // Optionally check timestamp window. We want to reject packets with a timestamp too far out (either in the past
-    // or in the future). We do expect packets with some level of backwards timestamp due to packets being received out
-    // of order from newer DSPs (eg, the previous frame, 16ms). 
-    getIntegerParam(channelID, ADtEDCheckTimestampParam, &checkTimestamp);
-    if ((checkTimestamp > 0) & (m_seqCounter[channelID] > 1)) {
-      getDoubleParam(channelID, ADtEDCheckTimeWinParam, &checkTimeWin);
-      if (checkTimeWin > 0) {
-        // Get current wall clock time, and compare incoming timestamp to that.
-        m_TimeStampLocal[channelID].getCurrent();
-        double timeDiff =  epics::pvData::TimeStamp::diff(m_TimeStamp[channelID], m_TimeStampLocal[channelID]);
-        if (fabs(timeDiff) > (checkTimeWin/1000.0)) {
-          int badTimeStampState = 0;
-          getIntegerParam(channelID, ADtEDBadTimeStampParam, &badTimeStampState);
-          if (!badTimeStampState) {
-            asynPrint(this->pasynUserSelf, ASYN_TRACE_ERROR,
-		      "%s Initial bad timestamp detected on channel %d.\n", functionName.c_str(), channelID);
-            asynPrint(this->pasynUserSelf, ASYN_TRACE_ERROR,
-		      "%s    time difference = %f.\n", functionName.c_str(), timeDiff);
-            asynPrint(this->pasynUserSelf, ASYN_TRACE_ERROR,
-		      "%s    last good time (seconds since epoch) = %f.\n",
-		      functionName.c_str(), m_TimeStampLast[channelID].toSeconds());
-            asynPrint(this->pasynUserSelf, ASYN_TRACE_ERROR,
-		      "%s Subsequent consecutive bad timestamps will only be printed at the PV update rate.\n", functionName.c_str());
-          } else if (eventUpdate) {
-            asynPrint(this->pasynUserSelf, ASYN_TRACE_ERROR,
-		      "%s Bad timestamp detected on channel %d.\n", functionName.c_str(), channelID);
-            asynPrint(this->pasynUserSelf, ASYN_TRACE_ERROR,
-		      "%s    time difference = %f.\n", functionName.c_str(), timeDiff);
-          }
-          setIntegerParam(channelID, ADtEDBadTimeStampParam, 1);
-          unlock();
-          return;
-        } else {
-          setIntegerParam(channelID, ADtEDBadTimeStampParam, 0);
-        }
-      }
-    } else {
-      setIntegerParam(channelID, ADtEDBadTimeStampParam, 0);
-    }
+  
 
-    // Only use channel ID 0 to integrate the proton charge
-    if (channelID == 0) {
-      if (m_TimeStamp[0] > m_TimeStampLast[0]) {
-        newPulse = true;
-        m_TimeStampLast[0].put(m_TimeStamp[0].getSecondsPastEpoch(), m_TimeStamp[0].getNanoseconds());
-      }
-    } else {
-      m_TimeStampLast[channelID].put(m_TimeStamp[channelID].getSecondsPastEpoch(), m_TimeStamp[channelID].getNanoseconds());
-    }
-
-    m_seqID[channelID] = static_cast<epicsUInt32>(m_TimeStamp[channelID].getUserTag());
-    // Detect missing packets
-    if (static_cast<epicsInt32>(m_lastSeqID[channelID]) != -1) {
-      if (m_seqID[channelID] != (m_lastSeqID[channelID]+1) % 0x7FFFFFFF) {
-        setIntegerParam(channelID, ADtEDSeqIDMissingParam, m_lastSeqID[channelID]+1);
-        getIntegerParam(channelID, ADtEDSeqIDNumMissingParam, &numMissingPackets);
-        setIntegerParam(channelID, ADtEDSeqIDNumMissingParam, numMissingPackets+(m_seqID[channelID]-m_lastSeqID[channelID]-1));
-        if (eventUpdate) {
-          asynPrint(this->pasynUserSelf, ASYN_TRACE_ERROR,
-		    "%s: missing seq ID numbers on channel %d.\n", functionName.c_str(), channelID);
-        }
-      }
-    }
-    m_lastSeqID[channelID] = m_seqID[channelID];
-  } catch (std::exception &e)  {
-    if (eventUpdate) {
-      asynPrint(this->pasynUserSelf, ASYN_TRACE_ERROR, 
-                "%s. ERROR: failed to deal with time stamp objects. %s\n", 
-                functionName.c_str(), e.what());
-    }
-    unlock();
-    return;
-  }
-  unlock();
+   
 
   // Get pCharge data
   epics::pvData::PVDoublePtr pChargePtr = pv_struct->getSubField<epics::pvData::PVDouble>(ADTED_PV_PCHARGE);
@@ -1164,11 +1174,25 @@ void ADtED::eventHandler(shared_ptr<epics::pvData::PVStructure> const &pv_struct
   epics::pvData::PVUIntArrayPtr pixelsPtr = pv_struct->getSubField<epics::pvData::PVUIntArray>(ADTED_PV_PIXELS);
   epics::pvData::PVUIntArrayPtr tofPtr = pv_struct->getSubField<epics::pvData::PVUIntArray>(ADTED_PV_TOF);
 
-
   lock();
 
   if (!paused) {
-    /*
+
+    int mappedPixelIndex = 0;
+    epicsFloat64 tof = 0.0;
+    epicsUInt32 tofInt = 0;
+    int tofBins = 0;
+    int param1Bins = 0;
+    int param2Bins = 0;
+    epicsUInt32 x_pos = 0;
+    epicsUInt32 y_pos = 0;
+    int xyIndex = 0;
+    epicsFloat64 param1 = 0.0;
+    epicsFloat64 param1Raw = 0.0;
+    epicsFloat64 param2 = 0.0;
+    epicsFloat64 param2Raw = 0.0;
+
+    
     if (channelReqType == 0) {
       
       epics::pvData::uint32 pixelsLength = pixelsPtr->getLength();
@@ -1179,15 +1203,42 @@ void ADtED::eventHandler(shared_ptr<epics::pvData::PVStructure> const &pv_struct
       
       if (pixelsLength != tofLength) {
 	if (eventUpdate) {
-	  asynPrint(this->pasynUserSelf, ASYN_TRACE_ERROR, "%s pixelsLength != tofLength.\n", functionName);
+	  asynPrint(this->pasynUserSelf, ASYN_TRACE_ERROR, "%s. pixelsLength != tofLength.\n", functionName.c_str());
 	}
 	return;
       }
    
-      //Count events to calculate event rate.
+      // Integrate events to calculate event rate.
       m_eventsSinceLastUpdate += pixelsLength;
       m_totalEvents += pixelsLength;
+
+      // Main loop for reading events
+      for (size_t i=0; i<pixelsLength; ++i) {
+
+	// Determine if this pixel ID is in range.
+        if ((pixelsData[i] >= static_cast<epicsUInt32>(m_detStartValues[det])) 
+            && (pixelsData[i] <= static_cast<epicsUInt32>(m_detEndValues[det]))) {
+          // Offset pixel ID here so this detector pixel ID range starts at 0
+	  mappedPixelIndex = pixelsData[i] - m_detStartValues[det];
+	    
+	  int count = 0;
+	  getIntegerParam(ADtEDData1DCountParam, &count);
+	  // 1D TOF data
+	  if (count > 0) {
+	    tof = static_cast<epicsFloat64>(tofData[i]);
+          
+          // Apply scale and offset. This is used to either:
+          //  1) rebin the calculated quantity into the available 1-D array.
+          //  2) apply a correction to the TOF spectrum (distance correction).
+          //  3) move a whole frame around (into the first frame for example).
+          tof = (tof * m_detTransScale[s_ADNED_TRANS_AXIS0][det]) + m_detTransOffset[s_ADNED_TRANS_AXIS0][det];
+
+	  }
+	
+	}
+      } // end of main event loop
       
+      /*
       if (m_detEnabled[det] != 0 && starting_state) {
        
         //Dtermine if this pixel ID is in this DET range.
