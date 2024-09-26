@@ -75,8 +75,8 @@
 #define ADtEDTSNumParamString              "ADTED_TS_NUM"
 
 #define ADtEDTOFNumBinsParamString         "ADTED_TOF_NUM_BINS"
-#define ADtEDTOFTransOffsetParamString     "ADTED_TOF_TRANS_OFFSET"
-#define ADtEDTOFTransScaleParamString      "ADTED_TOF_TRANS_SCALE"
+#define ADtEDTOFOffsetParamString     "ADTED_TOF_OFFSET"
+#define ADtEDTOFScaleParamString      "ADTED_TOF_SCALE"
 
 #define ADtEDPixelMapFileParamString       "ADTED_PIXEL_MAP_FILE"
 #define ADtEDPixelMapPrintParamString      "ADTED_DET_PIXEL_MAP_PRINT"
@@ -194,9 +194,9 @@ class ADtED : public ADDriver {
   epics::pvData::TimeStamp m_TimeStamp[ADTED_MAX_CHANNELS];
   epics::pvData::TimeStamp m_TimeStampLast[ADTED_MAX_CHANNELS];
   epics::pvData::TimeStamp m_TimeStampLocal[ADTED_MAX_CHANNELS];
-  int m_detStartValues;
-  int m_detEndValues;
-  int m_detSizeValues;
+  int m_detStartValue;
+  int m_detEndValue;
+  int m_detSizeValue;
   int m_detPixelMappingEnabled;
   epicsUInt32 m_eventsSinceLastUpdate;
   epicsFloat64 m_totalEvents;
@@ -270,8 +270,8 @@ class ADtED : public ADDriver {
   int ADtED2DArrayAutoResetParam;
   int ADtEDEnabledParam;
   int ADtEDPixelOffsetParam;
-  int ADtEDTOFTransOffsetParam;
-  int ADtEDTOFTransScaleParam;
+  int ADtEDTOFOffsetParam;
+  int ADtEDTOFScaleParam;
 
   int ADtEDPixelMapFileParam;
   int ADtEDPixelMapPrintParam;

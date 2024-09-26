@@ -158,8 +158,8 @@ ADtED::ADtED(const char *portName, int maxSizeX, int maxSizeY, int maxSizeTOF, i
   createParam(ADtEDTSNumParamString,      asynParamInt32,    &ADtEDTSNumParam);
   createParam(ADtEDTOFNumBinsParamString,      asynParamInt32,    &ADtEDTOFNumBinsParam);  
   createParam(ADtEDPixelOffsetParamString,       asynParamInt32,  &ADtEDPixelOffsetParam);
-  createParam(ADtEDTOFTransOffsetParamString,  asynParamFloat64,  &ADtEDTOFTransOffsetParam);
-  createParam(ADtEDTOFTransScaleParamString,   asynParamFloat64,  &ADtEDTOFTransScaleParam);
+  createParam(ADtEDTOFOffsetParamString,  asynParamFloat64,  &ADtEDTOFOffsetParam);
+  createParam(ADtEDTOFScaleParamString,   asynParamFloat64,  &ADtEDTOFScaleParam);
   createParam(ADtEDCheckTimestampParamString,     asynParamInt32,    &ADtEDCheckTimestampParam);
   createParam(ADtEDCheckTimeWinParamString,       asynParamFloat64,  &ADtEDCheckTimeWinParam);
 
@@ -204,9 +204,9 @@ ADtED::ADtED(const char *portName, int maxSizeX, int maxSizeY, int maxSizeTOF, i
 
   p_PixelMap = NULL;
   m_PixelMapSize = 0;
-  m_detStartValues = 0;
-  m_detEndValues = 0;
-  m_detSizeValues = 0;
+  m_detStartValue = 0;
+  m_detEndValue = 0;
+  m_detSizeValue = 0;
   m_detPixelMappingEnabled = 0;
   m_eventsSinceLastUpdate = 0;
   m_totalEvents = 0;
@@ -291,8 +291,8 @@ ADtED::ADtED(const char *portName, int maxSizeX, int maxSizeY, int maxSizeTOF, i
   paramStatus = ((setIntegerParam(ADtEDTSSizeParam, 0) == asynSuccess) && paramStatus);
   paramStatus = ((setIntegerParam(ADtEDTSNumParam, 0) == asynSuccess) && paramStatus);
   paramStatus = ((setIntegerParam(ADtEDTOFNumBinsParam, 0) == asynSuccess) && paramStatus);
-  paramStatus = ((setDoubleParam(ADtEDTOFTransOffsetParam, 0) == asynSuccess) && paramStatus);
-  paramStatus = ((setDoubleParam(ADtEDTOFTransScaleParam, 1) == asynSuccess) && paramStatus);
+  paramStatus = ((setDoubleParam(ADtEDTOFOffsetParam, 0) == asynSuccess) && paramStatus);
+  paramStatus = ((setDoubleParam(ADtEDTOFScaleParam, 1) == asynSuccess) && paramStatus);
   
   paramStatus = ((setStringParam(ADtEDPixelMapFileParam, " ") == asynSuccess) && paramStatus);
   paramStatus = ((setIntegerParam(ADtEDPixelMapEnableParam, 0) == asynSuccess) && paramStatus);
@@ -1093,6 +1093,7 @@ void ADtED::eventHandler(shared_ptr<epics::pvData::PVStructure> const &pv_struct
     return;
   }
   unlock();
+ 
   
   //int numChan = 0;
   //getIntegerParam(ADtEDNumChannelsParam, &numChan);
@@ -1100,8 +1101,7 @@ void ADtED::eventHandler(shared_ptr<epics::pvData::PVStructure> const &pv_struct
   //  numChan = s_ADTED_MAX_CHANNELS;
   //}
 /*  for (int det=1; det<=numDet; det++) {
-    getIntegerParam(det, ADtEDPixelNumStartParam, &m_detStartValues[det]);
-    getIntegerParam(det, ADtEDPixelNumEndParam, &m_detEndValues[det]);
+    
     getIntegerParam(det, ADtEDPixelNumSizeParam, &m_detSizeValues[det]);
     getIntegerParam(det, ADtEDNDArrayStartParam, &m_NDArrayStartValues[det]);
     getIntegerParam(det, ADtEDNDArrayTOFStartParam, &m_NDArrayTOFStartValues[det]);
@@ -1178,20 +1178,44 @@ void ADtED::eventHandler(shared_ptr<epics::pvData::PVStructure> const &pv_struct
 
   if (!paused) {
 
-    int mappedPixelIndex = 0;
-    epicsFloat64 tof = 0.0;
-    epicsUInt32 tofInt = 0;
-    int tofBins = 0;
-    int param1Bins = 0;
-    int param2Bins = 0;
-    epicsUInt32 x_pos = 0;
-    epicsUInt32 y_pos = 0;
-    int xyIndex = 0;
-    epicsFloat64 param1 = 0.0;
-    epicsFloat64 param1Raw = 0.0;
-    epicsFloat64 param2 = 0.0;
-    epicsFloat64 param2Raw = 0.0;
 
+    int tofBins = 0;
+    //int param1Bins = 0;
+    //int param2Bins = 0;
+    //epicsUInt32 x_pos = 0;
+    //epicsUInt32 y_pos = 0;
+    //int xyIndex = 0;
+    //epicsFloat64 param1 = 0.0;
+    //epicsFloat64 param1Raw = 0.0;
+    //epicsFloat64 param2 = 0.0;
+    //epicsFloat64 param2Raw = 0.0;
+
+
+    
+
+    epicsInt32 alloc_1d = 0;
+    epicsInt32 alloc_2d = 0;
+    epicsInt32 count_1d = 0;
+    epicsInt32 count_2d = 0;
+    epicsUInt32 tofInt = 0;
+    epicsFloat64 tof = 0.0;
+    epicsFloat64 tofOffset = 0.0;
+    epicsFloat64 tofScale = 0.0;
+    epicsInt32 detPixelStart = 0;
+    epicsInt32 detPixelEnd = 0;
+    epicsUInt32 mappedPixelIndex = 0;
+    epicsInt32 size2d = 0;
+    getIntegerParam(ADtEDData1DAllocParam, &alloc_1d);
+    getIntegerParam(ADtEDData2DAllocParam, &alloc_2d);
+    getIntegerParam(ADtEDData1DCountParam, &count_1d);
+    getIntegerParam(ADtEDData2DCountParam, &count_2d);
+    getDoubleParam(ADtEDTOFOffsetParam, &tofOffset);
+    getDoubleParam(ADtEDTOFScaleParam, &tofScale);
+    getIntegerParam(ADtEDPixelNumStartParam, &detPixelStart);
+    getIntegerParam(ADtEDPixelNumEndParam, &detPixelEnd);
+    getIntegerParam(ADtED2DSizeParam, &size2d);
+    
+    
     
     if (channelReqType == 0) {
       
@@ -1216,25 +1240,44 @@ void ADtED::eventHandler(shared_ptr<epics::pvData::PVStructure> const &pv_struct
       for (size_t i=0; i<pixelsLength; ++i) {
 
 	// Determine if this pixel ID is in range.
-        if ((pixelsData[i] >= static_cast<epicsUInt32>(m_detStartValues[det])) 
-            && (pixelsData[i] <= static_cast<epicsUInt32>(m_detEndValues[det]))) {
-          // Offset pixel ID here so this detector pixel ID range starts at 0
-	  mappedPixelIndex = pixelsData[i] - m_detStartValues[det];
-	    
-	  int count = 0;
-	  getIntegerParam(ADtEDData1DCountParam, &count);
-	  // 1D TOF data
-	  if (count > 0) {
-	    tof = static_cast<epicsFloat64>(tofData[i]);
-          
-          // Apply scale and offset. This is used to either:
-          //  1) rebin the calculated quantity into the available 1-D array.
-          //  2) apply a correction to the TOF spectrum (distance correction).
-          //  3) move a whole frame around (into the first frame for example).
-          tof = (tof * m_detTransScale[s_ADNED_TRANS_AXIS0][det]) + m_detTransOffset[s_ADNED_TRANS_AXIS0][det];
+        if ((pixelsData[i] >= static_cast<epicsUInt32>(detPixelStart)) 
+            && (pixelsData[i] <= static_cast<epicsUInt32>(detPixelEnd))) {
 
-	  }
-	
+	  // Offset pixel ID here so this detector pixel ID range starts at 0
+	  mappedPixelIndex = pixelsData[i] - m_detStartValue;
+	  // Perform pixel ID mapping if enabled. This will convert logical ID to display ID.
+          if (m_detPixelMappingEnabled) {
+            if ((size2d > 0) && (p_PixelMap)) {
+              mappedPixelIndex = p_PixelMap[mappedPixelIndex];
+            }
+          }
+	  
+	  if (mappedPixelIndex >= 0) {
+	  
+	    // 1D TOF data
+	    if ((alloc_1d == 1) && (count_1d)) {
+	      tof = static_cast<epicsFloat64>(tofData[i]);
+	      // Apply scale and offset. This is used to either:
+	      //  1) rebin TOF into the available 1-D array.
+	      //  2) apply a correction to the TOF spectrum (distance correction).
+	      //  3) move a whole frame around (into the first frame for example).
+	      tof = (tof * tofScale) + tofOffset;
+	      tofInt = static_cast<epicsUInt32>(std::floor(tof));
+	      if (tofInt < m_DataInt1D.size()) {
+		m_DataInt1D[tofInt]++;
+	      }
+	    }
+
+	    // 2D pixel data
+	    if ((alloc_2d == 1) && (count_2d)) {
+	      if (mappedPixelIndex < m_DataInt2D.size()) {
+		m_DataInt2D[mappedPixelIndex]++;
+	      }
+	    }
+
+	    
+	    
+	  } // end of mappedPixelIndex >= 0
 	}
       } // end of main event loop
       
@@ -1424,9 +1467,9 @@ void ADtED::eventHandler(shared_ptr<epics::pvData::PVStructure> const &pv_struct
       m_detTotalEvents[det] += total_det_events;
 
     } // end of detector loop
-  
+      */
     } // if (channelReqType == 0)
-    */
+
     m_pCharge = pChargePtr->get();
     if (newPulse) {
       m_pChargeInt += m_pCharge;
