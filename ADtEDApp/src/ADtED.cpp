@@ -157,12 +157,14 @@ ADtED::ADtED(const char *portName, int maxSizeX, int maxSizeY, int maxSizeTOF, i
   createParam(ADtEDTSSizeParamString,      asynParamInt32,    &ADtEDTSSizeParam);
   createParam(ADtEDTSNumParamString,      asynParamInt32,    &ADtEDTSNumParam);
   createParam(ADtEDTOFNumBinsParamString,      asynParamInt32,    &ADtEDTOFNumBinsParam);  
-  createParam(ADtEDPixelOffsetParamString,       asynParamInt32,  &ADtEDPixelOffsetParam);
   createParam(ADtEDTOFOffsetParamString,  asynParamFloat64,  &ADtEDTOFOffsetParam);
   createParam(ADtEDTOFScaleParamString,   asynParamFloat64,  &ADtEDTOFScaleParam);
   createParam(ADtEDTimeResolutionParamString,   asynParamFloat64,  &ADtEDTimeResolutionParam);
   createParam(ADtEDCheckTimestampParamString,     asynParamInt32,    &ADtEDCheckTimestampParam);
   createParam(ADtEDCheckTimeWinParamString,       asynParamFloat64,  &ADtEDCheckTimeWinParam);
+
+  createParam(ADtEDTOFArrayResetParamString,     asynParamInt32,    &ADtEDTOFArrayResetParam);
+  createParam(ADtED2DArrayResetParamString,     asynParamInt32,    &ADtED2DArrayResetParam);
 
   createParam(ADtEDPixelMapFileParamString,    asynParamOctet,    &ADtEDPixelMapFileParam);
   createParam(ADtEDPixelMapPrintParamString,   asynParamInt32,    &ADtEDPixelMapPrintParam);
@@ -525,10 +527,6 @@ asynStatus ADtED::writeInt32(asynUser *pasynUser, epicsInt32 value)
     int ts_num = 0;
     getIntegerParam(ADtEDTSNumParam, &ts_num);
     value = std::max(0, std::min(value, static_cast<int32_t>(ts_num)));
-  } else if (function == ADtEDPixelOffsetParam) {
-    if (rejectDuringAcquire(function, adStatus) != asynSuccess) {
-      return asynError;
-    }
   } else if ((function == ADtEDData1DAllocParam) ||
 	     (function == ADtEDData2DAllocParam) ||
 	     (function == ADtEDDataNDAllocParam)) {
@@ -557,11 +555,9 @@ asynStatus ADtED::writeInt32(asynUser *pasynUser, epicsInt32 value)
   } else if (function == ADtEDPixelMapPrintParam) {
     //printPixelMap(addr);
   } else if (function == ADtEDTOFArrayResetParam) {
-    //Clear the TOF Array for this detector
-    //resetTOFArray(addr);
+    clear1DArray();
   } else if (function == ADtED2DArrayResetParam) {
-    //Clear the 2D Array for this detector
-    //reset2DArray(addr);
+    clear2DArray();
   } else if (function == ADtEDCheckTimestampParam) {
     if (value == 0) {
       setIntegerParam(addr, ADtEDBadTimeStampParam, 0);
@@ -625,6 +621,8 @@ asynStatus ADtED::rejectDuringAcquire(int paramIndex, int acquireStatus)
   }
   return asynSuccess;
 }
+
+
   
 
 /**
@@ -853,6 +851,7 @@ asynStatus ADtED::checkArrays(void)
   return status;
 }
 
+
 /**
  * For debug purposes, print pixel map array to stdout.
  */
@@ -943,7 +942,7 @@ void ADtED::updateEvents()
   
   //Other params
   setIntegerParam(ADtEDPulseCounterParam, m_pulseCounter);
-  eventRate = static_cast<epicsUInt32>(floor(m_eventsSinceLastUpdate/timeDiffSecs));
+  eventRate = static_cast<epicsUInt32>(std::floor(m_eventsSinceLastUpdate/timeDiffSecs));
   setIntegerParam(ADtEDEventRateParam, eventRate);
   setDoubleParam(ADtEDEventTotalParam, m_totalEvents);
   m_eventsSinceLastUpdate = 0;
@@ -1263,16 +1262,22 @@ void ADtED::eventHandler(shared_ptr<epics::pvData::PVStructure> const &pv_struct
 }
 
 /**
- * Clear arrays.
+ * Clear arrays. This will set the existing elements to zero.
+ * 
+ * \param clear1D true or false
+ * \param clear2D true or false
+ * \param clearND true or false
+ *
+ * \return asynStatus
  */
-asynStatus ADtED::clearArrays(void)
+asynStatus ADtED::clearArrays(bool clear1D, bool clear2D, bool clearND)
 {
   string functionName(s_className + "::" + __func__);
 
   try {
-    std::fill(m_DataInt1D.begin(), m_DataInt1D.end(), 0);
-    std::fill(m_DataInt2D.begin(), m_DataInt2D.end(), 0);
-    std::fill(m_DataIntND.begin(), m_DataIntND.end(), 0);
+    if (clear1D) std::fill(m_DataInt1D.begin(), m_DataInt1D.end(), 0);
+    if (clear2D) std::fill(m_DataInt2D.begin(), m_DataInt2D.end(), 0);
+    if (clearND) std::fill(m_DataIntND.begin(), m_DataIntND.end(), 0);
   } catch (std::exception &e) {
     asynPrint(this->pasynUserSelf, ASYN_TRACE_ERROR, 
 	      "%s: ERROR: exception caught zeroing arrays. %s\n", 
@@ -1281,6 +1286,34 @@ asynStatus ADtED::clearArrays(void)
   }
   return asynSuccess;
 }
+
+/**
+ * Clear 1D array.
+ *
+ * \return asynStatus
+ */
+asynStatus ADtED::clear1DArray(void) {
+  return clearArrays(true, false, false);
+}
+
+/**
+ * Clear 2D array.
+ *
+ * \return asynStatus
+ */
+asynStatus ADtED::clear2DArray(void) {
+  return clearArrays(false, true, false);
+}
+
+/**
+ * Clear all array.
+ *
+ * \return asynStatus
+ */
+asynStatus ADtED::clearAllArrays(void) {
+  return clearArrays(true, true, true);
+}
+
 
 /**
  * Clear parameters, arrays and data members on a acqusition start.
@@ -1299,7 +1332,7 @@ asynStatus ADtED::clearData(void)
   m_pulseCounter = 0;
   m_eventsSinceLastUpdate = 0;
 
-  status = (clearArrays() == asynSuccess) && status;
+  status = (clearAllArrays() == asynSuccess) && status;
   
   for (int chan=0; chan<s_ADTED_MAX_CHANNELS; ++chan) {
     status = ((setIntegerParam(chan, ADtEDSeqCounterParam, 0) == asynSuccess) && status);
@@ -1387,7 +1420,7 @@ void ADtED::eventTask(void)
         error = true;
       } else {
         // Clear data from arrays at start of acquire every time
-	clearArrays();
+	clearAllArrays();
 
         // Get the start time
         epicsTimeGetCurrent(&m_startTime);

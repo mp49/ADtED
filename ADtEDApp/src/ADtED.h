@@ -68,7 +68,6 @@
 #define ADtED2DSizeXParamString            "ADTED_2D_SIZE_X"
 #define ADtED2DSizeYParamString            "ADTED_2D_SIZE_Y"
 #define ADtED2DSizeParamString             "ADTED_2D_SIZE"
-#define ADtEDPixelOffsetParamString        "ADTED_PIXEL_OFFSET"
 
 #define ADtEDTSStartParamString            "ADTED_TS_START"
 #define ADtEDTSSizeParamString             "ADTED_TS_SIZE"
@@ -89,6 +88,9 @@
 
 #define ADtEDAllocSpaceParamString         "ADTED_ALLOC_SPACE"
 #define ADtEDAllocSpaceStatusParamString   "ADTED_ALLOC_SPACE_STATUS"
+
+#define ADtEDTOFArrayResetParamString            "ADTED_TOF_ARRAY_RESET"
+#define ADtED2DArrayResetParamString             "ADTED_2D_ARRAY_RESET"
 
 // Parameters to control overall data integration, memory allocation and
 // NDArray callbacks for each type of data (1D, 2D and ND, as well as single
@@ -135,7 +137,10 @@ class ADtED : public ADDriver {
   void eventHandler(std::tr1::shared_ptr<epics::pvData::PVStructure> const &pv_struct, epicsUInt32 channelID);
   asynStatus allocArray(void);
   asynStatus checkArrays(void);
-  asynStatus clearArrays(void);
+  asynStatus clear1DArray(void);
+  asynStatus clear2DArray(void);
+  asynStatus clearAllArrays(void);
+  asynStatus clearArrays(bool clear1D, bool clear2D, bool clearND);
   asynStatus clearData(void);
 
   void updateEvents();
@@ -254,25 +259,11 @@ class ADtED : public ADDriver {
   int ADtEDTSSizeParam;
   int ADtEDTSNumParam;
   int ADtEDTOFNumBinsParam;
-  int ADtED2DTypeParam;
-  int ADtED2DDebugParam;
-  int ADtED2DP1NumBinsParam;
-  int ADtED2DP2NumBinsParam;
-  int ADtEDNDArrayStartParam;
-  int ADtEDNDArrayEndParam;
-  int ADtEDNDArraySizeParam;
-  int ADtEDNDArrayTOFStartParam;
-  int ADtEDNDArrayTOFEndParam;
-  int ADtEDEventTotalManualParam;
-  int ADtEDTOFROIStartParam;
-  int ADtEDTOFROISizeParam;
-  int ADtEDTOFROIEnableParam;
   int ADtEDTOFArrayResetParam;
   int ADtED2DArrayResetParam;
-  int ADtEDTOFArrayAutoResetParam;
-  int ADtED2DArrayAutoResetParam;
+  //int ADtEDTOFArrayAutoResetParam;
+  //int ADtED2DArrayAutoResetParam;
   int ADtEDEnabledParam;
-  int ADtEDPixelOffsetParam;
   int ADtEDTOFOffsetParam;
   int ADtEDTOFScaleParam;
   int ADtEDTimeResolutionParam;
@@ -280,14 +271,10 @@ class ADtED : public ADDriver {
   int ADtEDPixelMapFileParam;
   int ADtEDPixelMapPrintParam;
   int ADtEDPixelMapEnableParam;
-  int ADtEDPixelSizeXParam;
-  int ADtEDPixelROIEnableParam;
   int ADtEDTOFMaxParam;
   int ADtEDAllocSpaceParam;
   int ADtEDAllocSpaceStatusParam;
   int ADtEDAcquireTimerParam;
-  int ADtEDISAcquireTimerParam;
-  int ADtEDISDetectorParam;
   int ADtEDCheckTimestampParam;
   int ADtEDCheckTimeWinParam;
 
