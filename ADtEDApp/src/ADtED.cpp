@@ -160,6 +160,7 @@ ADtED::ADtED(const char *portName, int maxSizeX, int maxSizeY, int maxSizeTOF, i
   createParam(ADtEDPixelOffsetParamString,       asynParamInt32,  &ADtEDPixelOffsetParam);
   createParam(ADtEDTOFOffsetParamString,  asynParamFloat64,  &ADtEDTOFOffsetParam);
   createParam(ADtEDTOFScaleParamString,   asynParamFloat64,  &ADtEDTOFScaleParam);
+  createParam(ADtEDTimeResolutionParamString,   asynParamFloat64,  &ADtEDTimeResolutionParam);
   createParam(ADtEDCheckTimestampParamString,     asynParamInt32,    &ADtEDCheckTimestampParam);
   createParam(ADtEDCheckTimeWinParamString,       asynParamFloat64,  &ADtEDCheckTimeWinParam);
 
@@ -210,7 +211,8 @@ ADtED::ADtED(const char *portName, int maxSizeX, int maxSizeY, int maxSizeTOF, i
   m_detPixelMappingEnabled = 0;
   m_eventsSinceLastUpdate = 0;
   m_totalEvents = 0;
-   
+  m_totalEvents = 0;
+  
   // Create the thread that reads the events and does integration 
   status = (epicsThreadCreate("ADtEDEventTask",
                             epicsThreadPriorityHigh,
@@ -293,6 +295,7 @@ ADtED::ADtED(const char *portName, int maxSizeX, int maxSizeY, int maxSizeTOF, i
   paramStatus = ((setIntegerParam(ADtEDTOFNumBinsParam, 0) == asynSuccess) && paramStatus);
   paramStatus = ((setDoubleParam(ADtEDTOFOffsetParam, 0) == asynSuccess) && paramStatus);
   paramStatus = ((setDoubleParam(ADtEDTOFScaleParam, 1) == asynSuccess) && paramStatus);
+  paramStatus = ((setDoubleParam(ADtEDTimeResolutionParam, 1) == asynSuccess) && paramStatus);
   
   paramStatus = ((setStringParam(ADtEDPixelMapFileParam, " ") == asynSuccess) && paramStatus);
   paramStatus = ((setIntegerParam(ADtEDPixelMapEnableParam, 0) == asynSuccess) && paramStatus);
@@ -509,6 +512,12 @@ asynStatus ADtED::writeInt32(asynUser *pasynUser, epicsInt32 value)
     if (rejectDuringAcquire(function, adStatus) == asynSuccess) {
       m_dataAlloc = true;
       value = std::max(1, std::min(value, static_cast<int32_t>(m_maxSizeTS)));
+    } else {
+      return asynError;
+    }
+  } else if (function == ADtEDTimeResolutionParam) {
+    if (rejectDuringAcquire(function, adStatus) == asynSuccess) {
+      value = std::max(0, value);
     } else {
       return asynError;
     }
@@ -1094,63 +1103,6 @@ void ADtED::eventHandler(shared_ptr<epics::pvData::PVStructure> const &pv_struct
   }
   unlock();
  
-  
-  //int numChan = 0;
-  //getIntegerParam(ADtEDNumChannelsParam, &numChan);
-  //if (numChan > s_ADTED_MAX_CHANNELS) {
-  //  numChan = s_ADTED_MAX_CHANNELS;
-  //}
-/*  for (int det=1; det<=numDet; det++) {
-    
-    getIntegerParam(det, ADtEDPixelNumSizeParam, &m_detSizeValues[det]);
-    getIntegerParam(det, ADtEDNDArrayStartParam, &m_NDArrayStartValues[det]);
-    getIntegerParam(det, ADtEDNDArrayTOFStartParam, &m_NDArrayTOFStartValues[det]);
-    //These two params are used to filter events based on a TOF ROI
-    getIntegerParam(det, ADtEDTOFROIStartParam, &m_detTOFROIStartValues[det]);
-    getIntegerParam(det, ADtEDTOFROISizeParam, &m_detTOFROISizeValues[det]);
-    getIntegerParam(det, ADtEDTOFROIEnableParam, &m_detTOFROIEnabled[det]);
-    //Pixel ID mapping
-    getIntegerParam(det, ADtEDPixelMapEnableParam, &m_detPixelMappingEnabled[det]);
-    //TOF Transformation
-    getIntegerParam(det, ADtEDTOFTransTypeParam, &m_detTransType[s_ADTED_TRANS_AXIS0][det]);
-    getDoubleParam(det, ADtEDTOFTransOffsetParam, &m_detTransOffset[s_ADTED_TRANS_AXIS0][det]);
-    getDoubleParam(det, ADtEDTOFTransScaleParam, &m_detTransScale[s_ADTED_TRANS_AXIS0][det]);
-    //Read type of 2-D plot
-    getIntegerParam(det, ADtED2DTypeParam, &m_plotType[det]);
-    getIntegerParam(det, ADtED2DDebugParam, &m_plotDebug[det]);
-    //2-D Param1 Transformation
-    getIntegerParam(det, ADtED2DP1TransTypeParam, &m_detTransType[s_ADTED_TRANS_AXIS1][det]);
-    getDoubleParam(det, ADtED2DP1TransOffsetParam, &m_detTransOffset[s_ADTED_TRANS_AXIS1][det]);
-    getDoubleParam(det, ADtED2DP1TransScaleParam, &m_detTransScale[s_ADTED_TRANS_AXIS1][det]);
-    //2-D Param2 Transformation
-    getIntegerParam(det, ADtED2DP2TransTypeParam, &m_detTransType[s_ADTED_TRANS_AXIS2][det]);
-    getDoubleParam(det, ADtED2DP2TransOffsetParam, &m_detTransOffset[s_ADTED_TRANS_AXIS2][det]);
-    getDoubleParam(det, ADtED2DP2TransScaleParam, &m_detTransScale[s_ADTED_TRANS_AXIS2][det]);
-    //Pixel ID XY filter
-    getIntegerParam(det, ADtEDPixelROIStartXParam, &m_detPixelROIStartX[det]);
-    getIntegerParam(det, ADtEDPixelROIStartYParam, &m_detPixelROIStartY[det]);
-    getIntegerParam(det, ADtEDPixelROISizeXParam, &m_detPixelROISizeX[det]);
-    getIntegerParam(det, ADtEDPixelROISizeYParam, &m_detPixelROISizeY[det]);
-    getIntegerParam(det, ADtEDPixelSizeXParam, &m_detPixelSizeX[det]);
-    getIntegerParam(det, ADtEDPixelROIEnableParam, &m_detPixelROIEnable[det]);
-    //Read the detector enabled state
-    m_detEnabled[det] = 1;
-    getIntegerParam(det, ADtEDEnabledParam, &m_detEnabled[det]);
-    //Pixel offset (This is for cherry picking part of a mapping file. Not used for most systems.)
-    getIntegerParam(det, ADtEDPixelOffsetParam, &m_pixelOffset[det]);
-
-    if (m_detPixelROISizeX[det] <= 0) {
-      if (eventUpdate) {
-        asynPrint(this->pasynUserSelf, ASYN_TRACE_ERROR, "%s Invalid Pixel ROI Size X.\n", functionName);
-      }
-      return;
-    } 
-    }*/
-
-  
-
-   
-
   // Get pCharge data
   epics::pvData::PVDoublePtr pChargePtr = pv_struct->getSubField<epics::pvData::PVDouble>(ADTED_PV_PCHARGE);
   if (!pChargePtr) {
@@ -1178,25 +1130,13 @@ void ADtED::eventHandler(shared_ptr<epics::pvData::PVStructure> const &pv_struct
 
   if (!paused) {
 
-
     int tofBins = 0;
-    //int param1Bins = 0;
-    //int param2Bins = 0;
-    //epicsUInt32 x_pos = 0;
-    //epicsUInt32 y_pos = 0;
-    //int xyIndex = 0;
-    //epicsFloat64 param1 = 0.0;
-    //epicsFloat64 param1Raw = 0.0;
-    //epicsFloat64 param2 = 0.0;
-    //epicsFloat64 param2Raw = 0.0;
-
-
-    
-
     epicsInt32 alloc_1d = 0;
     epicsInt32 alloc_2d = 0;
+    epicsInt32 alloc_nd = 0;
     epicsInt32 count_1d = 0;
     epicsInt32 count_2d = 0;
+    epicsInt32 count_nd = 0;
     epicsUInt32 tofInt = 0;
     epicsFloat64 tof = 0.0;
     epicsFloat64 tofOffset = 0.0;
@@ -1205,17 +1145,26 @@ void ADtED::eventHandler(shared_ptr<epics::pvData::PVStructure> const &pv_struct
     epicsInt32 detPixelEnd = 0;
     epicsUInt32 mappedPixelIndex = 0;
     epicsInt32 size2d = 0;
+    epicsInt32 ts_start = 0;
+    epicsInt32 ts_size = 0;
+    epicsInt32 ts_num = 0;
+    epicsUInt32 ts_offset = 0;
+    epicsFloat64 timeResolution = 0;
     getIntegerParam(ADtEDData1DAllocParam, &alloc_1d);
+    getIntegerParam(ADtEDData2DAllocParam, &alloc_2d);
     getIntegerParam(ADtEDData2DAllocParam, &alloc_2d);
     getIntegerParam(ADtEDData1DCountParam, &count_1d);
     getIntegerParam(ADtEDData2DCountParam, &count_2d);
+    getIntegerParam(ADtEDDataNDCountParam, &count_nd);
     getDoubleParam(ADtEDTOFOffsetParam, &tofOffset);
     getDoubleParam(ADtEDTOFScaleParam, &tofScale);
     getIntegerParam(ADtEDPixelNumStartParam, &detPixelStart);
     getIntegerParam(ADtEDPixelNumEndParam, &detPixelEnd);
     getIntegerParam(ADtED2DSizeParam, &size2d);
-    
-    
+    getIntegerParam(ADtEDTSStartParam, &ts_start);
+    getIntegerParam(ADtEDTSSizeParam, &ts_size);
+    getIntegerParam(ADtEDTSNumParam, &ts_num);
+    getDoubleParam(ADtEDTimeResolutionParam, &timeResolution);
     
     if (channelReqType == 0) {
       
@@ -1252,13 +1201,13 @@ void ADtED::eventHandler(shared_ptr<epics::pvData::PVStructure> const &pv_struct
             }
           }
 	  
-	  if (mappedPixelIndex >= 0) {
+	  if ((mappedPixelIndex >= 0) && (mappedPixelIndex < size2d)) {
 	  
 	    // 1D TOF data
-	    if ((alloc_1d == 1) && (count_1d)) {
+	    if ((alloc_1d == 1) && (count_1d == 1)) {
 	      tof = static_cast<epicsFloat64>(tofData[i]);
 	      // Apply scale and offset. This is used to either:
-	      //  1) rebin TOF into the available 1-D array.
+	      //  1) rebin TOF into the available 1-D array (eg, convert to microseconds).
 	      //  2) apply a correction to the TOF spectrum (distance correction).
 	      //  3) move a whole frame around (into the first frame for example).
 	      tof = (tof * tofScale) + tofOffset;
@@ -1269,205 +1218,25 @@ void ADtED::eventHandler(shared_ptr<epics::pvData::PVStructure> const &pv_struct
 	    }
 
 	    // 2D pixel data
-	    if ((alloc_2d == 1) && (count_2d)) {
-	      if (mappedPixelIndex < m_DataInt2D.size()) {
-		m_DataInt2D[mappedPixelIndex]++;
-	      }
+	    if ((alloc_2d == 1) && (count_2d == 1)) {
+	      m_DataInt2D[mappedPixelIndex]++;
 	    }
 
-	    
+	    // ND pixel time-series data
+	    if ((alloc_nd == 1) && (count_nd == 1)) {
+	      tof = static_cast<epicsFloat64>(tofData[i]);
+	      // Scale to microseconds
+	      tof = tof * timeResolution;
+	      // Calculate time-slice offset using the TOF value
+	      ts_offset = static_cast<epicsUInt32>(std::floor(tof / ts_size)); 
+	      if (ts_offset < ts_num) {
+		m_DataIntND[(ts_offset*size2d)+mappedPixelIndex]++;
+	      }
+	    }
 	    
 	  } // end of mappedPixelIndex >= 0
-	}
-      } // end of main event loop
-      
-      /*
-      if (m_detEnabled[det] != 0 && starting_state) {
-       
-        //Dtermine if this pixel ID is in this DET range.
-        if ((pixelsData[i] >= static_cast<epicsUInt32>(m_detStartValues[det])) 
-            && (pixelsData[i] <= static_cast<epicsUInt32>(m_detEndValues[det]))) {
-          //Offset pixel ID here so this detector pixel ID range starts at 0
-          //Update 8/28/18 - also optionally add a manual offset. This allows us to cherrypick from a subset of
-          //                 a larger mapping file. For most systems the pixel offset should be 0.
-          mappedPixelIndex = pixelsData[i] - m_detStartValues[det] + m_pixelOffset[det];
-          epicsFloat64 tof = static_cast<epicsFloat64>(tofData[i]);
-          //If enabled, do TOF tranformation (to d-space for example).
-          if (m_detTransType[s_ADTED_TRANS_AXIS0][det] != 0) {
-            tof = p_Transform[s_ADTED_TRANS_AXIS0][det]->calculate(m_detTransType[s_ADTED_TRANS_AXIS0][det], mappedPixelIndex, tofData[i]);
-          }
-          //Apply scale and offset. This is used to either:
-          //  1) rebin the calculated quantity into the available 1-D array.
-          //  2) apply a correction to the TOF spectrum (distance correction).
-          //  3) move a whole frame around (into the first frame for example).
-          tof = (tof * m_detTransScale[s_ADTED_TRANS_AXIS0][det]) + m_detTransOffset[s_ADTED_TRANS_AXIS0][det];
-          
-          //If enabled, calculate the parameters for 2-D param1/param2 plot
-          //Need to do this before converting mappedPixelIndex to display pixel ID
-          if (static_cast<epicsUInt32>(m_plotType[det]) == s_ADTED_2D_PLOT_PARAM1PARAM2) {
-            //int ce = p_Transform[s_ADTED_TRANS_AXIS1][det]->checkInput(2, mappedPixelIndex, tofData[i]);
-            if(ce[det] == -1) ce[det] = p_Transform[s_ADTED_TRANS_AXIS1][det]->checkInput(2, mappedPixelIndex, tofData[i]);
-            //int ce = 1;
-            if (m_detTransType[s_ADTED_TRANS_AXIS1][det] != 0) {
-              int m_int1;
-              param1 = ce[det]; param2 = ce[det];
-              //param1 = ce; param2 = ce;
-              if (ce[det]!=ADTED_TRANSFORM_ERROR){
-                qx = transform_px[det][mappedPixelIndex];
-                qy = transform_py[det][mappedPixelIndex];
-                qz = transform_pz[det][mappedPixelIndex];
-                param1 = calc_instrument_pole_x_parameterized(mappedPixelIndex, tofData[i], 0, qx, qy, qz, transform_m_intParam[det], omega_cos[det], omega_sin[det], phi_cos[det], phi_sin[det], &param2, &m_int1);
-              }
-              //Apply scale and offset to param1.
-              if (param1 != ADTED_TRANSFORM_ERROR) {
-                param1Raw = param1;
-                param1 = (param1 * m_detTransScale[s_ADTED_TRANS_AXIS1][det]) + m_detTransOffset[s_ADTED_TRANS_AXIS1][det];
-              }
-            }
-            if (m_detTransType[s_ADTED_TRANS_AXIS2][det] != 0) {
-              //Apply scale and offset to param2.
-              if (param2 != ADTED_TRANSFORM_ERROR) {
-                param2Raw = param2;
-                param2 = (param2 * m_detTransScale[s_ADTED_TRANS_AXIS2][det]) + m_detTransOffset[s_ADTED_TRANS_AXIS2][det];
-              }
-            }
-          }
-          //Do pixel ID mapping if enabled. This will convert logical ID to display ID.
-          if (m_detPixelMappingEnabled[det]) {
-            if ((m_PixelMapSize[det] > 0) && (p_PixelMap[det])) {
-              mappedPixelIndex = (p_PixelMap[det])[pixelsData[i] - m_detStartValues[det]];
-            }
-          }
-
-          //Check for rejected pixels (ie. that have been mapped to <0). This is a way of removing
-          //sections of pixels, for example if we want to remove a specific bank that's contained
-          //in a pixel ID range.
-          if (mappedPixelIndex != -1) { 
-
-          if (static_cast<epicsUInt32>(m_plotType[det]) == s_ADTED_2D_PLOT_PARAM1PARAM2) {
-            //Printout ADTED_DEBUG lines if enabled
-            //Format should be: ADTED_DEBUGpixelID,displayID,tof,param1,param2,param1Scaled,param2Scaled
-            if (m_plotDebug[det] != 0) {
-              printf("ADTED_DEBUG%d,%d,%d,%f,%f,%f,%f\n", pixelsData[i], mappedPixelIndex, tofData[i], param1Raw, param2Raw, param1, param2);
-            }
-          }
-
-	        tofInt = static_cast<epicsUInt32>(floor(tof));
-
-          //Integrate Pixel ID Data, optionally filtering on TOF (or calculated 1-D parameter) ROI filter.
-          //NOTE: the 1-D TOF values used for this have already been frame corrected or transformed into 
-          //d-space (or another parameter), and possibly re-binned into a smaller array, but this is fine 
-          //because the ROI values will take that into account via database logic.
-          //Choose which 2-D plot to produce.
-          if (static_cast<epicsUInt32>(m_plotType[det]) == s_ADTED_2D_PLOT_XY) { //Standard X/Y plot
-            //Optionally filter on TOF
-            int h_index = m_NDArrayStartValues[det]+mappedPixelIndex;
-            if (m_detTOFROIEnabled[det]) {
-              if ((tof >= static_cast<epicsFloat64>(m_detTOFROIStartValues[det])) 
-                  && (tof < static_cast<epicsFloat64>(m_detTOFROIStartValues[det] + m_detTOFROISizeValues[det]))) {
-                p_Data[h_index]++;
-              }
-            } else {
-                p_Data[h_index]++;
-            }
-          } else { 
-            //TODO: We can remove the TOFNumBins use and use 2DP1NumBins in its place (since they should be the same).
-            //getIntegerParam(det, ADtEDTOFNumBinsParam, &tofBins);
-            //tofBins = 1;
-            tofBins = tofBins_arr[det];
-            //tofBins = std::max(tofBins, 1);
-            tofBins = std::min(static_cast<epicsUInt32>(tofBins), m_detTofMax[det]);
-            if ((tof <= m_detTofMax[det]) && (tof >= 0)) {
-              if (static_cast<epicsUInt32>(m_plotType[det]) == s_ADTED_2D_PLOT_XTOF) {
-                // X/TOF plot
-                x_pos = mappedPixelIndex % m_detPixelSizeX[det]; 
-                xyIndex = (x_pos * tofBins) + (int)(floor(tof / (m_detTofMax[det] / tofBins))); 
-              } else if (static_cast<epicsUInt32>(m_plotType[det]) == s_ADTED_2D_PLOT_YTOF) {
-                // Y/TOF plot
-                y_pos = (int)(floor(mappedPixelIndex / m_detPixelSizeX[det]));
-                xyIndex = (y_pos * tofBins) + (int)(floor(tof / (m_detTofMax[det] / tofBins)));
-              } else if (static_cast<epicsUInt32>(m_plotType[det]) == s_ADTED_2D_PLOT_PIXELIDTOF) {
-                // PixelID/TOF plot
-                xyIndex = (mappedPixelIndex * tofBins) + (int)(floor(tof / (m_detTofMax[det] / tofBins)));
-              } else if (static_cast<epicsUInt32>(m_plotType[det]) == s_ADTED_2D_PLOT_PARAM1PARAM2) {
-                // Param1/Param2 plot. Param1 is X axis, and Param2 is Y axis.
-                // These two parameters have already had their scale and offset applied to fit into 
-                // the available number of bins. So here we just find the nearest bin.
-                // In theory we could even do the X/TOF and Y/TOF type plots this way too, if the 
-                // transform library supported 'calculating' the X or Y position. However, leave it like this
-                // for now since it would require re-arranging a lot of this code.
-                if ((param1 != ADTED_TRANSFORM_ERROR) && (param2 != ADTED_TRANSFORM_ERROR)) { 
-                  if ((param1 >= 0) && (param1 < param1Bins) && (param2 >= 0) && (param2 < param2Bins)) {
-                    xyIndex = (int)(floor(param1)) + ((int)(floor(param2)) * param1Bins);
-                    if (xyIndex >= (param1Bins*param2Bins)) {
-                      xyIndex = -1; //Reject this one as out of range
-                    }
-                  } else {
-                    xyIndex = -1; //Reject this one as out of range
-                  }
-                } else {
-                  xyIndex = -1; //Reject this one as invalid
-                }
-              }
-
-              if ((xyIndex >= 0) && (xyIndex < (m_detSizeValues[det] - 1))) {
-                //Optionally filter on TOF
-                int h_index = m_NDArrayStartValues[det] + xyIndex;
-                if (m_detTOFROIEnabled[det]) {
-                  if ((tof >= static_cast<epicsFloat64>(m_detTOFROIStartValues[det])) 
-                      && (tof < static_cast<epicsFloat64>(m_detTOFROIStartValues[det] + m_detTOFROISizeValues[det]))) {
-                    p_Data[h_index]++;
-                  }
-                } else {
-                    p_Data[h_index]++;
-                }
-              }
-            }
-          }
-          //Integrate TOF/D-Space, optionally filtering on Pixel ID X/Y ROI
-          if ((tof <= m_detTofMax[det]) && (tof >= 0)) {
-            int h_index = m_NDArrayTOFStartValues[det]+tofInt;
-            if (m_detPixelROIEnable[det]) {
-              //If pixel mapping is not enabled, this is meaningless, so just integrate as normal.
-              if (!m_detPixelMappingEnabled[det]) { 
-                p_Data[h_index]++;
-              } else {
-                //Only integrate TOF if we are inside pixel ID XY ROI.
-                //ROI is assumed to start from 0,0 (not from whatever is the pixel ID range). 
-                //So we need to offset, but this has already been done by the pixel mapping above.
-		if (m_detPixelSizeX[det] > 0) {
-		  if (((mappedPixelIndex % m_detPixelSizeX[det]) >= m_detPixelROIStartX[det]) && 
-		      ((mappedPixelIndex % m_detPixelSizeX[det]) < (m_detPixelROIStartX[det] + m_detPixelROISizeX[det]))) {
-		    if ((mappedPixelIndex >= (m_detPixelROIStartY[det] * m_detPixelSizeX[det])) &&
-			((mappedPixelIndex < ((m_detPixelROIStartY[det] + m_detPixelROISizeY[det]) * m_detPixelSizeX[det])))) {
-		                  p_Data[h_index]++;
-		    }
-		  }
-		}
-              }
-            } else {
-              p_Data[h_index]++;
-            }
-          }
-          //Count events to calculate event rate
-          det_events_update++;
-
-          //Count total events
-          total_det_events++;
-
-          } // end of if (mappedPixelIndex != -1)
-          
-        
-        }
-
-        } // end of if (m_detEnabled[det] != 0)
-
-      } // end of pixel loop
-      m_detEventsSinceLastUpdate[det] += det_events_update;
-      m_detTotalEvents[det] += total_det_events;
-
-    } // end of detector loop
-      */
+	} // end of pixel ID range check
+      } // end of main event loop      
     } // if (channelReqType == 0)
 
     m_pCharge = pChargePtr->get();
@@ -1477,9 +1246,6 @@ void ADtED::eventHandler(shared_ptr<epics::pvData::PVStructure> const &pv_struct
     }
     
   } // end of if (!paused)
-  else{
-    //printf("stop count condition... %d\n", stop_counting);
-  }
 
   // Update parameters at slower rate.
   if (eventUpdate) {

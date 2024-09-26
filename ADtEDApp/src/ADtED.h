@@ -75,8 +75,10 @@
 #define ADtEDTSNumParamString              "ADTED_TS_NUM"
 
 #define ADtEDTOFNumBinsParamString         "ADTED_TOF_NUM_BINS"
-#define ADtEDTOFOffsetParamString     "ADTED_TOF_OFFSET"
-#define ADtEDTOFScaleParamString      "ADTED_TOF_SCALE"
+#define ADtEDTOFOffsetParamString          "ADTED_TOF_OFFSET"
+#define ADtEDTOFScaleParamString           "ADTED_TOF_SCALE"
+
+#define ADtEDTimeResolutionParamString     "ADTED_TIME_RESOLUTION"
 
 #define ADtEDPixelMapFileParamString       "ADTED_PIXEL_MAP_FILE"
 #define ADtEDPixelMapPrintParamString      "ADTED_DET_PIXEL_MAP_PRINT"
@@ -201,7 +203,8 @@ class ADtED : public ADDriver {
   epicsUInt32 m_eventsSinceLastUpdate;
   epicsFloat64 m_totalEvents;
   double timeDiffSecs = 0.0;
-
+  epicsFloat64 m_timeResolution;
+  
   epics::pvAccess::ChannelProvider::shared_pointer p_ChannelProvider;
   std::tr1::shared_ptr<tEDChannel::tEDChannelRequester> p_ChannelRequester;
   std::tr1::shared_ptr<tEDChannel::tEDMonitorRequester> p_MonitorRequester[ADTED_MAX_CHANNELS];
@@ -272,6 +275,7 @@ class ADtED : public ADDriver {
   int ADtEDPixelOffsetParam;
   int ADtEDTOFOffsetParam;
   int ADtEDTOFScaleParam;
+  int ADtEDTimeResolutionParam;
 
   int ADtEDPixelMapFileParam;
   int ADtEDPixelMapPrintParam;
