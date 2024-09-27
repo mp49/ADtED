@@ -1,0 +1,7 @@
+
+file ADtED.template
+{
+pattern {P,         R,   PORT}
+	{ST99:Det:, T1:, T1}
+}
+

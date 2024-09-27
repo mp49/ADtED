@@ -25,7 +25,7 @@ epicsEnvSet PORT "T1"
 #####################################################
 
 ## Load record instances
-#dbLoadRecords("db/example.db","user=mkp")
+dbLoadRecords("db/example.db")
 
 cd "${TOP}/iocBoot/${IOC}"
 iocInit
