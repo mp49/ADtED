@@ -214,7 +214,6 @@ ADtED::ADtED(const char *portName, int maxSizeX, int maxSizeY, int maxSizeTOF, i
   m_detPixelMappingEnabled = 0;
   m_eventsSinceLastUpdate = 0;
   m_totalEvents = 0;
-  m_totalEvents = 0;
   
   // Create the thread that reads the events and does integration 
   status = (epicsThreadCreate("ADtEDEventTask",
@@ -269,6 +268,7 @@ ADtED::ADtED(const char *portName, int maxSizeX, int maxSizeY, int maxSizeTOF, i
   paramStatus = ((setIntegerParam(ADtEDEventDebugParam, 0) == asynSuccess) && paramStatus);
   paramStatus = ((setIntegerParam(ADtEDPulseCounterParam, 0) == asynSuccess) && paramStatus);
   paramStatus = ((setIntegerParam(ADtEDEventRateParam, 0) == asynSuccess) && paramStatus);
+  paramStatus = ((setDoubleParam(ADtEDEventTotalParam, 0) == asynSuccess) && paramStatus);
   paramStatus = ((setDoubleParam(ADtEDPChargeParam, 0.0) == asynSuccess) && paramStatus);
   paramStatus = ((setDoubleParam(ADtEDPChargeIntParam, 0.0) == asynSuccess) && paramStatus);
   paramStatus = ((setIntegerParam(ADtEDNumChannelsParam, 0) == asynSuccess) && paramStatus);
