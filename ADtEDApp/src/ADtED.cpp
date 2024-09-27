@@ -841,17 +841,17 @@ asynStatus ADtED::checkArrays(void)
   getIntegerParam(ADtEDDataNDAllocParam, &alloc_nd);
 
   if (alloc_1d == 1) {
-    if (m_DataInt1D.size() != size_1d) {
+    if (m_DataInt1D.size() != static_cast<epicsUInt32>(size_1d)) {
       status = asynError;
     }
   }
   if (alloc_2d == 1) {
-    if (m_DataInt2D.size() != size_2d) {
+    if (m_DataInt2D.size() != static_cast<epicsUInt32>(size_2d)) {
       status = asynError;
     }
   }
   if (alloc_nd == 1) {
-    if (m_DataIntND.size() != size_2d*size_ts) {
+    if (m_DataIntND.size() != static_cast<epicsUInt32>(size_2d*size_ts)) {
       status = asynError;
     }
   }
@@ -1208,7 +1208,7 @@ void ADtED::eventHandler(shared_ptr<epics::pvData::PVStructure> const &pv_struct
             }
           }
 	  
-	  if ((mappedPixelIndex >= 0) && (mappedPixelIndex < size2d)) {
+	  if ((mappedPixelIndex >= 0) && (mappedPixelIndex < static_cast<epicsUInt32>(size2d))) {
 	  
 	    // 1D TOF data
 	    if ((alloc_1d == 1) && (count_1d == 1)) {
@@ -1236,7 +1236,7 @@ void ADtED::eventHandler(shared_ptr<epics::pvData::PVStructure> const &pv_struct
 	      tof = tof * timeResolution;
 	      // Calculate time-slice offset using the TOF value
 	      ts_offset = static_cast<epicsUInt32>(std::floor(tof / ts_size)); 
-	      if (ts_offset < ts_num) {
+	      if (ts_offset < static_cast<epicsUInt32>(ts_num)) {
 		m_DataIntND[(ts_offset*size2d)+mappedPixelIndex]++;
 	      }
 	    }
