@@ -536,7 +536,7 @@ asynStatus ADtED::writeInt32(asynUser *pasynUser, epicsInt32 value)
       return asynError;
     }
   } else if (function == ADtEDAllocSpaceParam) {
-    if (rejectDuringAcquire(function, adStatus) != asynSuccess) {
+    if (rejectDuringAcquire(function, adStatus) == asynSuccess) {
       if (allocArray() != asynSuccess) {
         asynPrint(this->pasynUserSelf, ASYN_TRACE_ERROR, "%s: ERROR: failed to allocate array.\n", functionName.c_str());
         setIntegerParam(ADtEDAllocSpaceStatusParam, static_cast<epicsUInt32>(e_alloc_status::failed));
@@ -549,7 +549,7 @@ asynStatus ADtED::writeInt32(asynUser *pasynUser, epicsInt32 value)
 	return asynError;
     }
   } else if (function == ADtEDNumChannelsParam) {
-    if (rejectDuringAcquire(function, adStatus) != asynSuccess) {
+    if (rejectDuringAcquire(function, adStatus) == asynSuccess) {
       value = std::max(1, std::min(value, static_cast<int32_t>(s_ADTED_MAX_CHANNELS)));
     } else {
       return asynError;
