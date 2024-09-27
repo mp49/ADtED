@@ -60,6 +60,7 @@
 #define ADtEDPChargeIntParamString         "ADTED_PCHARGE_INT"
 #define ADtEDEventUpdatePeriodParamString  "ADTED_EVENT_UPDATE_PERIOD"
 #define ADtEDFrameUpdatePeriodParamString  "ADTED_FRAME_UPDATE_PERIOD"
+#define ADtEDAcquireTimerParamString       "ADTED_ACQUIRE_TIMER"
 #define ADtEDNumChannelsParamString        "ADTED_NUM_CHANNELS"
 #define ADtEDPVNameParamString             "ADTED_PV_NAME"
 #define ADtEDReqTypeParamString            "ADTED_REQ_TYPE"

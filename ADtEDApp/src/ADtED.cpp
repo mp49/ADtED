@@ -134,8 +134,9 @@ ADtED::ADtED(const char *portName, int maxSizeX, int maxSizeY, int maxSizeTOF, i
   createParam(ADtEDSeqRateParamString,            asynParamFloat64,  &ADtEDSeqRateParam);
   createParam(ADtEDPulseCounterParamString,       asynParamInt32,    &ADtEDPulseCounterParam);
   createParam(ADtEDEventRateParamString,          asynParamInt32,    &ADtEDEventRateParam);
-  createParam(ADtEDEventTotalParamString,         asynParamFloat64,    &ADtEDEventTotalParam);
-
+  createParam(ADtEDEventTotalParamString,         asynParamFloat64,  &ADtEDEventTotalParam);
+  createParam(ADtEDAcquireTimerParamString,       asynParamFloat64,  &ADtEDAcquireTimerParam);
+  
   createParam(ADtEDSeqIDParamString,              asynParamInt32,    &ADtEDSeqIDParam);
   createParam(ADtEDSeqIDMissingParamString,       asynParamInt32,    &ADtEDSeqIDMissingParam);
   createParam(ADtEDSeqIDNumMissingParamString,    asynParamInt32,    &ADtEDSeqIDNumMissingParam);
@@ -271,6 +272,7 @@ ADtED::ADtED(const char *portName, int maxSizeX, int maxSizeY, int maxSizeTOF, i
   paramStatus = ((setDoubleParam(ADtEDPChargeParam, 0.0) == asynSuccess) && paramStatus);
   paramStatus = ((setDoubleParam(ADtEDPChargeIntParam, 0.0) == asynSuccess) && paramStatus);
   paramStatus = ((setIntegerParam(ADtEDNumChannelsParam, 0) == asynSuccess) && paramStatus);
+  paramStatus = ((setDoubleParam(ADtEDAcquireTimerParam, 0.0) == asynSuccess) && paramStatus);
   
   // Channel params (0-based)
   for (int chan=0; chan<s_ADTED_MAX_CHANNELS; chan++) {
@@ -783,9 +785,9 @@ asynStatus ADtED::allocArray(void)
   size_2d = std::max(1, std::min(size_2d, static_cast<int32_t>(m_maxSizeX*m_maxSizeY)));
   size_ts = std::max(1, std::min(size_ts, static_cast<int32_t>(m_maxSizeTS)));
 
-  if (alloc_1d != 0) size_1d = 0;
-  if (alloc_2d != 0) size_2d = 0;
-  if (alloc_nd != 0) size_ts = 0;
+  if (alloc_1d == 0) size_1d = 0;
+  if (alloc_2d == 0) size_2d = 0;
+  if (alloc_nd == 0) size_ts = 0;
   
   printf("%s: size_1d: %d, size_2d: %d, size_ts: %d\n", functionName.c_str(), size_1d, size_2d, size_ts);
   
@@ -816,10 +818,13 @@ asynStatus ADtED::allocArray(void)
 }
 
 /**
- * Check the data arrays are non-zero sizes
+ * Check the data arrays are correct sizes
  */
 asynStatus ADtED::checkArrays(void)
 {
+  int size_1d = 0;
+  int size_2d = 0;
+  int size_ts = 0;
   int alloc_1d = 0;
   int alloc_2d = 0;
   int alloc_nd = 0;
@@ -828,22 +833,25 @@ asynStatus ADtED::checkArrays(void)
   
   asynPrint(this->pasynUserSelf, ASYN_TRACE_FLOW, "%s", functionName.c_str());
 
+  getIntegerParam(ADtEDTOFNumBinsParam, &size_1d);
+  getIntegerParam(ADtED2DSizeParam, &size_2d);
+  getIntegerParam(ADtEDTSNumParam, &size_ts);
   getIntegerParam(ADtEDData1DAllocParam, &alloc_1d);
   getIntegerParam(ADtEDData2DAllocParam, &alloc_2d);
   getIntegerParam(ADtEDDataNDAllocParam, &alloc_nd);
 
   if (alloc_1d == 1) {
-    if (m_DataInt1D.empty()) {
+    if (m_DataInt1D.size() != size_1d) {
       status = asynError;
     }
   }
   if (alloc_2d == 1) {
-    if (m_DataInt2D.empty()) {
+    if (m_DataInt2D.size() != size_2d) {
       status = asynError;
     }
   }
   if (alloc_nd == 1) {
-    if (m_DataIntND.empty()) {
+    if (m_DataIntND.size() != size_2d*size_ts) {
       status = asynError;
     }
   }
