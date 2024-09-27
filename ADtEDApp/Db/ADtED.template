@@ -260,21 +260,21 @@ record(mbbi, "$(P)$(R)AllocSpaceStatus_RBV")
 # /// It initially resets the downstream plugins.
 # ///
 record(bo, "$(P)$(R)Start") {
-   field(VAL, "1")
-   field(OUT, "$(P)$(R)ResetPlugins.PROC PP")
-   field(FLNK, "$(P)$(R)StartProc.PROC")
+  field(VAL, "1")
+  field(OUT, "$(P)$(R)ResetPlugins.PROC PP")
+  field(FLNK, "$(P)$(R)StartProc.PROC")
 }
 record(bo, "$(P)$(R)StartProc") {
-   field(VAL, "1")
-   field(OUT, "$(P)$(R)StartBusy PP")
-   field(FLNK, "$(P)$(R)ClearPause")
+  field(VAL, "1")
+  field(OUT, "$(P)$(R)StartBusy PP")
+  field(FLNK, "$(P)$(R)ClearPause")
 }
 record(busy, "$(P)$(R)StartBusy") {
-   field(DTYP, "asynInt32")
-   field(OUT, "@asyn($(PORT),$(ADDR=0),$(TIMEOUT=1))ADNED_START")
-   field(ZNAM, "Done")
-   field(ONAM, "Acquire")
-   field(VAL,  "0")
+  field(DTYP, "asynInt32")
+  field(OUT, "@asyn($(PORT),$(ADDR=0),$(TIMEOUT=1))ADNED_START")
+  field(ZNAM, "Done")
+  field(ONAM, "Acquire")
+  field(VAL,  "0")
 }
 
 # ///
@@ -283,16 +283,16 @@ record(busy, "$(P)$(R)StartBusy") {
 # /// stopped and the status PVs updated.
 # ///
 record(bo, "$(P)$(R)StopReal") {
-   field(VAL, "1")
-   field(OUT, "$(P)$(R)StopBusy PP")
-   field(FLNK, "$(P)$(R)ClearPause")	
+  field(VAL, "1")
+  field(OUT, "$(P)$(R)StopBusy PP")
+  field(FLNK, "$(P)$(R)ClearPause")	
 }
 record(busy, "$(P)$(R)StopBusy") {
-   field(DTYP, "asynInt32")
-   field(OUT, "@asyn($(PORT),$(ADDR=0),$(TIMEOUT=1))ADNED_STOP")
-   field(ZNAM, "Stopped")
-   field(ONAM, "Stopping")
-   field(VAL,  "0")
+  field(DTYP, "asynInt32")
+  field(OUT, "@asyn($(PORT),$(ADDR=0),$(TIMEOUT=1))ADNED_STOP")
+  field(ZNAM, "Stopped")
+  field(ONAM, "Stopping")
+  field(VAL,  "0")
 }
 
 # ///
@@ -302,11 +302,11 @@ record(busy, "$(P)$(R)StopBusy") {
 # /// if we are in acquire state. 
 # ///
 record(calcout, "$(P)$(R)Stop") {
-   field(INPA, "$(P)$(R)DetectorState_RBV")
-   field(CALC, "A=1")
-   field(OOPT, "When Non-zero")
-   field(DOPT, "Use CALC")
-   field(OUT, "$(P)$(R)StopReal PP")
+  field(INPA, "$(P)$(R)DetectorState_RBV")
+  field(CALC, "A=1")
+  field(OOPT, "When Non-zero")
+  field(DOPT, "Use CALC")
+  field(OUT, "$(P)$(R)StopReal PP")
 }
 
 # /// 
@@ -317,17 +317,17 @@ record(calcout, "$(P)$(R)Stop") {
 # ///
 record(bo, "$(P)$(R)Pause")
 {
-    field(DTYP,"asynInt32")
-    field(OUT, "@asyn($(PORT),$(ADDR=0),$(TIMEOUT=1))ADNED_PAUSE")
-    field(ZNAM,"Not Paused")  
-    field(ONAM,"Paused")
-    field(OSV, "MINOR")
-    info(archive, "Monitor, 00:00:01, VAL")
+  field(DTYP,"asynInt32")
+  field(OUT, "@asyn($(PORT),$(ADDR=0),$(TIMEOUT=1))ADNED_PAUSE")
+  field(ZNAM,"Not Paused")  
+  field(ONAM,"Paused")
+  field(OSV, "MINOR")
+  info(archive, "Monitor, 00:00:01, VAL")
 }
 record(bo, "$(P)$(R)ClearPause")
 {
-    field(OUT, "$(P)$(R)Pause PP")
-    field(VAL,"0")  
+  field(OUT, "$(P)$(R)Pause PP")
+  field(VAL,"0")  
 }
 
 # ///
@@ -335,7 +335,7 @@ record(bo, "$(P)$(R)ClearPause")
 # ///
 record(mbbi, "$(P)$(R)DetectorState_RBV")
 {
-   info(archive, "Monitor, 00:00:01, VAL")   
+  info(archive, "Monitor, 00:00:01, VAL")   
 }
 
 # ///
@@ -385,48 +385,28 @@ record(ai, "$(P)$(R)StopDelay_RBV") {
 
 
 ##########################################################################
-# Include V4 channel specific records (needs to be 0-based).
+# Include channel specific records (needs to be 0-based).
 
 substitute "CHAN=0"
-include "ADnEDChannel.template"
-
-substitute "CHAN=1"
-include "ADnEDChannel.template"
-
-substitute "CHAN=2"
-include "ADnEDChannel.template"
-
-substitute "CHAN=3"
-include "ADnEDChannel.template"
+include "ADtEDChannel.template"
 
 # ///
-# /// Clear channel alarms all together (added in Nov 19)
+# /// Clear channel alarms all together 
 # ///
 record(dfanout, "$(P)$(R)SeqAlarmClear") {
    field(VAL, "0")
    field(OUTA, "$(P)$(R)Seq0Alarm PP")
-   field(OUTB, "$(P)$(R)Seq1Alarm PP")
-   field(OUTC, "$(P)$(R)Seq2Alarm PP")
-   field(OUTD, "$(P)$(R)Seq3Alarm PP")
 }
 
 ##########################################################################
 # Include detector specific records (needs to be 1-based).
 
 # ///
-# /// Reset the ROIStat plugins and the processing plugins.
-# /// This is handled for each DET in ADnEDDetector.template.
+# /// Reset the plugins - this is TBD until we know what plugins we need
+# /// For now just reset the channel alarms.
 # ///
 record(dfanout, "$(P)$(R)ResetPlugins") {
    field(VAL, "1")
-   field(OUTA, "$(P)$(R)Det1:ResetROIStat PP")
-   field(OUTB, "$(P)$(R)Det2:ResetROIStat PP")
-   field(OUTC, "$(P)$(R)Det3:ResetROIStat PP")
-   field(OUTD, "$(P)$(R)Det4:ResetROIStat PP")
-   field(OUTE, "$(P)$(R)Det1:ResetProcessing PP")
-   field(OUTF, "$(P)$(R)Det2:ResetProcessing PP")
-   field(OUTG, "$(P)$(R)Det3:ResetProcessing PP")
-   field(OUTH, "$(P)$(R)Det4:ResetProcessing PP")
    field(FLNK, "$(P)$(R)SeqAlarmReset PP")
 }
 
@@ -434,11 +414,8 @@ record(dfanout, "$(P)$(R)ResetPlugins") {
 # /// Reset the seqID alarm logic added in Nov 19
 # ///
 record(dfanout, "$(P)$(R)SeqAlarmReset") {
-   field(VAL, "1")
-   field(OUTA, "$(P)$(R)Seq0AlarmReset.PROC PP")
-   field(OUTB, "$(P)$(R)Seq1AlarmReset.PROC PP")
-   field(OUTC, "$(P)$(R)Seq2AlarmReset.PROC PP")
-   field(OUTD, "$(P)$(R)Seq3AlarmReset.PROC PP")
+  field(VAL, "1")
+  field(OUTA, "$(P)$(R)Seq0AlarmReset.PROC PP")
 }
 
 substitute "DET=1"
