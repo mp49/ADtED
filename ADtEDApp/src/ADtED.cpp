@@ -1646,6 +1646,7 @@ void ADtED::frameTask(void)
   epicsEventWaitStatus eventStatus;
   epicsFloat64 timeout = 0.001;
   bool acquire = false;
+  bool stopping = false;
   int arrayCounter = 0;
   int arrayCallbacks = 0;
   epicsFloat64 updatePeriod = 0.0;
@@ -1707,9 +1708,10 @@ void ADtED::frameTask(void)
       if (eventStatus == epicsEventWaitOK) {
         asynPrint(this->pasynUserSelf, ASYN_TRACE_FLOW, "%s stop frame event.\n", functionName.c_str());
         acquire = false;
+	stopping = true;
       }
 
-      if (acquire) {
+      if (acquire || stopping) {
         getIntegerParam(NDArrayCallbacks, &arrayCallbacks);
         if (arrayCallbacks) {
 	  ++arrayCounter;
@@ -1771,7 +1773,7 @@ void ADtED::frameTask(void)
 	    }	    
 	  }
 	  // Time sliced 2D image data (addr 2)
-	  if (count_nd && alloc_nd && trigger_nd) {
+	  if (count_nd && alloc_nd && (trigger_nd || stopping)) {
 	    addr = 2;
 	    ndims = 2;
 	    dims[0] = sizeX;
@@ -1827,12 +1829,15 @@ void ADtED::frameTask(void)
 	  setIntegerParam(ADtEDDataNDTriggerParam, 0);
 	  callParamCallbacks();
 	  unlock();
-	}
-      }
-    } // End of while(acquire)
-
-
-  } // End of while(1)
+	  
+	} // end of if (arrayCallbacks)
+	stopping = false;
+	
+      } // end of if (acquire || stopping)
+      
+    } // end of while(acquire)
+    
+  } // end of while(1)
 
     asynPrint(this->pasynUserSelf, ASYN_TRACE_ERROR, "%s: ERROR: exiting ADtEDFrameTask main loop.\n", functionName.c_str());
 }
