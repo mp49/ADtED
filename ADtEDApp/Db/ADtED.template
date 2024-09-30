@@ -390,16 +390,8 @@ record(ai, "$(P)$(R)StopDelay_RBV") {
 substitute "CHAN=0"
 include "ADtEDChannel.template"
 
-# ///
-# /// Clear channel alarms all together 
-# ///
-record(dfanout, "$(P)$(R)SeqAlarmClear") {
-   field(VAL, "0")
-   field(OUTA, "$(P)$(R)Seq0Alarm PP")
-}
-
 ##########################################################################
-# Include detector specific records (needs to be 1-based).
+# Reset and status records
 
 # ///
 # /// Reset the plugins - this is TBD until we know what plugins we need
@@ -412,12 +404,14 @@ record(dfanout, "$(P)$(R)ResetPlugins") {
 
 # ///
 # /// Reset the seqID alarm logic
+# /// If we add channels, add them as additional input links
 # ///
 record(dfanout, "$(P)$(R)SeqAlarmReset") {
   field(VAL, "1")
   field(OUTA, "$(P)$(R)Seq0AlarmReset.PROC PP")
 }
 
+##########################################################################
 # TBD - Add plugins here
 
 
@@ -425,10 +419,11 @@ record(dfanout, "$(P)$(R)SeqAlarmReset") {
 
 
 # ///
-# /// Records to calculate bad time stamp summary status 
+# /// Calculate bad time stamp summary status
+# /// If we add channels, add them as additional input links
 # ///
-record(calc, "$(P)$(R)StatusCalcTimeStamp") {
-  field(DESC, "Calc Time Stamp Status")
+record(calc, "$(P)$(R)AlarmCalcTimeStamp") {
+  field(DESC, "Calc Time Stamp Alarm")
   field(PINI, "YES")
   field(VAL, "0")
   field(INPA, "$(P)$(R)BadTimeStamp0_RBV CP MS")
@@ -436,10 +431,11 @@ record(calc, "$(P)$(R)StatusCalcTimeStamp") {
 }
 
 # ///
-# /// Records to calculate missing sequence ID summary status 
+# /// Calculate missing sequence ID summary status 
+# /// If we add channels, add them as additional input links
 # ///
-record(calc, "$(P)$(R)StatusCalcSeqID") {
-  field(DESC, "Calc Channel Alarm Status")
+record(calc, "$(P)$(R)AlarmCalcSeqID") {
+  field(DESC, "Calc Channel Alarm")
   field(PINI, "YES")
   field(VAL, "0")
   field(INPA, "$(P)$(R)Seq0Alarm CP MS")
@@ -447,27 +443,34 @@ record(calc, "$(P)$(R)StatusCalcSeqID") {
 }
 
 # ///
-# /// Records to calculate what the overall Status PV should be
+# /// Calculate an overall alarm
 # ///
-record(calc, "$(P)$(R)StatusCalc") {
-  field(DESC, "Calc ADnED Status")
+record(calcout, "$(P)$(R)AlarmCalc") {
+  field(DESC, "Calc Overall Alarm")
   field(PINI, "YES")
   field(VAL, "0")
-  field(INPA, "$(P)$(R)DetectorState_RBV CP MS")
-  field(INPB, "$(P)$(R)AllocSpaceStatus_RBV CP MS")
-  field(INPC, "$(P)$(R)StatusCalcTimeStamp CP MS")
-  field(INPD, "$(P)$(R)StatusCalcSeqID CP MS")
-  field(CALC, "(A>1)||(B>1)||C||D?1:0")
+  field(INPA, "$(P)$(R)AlarmCtrl CP MS")
+  field(INPB, "$(P)$(R)DetectorState_RBV CP MS")
+  field(INPC, "$(P)$(R)AllocSpaceStatus_RBV CP MS")
+  field(INPD, "$(P)$(R)StatusCalcTimeStamp CP MS")
+  field(INPE, "$(P)$(R)StatusCalcSeqID CP MS")
+  field(CALC, "(A)&&((B>1)||(C>1)||D||E)?1:0")
+  field(OOPT, "Every Time")
+  field(DOPT, "Use CALC")
+  field(OUT, "$(P)$(R)Alarm PP")
 }
-
-# ///
-# /// 0 = Ok (No error and we are either Idle or Acquiring).
-# /// 1 = Error (Combined Error PV is 1)
-# ///
-record(bi, "$(P)$(R)Status") {
-  field(DESC, "Overall Status")
-  field(INP, "$(P)$(R)StatusCalc.VAL CP MS")
+record(bo, "$(P)$(R)AlarmCtrl") {
+  field(DESC, "Control Overall Alarm")
   field(PINI, "YES")
+  field(VAL, "1")
+  field(ZNAM, "Disabled")
+  field(ONAM, "Enabled")
+  info(autosaveFields, "VAL")
+  info(archive, "Monitor, 00:00:01, VAL")
+}
+record(bi, "$(P)$(R)Alarm") {
+  field(DESC, "Overall Alarm")
+  field(VAL, "0")
   field(ZNAM, "Ok")
   field(ONAM, "Error")
   field(OSV, "MAJOR")

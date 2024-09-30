@@ -119,7 +119,7 @@ record(longin, "$(P)$(R)SeqID$(CHAN)NumMissing_RBV")
 # /// or in the future). We do expect packets with some level of backwards timestamp due to packets being received out
 # /// of order from newer DSPs (eg, the previous frame, 16ms). 
 # ///
-record(bo, "$(P)$(R)CheckTimestamp$(CHAN)") {
+record(bo, "$(P)$(R)CheckTimeStamp$(CHAN)") {
   field(DTYP,"asynInt32")
   field(OUT, "@asyn($(PORT),$(CHAN),$(TIMEOUT=1))ADTED_CHECK_TIMESTAMP")
   field(VAL, "0")
