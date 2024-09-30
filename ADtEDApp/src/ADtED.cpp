@@ -261,6 +261,13 @@ ADtED::ADtED(const char *portName, int maxSizeX, int maxSizeY, int maxSizeTOF, i
 
   bool paramStatus = true;
   // Initialise any paramLib parameters that need passing up to device support
+  paramStatus = ((setIntegerParam(ADAcquire, 0) == asynSuccess) && paramStatus);
+  paramStatus = ((setIntegerParam(ADStatus, ADStatusIdle) == asynSuccess) && paramStatus);
+  paramStatus = ((setIntegerParam(ADMaxSizeX, m_maxSizeX) == asynSuccess) && paramStatus);
+  paramStatus = ((setIntegerParam(ADMaxSizeY, m_maxSizeY) == asynSuccess) && paramStatus);
+  paramStatus = ((setIntegerParam(ADSizeX, m_maxSizeX) == asynSuccess) && paramStatus);
+  paramStatus = ((setIntegerParam(ADSizeY, m_maxSizeY) == asynSuccess) && paramStatus);
+  
   paramStatus = ((setIntegerParam(ADtEDResetParam, 0) == asynSuccess) && paramStatus);
   paramStatus = ((setIntegerParam(ADtEDStartParam, 0) == asynSuccess) && paramStatus);
   paramStatus = ((setIntegerParam(ADtEDStopParam, 0) == asynSuccess) && paramStatus);
