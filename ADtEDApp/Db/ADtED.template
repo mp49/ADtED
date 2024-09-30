@@ -226,7 +226,7 @@ record(calc, "$(P)$(R)PChargeIntegrated_pC")
 }
 
 # /// 
-# /// Allocate space for NDArray buffer. This can either be called by hand after
+# /// Allocate space for array buffers. This can either be called by hand after
 # /// modifying the array parameters. It's called automatically on a start if any
 # /// of those params have been changed, and the function hasn't already
 # /// been called.
