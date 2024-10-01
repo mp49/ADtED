@@ -66,17 +66,18 @@
 #define ADtEDReqTypeParamString            "ADTED_REQ_TYPE"
 #define ADtEDPixelNumStartParamString      "ADTED_PIXEL_NUM_START"
 #define ADtEDPixelNumEndParamString        "ADTED_PIXEL_NUM_END"
+
+#define ADtED1DSizeParamString             "ADTED_1D_SIZE"
 #define ADtED2DSizeXParamString            "ADTED_2D_SIZE_X"
 #define ADtED2DSizeYParamString            "ADTED_2D_SIZE_Y"
 #define ADtED2DSizeParamString             "ADTED_2D_SIZE"
 
 #define ADtEDTSStartParamString            "ADTED_TS_START"
+#define ADtEDTSBinSizeParamString          "ADTED_TS_BIN_SIZE"
 #define ADtEDTSSizeParamString             "ADTED_TS_SIZE"
-#define ADtEDTSNumParamString              "ADTED_TS_NUM"
 
-#define ADtEDTOFNumBinsParamString         "ADTED_TOF_NUM_BINS"
-#define ADtEDTOFOffsetParamString          "ADTED_TOF_OFFSET"
-#define ADtEDTOFScaleParamString           "ADTED_TOF_SCALE"
+#define ADtED1DOffsetParamString           "ADTED_1D_OFFSET"
+#define ADtED1DScaleParamString            "ADTED_1D_SCALE"
 
 #define ADtEDTimeResolutionParamString     "ADTED_TIME_RESOLUTION"
 
@@ -84,26 +85,25 @@
 #define ADtEDPixelMapPrintParamString      "ADTED_DET_PIXEL_MAP_PRINT"
 #define ADtEDPixelMapEnableParamString     "ADTED_DET_PIXEL_MAP_ENABLE"
 
-#define ADtEDCheckTimestampParamString     "ADtED_CHECK_TIMESTAMP"
-#define ADtEDCheckTimeWinParamString       "ADtED_CHECK_TIMEWIN"
+#define ADtEDCheckTimestampParamString     "ADTED_CHECK_TIMESTAMP"
+#define ADtEDCheckTimeWinParamString       "ADTED_CHECK_TIMEWIN"
 
 #define ADtEDAllocSpaceParamString         "ADTED_ALLOC_SPACE"
 #define ADtEDAllocSpaceStatusParamString   "ADTED_ALLOC_SPACE_STATUS"
 
-#define ADtEDTOFArrayResetParamString            "ADTED_TOF_ARRAY_RESET"
-#define ADtED2DArrayResetParamString             "ADTED_2D_ARRAY_RESET"
+#define ADtED1DArrayResetParamString       "ADTED_1D_ARRAY_RESET"
+#define ADtED2DArrayResetParamString       "ADTED_2D_ARRAY_RESET"
 
 // Parameters to control overall data integration, memory allocation and
-// NDArray callbacks for each type of data (1D, 2D and ND, as well as single
-// plot extraction from the ND array which we call N1).
-#define ADtEDData1DAllocParamString      "ADTED_DATA_ALLOC"
+// NDArray callbacks for each type of data (1D, 2D and TS)
+#define ADtEDData1DAllocParamString      "ADTED_DATA_1D_ALLOC"
 #define ADtEDData2DAllocParamString      "ADTED_DATA_2D_ALLOC"
-#define ADtEDDataNDAllocParamString      "ADTED_DATA_ND_ALLOC"
+#define ADtEDDataTSAllocParamString      "ADTED_DATA_TS_ALLOC"
 #define ADtEDData1DCountParamString      "ADTED_DATA_1D_COUNT"
 #define ADtEDData2DCountParamString      "ADTED_DATA_2D_COUNT"
-#define ADtEDDataNDCountParamString      "ADTED_DATA_ND_COUNT"
-#define ADtEDDataNDTriggerParamString    "ADTED_DATA_ND_TRIGGER"
-#define ADtEDDataNDSelectParamString     "ADTED_DATA_ND_SELECT"
+#define ADtEDDataTSCountParamString      "ADTED_DATA_TS_COUNT"
+#define ADtEDDataTSTriggerParamString    "ADTED_DATA_TS_TRIGGER"
+#define ADtEDDataTSSelectParamString     "ADTED_DATA_TS_SELECT"
 
 extern "C" {
   asynStatus ADtEDConfig(const char *portName, int maxSizeX, int maxSizeY, int maxSizeTOF, int maxSizeTS,
@@ -120,7 +120,7 @@ namespace epics {
 class ADtED : public ADDriver {
 
  public:
-  ADtED(const char *portName, int maxSizeX, int maxSizeY, int maxSizeTOF, int maxSizeTS,
+  ADtED(const char *portName, int maxSizeX, int maxSizeY, int maxSize1D, int maxSizeTS,
 	int maxBuffers, size_t maxMemory);
   virtual ~ADtED();
 
@@ -141,7 +141,7 @@ class ADtED : public ADDriver {
   asynStatus clear1DArray(void);
   asynStatus clear2DArray(void);
   asynStatus clearAllArrays(void);
-  asynStatus clearArrays(bool clear1D, bool clear2D, bool clearND);
+  asynStatus clearArrays(bool clear1D, bool clear2D, bool clearTS);
   asynStatus clearData(void);
 
   void updateEvents();
@@ -190,7 +190,7 @@ class ADtED : public ADDriver {
   double m_lastTimeSecs;
   std::vector<epicsUInt32> m_DataInt1D;
   std::vector<epicsUInt32> m_DataInt2D;
-  std::vector<epicsUInt32> m_DataIntND;
+  std::vector<epicsUInt32> m_DataIntTS;
   epicsUInt32 *p_PixelMap;
   epicsUInt32 m_PixelMapSize;
   bool m_dataAlloc;
@@ -220,7 +220,7 @@ class ADtED : public ADDriver {
   //These are initialized once as constructor arguments
   const epicsUInt32 m_maxSizeX;
   const epicsUInt32 m_maxSizeY;
-  const epicsUInt32 m_maxSizeTOF;
+  const epicsUInt32 m_maxSize1D;
   const epicsUInt32 m_maxSizeTS;
 
   epicsEventId m_startEvent;
@@ -253,26 +253,26 @@ class ADtED : public ADDriver {
   int ADtEDReqTypeParam;
   int ADtEDPixelNumStartParam;
   int ADtEDPixelNumEndParam;
+  int ADtED1DSizeParam;
   int ADtED2DSizeXParam;
   int ADtED2DSizeYParam;
   int ADtED2DSizeParam;
   int ADtEDTSStartParam;
+  int ADtEDTSBinSizeParam;
   int ADtEDTSSizeParam;
-  int ADtEDTSNumParam;
-  int ADtEDTOFNumBinsParam;
-  int ADtEDTOFArrayResetParam;
+  int ADtED1DArrayResetParam;
   int ADtED2DArrayResetParam;
   //int ADtEDTOFArrayAutoResetParam;
   //int ADtED2DArrayAutoResetParam;
   int ADtEDEnabledParam;
-  int ADtEDTOFOffsetParam;
-  int ADtEDTOFScaleParam;
+  int ADtED1DOffsetParam;
+  int ADtED1DScaleParam;
   int ADtEDTimeResolutionParam;
 
   int ADtEDPixelMapFileParam;
   int ADtEDPixelMapPrintParam;
   int ADtEDPixelMapEnableParam;
-  int ADtEDTOFMaxParam;
+  int ADtED1DMaxParam;
   int ADtEDAllocSpaceParam;
   int ADtEDAllocSpaceStatusParam;
   int ADtEDAcquireTimerParam;
@@ -281,13 +281,13 @@ class ADtED : public ADDriver {
 
   int ADtEDData1DAllocParam;
   int ADtEDData2DAllocParam;
-  int ADtEDDataNDAllocParam;
+  int ADtEDDataTSAllocParam;
   
   int ADtEDData1DCountParam;
   int ADtEDData2DCountParam;
-  int ADtEDDataNDCountParam;
-  int ADtEDDataNDTriggerParam;
-  int ADtEDDataNDSelectParam;
+  int ADtEDDataTSCountParam;
+  int ADtEDDataTSTriggerParam;
+  int ADtEDDataTSSelectParam;
   
 
 };
