@@ -76,6 +76,11 @@
 #define ADtEDTSBinSizeParamString          "ADTED_TS_BIN_SIZE"
 #define ADtEDTSSizeParamString             "ADTED_TS_SIZE"
 
+#define ADtED1DMaxSizeParamString          "ADTED_1D_MAXSIZE"
+#define ADtED2DMaxSizeXParamString         "ADTED_2D_MAXSIZEX"
+#define ADtED2DMaxSizeYParamString         "ADTED_2D_MAXSIZEY"
+#define ADtED1DMaxSizeParamString          "ADTED_TS_MAXSIZE"
+
 #define ADtED1DOffsetParamString           "ADTED_1D_OFFSET"
 #define ADtED1DScaleParamString            "ADTED_1D_SCALE"
 
@@ -260,6 +265,10 @@ class ADtED : public ADDriver {
   int ADtEDTSStartParam;
   int ADtEDTSBinSizeParam;
   int ADtEDTSSizeParam;
+  int ADtED1DMaxSizeParam;
+  int ADtED2DMaxSizeXParam;
+  int ADtED2DMaxSizeYParam;
+  int ADtEDTSMaxSizeParam;
   int ADtED1DArrayResetParam;
   int ADtED2DArrayResetParam;
   //int ADtEDTOFArrayAutoResetParam;

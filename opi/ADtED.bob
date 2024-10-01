@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!--Saved on 2024-09-30 18:10:11 by mkp-->
+<!--Saved on 2024-10-01 17:48:27 by mkp-->
 <display version="2.0.0">
   <name>$(BL) ADtED Timepix</name>
   <width>1100</width>
@@ -545,7 +545,7 @@
     <x>450</x>
     <y>245</y>
     <width>440</width>
-    <height>510</height>
+    <height>630</height>
     <font>
       <font name="Default Bold" family="Liberation Sans" style="BOLD" size="14.0">
       </font>
@@ -636,17 +636,17 @@
     </widget>
     <widget type="textentry" version="3.0.0">
       <name>Text Entry_1</name>
-      <pv_name>$(P)$(R)SizeX</pv_name>
+      <pv_name>$(P)$(R)2DSizeX</pv_name>
       <x>132</x>
-      <y>117</y>
+      <y>152</y>
       <width>120</width>
       <height>30</height>
     </widget>
     <widget type="label" version="2.0.0">
       <name>Label_15</name>
-      <text>Size X</text>
+      <text>Size 2D X</text>
       <x>2</x>
-      <y>117</y>
+      <y>152</y>
       <width>125</width>
       <height>30</height>
       <horizontal_alignment>2</horizontal_alignment>
@@ -654,9 +654,9 @@
     </widget>
     <widget type="textupdate" version="2.0.0">
       <name>Text Update_6</name>
-      <pv_name>$(P)$(R)SizeX_RBV</pv_name>
+      <pv_name>$(P)$(R)2DSizeX_RBV</pv_name>
       <x>257</x>
-      <y>117</y>
+      <y>152</y>
       <width>120</width>
       <height>30</height>
       <horizontal_alignment>1</horizontal_alignment>
@@ -664,9 +664,9 @@
     </widget>
     <widget type="label" version="2.0.0">
       <name>Label_16</name>
-      <text>Size Y</text>
+      <text>Size 2D Y</text>
       <x>2</x>
-      <y>152</y>
+      <y>187</y>
       <width>125</width>
       <height>30</height>
       <horizontal_alignment>2</horizontal_alignment>
@@ -674,17 +674,17 @@
     </widget>
     <widget type="textentry" version="3.0.0">
       <name>Text Entry_2</name>
-      <pv_name>$(P)$(R)SizeY</pv_name>
+      <pv_name>$(P)$(R)2DSizeY</pv_name>
       <x>132</x>
-      <y>152</y>
+      <y>187</y>
       <width>120</width>
       <height>30</height>
     </widget>
     <widget type="textupdate" version="2.0.0">
       <name>Text Update_7</name>
-      <pv_name>$(P)$(R)SizeY_RBV</pv_name>
+      <pv_name>$(P)$(R)2DSizeY_RBV</pv_name>
       <x>257</x>
-      <y>152</y>
+      <y>187</y>
       <width>120</width>
       <height>30</height>
       <horizontal_alignment>1</horizontal_alignment>
@@ -692,9 +692,9 @@
     </widget>
     <widget type="label" version="2.0.0">
       <name>Label_17</name>
-      <text>Time Slice Num</text>
+      <text>Num Time Slices</text>
       <x>2</x>
-      <y>257</y>
+      <y>292</y>
       <width>125</width>
       <height>30</height>
       <horizontal_alignment>2</horizontal_alignment>
@@ -702,17 +702,17 @@
     </widget>
     <widget type="textentry" version="3.0.0">
       <name>Text Entry_3</name>
-      <pv_name>$(P)$(R)TSNum</pv_name>
+      <pv_name>$(P)$(R)TSSize</pv_name>
       <x>132</x>
-      <y>257</y>
+      <y>292</y>
       <width>120</width>
       <height>30</height>
     </widget>
     <widget type="textupdate" version="2.0.0">
       <name>Text Update_8</name>
-      <pv_name>$(P)$(R)TSNum_RBV</pv_name>
+      <pv_name>$(P)$(R)TSSize_RBV</pv_name>
       <x>257</x>
-      <y>257</y>
+      <y>292</y>
       <width>120</width>
       <height>30</height>
       <horizontal_alignment>1</horizontal_alignment>
@@ -720,9 +720,9 @@
     </widget>
     <widget type="textupdate" version="2.0.0">
       <name>Text Update_9</name>
-      <pv_name>$(P)$(R)MaxSizeY_RBV</pv_name>
+      <pv_name>$(P)$(R)2DMaxSizeY_RBV</pv_name>
       <x>257</x>
-      <y>362</y>
+      <y>432</y>
       <width>120</width>
       <height>30</height>
       <horizontal_alignment>1</horizontal_alignment>
@@ -730,9 +730,9 @@
     </widget>
     <widget type="textupdate" version="2.0.0">
       <name>Text Update_10</name>
-      <pv_name>$(P)$(R)MaxSizeX_RBV</pv_name>
+      <pv_name>$(P)$(R)2DMaxSizeX_RBV</pv_name>
       <x>257</x>
-      <y>327</y>
+      <y>397</y>
       <width>120</width>
       <height>30</height>
       <horizontal_alignment>1</horizontal_alignment>
@@ -740,9 +740,9 @@
     </widget>
     <widget type="label" version="2.0.0">
       <name>Label_18</name>
-      <text>Max Size X</text>
+      <text>Max Size 2D X</text>
       <x>127</x>
-      <y>327</y>
+      <y>397</y>
       <width>125</width>
       <height>30</height>
       <horizontal_alignment>2</horizontal_alignment>
@@ -750,9 +750,9 @@
     </widget>
     <widget type="label" version="2.0.0">
       <name>Label_19</name>
-      <text>Max Size Y</text>
+      <text>Max Size 2D Y</text>
       <x>127</x>
-      <y>362</y>
+      <y>432</y>
       <width>125</width>
       <height>30</height>
       <horizontal_alignment>2</horizontal_alignment>
@@ -762,7 +762,7 @@
       <name>Label_20</name>
       <text>Time Slice Start</text>
       <x>2</x>
-      <y>187</y>
+      <y>222</y>
       <width>125</width>
       <height>30</height>
       <horizontal_alignment>2</horizontal_alignment>
@@ -772,7 +772,7 @@
       <name>Text Entry_4</name>
       <pv_name>$(P)$(R)TSStart</pv_name>
       <x>132</x>
-      <y>187</y>
+      <y>222</y>
       <width>120</width>
       <height>30</height>
     </widget>
@@ -780,7 +780,7 @@
       <name>Text Update_11</name>
       <pv_name>$(P)$(R)TSStart_RBV</pv_name>
       <x>257</x>
-      <y>187</y>
+      <y>222</y>
       <width>120</width>
       <height>30</height>
       <horizontal_alignment>1</horizontal_alignment>
@@ -788,9 +788,9 @@
     </widget>
     <widget type="label" version="2.0.0">
       <name>Label_21</name>
-      <text>Time Slice Size</text>
+      <text>Time Slice Bin Size</text>
       <x>2</x>
-      <y>222</y>
+      <y>257</y>
       <width>125</width>
       <height>30</height>
       <horizontal_alignment>2</horizontal_alignment>
@@ -798,40 +798,20 @@
     </widget>
     <widget type="textentry" version="3.0.0">
       <name>Text Entry_5</name>
-      <pv_name>$(P)$(R)TSSize</pv_name>
+      <pv_name>$(P)$(R)TSBinSize</pv_name>
       <x>132</x>
-      <y>222</y>
+      <y>257</y>
       <width>120</width>
       <height>30</height>
     </widget>
     <widget type="textupdate" version="2.0.0">
       <name>Text Update_12</name>
-      <pv_name>$(P)$(R)TSSize_RBV</pv_name>
+      <pv_name>$(P)$(R)TSBinSize_RBV</pv_name>
       <x>257</x>
-      <y>222</y>
+      <y>257</y>
       <width>120</width>
       <height>30</height>
       <horizontal_alignment>1</horizontal_alignment>
-      <vertical_alignment>1</vertical_alignment>
-    </widget>
-    <widget type="textupdate" version="2.0.0">
-      <name>Text Update_16</name>
-      <pv_name>$(P)$(R)ArraySize_RBV</pv_name>
-      <x>257</x>
-      <y>397</y>
-      <width>120</width>
-      <height>30</height>
-      <horizontal_alignment>1</horizontal_alignment>
-      <vertical_alignment>1</vertical_alignment>
-    </widget>
-    <widget type="label" version="2.0.0">
-      <name>Label_25</name>
-      <text>2D Array Size (bytes)</text>
-      <x>67</x>
-      <y>397</y>
-      <width>185</width>
-      <height>30</height>
-      <horizontal_alignment>2</horizontal_alignment>
       <vertical_alignment>1</vertical_alignment>
     </widget>
     <widget type="action_button" version="3.0.0">
@@ -845,7 +825,7 @@
       </actions>
       <pv_name>$(P)$(R)AllocSpace</pv_name>
       <x>132</x>
-      <y>292</y>
+      <y>327</y>
       <width>120</width>
       <background_color>
         <color name="Write_Background" red="128" green="255" blue="255">
@@ -857,10 +837,78 @@
       <name>Text Update_33</name>
       <pv_name>$(P)$(R)AllocSpaceStatus_RBV</pv_name>
       <x>257</x>
-      <y>292</y>
+      <y>327</y>
       <width>120</width>
       <height>30</height>
       <horizontal_alignment>1</horizontal_alignment>
+      <vertical_alignment>1</vertical_alignment>
+    </widget>
+    <widget type="label" version="2.0.0">
+      <name>Label_43</name>
+      <text>Size 1D</text>
+      <x>2</x>
+      <y>117</y>
+      <width>125</width>
+      <height>30</height>
+      <horizontal_alignment>2</horizontal_alignment>
+      <vertical_alignment>1</vertical_alignment>
+    </widget>
+    <widget type="textentry" version="3.0.0">
+      <name>Text Entry_12</name>
+      <pv_name>$(P)$(R)1DSize</pv_name>
+      <x>132</x>
+      <y>117</y>
+      <width>120</width>
+      <height>30</height>
+    </widget>
+    <widget type="textupdate" version="2.0.0">
+      <name>Text Update_35</name>
+      <pv_name>$(P)$(R)1DSize_RBV</pv_name>
+      <x>257</x>
+      <y>117</y>
+      <width>120</width>
+      <height>30</height>
+      <horizontal_alignment>1</horizontal_alignment>
+      <vertical_alignment>1</vertical_alignment>
+    </widget>
+    <widget type="label" version="2.0.0">
+      <name>Label_44</name>
+      <text>Max Size 1D</text>
+      <x>127</x>
+      <y>362</y>
+      <width>125</width>
+      <height>30</height>
+      <horizontal_alignment>2</horizontal_alignment>
+      <vertical_alignment>1</vertical_alignment>
+    </widget>
+    <widget type="textupdate" version="2.0.0">
+      <name>Text Update_36</name>
+      <pv_name>$(P)$(R)1DMaxSize_RBV</pv_name>
+      <x>257</x>
+      <y>362</y>
+      <width>120</width>
+      <height>30</height>
+      <horizontal_alignment>1</horizontal_alignment>
+      <vertical_alignment>1</vertical_alignment>
+    </widget>
+    <widget type="textupdate" version="2.0.0">
+      <name>Text Update_37</name>
+      <pv_name>$(P)$(R)TSMaxSize_RBV</pv_name>
+      <x>257</x>
+      <y>467</y>
+      <width>120</width>
+      <height>30</height>
+      <horizontal_alignment>1</horizontal_alignment>
+      <vertical_alignment>1</vertical_alignment>
+    </widget>
+    <widget type="label" version="2.0.0">
+      <name>Label_45</name>
+      <text>Max Num Time Slices</text>
+      <x>62</x>
+      <y>467</y>
+      <width>190</width>
+      <height>30</height>
+      <horizontal_alignment>2</horizontal_alignment>
       <vertical_alignment>1</vertical_alignment>
     </widget>
   </widget>

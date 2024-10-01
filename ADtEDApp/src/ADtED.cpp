@@ -158,6 +158,10 @@ ADtED::ADtED(const char *portName, int maxSizeX, int maxSizeY, int maxSize1D, in
   createParam(ADtEDTSStartParamString,      asynParamInt32,    &ADtEDTSStartParam);
   createParam(ADtEDTSBinSizeParamString,      asynParamInt32,    &ADtEDTSBinSizeParam);
   createParam(ADtEDTSSizeParamString,      asynParamInt32,    &ADtEDTSSizeParam);
+  createParam(ADtED1DMaxSizeParamString,    asynParamInt32,    &ADtED1DMaxSizeParam);
+  createParam(ADtED2DMaxSizeXParamString,    asynParamInt32,    &ADtED2DMaxSizeXParam);
+  createParam(ADtED2DMaxSizeYParamString,    asynParamInt32,    &ADtED2DMaxSizeYParam);
+  createParam(ADtEDTSMaxSizeParamString,    asynParamInt32,    &ADtEDTSMaxSizeParam);
   
   createParam(ADtED1DOffsetParamString,  asynParamFloat64,  &ADtED1DOffsetParam);
   createParam(ADtED1DScaleParamString,   asynParamFloat64,  &ADtED1DScaleParam);
@@ -264,10 +268,10 @@ ADtED::ADtED(const char *portName, int maxSizeX, int maxSizeY, int maxSize1D, in
   // Initialise any paramLib parameters that need passing up to device support
   paramStatus = ((setIntegerParam(ADAcquire, 0) == asynSuccess) && paramStatus);
   paramStatus = ((setIntegerParam(ADStatus, ADStatusIdle) == asynSuccess) && paramStatus);
-  paramStatus = ((setIntegerParam(ADMaxSizeX, m_maxSizeX) == asynSuccess) && paramStatus);
-  paramStatus = ((setIntegerParam(ADMaxSizeY, m_maxSizeY) == asynSuccess) && paramStatus);
-  paramStatus = ((setIntegerParam(ADSizeX, m_maxSizeX) == asynSuccess) && paramStatus);
-  paramStatus = ((setIntegerParam(ADSizeY, m_maxSizeY) == asynSuccess) && paramStatus);
+  paramStatus = ((setIntegerParam(ADtED1DMaxSize, m_maxSize1D) == asynSuccess) && paramStatus);
+  paramStatus = ((setIntegerParam(ADtED2DMaxSizeX, m_maxSizeX) == asynSuccess) && paramStatus);
+  paramStatus = ((setIntegerParam(ADtED2DMaxSizeY, m_maxSizeY) == asynSuccess) && paramStatus);
+  paramStatus = ((setIntegerParam(ADtEDTSMaxSize, m_maxSizeTS) == asynSuccess) && paramStatus);
   
   paramStatus = ((setIntegerParam(ADtEDResetParam, 0) == asynSuccess) && paramStatus);
   paramStatus = ((setIntegerParam(ADtEDStartParam, 0) == asynSuccess) && paramStatus);
