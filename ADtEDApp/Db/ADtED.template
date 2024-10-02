@@ -262,10 +262,13 @@ record(mbbi, "$(P)$(R)AllocSpaceStatus_RBV")
 record(bo, "$(P)$(R)Start") {
   field(VAL, "1")
   field(OUT, "$(P)$(R)ResetPlugins.PROC PP")
-  field(FLNK, "$(P)$(R)StartProc.PROC")
+  field(FLNK, "$(P)$(R)StartCalc.PROC")
 }
-record(bo, "$(P)$(R)StartProc") {
-  field(VAL, "1")
+record(calcout, "$(P)$(R)StartCalc") {
+  field(INPA, "$(P)$(R)DetectorState_RBV")
+  field(CALC, "A!=1")
+  field(OOPT, "When Non-zero")
+  field(DOPT, "Use CALC")
   field(OUT, "$(P)$(R)StartBusy PP")
   field(FLNK, "$(P)$(R)ClearPause")
 }
@@ -278,12 +281,19 @@ record(busy, "$(P)$(R)StartBusy") {
 }
 
 # ///
-# /// Use this Stop record to do callback when we have completed
-# /// stop process. This will ensure that all the monitors have been 
-# /// stopped and the status PVs updated.
+# /// Stop ADnED is we are acquiring data. This will callback
+# /// when we have completed stop process. This will ensure that
+# /// all the monitors have been stopped and the status PVs updated.
 # ///
-record(bo, "$(P)$(R)StopReal") {
+record(bo, "$(P)$(R)Stop") {
   field(VAL, "1")
+  field(OUT, "$(P)$(R)StopCalc.PROC PP")
+}
+record(calcout, "$(P)$(R)StopCalc") {
+  field(INPA, "$(P)$(R)DetectorState_RBV")
+  field(CALC, "A==1")
+  field(OOPT, "When Non-zero")
+  field(DOPT, "Use CALC")
   field(OUT, "$(P)$(R)StopBusy PP")
   field(FLNK, "$(P)$(R)ClearPause")	
 }
@@ -295,19 +305,7 @@ record(busy, "$(P)$(R)StopBusy") {
   field(VAL,  "0")
 }
 
-# ///
-# /// Stop ADnED is we are busy. This is a useful if we have
-# /// high level software that wants to stop before starting, wether
-# /// of not we are actually running. This only issues a real stop
-# /// if we are in acquire state. 
-# ///
-record(calcout, "$(P)$(R)Stop") {
-  field(INPA, "$(P)$(R)DetectorState_RBV")
-  field(CALC, "A=1")
-  field(OOPT, "When Non-zero")
-  field(DOPT, "Use CALC")
-  field(OUT, "$(P)$(R)StopReal PP")
-}
+
 
 # /// 
 # /// Pause counting (to pause a run). Enable this to stop counting
