@@ -8,6 +8,8 @@ include $(TOP)/configure/CONFIG
 # databases, templates, substitutions like this
 DB += ADtED.template
 DB += ADtEDChannel.template
+DB += ADtEDData.template
+DB += ADtEDDataCommon.template
 
 #----------------------------------------------------
 # If <anyname>.db template is not named <anyname>*.template add
