@@ -120,12 +120,12 @@ record(longin, "$(P)$(R)SeqID$(CHAN)NumMissing_RBV")
 # /// of order from newer DSPs (eg, the previous frame, 16ms). 
 # ///
 record(bo, "$(P)$(R)CheckTimeStamp$(CHAN)") {
+  field(PINI, "YES")
   field(DTYP,"asynInt32")
   field(OUT, "@asyn($(PORT),$(CHAN),$(TIMEOUT=1))ADTED_CHECK_TIMESTAMP")
   field(VAL, "0")
   field(ZNAM, "Disabled")
   field(ONAM, "Enabled")
-  field(PINI, "YES")
   field(ASG, "BEAMLINE")
   info(autosaveFields, "VAL")
   info(archive, "Monitor, 00:00:01, VAL")

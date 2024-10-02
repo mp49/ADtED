@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!--Saved on 2024-10-02 17:52:28 by mkp-->
+<!--Saved on 2024-10-02 18:10:26 by mkp-->
 <display version="2.0.0">
   <name>$(BL) ADtED Timepix Channel Details</name>
   <width>1100</width>
@@ -278,7 +278,7 @@
     </widget>
   </widget>
   <widget type="group" version="3.0.0">
-    <name>Channel Timestamp Alarm Configuration</name>
+    <name>Channel Timestamp Check Configuration</name>
     <x>460</x>
     <y>5</y>
     <width>525</width>
@@ -300,7 +300,7 @@
     </widget>
     <widget type="label" version="2.0.0">
       <name>Label_12</name>
-      <text>Timestamp Alarm</text>
+      <text>Timestamp Status</text>
       <x>127</x>
       <y>87</y>
       <width>210</width>
@@ -349,7 +349,7 @@
     </widget>
     <widget type="label" version="2.0.0">
       <name>Label_17</name>
-      <text>Timestamp Alarm Control</text>
+      <text>Timestamp Check Control</text>
       <x>127</x>
       <y>52</y>
       <width>210</width>
@@ -359,7 +359,7 @@
     </widget>
   </widget>
   <widget type="group" version="3.0.0">
-    <name>Channel Setup &amp; Alarm</name>
+    <name>Channel Setup</name>
     <x>5</x>
     <y>5</y>
     <width>455</width>
