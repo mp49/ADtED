@@ -1432,6 +1432,8 @@ void ADtED::eventTask(void)
       getIntegerParam(ADtEDNumChannelsParam, &numChannels);
       numChannels = std::max(1, std::min(numChannels, static_cast<int32_t>(s_ADTED_MAX_CHANNELS)));
 
+      cout << "num channels: " << numChannels << endl;
+      
       // Automatically allocate arrays
       if (allocArray() != asynSuccess) {
         setStringParam(ADStatusMessage, "allocArray Error");
@@ -1469,7 +1471,11 @@ void ADtED::eventTask(void)
                 if (setupChannelMonitor(pvName[channel], channel) != asynSuccess) {
                   throw std::runtime_error("Unknown error from setupChannelMonitor.");
                 }
-              }
+              } else {
+		if (channel == 0) {
+		  throw std::runtime_error("We need at least one PV name defined in channel 0.");
+		}
+	      }
             }
           } catch (std::exception &e)  {
             asynPrint(this->pasynUserSelf, ASYN_TRACE_ERROR, 
@@ -1507,7 +1513,7 @@ void ADtED::eventTask(void)
     callParamCallbacks();
     unlock();
     
-    while (acquire) {
+    while ((acquire) && (!error)) {
       // Wait for a stop event, with a short timeout.
       eventStatus = epicsEventWaitWithTimeout(m_stopEvent, 0.1);      
       if (eventStatus == epicsEventWaitOK) {
@@ -1516,44 +1522,38 @@ void ADtED::eventTask(void)
       }
 
       if (!acquire) {
+	// We are stopping
         lock();
         setIntegerParam(ADStatus, ADStatusIdle);
         epicsEventSignal(this->m_stopFrame);
+
+	// Stop monitor here
+	for (int channel=0; channel<numChannels; ++channel) {
+	  if (p_Monitor[channel]) {
+	    p_Monitor[channel]->stop();
+	  }
+	}
+
+	// Zero the event rate params and channel packet rate
+	setIntegerParam(ADtEDEventRateParam, 0);
+	m_eventsSinceLastUpdate = 0;
+	for (int chan=0; chan<=numChannels; chan++) {
+	  setDoubleParam(chan, ADtEDSeqRateParam, 0.0);
+	  callParamCallbacks(chan);
+	}
+	
+	// Complete stop callback
+	callParamCallbacks();
+	getDoubleParam(ADtEDStopDelayParam, &stopDelay);
+	if (stopDelay > 0) {
+	  setStringParam(ADStatusMessage, "Stop Delay");
+	  epicsThreadSleep(stopDelay/1000.0);
+	}
+	setIntegerParam(ADtEDStopParam, 0);
+	callParamCallbacks();
+	unlock();
       } 
     }
-
-    // Stop monitor here
-    for (int channel=0; channel<numChannels; ++channel) {
-      if (p_Monitor[channel]) {
-        p_Monitor[channel]->stop();
-      }
-    }
-
-
-    //for (int det=0; det<=numDet; det++) {
-    //  setIntegerParam(det, ADtEDEventsSinceLastUpdate, m_detEventsSinceLastUpdate[det]);
-    //  setIntegerParam(det, ADtEDTotalEvents, m_detTotalEvents[det]);
-    //}
-
-    // Zero the event rate params and channel packet rate
-    setIntegerParam(ADtEDEventRateParam, 0);
-    m_eventsSinceLastUpdate = 0;
-    for (int chan=0; chan<=numChannels; chan++) {
-      setDoubleParam(chan, ADtEDSeqRateParam, 0.0);
-      callParamCallbacks(chan);
-    }
-
-    // Complete stop callback
-    callParamCallbacks();
-    getDoubleParam(ADtEDStopDelayParam, &stopDelay);
-    if (stopDelay > 0) {
-      setStringParam(ADStatusMessage, "Stop Delay");
-      epicsThreadSleep(stopDelay/1000.0);
-    }
-    setIntegerParam(ADtEDStopParam, 0);
-    callParamCallbacks();
-    unlock();
-
   } // End of while(1)
 
   asynPrint(this->pasynUserSelf, ASYN_TRACE_ERROR, "%s: ERROR: exiting main loop.\n", functionName.c_str());

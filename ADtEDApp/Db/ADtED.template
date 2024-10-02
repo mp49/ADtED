@@ -315,10 +315,12 @@ record(calcout, "$(P)$(R)Stop") {
 # /// are still enabled, we just ignore events if this is enabled.
 # /// A Stop or Start will clear this. 
 # ///
-record(bo, "$(P)$(R)Pause")
-{
+record(bo, "$(P)$(R)Pause") {
+  field(DESC, "Pause Counting")
+  field(PINI, "YES")
   field(DTYP,"asynInt32")
   field(OUT, "@asyn($(PORT),$(ADDR=0),$(TIMEOUT=1))ADTED_PAUSE")
+  field(VAL, "0")
   field(ZNAM,"Not Paused")  
   field(ONAM,"Paused")
   field(OSV, "MINOR")

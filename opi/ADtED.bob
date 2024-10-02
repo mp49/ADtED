@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!--Saved on 2024-10-02 13:55:29 by mkp-->
+<!--Saved on 2024-10-02 16:49:38 by mkp-->
 <display version="2.0.0">
   <name>$(BL) ADtED Timepix</name>
   <width>1100</width>
@@ -85,6 +85,7 @@
       <y>117</y>
       <width>245</width>
       <height>30</height>
+      <format>6</format>
       <horizontal_alignment>1</horizontal_alignment>
       <vertical_alignment>1</vertical_alignment>
     </widget>
@@ -353,6 +354,7 @@
       <y>12</y>
       <width>245</width>
       <height>30</height>
+      <format>6</format>
     </widget>
     <widget type="textupdate" version="2.0.0">
       <name>Text Update_3</name>
@@ -361,6 +363,7 @@
       <y>47</y>
       <width>245</width>
       <height>30</height>
+      <format>6</format>
       <horizontal_alignment>1</horizontal_alignment>
       <vertical_alignment>1</vertical_alignment>
     </widget>
