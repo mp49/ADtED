@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!--Saved on 2024-09-30 17:22:02 by mkp-->
+<!--Saved on 2024-10-01 17:55:09 by mkp-->
 <display version="2.0.0">
   <name>$(BL) ADtED Timepix Channel Details</name>
   <width>1100</width>
@@ -281,7 +281,7 @@
     <x>460</x>
     <y>5</y>
     <width>525</width>
-    <height>275</height>
+    <height>205</height>
     <font>
       <font name="Default Bold" family="Liberation Sans" style="BOLD" size="14.0">
       </font>
@@ -314,17 +314,6 @@
       <y>87</y>
       <width>120</width>
       <height>30</height>
-      <horizontal_alignment>1</horizontal_alignment>
-      <vertical_alignment>1</vertical_alignment>
-    </widget>
-    <widget type="label" version="2.0.0">
-      <name>Label_16</name>
-      <text>If the timestamp check is enabled, and we detect a problem, the packets will be skipped. The skipped packets will contribute to the sequence packets alarm.
-</text>
-      <x>87</x>
-      <y>142</y>
-      <width>305</width>
-      <height>75</height>
       <horizontal_alignment>1</horizontal_alignment>
       <vertical_alignment>1</vertical_alignment>
     </widget>
@@ -455,5 +444,16 @@
       <horizontal_alignment>1</horizontal_alignment>
       <vertical_alignment>1</vertical_alignment>
     </widget>
+  </widget>
+  <widget type="label" version="2.0.0">
+    <name>Label_16</name>
+    <text>If the timestamp check is enabled, and we detect a problem, the packets will be skipped. The skipped packets will contribute to the sequence packets alarm.
+</text>
+    <x>555</x>
+    <y>255</y>
+    <width>305</width>
+    <height>75</height>
+    <horizontal_alignment>1</horizontal_alignment>
+    <vertical_alignment>1</vertical_alignment>
   </widget>
 </display>

@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!--Saved on 2024-10-01 17:48:27 by mkp-->
+<!--Saved on 2024-10-02 13:55:29 by mkp-->
 <display version="2.0.0">
   <name>$(BL) ADtED Timepix</name>
   <width>1100</width>
@@ -479,50 +479,29 @@
   </widget>
   <widget type="group" version="3.0.0">
     <name>ADtED Data Integration Control &amp; Statistics</name>
-    <x>960</x>
-    <y>405</y>
+    <x>900</x>
+    <y>310</y>
     <width>465</width>
-    <height>190</height>
+    <height>400</height>
     <font>
       <font name="Default Bold" family="Liberation Sans" style="BOLD" size="14.0">
       </font>
     </font>
-    <widget type="combo" version="2.0.0">
-      <name>Combo Box_2</name>
-      <pv_name>$(P)$(R)ReqType0</pv_name>
-      <x>112</x>
-      <y>42</y>
-      <width>120</width>
-      <background_color>
-        <color name="Write_Background" red="128" green="255" blue="255">
-        </color>
-      </background_color>
-    </widget>
     <widget type="label" version="2.0.0">
       <name>Label_10</name>
-      <text>1D TOF</text>
-      <x>112</x>
-      <y>12</y>
-      <width>120</width>
-      <height>30</height>
-      <horizontal_alignment>1</horizontal_alignment>
-      <vertical_alignment>1</vertical_alignment>
-    </widget>
-    <widget type="label" version="2.0.0">
-      <name>Label_11</name>
-      <text>Allocate Array</text>
-      <x>2</x>
+      <text>1D</text>
+      <x>17</x>
       <y>42</y>
-      <width>105</width>
+      <width>110</width>
       <height>30</height>
       <horizontal_alignment>2</horizontal_alignment>
       <vertical_alignment>1</vertical_alignment>
     </widget>
     <widget type="combo" version="2.0.0">
       <name>Combo Box_3</name>
-      <pv_name>$(P)$(R)ReqType0</pv_name>
-      <x>112</x>
-      <y>77</y>
+      <pv_name>$(P)$(R)Data1DCount</pv_name>
+      <x>132</x>
+      <y>42</y>
       <width>120</width>
       <background_color>
         <color name="Write_Background" red="128" green="255" blue="255">
@@ -531,12 +510,131 @@
     </widget>
     <widget type="label" version="2.0.0">
       <name>Label_12</name>
-      <text>Control</text>
-      <x>2</x>
+      <text>Control Counting &amp; Array Generation</text>
+      <x>132</x>
+      <y>12</y>
+      <width>245</width>
+      <height>30</height>
+      <horizontal_alignment>1</horizontal_alignment>
+      <vertical_alignment>1</vertical_alignment>
+    </widget>
+    <widget type="label" version="2.0.0">
+      <name>Label_25</name>
+      <text>2D</text>
+      <x>17</x>
       <y>77</y>
-      <width>105</width>
+      <width>110</width>
       <height>30</height>
       <horizontal_alignment>2</horizontal_alignment>
+      <vertical_alignment>1</vertical_alignment>
+    </widget>
+    <widget type="combo" version="2.0.0">
+      <name>Combo Box_6</name>
+      <pv_name>$(P)$(R)Data2DCount</pv_name>
+      <x>132</x>
+      <y>77</y>
+      <width>120</width>
+      <background_color>
+        <color name="Write_Background" red="128" green="255" blue="255">
+        </color>
+      </background_color>
+    </widget>
+    <widget type="label" version="2.0.0">
+      <name>Label_46</name>
+      <text>Time Slices</text>
+      <x>17</x>
+      <y>112</y>
+      <width>110</width>
+      <height>30</height>
+      <horizontal_alignment>2</horizontal_alignment>
+      <vertical_alignment>1</vertical_alignment>
+    </widget>
+    <widget type="combo" version="2.0.0">
+      <name>Combo Box_9</name>
+      <pv_name>$(P)$(R)DataTSCount</pv_name>
+      <x>132</x>
+      <y>112</y>
+      <width>120</width>
+      <background_color>
+        <color name="Write_Background" red="128" green="255" blue="255">
+        </color>
+      </background_color>
+    </widget>
+    <widget type="action_button" version="3.0.0">
+      <name>Action Button_4</name>
+      <actions>
+        <action type="write_pv">
+          <description>Generate Time Slice Arrays</description>
+          <pv_name>$(pv_name)</pv_name>
+          <value>1</value>
+        </action>
+      </actions>
+      <pv_name>$(P)$(R)DataTSTrigger</pv_name>
+      <x>132</x>
+      <y>147</y>
+      <width>245</width>
+      <background_color>
+        <color name="Write_Background" red="128" green="255" blue="255">
+        </color>
+      </background_color>
+      <tooltip>$(actions)</tooltip>
+    </widget>
+    <widget type="label" version="2.0.0">
+      <name>Label_47</name>
+      <text>Select Time Slice</text>
+      <x>7</x>
+      <y>182</y>
+      <width>120</width>
+      <height>30</height>
+      <horizontal_alignment>2</horizontal_alignment>
+      <vertical_alignment>1</vertical_alignment>
+    </widget>
+    <widget type="textentry" version="3.0.0">
+      <name>Text Entry_13</name>
+      <pv_name>$(P)$(R)DataTSSelect</pv_name>
+      <x>132</x>
+      <y>182</y>
+      <width>120</width>
+      <height>30</height>
+    </widget>
+    <widget type="textupdate" version="2.0.0">
+      <name>Text Update_38</name>
+      <pv_name>$(P)$(R)DataTSSelect_RBV</pv_name>
+      <x>257</x>
+      <y>182</y>
+      <width>120</width>
+      <height>30</height>
+      <horizontal_alignment>1</horizontal_alignment>
+      <vertical_alignment>1</vertical_alignment>
+    </widget>
+    <widget type="textupdate" version="2.0.0">
+      <name>Text Update_42</name>
+      <pv_name>$(P)$(R)Data1DCount_RBV</pv_name>
+      <x>257</x>
+      <y>42</y>
+      <width>120</width>
+      <height>30</height>
+      <horizontal_alignment>1</horizontal_alignment>
+      <vertical_alignment>1</vertical_alignment>
+    </widget>
+    <widget type="textupdate" version="2.0.0">
+      <name>Text Update_43</name>
+      <pv_name>$(P)$(R)Data2DCount_RBV</pv_name>
+      <x>257</x>
+      <y>77</y>
+      <width>120</width>
+      <height>30</height>
+      <horizontal_alignment>1</horizontal_alignment>
+      <vertical_alignment>1</vertical_alignment>
+    </widget>
+    <widget type="textupdate" version="2.0.0">
+      <name>Text Update_44</name>
+      <pv_name>$(P)$(R)DataTSCount_RBV</pv_name>
+      <x>257</x>
+      <y>112</y>
+      <width>120</width>
+      <height>30</height>
+      <horizontal_alignment>1</horizontal_alignment>
       <vertical_alignment>1</vertical_alignment>
     </widget>
   </widget>
@@ -545,7 +643,7 @@
     <x>450</x>
     <y>245</y>
     <width>440</width>
-    <height>630</height>
+    <height>650</height>
     <font>
       <font name="Default Bold" family="Liberation Sans" style="BOLD" size="14.0">
       </font>
@@ -722,7 +820,7 @@
       <name>Text Update_9</name>
       <pv_name>$(P)$(R)2DMaxSizeY_RBV</pv_name>
       <x>257</x>
-      <y>432</y>
+      <y>537</y>
       <width>120</width>
       <height>30</height>
       <horizontal_alignment>1</horizontal_alignment>
@@ -732,7 +830,7 @@
       <name>Text Update_10</name>
       <pv_name>$(P)$(R)2DMaxSizeX_RBV</pv_name>
       <x>257</x>
-      <y>397</y>
+      <y>502</y>
       <width>120</width>
       <height>30</height>
       <horizontal_alignment>1</horizontal_alignment>
@@ -742,7 +840,7 @@
       <name>Label_18</name>
       <text>Max Size 2D X</text>
       <x>127</x>
-      <y>397</y>
+      <y>502</y>
       <width>125</width>
       <height>30</height>
       <horizontal_alignment>2</horizontal_alignment>
@@ -752,7 +850,7 @@
       <name>Label_19</name>
       <text>Max Size 2D Y</text>
       <x>127</x>
-      <y>432</y>
+      <y>537</y>
       <width>125</width>
       <height>30</height>
       <horizontal_alignment>2</horizontal_alignment>
@@ -825,7 +923,7 @@
       </actions>
       <pv_name>$(P)$(R)AllocSpace</pv_name>
       <x>132</x>
-      <y>327</y>
+      <y>432</y>
       <width>120</width>
       <background_color>
         <color name="Write_Background" red="128" green="255" blue="255">
@@ -837,7 +935,7 @@
       <name>Text Update_33</name>
       <pv_name>$(P)$(R)AllocSpaceStatus_RBV</pv_name>
       <x>257</x>
-      <y>327</y>
+      <y>432</y>
       <width>120</width>
       <height>30</height>
       <horizontal_alignment>1</horizontal_alignment>
@@ -875,7 +973,7 @@
       <name>Label_44</name>
       <text>Max Size 1D</text>
       <x>127</x>
-      <y>362</y>
+      <y>467</y>
       <width>125</width>
       <height>30</height>
       <horizontal_alignment>2</horizontal_alignment>
@@ -885,7 +983,7 @@
       <name>Text Update_36</name>
       <pv_name>$(P)$(R)1DMaxSize_RBV</pv_name>
       <x>257</x>
-      <y>362</y>
+      <y>467</y>
       <width>120</width>
       <height>30</height>
       <horizontal_alignment>1</horizontal_alignment>
@@ -895,7 +993,7 @@
       <name>Text Update_37</name>
       <pv_name>$(P)$(R)TSMaxSize_RBV</pv_name>
       <x>257</x>
-      <y>467</y>
+      <y>572</y>
       <width>120</width>
       <height>30</height>
       <horizontal_alignment>1</horizontal_alignment>
@@ -905,10 +1003,103 @@
       <name>Label_45</name>
       <text>Max Num Time Slices</text>
       <x>62</x>
-      <y>467</y>
+      <y>572</y>
       <width>190</width>
       <height>30</height>
       <horizontal_alignment>2</horizontal_alignment>
+      <vertical_alignment>1</vertical_alignment>
+    </widget>
+    <widget type="combo" version="2.0.0">
+      <name>Combo Box_2</name>
+      <pv_name>$(P)$(R)Data1DAlloc</pv_name>
+      <x>132</x>
+      <y>327</y>
+      <width>120</width>
+      <background_color>
+        <color name="Write_Background" red="128" green="255" blue="255">
+        </color>
+      </background_color>
+    </widget>
+    <widget type="combo" version="2.0.0">
+      <name>Combo Box_5</name>
+      <pv_name>$(P)$(R)Data2DAlloc</pv_name>
+      <x>132</x>
+      <y>362</y>
+      <width>120</width>
+      <background_color>
+        <color name="Write_Background" red="128" green="255" blue="255">
+        </color>
+      </background_color>
+    </widget>
+    <widget type="combo" version="2.0.0">
+      <name>Combo Box_7</name>
+      <pv_name>$(P)$(R)DataTSAlloc</pv_name>
+      <x>132</x>
+      <y>397</y>
+      <width>120</width>
+      <background_color>
+        <color name="Write_Background" red="128" green="255" blue="255">
+        </color>
+      </background_color>
+    </widget>
+    <widget type="label" version="2.0.0">
+      <name>Label_48</name>
+      <text>Allocate 1D Array</text>
+      <x>2</x>
+      <y>327</y>
+      <width>125</width>
+      <height>30</height>
+      <horizontal_alignment>2</horizontal_alignment>
+      <vertical_alignment>1</vertical_alignment>
+    </widget>
+    <widget type="label" version="2.0.0">
+      <name>Label_49</name>
+      <text>Allocate 2D Array</text>
+      <x>2</x>
+      <y>362</y>
+      <width>125</width>
+      <height>30</height>
+      <horizontal_alignment>2</horizontal_alignment>
+      <vertical_alignment>1</vertical_alignment>
+    </widget>
+    <widget type="label" version="2.0.0">
+      <name>Label_50</name>
+      <text>Allocate TS Array</text>
+      <x>2</x>
+      <y>397</y>
+      <width>125</width>
+      <height>30</height>
+      <horizontal_alignment>2</horizontal_alignment>
+      <vertical_alignment>1</vertical_alignment>
+    </widget>
+    <widget type="textupdate" version="2.0.0">
+      <name>Text Update_39</name>
+      <pv_name>$(P)$(R)Data1DAlloc_RBV</pv_name>
+      <x>257</x>
+      <y>327</y>
+      <width>120</width>
+      <height>30</height>
+      <horizontal_alignment>1</horizontal_alignment>
+      <vertical_alignment>1</vertical_alignment>
+    </widget>
+    <widget type="textupdate" version="2.0.0">
+      <name>Text Update_40</name>
+      <pv_name>$(P)$(R)Data2DAlloc_RBV</pv_name>
+      <x>257</x>
+      <y>362</y>
+      <width>120</width>
+      <height>30</height>
+      <horizontal_alignment>1</horizontal_alignment>
+      <vertical_alignment>1</vertical_alignment>
+    </widget>
+    <widget type="textupdate" version="2.0.0">
+      <name>Text Update_41</name>
+      <pv_name>$(P)$(R)DataTSAlloc_RBV</pv_name>
+      <x>257</x>
+      <y>397</y>
+      <width>120</width>
+      <height>30</height>
+      <horizontal_alignment>1</horizontal_alignment>
       <vertical_alignment>1</vertical_alignment>
     </widget>
   </widget>
@@ -1066,7 +1257,7 @@
     <name>Overall Alarm</name>
     <x>445</x>
     <y>45</y>
-    <width>360</width>
+    <width>430</width>
     <font>
       <font name="Default Bold" family="Liberation Sans" style="BOLD" size="14.0">
       </font>

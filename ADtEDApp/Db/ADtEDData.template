@@ -1,0 +1,79 @@
+#####################################################################
+#
+# areaDetector tED client template file. This is the 
+# template that should be instantiated in the ADnED.template 
+# file to provide data array control and counting control.
+#
+# Matt Pearson
+# Sept 24
+#
+# Macros:
+# P - base PV name
+# R - middle part of PV name (eg. T1)
+# PORT - asyn port name
+# TIMEOUT - asyn timeout (optional, default=1)
+#
+#####################################################################
+
+#####################################################################
+# Include records common to 1D, 2D and TS data handling
+
+substitute "D=1D"
+include "ADtEDDataCommon.template"
+
+substitute "D=2D"
+include "ADtEDDataCommon.template"
+
+substitute "D=TS"
+include "ADtEDDataCommon.template"
+
+#####################################################################
+# Include additional records
+
+# ///
+# /// Trigger output of the NDArray objects for the TS data.
+# ///
+record(bo, "$(P)$(R)DataTSTrigger") {
+  field(DESC, "Trigger TS Output")
+  field(DTYP,"asynInt32")
+  field(OUT, "@asyn($(PORT),$(CHAN),$(TIMEOUT=1))ADTED_DATA_TS_TRIGGER")
+  field(VAL, "0")
+  field(ZNAM, " ")
+  field(ONAM, "Time Series Trigger")
+  info(archive, "Monitor, 00:00:01, VAL")
+}
+record(bi, "$(P)$(R)DataTSCount_RBV") {
+  field(DESC, "Trigger TS Output")
+  field(DTYP, "asynInt32")
+  field(INP,  "@asyn($(PORT),$(CHAN),$(TIMEOUT=1))ADTED_DATA_TS_COUNT")
+  field(ZNAM, " ")
+  field(ONAM, "Time Series Trigger")
+  field(SCAN, "I/O Intr")
+  info(archive, "Monitor, 00:00:01, VAL")   
+}
+
+# ///
+# /// Select a single time slice from the TS and produce an NDArray object.
+# /// The DRVH is dynamically set based on the max number of time slices
+# /// configured in the driver.
+# ///
+record(longout, "$(P)$(R)DataTSSelect") {
+  field(DESC, "Select Single TS")
+  field(PINI, "YES")
+  field(DTYP,"asynInt32")
+  field(OUT, "@asyn($(PORT),$(CHAN),$(TIMEOUT=1))ADTED_DATA_TS_SELECT")
+  field(VAL, "0")
+  field(DRVL, "0")
+  info(archive, "Monitor, 00:00:01, VAL")
+}
+record(calcout, "
+record(bi, "$(P)$(R)DataTSCount_RBV") {
+  field(DESC, "Trigger TS Output")
+  field(DTYP, "asynInt32")
+  field(INP,  "@asyn($(PORT),$(CHAN),$(TIMEOUT=1))ADTED_DATA_TS_COUNT")
+  field(ZNAM, " ")
+  field(ONAM, "Time Series Trigger")
+  field(SCAN, "I/O Intr")
+  info(archive, "Monitor, 00:00:01, VAL")   
+}
+

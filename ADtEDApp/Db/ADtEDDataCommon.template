@@ -1,0 +1,58 @@
+#####################################################################
+# ADtEDDataCommon.template
+# Used in ADtEDData.template
+#
+# Additional macros:
+# D - set to 1D, 2D or TS
+
+# ///
+# /// Control data array allocation for $(D) data
+# ///
+record(bo, "$(P)$(R)Data$(D)Alloc") {
+  field(DESC, "Allocate $(D) Array")
+  field(PINI, "YES")
+  field(DTYP,"asynInt32")
+  field(OUT, "@asyn($(PORT),$(CHAN),$(TIMEOUT=1))ADTED_DATA_$(D)_ALLOC")
+  field(VAL, "0")
+  field(ZNAM, "Disabled")
+  field(ONAM, "Enabled")
+
+  field(ASG, "BEAMLINE")
+  info(autosaveFields, "VAL")
+  info(archive, "Monitor, 00:00:01, VAL")
+}
+record(bi, "$(P)$(R)Data$(D)Alloc_RBV") {
+  field(DESC, "Allocate $(D) Array")
+  field(DTYP, "asynInt32")
+  field(INP,  "@asyn($(PORT),$(CHAN),$(TIMEOUT=1))ADTED_DATA_$(D)_ALLOC")
+  field(ZNAM, "Disabled")
+  field(ONAM, "Enabled")
+  field(SCAN, "I/O Intr")
+  info(archive, "Monitor, 00:00:01, VAL")   
+}
+
+# ///
+# /// Control data integration and NDArray production for $(D) data
+# ///
+record(bo, "$(P)$(R)Data$(D)Count") {
+  field(DESC, "Count $(D) Ctrl")
+  field(PINI, "YES")
+  field(DTYP,"asynInt32")
+  field(OUT, "@asyn($(PORT),$(CHAN),$(TIMEOUT=1))ADTED_DATA_$(D)_COUNT")
+  field(VAL, "0")
+  field(ZNAM, "Disabled")
+  field(ONAM, "Enabled")
+  field(ASG, "BEAMLINE")
+  info(autosaveFields, "VAL")
+  info(archive, "Monitor, 00:00:01, VAL")
+}
+record(bi, "$(P)$(R)Data$(D)Count_RBV") {
+  field(DESC, "Count $(D) Ctrl")
+  field(DTYP, "asynInt32")
+  field(INP,  "@asyn($(PORT),$(CHAN),$(TIMEOUT=1))ADTED_DATA_$(D)_COUNT")
+  field(ZNAM, "Disabled")
+  field(ONAM, "Enabled")
+  field(SCAN, "I/O Intr")
+  info(archive, "Monitor, 00:00:01, VAL")   
+}
+
