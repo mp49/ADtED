@@ -446,13 +446,11 @@ asynStatus ADtED::writeInt32(asynUser *pasynUser, epicsInt32 value)
         setIntegerParam(ADtEDPauseParam, 0);
         epicsEventSignal(this->m_startEvent);
       } else {
-        //If we have tried to Start while still acquiring, or some other state, we need
-        //to clear the busy record anyway. Print an error so we know about it.
+        // If we have tried to Start while still acquiring, we need
+        // to clear the busy record anyway. Print an error so we know about it. This should be
+	// be prevented by correct use of the database logic. Cannot clear the busy record from this thread.
         asynPrint(this->pasynUserSelf, ASYN_TRACE_ERROR, 
                   "%s: tried to Start from an invalid state (ADStatus=%d).\n", functionName.c_str(), adStatus);
-        //Note: this does not work. I need to clear the busy from outside this function.
-        setIntegerParam(ADtEDStartParam, 0);
-        callParamCallbacks();
         return asynError;
       }
     } 
@@ -464,13 +462,11 @@ asynStatus ADtED::writeInt32(asynUser *pasynUser, epicsInt32 value)
         setIntegerParam(ADtEDPauseParam, 0);
         epicsEventSignal(this->m_stopEvent);
       } else {
-        //If we have tried to Stop while not acquiring, or some other state, we need
-        //to clear the busy record anyway. Print an error so we know about it.
+        // If we have tried to Stop while not acquiring, or some other state, we need
+        // to clear the busy record anyway. Print an error so we know about it. This should be
+	// be prevented by correct use of the database logic. Cannot clear the busy record from this thread.
         asynPrint(this->pasynUserSelf, ASYN_TRACE_ERROR, 
                   "%s: Tried to Stop from an invalid state (ADStatus=%d).\n", functionName.c_str(), adStatus);
-        //Note: this does not work. I need to clear the busy from outside this function.
-        setIntegerParam(ADtEDStopParam, 0);
-        callParamCallbacks();
         return asynError;
       }
     }
