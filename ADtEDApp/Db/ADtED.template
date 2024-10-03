@@ -47,23 +47,20 @@ record(bo, "$(P)$(R)EventDebug")
 # /// There could be multiple packets with the same timestamp. 
 # /// (see eventHandler function in ADtED.cpp)
 # ///
-record(longin, "$(P)$(R)PulseCounter_RBV")
-{
-  field(PINI, "YES")
+record(longin, "$(P)$(R)PulseCounter_RBV") {
   field(DTYP, "asynInt32")
   field(INP,  "@asyn($(PORT),$(ADDR=0),$(TIMEOUT=1))ADTED_PULSE_COUNTER")
   field(SCAN, "I/O Intr")
   info(archive, "Scan, 00:00:10, VAL")
 }
-record(calc, "$(P)$(R)PulseRate_RBV")
-{
-  field(INPA, "$(P)$(R)PulseRate_RBV.B NPP NMS") 
-  field(INPB, "$(P)$(R)PulseCounter_RBV NPP NMS")
-  field(INPC, "1.0")                         
-  field(CALC, "(B-A)/C")
+record(calc, "$(P)$(R)PulseRate") {
+  field(INPA, "$(P)$(R)PulseRate.B NMS") 
+  field(INPB, "$(P)$(R)PulseCounter_RBV NMS")
+  field(INPC, "1")                         
+  field(CALC, "((B-A)<0)?0:(B-A)/C")
   field(PREC, "1")
-  field(SCAN, "1 second")
   field(EGU, "Hz")
+  field(SCAN, "1 second")
   info(archive, "Scan, 00:00:10, VAL")
 }
 
