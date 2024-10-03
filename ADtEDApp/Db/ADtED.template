@@ -340,11 +340,25 @@ record(mbbi, "$(P)$(R)DetectorState_RBV")
 # /// at the same rate as the other records controlled via 
 # /// $(P)$(R)EventUpdatePeriod)
 # ///
-record(ai, "$(P)$(R)AcquireTimer_RBV")
-{
+record(ai, "$(P)$(R)AcquireTimer_RBV") {
   field(DESC, "AcquireTimer")
   field(DTYP, "asynFloat64")
   field(INP,  "@asyn($(PORT),$(ADDR=0),$(TIMEOUT=1))ADTED_ACQUIRE_TIMER")
+  field(PREC, "1")
+  field(SCAN, "I/O Intr")
+  field(EGU, "s")	
+}
+
+# ///
+# /// The timer for the current active counting period, which takes
+# /// the paused status into account (readback only, updated
+# /// at the same rate as the other records controlled via 
+# /// $(P)$(R)EventUpdatePeriod)
+# ///
+record(ai, "$(P)$(R)CountTimer_RBV") {
+  field(DESC, "Count Timer")
+  field(DTYP, "asynFloat64")
+  field(INP,  "@asyn($(PORT),$(ADDR=0),$(TIMEOUT=1))ADTED_COUNT_TIMER")
   field(PREC, "1")
   field(SCAN, "I/O Intr")
   field(EGU, "s")	

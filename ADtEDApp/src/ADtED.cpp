@@ -136,6 +136,7 @@ ADtED::ADtED(const char *portName, int maxSizeX, int maxSizeY, int maxSize1D, in
   createParam(ADtEDEventRateParamString,          asynParamInt32,    &ADtEDEventRateParam);
   createParam(ADtEDEventTotalParamString,         asynParamFloat64,  &ADtEDEventTotalParam);
   createParam(ADtEDAcquireTimerParamString,       asynParamFloat64,  &ADtEDAcquireTimerParam);
+  createParam(ADtEDCountTimerParamString,         asynParamFloat64,  &ADtEDCountTimerParam);
   
   createParam(ADtEDSeqIDParamString,              asynParamInt32,    &ADtEDSeqIDParam);
   createParam(ADtEDSeqIDMissingParamString,       asynParamInt32,    &ADtEDSeqIDMissingParam);
@@ -200,7 +201,9 @@ ADtED::ADtED(const char *portName, int maxSizeX, int maxSizeY, int maxSize1D, in
   m_pChargeInt = 0.0;
   m_nowTimeSecs = 0.0;
   m_startTimeSecs = 0.0;
+  m_lastUpdateSecs = 0.0;
   m_lastTimeSecs = 0.0;
+  m_pauseTimeSecs = 0.0;
   
   m_dataAlloc = true;
   m_dataMaxSize = 0;
@@ -285,6 +288,7 @@ ADtED::ADtED(const char *portName, int maxSizeX, int maxSizeY, int maxSize1D, in
   paramStatus = ((setDoubleParam(ADtEDPChargeIntParam, 0.0) == asynSuccess) && paramStatus);
   paramStatus = ((setIntegerParam(ADtEDNumChannelsParam, 0) == asynSuccess) && paramStatus);
   paramStatus = ((setDoubleParam(ADtEDAcquireTimerParam, 0.0) == asynSuccess) && paramStatus);
+  paramStatus = ((setDoubleParam(ADtEDCountTimerParam, 0.0) == asynSuccess) && paramStatus);
   
   // Channel params (0-based)
   for (int chan=0; chan<s_ADTED_MAX_CHANNELS; chan++) {
@@ -417,11 +421,11 @@ asynStatus ADtED::writeInt32(asynUser *pasynUser, epicsInt32 value)
   
   if (function == ADtEDResetParam) {
     cout << "Reset Data." << endl;
-    //On a reset need to set the m_lastTimeSecs to the current time so that the next update
+    //On a reset need to set the m_lastUpdateSecs to the current time so that the next update
     //to the PVs is synchronous to the reset.
     epicsTimeGetCurrent(&currentTime);
     currentTimeSecs = currentTime.secPastEpoch + (currentTime.nsec / 1.e9);
-    m_lastTimeSecs = currentTimeSecs;
+    m_lastUpdateSecs = currentTimeSecs;
     if (clearData() != asynSuccess) {
       asynPrint(this->pasynUserSelf, ASYN_TRACE_ERROR, "%s: ERROR: failed to run clearData on reset.\n", functionName.c_str());
     }
@@ -939,6 +943,7 @@ void ADtED::updateEvents()
   epicsUInt32 eventRate = 0;
   int seqRate = 0;
   double acquireTime = 0.0;
+  double countTime = 0.0;
   epicsInt32 lastSeqCounter;
   int numChan = 0;
   string functionName(s_className + "::" + __func__);
@@ -949,7 +954,7 @@ void ADtED::updateEvents()
   // Channel params
   for (int chan=0; chan<numChan; ++chan) {
     getIntegerParam(chan, ADtEDSeqCounterParam, &lastSeqCounter);
-    seqRate = (m_seqCounter[chan] - lastSeqCounter) / timeDiffSecs;
+    seqRate = (m_seqCounter[chan] - lastSeqCounter) / m_timeDiffSecs;
     setIntegerParam(chan, ADtEDSeqCounterParam, m_seqCounter[chan]);
     setDoubleParam(chan, ADtEDSeqRateParam, seqRate);
     setIntegerParam(chan, ADtEDSeqIDParam, m_seqID[chan]);
@@ -958,15 +963,18 @@ void ADtED::updateEvents()
   
   //Other params
   setIntegerParam(ADtEDPulseCounterParam, m_pulseCounter);
-  eventRate = static_cast<epicsUInt32>(std::floor(m_eventsSinceLastUpdate/timeDiffSecs));
+  eventRate = static_cast<epicsUInt32>(std::floor(m_eventsSinceLastUpdate/m_timeDiffSecs));
   setIntegerParam(ADtEDEventRateParam, eventRate);
   setDoubleParam(ADtEDEventTotalParam, m_totalEvents);
   m_eventsSinceLastUpdate = 0;
 
   setDoubleParam(ADtEDPChargeParam, m_pCharge);
   setDoubleParam(ADtEDPChargeIntParam, m_pChargeInt);
+  
   acquireTime = m_nowTimeSecs - m_startTimeSecs;
+  countTime = acquireTime - m_pauseTimeSecs;
   setDoubleParam(ADtEDAcquireTimerParam, acquireTime);
+  setDoubleParam(ADtEDCountTimerParam, countTime);
   callParamCallbacks();
 }
 
@@ -1023,13 +1031,18 @@ void ADtED::eventHandler(shared_ptr<epics::pvData::PVStructure> const &pv_struct
   getDoubleParam(ADtEDEventUpdatePeriodParam, &updatePeriod);
   epicsTimeGetCurrent(&m_nowTime);
   m_nowTimeSecs = m_nowTime.secPastEpoch + (m_nowTime.nsec / 1.e9);
-  if ((m_nowTimeSecs - m_lastTimeSecs) < (updatePeriod / 1000.0)) {
+  if ((m_nowTimeSecs - m_lastUpdateSecs) < (updatePeriod / 1000.0)) {
     eventUpdate = false;
   } else {
     eventUpdate = true;
-    timeDiffSecs = m_nowTimeSecs - m_lastTimeSecs;
-    m_lastTimeSecs = m_nowTimeSecs;
+    m_timeDiffSecs = m_nowTimeSecs - m_lastUpdateSecs;
+    m_lastUpdateSecs = m_nowTimeSecs;
   }
+
+  if (paused) {
+    m_pauseTimeSecs += m_nowTimeSecs - m_lastTimeSecs;
+  }
+  m_lastTimeSecs = m_nowTimeSecs;
 
   // Compare timeStamp to last timeStamp to detect a new pulse.
   ++m_seqCounter[channelID];  
@@ -1443,10 +1456,11 @@ void ADtED::eventTask(void)
         // Get the start time
         epicsTimeGetCurrent(&m_startTime);
         m_startTimeSecs = m_startTime.secPastEpoch + (m_startTime.nsec / 1.e9);
+	m_pauseTimeSecs = 0.0;
 
-	// On a start need to set the m_lastTimeSecs to the current time so that the next update
+	// On a start need to set the m_lastUpdateSecs to the current time so that the next update
         // to the PVs is synchronous to the start.
-        m_lastTimeSecs = m_startTimeSecs;
+        m_lastUpdateSecs = m_startTimeSecs;
       
         setIntegerParam(ADStatus, ADStatusAcquire);
         setStringParam(ADStatusMessage, "Acquiring Events");

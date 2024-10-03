@@ -30,3 +30,6 @@ dbLoadRecords("db/example.db")
 cd "${TOP}/iocBoot/${IOC}"
 iocInit
 
+dbpf ST99:Det:T1:PVName0 "neutrons"
+
+

@@ -61,6 +61,7 @@
 #define ADtEDEventUpdatePeriodParamString  "ADTED_EVENT_UPDATE_PERIOD"
 #define ADtEDFrameUpdatePeriodParamString  "ADTED_FRAME_UPDATE_PERIOD"
 #define ADtEDAcquireTimerParamString       "ADTED_ACQUIRE_TIMER"
+#define ADtEDCountTimerParamString         "ADTED_COUNT_TIMER"
 #define ADtEDNumChannelsParamString        "ADTED_NUM_CHANNELS"
 #define ADtEDPVNameParamString             "ADTED_PV_NAME"
 #define ADtEDReqTypeParamString            "ADTED_REQ_TYPE"
@@ -192,7 +193,10 @@ class ADtED : public ADDriver {
   epicsTimeStamp m_startTime;
   double m_nowTimeSecs;
   double m_startTimeSecs;
+  double m_lastUpdateSecs;
   double m_lastTimeSecs;
+  double m_pauseTimeSecs;
+  double m_timeDiffSecs;
   std::vector<epicsUInt32> m_DataInt1D;
   std::vector<epicsUInt32> m_DataInt2D;
   std::vector<epicsUInt32> m_DataIntTS;
@@ -213,7 +217,6 @@ class ADtED : public ADDriver {
   int m_detPixelMappingEnabled;
   epicsUInt32 m_eventsSinceLastUpdate;
   epicsFloat64 m_totalEvents;
-  double timeDiffSecs = 0.0;
   epicsFloat64 m_timeResolution;
   
   epics::pvAccess::ChannelProvider::shared_pointer p_ChannelProvider;
@@ -285,6 +288,7 @@ class ADtED : public ADDriver {
   int ADtEDAllocSpaceParam;
   int ADtEDAllocSpaceStatusParam;
   int ADtEDAcquireTimerParam;
+  int ADtEDCountTimerParam;
   int ADtEDCheckTimestampParam;
   int ADtEDCheckTimeWinParam;
 
