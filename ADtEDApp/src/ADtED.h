@@ -65,8 +65,8 @@
 #define ADtEDNumChannelsParamString        "ADTED_NUM_CHANNELS"
 #define ADtEDPVNameParamString             "ADTED_PV_NAME"
 #define ADtEDReqTypeParamString            "ADTED_REQ_TYPE"
-#define ADtEDPixelNumStartParamString      "ADTED_PIXEL_NUM_START"
-#define ADtEDPixelNumEndParamString        "ADTED_PIXEL_NUM_END"
+#define ADtEDPixelIDStartParamString       "ADTED_PIXEL_ID_START"
+#define ADtEDPixelIDEndParamString         "ADTED_PIXEL_ID_END"
 
 #define ADtED1DSizeParamString             "ADTED_1D_SIZE"
 #define ADtED2DSizeXParamString            "ADTED_2D_SIZE_X"
@@ -259,8 +259,8 @@ class ADtED : public ADDriver {
   int ADtEDNumChannelsParam;
   int ADtEDPVNameParam;
   int ADtEDReqTypeParam;
-  int ADtEDPixelNumStartParam;
-  int ADtEDPixelNumEndParam;
+  int ADtEDPixelIDStartParam;
+  int ADtEDPixelIDEndParam;
   int ADtED1DSizeParam;
   int ADtED2DSizeXParam;
   int ADtED2DSizeYParam;

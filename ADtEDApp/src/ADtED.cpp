@@ -150,8 +150,8 @@ ADtED::ADtED(const char *portName, int maxSizeX, int maxSizeY, int maxSize1D, in
   createParam(ADtEDPVNameParamString,             asynParamOctet,    &ADtEDPVNameParam);
   createParam(ADtEDReqTypeParamString,            asynParamInt32,    &ADtEDReqTypeParam);
 
-  createParam(ADtEDPixelNumStartParamString,   asynParamInt32,    &ADtEDPixelNumStartParam);
-  createParam(ADtEDPixelNumEndParamString,     asynParamInt32,    &ADtEDPixelNumEndParam);
+  createParam(ADtEDPixelIDStartParamString,   asynParamInt32,    &ADtEDPixelIDStartParam);
+  createParam(ADtEDPixelIDEndParamString,     asynParamInt32,    &ADtEDPixelIDEndParam);
   createParam(ADtED1DSizeParamString,    asynParamInt32,    &ADtED1DSizeParam);
   createParam(ADtED2DSizeXParamString,    asynParamInt32,    &ADtED2DSizeXParam);
   createParam(ADtED2DSizeYParamString,    asynParamInt32,    &ADtED2DSizeYParam);
@@ -304,8 +304,8 @@ ADtED::ADtED(const char *portName, int maxSizeX, int maxSizeY, int maxSize1D, in
     paramStatus = ((setIntegerParam(chan, ADtEDReqTypeParam, 0) == asynSuccess) && paramStatus);
   }
  
-  paramStatus = ((setIntegerParam(ADtEDPixelNumStartParam, 0) == asynSuccess) && paramStatus);
-  paramStatus = ((setIntegerParam(ADtEDPixelNumEndParam, 0) == asynSuccess) && paramStatus);
+  paramStatus = ((setIntegerParam(ADtEDPixelIDStartParam, 0) == asynSuccess) && paramStatus);
+  paramStatus = ((setIntegerParam(ADtEDPixelIDEndParam, 0) == asynSuccess) && paramStatus);
   paramStatus = ((setIntegerParam(ADtED1DSizeParam, 0) == asynSuccess) && paramStatus);
   paramStatus = ((setIntegerParam(ADtED2DSizeXParam, 0) == asynSuccess) && paramStatus);
   paramStatus = ((setIntegerParam(ADtED2DSizeYParam, 0) == asynSuccess) && paramStatus);
@@ -485,13 +485,13 @@ asynStatus ADtED::writeInt32(asynUser *pasynUser, epicsInt32 value)
     } else {
       return asynError;
     }
-  } else if (function == ADtEDPixelNumStartParam) {
+  } else if (function == ADtEDPixelIDStartParam) {
     if (rejectDuringAcquire(function, adStatus) == asynSuccess) {
       m_dataAlloc = true;
     } else {
       return asynError;
     }
-  } else if (function == ADtEDPixelNumEndParam) {
+  } else if (function == ADtEDPixelIDEndParam) {
     if (rejectDuringAcquire(function, adStatus) == asynSuccess) {
       m_dataAlloc = true;
     } else {
@@ -1169,8 +1169,8 @@ void ADtED::eventHandler(shared_ptr<epics::pvData::PVStructure> const &pv_struct
     epicsFloat64 tof = 0.0;
     epicsFloat64 offset_1d = 0.0;
     epicsFloat64 scale_1d = 0.0;
-    epicsInt32 detPixelStart = 0;
-    epicsInt32 detPixelEnd = 0;
+    epicsInt32 pixelStart = 0;
+    epicsInt32 pixelEnd = 0;
     epicsUInt32 mappedPixelIndex = 0;
     epicsInt32 size_2d = 0;
     epicsInt32 ts_start = 0;
@@ -1186,8 +1186,8 @@ void ADtED::eventHandler(shared_ptr<epics::pvData::PVStructure> const &pv_struct
     getIntegerParam(ADtEDDataTSCountParam, &count_ts);
     getDoubleParam(ADtED1DOffsetParam, &offset_1d);
     getDoubleParam(ADtED1DScaleParam, &scale_1d);
-    getIntegerParam(ADtEDPixelNumStartParam, &detPixelStart);
-    getIntegerParam(ADtEDPixelNumEndParam, &detPixelEnd);
+    getIntegerParam(ADtEDPixelIDStartParam, &pixelStart);
+    getIntegerParam(ADtEDPixelIDEndParam, &pixelEnd);
     getIntegerParam(ADtED2DSizeParam, &size_2d);
     getIntegerParam(ADtEDTSStartParam, &ts_start);
     getIntegerParam(ADtEDTSBinSizeParam, &ts_binsize);
@@ -1217,11 +1217,11 @@ void ADtED::eventHandler(shared_ptr<epics::pvData::PVStructure> const &pv_struct
       for (size_t i=0; i<pixelsLength; ++i) {
 
 	// Determine if this pixel ID is in range.
-        if ((pixelsData[i] >= static_cast<epicsUInt32>(detPixelStart)) 
-            && (pixelsData[i] <= static_cast<epicsUInt32>(detPixelEnd))) {
+        if ((pixelsData[i] >= static_cast<epicsUInt32>(pixelStart)) 
+            && (pixelsData[i] <= static_cast<epicsUInt32>(pixelEnd))) {
 
 	  // Offset pixel ID here so this detector pixel ID range starts at 0
-	  mappedPixelIndex = pixelsData[i] - m_detStartValue;
+	  mappedPixelIndex = pixelsData[i] - pixelStart;
 	  // Perform pixel ID mapping if enabled. This will convert logical ID to display ID.
           if (m_detPixelMappingEnabled) {
             if ((size_2d > 0) && (p_PixelMap)) {
