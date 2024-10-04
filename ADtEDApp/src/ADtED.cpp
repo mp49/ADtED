@@ -156,8 +156,8 @@ ADtED::ADtED(const char *portName, int maxSizeX, int maxSizeY, int maxSize1D, in
   createParam(ADtED2DSizeXParamString,    asynParamInt32,    &ADtED2DSizeXParam);
   createParam(ADtED2DSizeYParamString,    asynParamInt32,    &ADtED2DSizeYParam);
   createParam(ADtED2DSizeParamString,    asynParamInt32,    &ADtED2DSizeParam);
-  createParam(ADtEDTSStartParamString,      asynParamInt32,    &ADtEDTSStartParam);
-  createParam(ADtEDTSBinSizeParamString,      asynParamInt32,    &ADtEDTSBinSizeParam);
+  createParam(ADtEDTSStartParamString,      asynParamFloat64,    &ADtEDTSStartParam);
+  createParam(ADtEDTSBinSizeParamString,      asynParamFloat64,    &ADtEDTSBinSizeParam);
   createParam(ADtEDTSSizeParamString,      asynParamInt32,    &ADtEDTSSizeParam);
   createParam(ADtED1DMaxSizeParamString,    asynParamInt32,    &ADtED1DMaxSizeParam);
   createParam(ADtED2DMaxSizeXParamString,    asynParamInt32,    &ADtED2DMaxSizeXParam);
@@ -166,7 +166,7 @@ ADtED::ADtED(const char *portName, int maxSizeX, int maxSizeY, int maxSize1D, in
   
   createParam(ADtED1DOffsetParamString,  asynParamFloat64,  &ADtED1DOffsetParam);
   createParam(ADtED1DScaleParamString,   asynParamFloat64,  &ADtED1DScaleParam);
-  createParam(ADtEDTimeResolutionParamString,   asynParamFloat64,  &ADtEDTimeResolutionParam);
+  createParam(ADtEDTimeResParamString,   asynParamFloat64,  &ADtEDTimeResParam);
   createParam(ADtEDCheckTimestampParamString,     asynParamInt32,    &ADtEDCheckTimestampParam);
   createParam(ADtEDCheckTimeWinParamString,       asynParamFloat64,  &ADtEDCheckTimeWinParam);
 
@@ -310,12 +310,12 @@ ADtED::ADtED(const char *portName, int maxSizeX, int maxSizeY, int maxSize1D, in
   paramStatus = ((setIntegerParam(ADtED2DSizeXParam, 0) == asynSuccess) && paramStatus);
   paramStatus = ((setIntegerParam(ADtED2DSizeYParam, 0) == asynSuccess) && paramStatus);
   paramStatus = ((setIntegerParam(ADtED2DSizeParam, 0) == asynSuccess) && paramStatus);
-  paramStatus = ((setIntegerParam(ADtEDTSStartParam, 0) == asynSuccess) && paramStatus);
-  paramStatus = ((setIntegerParam(ADtEDTSBinSizeParam, 0) == asynSuccess) && paramStatus);
+  paramStatus = ((setDoubleParam(ADtEDTSStartParam, 0.0) == asynSuccess) && paramStatus);
+  paramStatus = ((setDoubleParam(ADtEDTSBinSizeParam, 0.0) == asynSuccess) && paramStatus);
   paramStatus = ((setIntegerParam(ADtEDTSSizeParam, 0) == asynSuccess) && paramStatus);
   paramStatus = ((setDoubleParam(ADtED1DOffsetParam, 0) == asynSuccess) && paramStatus);
   paramStatus = ((setDoubleParam(ADtED1DScaleParam, 1) == asynSuccess) && paramStatus);
-  paramStatus = ((setDoubleParam(ADtEDTimeResolutionParam, 1) == asynSuccess) && paramStatus);
+  paramStatus = ((setDoubleParam(ADtEDTimeResParam, 0) == asynSuccess) && paramStatus);
   
   paramStatus = ((setStringParam(ADtEDPixelMapFileParam, " ") == asynSuccess) && paramStatus);
   paramStatus = ((setIntegerParam(ADtEDPixelMapEnableParam, 0) == asynSuccess) && paramStatus);
@@ -531,7 +531,7 @@ asynStatus ADtED::writeInt32(asynUser *pasynUser, epicsInt32 value)
     } else {
       return asynError;
     }
-  } else if (function == ADtEDTimeResolutionParam) {
+  } else if (function == ADtEDTimeResParam) {
     if (rejectDuringAcquire(function, adStatus) == asynSuccess) {
       value = std::max(0, value);
     } else {
@@ -1173,11 +1173,11 @@ void ADtED::eventHandler(shared_ptr<epics::pvData::PVStructure> const &pv_struct
     epicsInt32 pixelEnd = 0;
     epicsUInt32 mappedPixelIndex = 0;
     epicsInt32 size_2d = 0;
-    epicsInt32 ts_start = 0;
-    epicsInt32 ts_binsize = 0;
+    epicsFloat64 ts_start = 0;
+    epicsFloat64 ts_binsize = 0;
     epicsInt32 ts_size = 0;
     epicsUInt32 ts_offset = 0;
-    epicsFloat64 timeResolution = 0;
+    epicsFloat64 timeRes = 0;
     getIntegerParam(ADtEDData1DAllocParam, &alloc_1d);
     getIntegerParam(ADtEDData2DAllocParam, &alloc_2d);
     getIntegerParam(ADtEDDataTSAllocParam, &alloc_ts);
@@ -1189,10 +1189,10 @@ void ADtED::eventHandler(shared_ptr<epics::pvData::PVStructure> const &pv_struct
     getIntegerParam(ADtEDPixelIDStartParam, &pixelStart);
     getIntegerParam(ADtEDPixelIDEndParam, &pixelEnd);
     getIntegerParam(ADtED2DSizeParam, &size_2d);
-    getIntegerParam(ADtEDTSStartParam, &ts_start);
-    getIntegerParam(ADtEDTSBinSizeParam, &ts_binsize);
+    getDoubleParam(ADtEDTSStartParam, &ts_start);
+    getDoubleParam(ADtEDTSBinSizeParam, &ts_binsize);
     getIntegerParam(ADtEDTSSizeParam, &ts_size);
-    getDoubleParam(ADtEDTimeResolutionParam, &timeResolution);
+    getDoubleParam(ADtEDTimeResParam, &timeRes);
     
     if (channelReqType == 0) {
       
@@ -1228,17 +1228,18 @@ void ADtED::eventHandler(shared_ptr<epics::pvData::PVStructure> const &pv_struct
               mappedPixelIndex = p_PixelMap[mappedPixelIndex];
             }
           }
-	  
+
+	  // Ignore any pixel ID that was mapped out of range
 	  if ((mappedPixelIndex >= 0) && (mappedPixelIndex < static_cast<epicsUInt32>(size_2d))) {
 	  
 	    // 1D TOF data
 	    if ((alloc_1d == 1) && (count_1d == 1)) {
 	      tof = static_cast<epicsFloat64>(tofData[i]);
-	      // Apply scale and offset. This is used to either:
-	      //  1) rebin TOF into the available 1-D array (eg, convert to microseconds).
+	      // Conver TOF to microseconds, and apply scale and offset. This is used to either:
+	      //  1) rebin TOF into the available 1-D array (eg, if we want a bigger or smaller array).
 	      //  2) apply a correction to the TOF spectrum (distance correction).
 	      //  3) move a whole frame around (into the first frame for example).
-	      tof = (tof * scale_1d) + offset_1d;
+	      tof = ((tof*timeRes)*scale_1d) + offset_1d;
 	      tofInt = static_cast<epicsUInt32>(std::floor(tof));
 	      if (tofInt < m_DataInt1D.size()) {
 		m_DataInt1D[tofInt]++;
@@ -1254,7 +1255,7 @@ void ADtED::eventHandler(shared_ptr<epics::pvData::PVStructure> const &pv_struct
 	    if ((alloc_ts == 1) && (count_ts == 1)) {
 	      tof = static_cast<epicsFloat64>(tofData[i]);
 	      // Scale to microseconds
-	      tof = tof * timeResolution;
+	      tof = tof * timeRes;
 	      // Calculate time-slice offset using the TOF value
 	      ts_offset = static_cast<epicsUInt32>(std::floor((tof / ts_binsize) - ts_start)); 
 	      if (ts_offset < static_cast<epicsUInt32>(ts_size)) {

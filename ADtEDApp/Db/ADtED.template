@@ -402,6 +402,11 @@ substitute "CHAN=0"
 include "ADtEDChannel.template"
 
 ##########################################################################
+# Include data handling records here
+
+include "ADtEDData.template"
+
+##########################################################################
 # Reset and status records
 
 # ///
@@ -427,7 +432,6 @@ record(dfanout, "$(P)$(R)SeqAlarmReset") {
 
 
 ##########################################################################
-
 
 # ///
 # /// Calculate bad time stamp summary status

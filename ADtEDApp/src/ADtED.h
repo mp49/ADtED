@@ -69,12 +69,12 @@
 #define ADtEDPixelIDEndParamString         "ADTED_PIXEL_ID_END"
 
 #define ADtED1DSizeParamString             "ADTED_1D_SIZE"
-#define ADtED2DSizeXParamString            "ADTED_2D_SIZE_X"
-#define ADtED2DSizeYParamString            "ADTED_2D_SIZE_Y"
+#define ADtED2DSizeXParamString            "ADTED_2D_SIZEX"
+#define ADtED2DSizeYParamString            "ADTED_2D_SIZEY"
 #define ADtED2DSizeParamString             "ADTED_2D_SIZE"
 
 #define ADtEDTSStartParamString            "ADTED_TS_START"
-#define ADtEDTSBinSizeParamString          "ADTED_TS_BIN_SIZE"
+#define ADtEDTSBinSizeParamString          "ADTED_TS_BINSIZE"
 #define ADtEDTSSizeParamString             "ADTED_TS_SIZE"
 
 #define ADtED1DMaxSizeParamString          "ADTED_1D_MAXSIZE"
@@ -85,7 +85,7 @@
 #define ADtED1DOffsetParamString           "ADTED_1D_OFFSET"
 #define ADtED1DScaleParamString            "ADTED_1D_SCALE"
 
-#define ADtEDTimeResolutionParamString     "ADTED_TIME_RESOLUTION"
+#define ADtEDTimeResParamString            "ADTED_TIME_RES"
 
 #define ADtEDPixelMapFileParamString       "ADTED_PIXEL_MAP_FILE"
 #define ADtEDPixelMapPrintParamString      "ADTED_DET_PIXEL_MAP_PRINT"
@@ -102,14 +102,14 @@
 
 // Parameters to control overall data integration, memory allocation and
 // NDArray callbacks for each type of data (1D, 2D and TS)
-#define ADtEDData1DAllocParamString      "ADTED_DATA_1D_ALLOC"
-#define ADtEDData2DAllocParamString      "ADTED_DATA_2D_ALLOC"
-#define ADtEDDataTSAllocParamString      "ADTED_DATA_TS_ALLOC"
-#define ADtEDData1DCountParamString      "ADTED_DATA_1D_COUNT"
-#define ADtEDData2DCountParamString      "ADTED_DATA_2D_COUNT"
-#define ADtEDDataTSCountParamString      "ADTED_DATA_TS_COUNT"
-#define ADtEDDataTSTriggerParamString    "ADTED_DATA_TS_TRIGGER"
-#define ADtEDDataTSSelectParamString     "ADTED_DATA_TS_SELECT"
+#define ADtEDData1DAllocParamString      "ADTED_1D_ALLOC"
+#define ADtEDData2DAllocParamString      "ADTED_2D_ALLOC"
+#define ADtEDDataTSAllocParamString      "ADTED_TS_ALLOC"
+#define ADtEDData1DCountParamString      "ADTED_1D_COUNT"
+#define ADtEDData2DCountParamString      "ADTED_2D_COUNT"
+#define ADtEDDataTSCountParamString      "ADTED_TS_COUNT"
+#define ADtEDDataTSTriggerParamString    "ADTED_TS_TRIGGER"
+#define ADtEDDataTSSelectParamString     "ADTED_TS_SELECT"
 
 extern "C" {
   asynStatus ADtEDConfig(const char *portName, int maxSizeX, int maxSizeY, int maxSizeTOF, int maxSizeTS,
@@ -279,7 +279,7 @@ class ADtED : public ADDriver {
   int ADtEDEnabledParam;
   int ADtED1DOffsetParam;
   int ADtED1DScaleParam;
-  int ADtEDTimeResolutionParam;
+  int ADtEDTimeResParam;
 
   int ADtEDPixelMapFileParam;
   int ADtEDPixelMapPrintParam;

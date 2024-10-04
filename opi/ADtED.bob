@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!--Saved on 2024-10-03 12:03:15 by mkp-->
+<!--Saved on 2024-10-04 17:40:23 by mkp-->
 <display version="2.0.0">
   <name>$(BL) ADtED Timepix</name>
   <width>1100</width>
@@ -522,7 +522,7 @@
     </widget>
     <widget type="combo" version="2.0.0">
       <name>Combo Box_3</name>
-      <pv_name>$(P)$(R)Data1DCount</pv_name>
+      <pv_name>$(P)$(R)1DCount</pv_name>
       <x>132</x>
       <y>42</y>
       <width>120</width>
@@ -553,7 +553,7 @@
     </widget>
     <widget type="combo" version="2.0.0">
       <name>Combo Box_6</name>
-      <pv_name>$(P)$(R)Data2DCount</pv_name>
+      <pv_name>$(P)$(R)2DCount</pv_name>
       <x>132</x>
       <y>77</y>
       <width>120</width>
@@ -574,7 +574,7 @@
     </widget>
     <widget type="combo" version="2.0.0">
       <name>Combo Box_9</name>
-      <pv_name>$(P)$(R)DataTSCount</pv_name>
+      <pv_name>$(P)$(R)TSCount</pv_name>
       <x>132</x>
       <y>112</y>
       <width>120</width>
@@ -592,7 +592,7 @@
           <value>1</value>
         </action>
       </actions>
-      <pv_name>$(P)$(R)DataTSTrigger</pv_name>
+      <pv_name>$(P)$(R)TSTrigger</pv_name>
       <x>132</x>
       <y>147</y>
       <width>245</width>
@@ -614,7 +614,7 @@
     </widget>
     <widget type="textentry" version="3.0.0">
       <name>Text Entry_13</name>
-      <pv_name>$(P)$(R)DataTSSelect</pv_name>
+      <pv_name>$(P)$(R)TSSelect</pv_name>
       <x>132</x>
       <y>182</y>
       <width>120</width>
@@ -622,7 +622,7 @@
     </widget>
     <widget type="textupdate" version="2.0.0">
       <name>Text Update_38</name>
-      <pv_name>$(P)$(R)DataTSSelect_RBV</pv_name>
+      <pv_name>$(P)$(R)TSSelect_RBV</pv_name>
       <x>257</x>
       <y>182</y>
       <width>120</width>
@@ -632,7 +632,7 @@
     </widget>
     <widget type="textupdate" version="2.0.0">
       <name>Text Update_42</name>
-      <pv_name>$(P)$(R)Data1DCount_RBV</pv_name>
+      <pv_name>$(P)$(R)1DCount_RBV</pv_name>
       <x>257</x>
       <y>42</y>
       <width>120</width>
@@ -642,7 +642,7 @@
     </widget>
     <widget type="textupdate" version="2.0.0">
       <name>Text Update_43</name>
-      <pv_name>$(P)$(R)Data2DCount_RBV</pv_name>
+      <pv_name>$(P)$(R)2DCount_RBV</pv_name>
       <x>257</x>
       <y>77</y>
       <width>120</width>
@@ -652,7 +652,7 @@
     </widget>
     <widget type="textupdate" version="2.0.0">
       <name>Text Update_44</name>
-      <pv_name>$(P)$(R)DataTSCount_RBV</pv_name>
+      <pv_name>$(P)$(R)TSCount_RBV</pv_name>
       <x>257</x>
       <y>112</y>
       <width>120</width>
@@ -739,7 +739,7 @@
     </widget>
     <widget type="textentry" version="3.0.0">
       <name>Text Entry_8</name>
-      <pv_name>$(P)$(R)TimeResolution</pv_name>
+      <pv_name>$(P)$(R)TimeRes</pv_name>
       <x>132</x>
       <y>82</y>
       <width>120</width>
@@ -747,7 +747,7 @@
     </widget>
     <widget type="textupdate" version="2.0.0">
       <name>Text Update_15</name>
-      <pv_name>$(P)$(R)TimeResolution_RBV</pv_name>
+      <pv_name>$(P)$(R)TimeRes_RBV</pv_name>
       <x>257</x>
       <y>82</y>
       <width>120</width>
@@ -1035,7 +1035,7 @@
     </widget>
     <widget type="combo" version="2.0.0">
       <name>Combo Box_2</name>
-      <pv_name>$(P)$(R)Data1DAlloc</pv_name>
+      <pv_name>$(P)$(R)1DAlloc</pv_name>
       <x>132</x>
       <y>327</y>
       <width>120</width>
@@ -1046,7 +1046,7 @@
     </widget>
     <widget type="combo" version="2.0.0">
       <name>Combo Box_5</name>
-      <pv_name>$(P)$(R)Data2DAlloc</pv_name>
+      <pv_name>$(P)$(R)2DAlloc</pv_name>
       <x>132</x>
       <y>362</y>
       <width>120</width>
@@ -1057,7 +1057,7 @@
     </widget>
     <widget type="combo" version="2.0.0">
       <name>Combo Box_7</name>
-      <pv_name>$(P)$(R)DataTSAlloc</pv_name>
+      <pv_name>$(P)$(R)TSAlloc</pv_name>
       <x>132</x>
       <y>397</y>
       <width>120</width>
@@ -1098,7 +1098,7 @@
     </widget>
     <widget type="textupdate" version="2.0.0">
       <name>Text Update_39</name>
-      <pv_name>$(P)$(R)Data1DAlloc_RBV</pv_name>
+      <pv_name>$(P)$(R)1DAlloc_RBV</pv_name>
       <x>257</x>
       <y>327</y>
       <width>120</width>
@@ -1108,7 +1108,7 @@
     </widget>
     <widget type="textupdate" version="2.0.0">
       <name>Text Update_40</name>
-      <pv_name>$(P)$(R)Data2DAlloc_RBV</pv_name>
+      <pv_name>$(P)$(R)2DAlloc_RBV</pv_name>
       <x>257</x>
       <y>362</y>
       <width>120</width>
@@ -1118,7 +1118,7 @@
     </widget>
     <widget type="textupdate" version="2.0.0">
       <name>Text Update_41</name>
-      <pv_name>$(P)$(R)DataTSAlloc_RBV</pv_name>
+      <pv_name>$(P)$(R)TSAlloc_RBV</pv_name>
       <x>257</x>
       <y>397</y>
       <width>120</width>

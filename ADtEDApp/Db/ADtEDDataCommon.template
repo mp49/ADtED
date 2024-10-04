@@ -8,23 +8,22 @@
 # ///
 # /// Control data array allocation for $(D) data
 # ///
-record(bo, "$(P)$(R)Data$(D)Alloc") {
+record(bo, "$(P)$(R)$(D)Alloc") {
   field(DESC, "Allocate $(D) Array")
   field(PINI, "YES")
   field(DTYP,"asynInt32")
-  field(OUT, "@asyn($(PORT),$(CHAN),$(TIMEOUT=1))ADTED_DATA_$(D)_ALLOC")
+  field(OUT, "@asyn($(PORT),$(CHAN),$(TIMEOUT=1))ADTED_$(D)_ALLOC")
   field(VAL, "0")
   field(ZNAM, "Disabled")
   field(ONAM, "Enabled")
-
   field(ASG, "BEAMLINE")
   info(autosaveFields, "VAL")
   info(archive, "Monitor, 00:00:01, VAL")
 }
-record(bi, "$(P)$(R)Data$(D)Alloc_RBV") {
+record(bi, "$(P)$(R)$(D)Alloc_RBV") {
   field(DESC, "Allocate $(D) Array")
   field(DTYP, "asynInt32")
-  field(INP,  "@asyn($(PORT),$(CHAN),$(TIMEOUT=1))ADTED_DATA_$(D)_ALLOC")
+  field(INP,  "@asyn($(PORT),$(CHAN),$(TIMEOUT=1))ADTED_$(D)_ALLOC")
   field(ZNAM, "Disabled")
   field(ONAM, "Enabled")
   field(SCAN, "I/O Intr")
@@ -34,11 +33,11 @@ record(bi, "$(P)$(R)Data$(D)Alloc_RBV") {
 # ///
 # /// Control data integration and NDArray production for $(D) data
 # ///
-record(bo, "$(P)$(R)Data$(D)Count") {
+record(bo, "$(P)$(R)$(D)Count") {
   field(DESC, "Count $(D) Ctrl")
   field(PINI, "YES")
   field(DTYP,"asynInt32")
-  field(OUT, "@asyn($(PORT),$(CHAN),$(TIMEOUT=1))ADTED_DATA_$(D)_COUNT")
+  field(OUT, "@asyn($(PORT),$(CHAN),$(TIMEOUT=1))ADTED_$(D)_COUNT")
   field(VAL, "0")
   field(ZNAM, "Disabled")
   field(ONAM, "Enabled")
@@ -46,10 +45,10 @@ record(bo, "$(P)$(R)Data$(D)Count") {
   info(autosaveFields, "VAL")
   info(archive, "Monitor, 00:00:01, VAL")
 }
-record(bi, "$(P)$(R)Data$(D)Count_RBV") {
+record(bi, "$(P)$(R)$(D)Count_RBV") {
   field(DESC, "Count $(D) Ctrl")
   field(DTYP, "asynInt32")
-  field(INP,  "@asyn($(PORT),$(CHAN),$(TIMEOUT=1))ADTED_DATA_$(D)_COUNT")
+  field(INP,  "@asyn($(PORT),$(CHAN),$(TIMEOUT=1))ADTED_$(D)_COUNT")
   field(ZNAM, "Disabled")
   field(ONAM, "Enabled")
   field(SCAN, "I/O Intr")
