@@ -530,13 +530,7 @@ asynStatus ADtED::writeInt32(asynUser *pasynUser, epicsInt32 value)
       value = std::max(1, std::min(value, static_cast<int32_t>(m_maxSizeTS)));
     } else {
       return asynError;
-    }
-  } else if (function == ADtEDTimeResParam) {
-    if (rejectDuringAcquire(function, adStatus) == asynSuccess) {
-      value = std::max(0, value);
-    } else {
-      return asynError;
-    }
+    } 
   } else if (function == ADtEDDataTSSelectParam) {
     int size_ts = 0;
     getIntegerParam(ADtEDTSSizeParam, &size_ts);
@@ -544,7 +538,9 @@ asynStatus ADtED::writeInt32(asynUser *pasynUser, epicsInt32 value)
   } else if ((function == ADtEDData1DAllocParam) ||
 	     (function == ADtEDData2DAllocParam) ||
 	     (function == ADtEDDataTSAllocParam)) {
-    if (rejectDuringAcquire(function, adStatus) != asynSuccess) {
+    if (rejectDuringAcquire(function, adStatus) == asynSuccess) {
+      m_dataAlloc = true;
+    } else {
       return asynError;
     }
   } else if (function == ADtEDAllocSpaceParam) {
@@ -612,8 +608,7 @@ asynStatus ADtED::writeInt32(asynUser *pasynUser, epicsInt32 value)
  */
 void ADtED::calculate2DSize(int sizeX, int sizeY)
 {
-  int size = sizeY * sizeY;
-  setIntegerParam(ADtED2DSizeParam, size);
+  setIntegerParam(ADtED2DSizeParam, sizeX*sizeY);
 }
 
 /**
@@ -646,6 +641,7 @@ asynStatus ADtED::writeFloat64(asynUser *pasynUser, epicsFloat64 value)
 {
   int function = pasynUser->reason;
   int addr = 0;
+  int adStatus = 0;
   asynStatus status = asynSuccess;
   string functionName(s_className + "::" + __func__);
  
@@ -659,7 +655,28 @@ asynStatus ADtED::writeFloat64(asynUser *pasynUser, epicsFloat64 value)
     return(status);
   }
 
-  //Add parameter handling logic here if needed
+  getIntegerParam(ADStatus, &adStatus);
+  
+  if (function == ADtEDTimeResParam) {
+    if (rejectDuringAcquire(function, adStatus) == asynSuccess) {
+      value = std::max(0.0, value);
+    } else {
+      return asynError;
+    }
+  } else if (function == ADtEDTSStartParam) {
+    if (rejectDuringAcquire(function, adStatus) == asynSuccess) {
+      value = std::max(0.0, value);
+    } else {
+      return asynError;
+    }
+  } else if (function == ADtEDTSBinSizeParam) {
+    if (rejectDuringAcquire(function, adStatus) == asynSuccess) {
+      value = std::max(0.0, value);
+    } else {
+      return asynError;
+    }
+  }
+
   
   if (status != asynSuccess) {
     callParamCallbacks(addr);
