@@ -8,9 +8,6 @@
 # Matt Pearson
 # Sept 24
 #
-# Additional Macros:
-# None
-#
 #####################################################################
 
 substitute "D=1D"
@@ -23,15 +20,23 @@ substitute "R=$(T)1DROI:"
 substitute "PORT=$(T_PORT).1DROI"
 substitute "ADDR=0"
 substitute "NDARRAY_PORT=$(T_PORT)"
-substitute "NDARRAY_ADDR=$(T_ADDR)"
+substitute "NDARRAY_ADDR=0"
 substitute "ENABLED=1"
 include "NDROI.template"
+
+substitute "R=$(T)1DCOD:"
+substitute "PORT=$(T_PORT).1DCOD"
+substitute "ADDR=0"
+substitute "NDARRAY_PORT=$(T_PORT).1DROI"
+substitute "NDARRAY_ADDR=0"
+substitute "ENABLED=1"
+include "NDCodec.template"
 
 substitute "R=$(T)1DPVA:"
 substitute "PORT=$(T_PORT).1DPVA"
 substitute "ADDR=0"
-substitute "NDARRAY_PORT=$(T_PORT)"
-substitute "NDARRAY_ADDR=$(T_ADDR)"
+substitute "NDARRAY_PORT=$(T_PORT).1DCOD"
+substitute "NDARRAY_ADDR=0"
 substitute "ENABLED=1"
 include "NDPva.template"
 
@@ -104,5 +109,96 @@ record(ai, "$(P)$(T)1DOffset_RBV") {
   field(SCAN, "I/O Intr")
 }
 
+#####################################################################
+# Calculate an array for the 1D plot X-axis  
 
+record(ao, "$(P)$(T)1DXAxis_Start") {
+  field(PINI, "YES")
+  field(VAL, "0")
+  field(PREC, "4")
+  field(ASG, "EXPERT")
+  info(autosaveFields, "VAL")  
+}
+
+record(longout, "$(P)$(T)1DXAxis_Size") {
+  field(PINI, "YES")
+  field(VAL, "$(1D_MAXSIZE)")
+  field(DRVL, "0")
+  field(DRVH, "$(1D_MAXSIZE)")
+  field(ASG, "EXPERT")
+  info(autosaveFields, "VAL")  
+}
+
+record(ao, "$(P)$(T)1DXAxis_Bin") {
+  field(PINI, "YES")
+  field(VAL, "1.0")
+  field(PREC, "4")
+  field(ASG, "EXPERT")
+  info(autosaveFields, "VAL")  
+}
+
+record(ai, "$(P)$(T)1DXAxis_End") {
+  field(PINI, "YES")
+  field(VAL, "0")
+  field(PREC, "4")
+  field(ASG, "EXPERT")
+  info(autosaveFields, "VAL")  
+}
+
+record(bo, "$(P)$(T)1DXAxis_Auto") {
+  field(DESC, "XAxis Auto Scale")
+  field(PINI, "YES")
+  field(VAL, "1")
+  field(ZNAM, "No")
+  field(ONAM, "Yes")
+  field(ASG, "EXPERT")
+  info(autosaveFields, "VAL")  
+}
+
+# ///
+# /// Process $(P)$(T)1DXAxis if XAxis_Auto is enabled and the ROI binning changes
+# ///
+record(calcout, "$(P)$(T)1DXAxis_Auto_Proc") {
+  field(INPA, "$(P)$(T)1DXAxis_Auto CP")
+  field(INPB, "$(P)$(T)1DROI:BinX CP")
+  field(INPC, "$(P)$(T)1DXAxis_End CP")
+  field(INPD, "$(1D_MAXSIZE)")
+  field(CALC, "A")
+  field(OOPT, "When Non-zero")
+  field(DOPT, "Use OCAL")
+  field(OCAL, "D/B")
+  field(OUT, "$(P)$(T)1DXAxis_Size PP")
+  field(FLNK, "$(P)$(T)1DXAxis_Auto_Proc2")
+}
+record(calcout, "$(P)$(T)1DXAxis_Auto_Proc2") {
+  field(INPA, "$(P)$(T)1DXAxis_End")
+  field(INPB, "$(P)$(T)1DXAxis_Size")
+  field(CALC, "A/B")
+  field(OOPT, "Every Time")
+  field(DOPT, "Use CALC")
+  field(OUT, "$(P)$(T)1DXAxis_Bin PP")
+  field(FLNK, "$(P)$(T)1DXAxis")
+}
+
+# ///
+# /// INPA - Start value
+# /// INPB - Size of the desired scale array (must be <=NOVA)
+# /// INPC - Bin size
+# /// NOVA - Max size of the output array. This should match the max size of
+# ///        of the TOF waveform.
+# ///
+record(aSub, "$(P)$(T)1DXAxis") {
+  field(PINI, "YES")
+  field(INAM, "ADtEDAxisInit")
+  field(SNAM, "ADtEDAxisProcess")
+  field(PREC, "4")
+  field(INPA, "$(P)$(T)1DXAxis_Start")
+  field(INPB, "$(P)$(T)1DXAxis_Size")
+  field(INPC, "$(P)$(T)1DXAxis_Bin")
+  field(FTA, "DOUBLE")
+  field(FTB, "LONG")
+  field(FTC, "DOUBLE")
+  field(FTVA, "DOUBLE")
+  field(NOVA, "$(1D_MAXSIZE)")
+}
 

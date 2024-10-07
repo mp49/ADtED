@@ -1,8 +1,8 @@
 
 file ADtED.template
 {
-pattern {P,         T,   T_PORT, T_ADDR}
-	{ST99:Det:, T1:, T1,     0}
+pattern {P,         T,   T_PORT, T_ADDR, 1D_MAXSIZE}
+	{ST99:Det:, T1:, T1,     0,      16666}
 }
 
 file autosave_sns.db

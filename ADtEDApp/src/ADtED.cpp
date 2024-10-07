@@ -1184,6 +1184,7 @@ void ADtED::eventHandler(shared_ptr<epics::pvData::PVStructure> const &pv_struct
     epicsInt32 count_ts = 0;
     epicsUInt32 tofInt = 0;
     epicsFloat64 tof = 0.0;
+    epicsFloat64 tof_us = 0.0;
     epicsFloat64 offset_1d = 0.0;
     epicsFloat64 scale_1d = 0.0;
     epicsInt32 pixelStart = 0;
@@ -1247,37 +1248,35 @@ void ADtED::eventHandler(shared_ptr<epics::pvData::PVStructure> const &pv_struct
           }
 
 	  // Ignore any pixel ID that was mapped out of range
-	  if ((mappedPixelIndex >= 0) && (mappedPixelIndex < static_cast<epicsUInt32>(size_2d))) {
-	  
+	  if (mappedPixelIndex >= 0) {
+
+	    // Get TOF and convert to microseconds
+	    tof = static_cast<epicsFloat64>(tofData[i]);
+	    tof_us = tof*timeRes;
+	    
 	    // 1D TOF data
 	    if ((alloc_1d == 1) && (count_1d == 1)) {
-	      tof = static_cast<epicsFloat64>(tofData[i]);
-	      // Conver TOF to microseconds, and apply scale and offset. This is used to either:
-	      //  1) rebin TOF into the available 1-D array (eg, if we want a bigger or smaller array).
-	      //  2) apply a correction to the TOF spectrum (distance correction).
-	      //  3) move a whole frame around (into the first frame for example).
-	      tof = ((tof*timeRes)*scale_1d) + offset_1d;
-	      tofInt = static_cast<epicsUInt32>(std::floor(tof));
+	      tofInt = static_cast<epicsUInt32>(std::floor((tof_us*scale_1d)+offset_1d));
 	      if (tofInt < m_DataInt1D.size()) {
 		m_DataInt1D[tofInt]++;
 	      }
 	    }
 
-	    // 2D pixel data
-	    if ((alloc_2d == 1) && (count_2d == 1)) {
-	      m_DataInt2D[mappedPixelIndex]++;
-	    }
-
-	    // 2D pixel time-series data
-	    if ((alloc_ts == 1) && (count_ts == 1)) {
-	      tof = static_cast<epicsFloat64>(tofData[i]);
-	      // Scale to microseconds
-	      tof = tof * timeRes;
-	      // Calculate time-slice offset using the TOF value
-	      ts_offset = static_cast<epicsUInt32>(std::floor((tof / ts_binsize) - ts_start)); 
-	      if (ts_offset < static_cast<epicsUInt32>(ts_size)) {
-		m_DataIntTS[(ts_offset*size_2d)+mappedPixelIndex]++;
+	    if (mappedPixelIndex < static_cast<epicsUInt32>(size_2d)) {
+	    
+	      // 2D pixel data
+	      if ((alloc_2d == 1) && (count_2d == 1)) {
+		m_DataInt2D[mappedPixelIndex]++;
 	      }
+	      
+	      // 2D pixel time-series data
+	      if ((alloc_ts == 1) && (count_ts == 1)) {
+		ts_offset = static_cast<epicsUInt32>(std::floor((tof_us / ts_binsize) - ts_start)); 
+		if (ts_offset < static_cast<epicsUInt32>(ts_size)) {
+		  m_DataIntTS[(ts_offset*size_2d)+mappedPixelIndex]++;
+		}
+	      }
+	      
 	    }
 	    
 	  } // end of mappedPixelIndex >= 0

@@ -17,6 +17,7 @@ DBD += ADtED.dbd
 ADtED_SRCS += tEDChannel.cpp
 ADtED_SRCS += ADtEDFile.cpp
 ADtED_SRCS += ADtED.cpp
+ADtED_SRCS += ADtEDAxis.c
 
 ADtED_LIBS += $(EPICS_BASE_IOC_LIBS)
 
