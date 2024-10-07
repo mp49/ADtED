@@ -5,3 +5,17 @@ pattern {P,         T,   T_PORT, T_ADDR}
 	{ST99:Det:, T1:, T1,     0}
 }
 
+file autosave_sns.db
+{
+pattern {P}
+        {ST99:Det:IOC_T1:}
+}
+
+file ioc_sns.db
+{
+pattern {IOCNAME}
+        {ST99:Det:IOC_T1}
+}
+
+
+
