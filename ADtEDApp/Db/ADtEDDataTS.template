@@ -8,12 +8,8 @@
 # Matt Pearson
 # Sept 24
 #
-# Macros:
-# P - base PV name
-# R - middle part of PV name (eg. T1)
-# PORT - asyn port name
-# ADDR - Asyn address (optional, default=0)
-# TIMEOUT - asyn timeout (optional, default=1)
+# Additional Macros:
+# None
 #
 #####################################################################
 
@@ -29,11 +25,11 @@ include "ADtEDDataCommon.template"
 # ///
 # /// Set the start time of the time series data (in microseconds)
 # ///
-record(ao, "$(P)$(R)TSStart") {
+record(ao, "$(P)$(T)TSStart") {
   field(DESC, "Time Series Start")
   field(PINI, "YES")
   field(DTYP, "asynFloat64")
-  field(OUT,  "@asyn($(PORT),$(ADDR=0),$(TIMEOUT=1))ADTED_TS_START")
+  field(OUT,  "@asyn($(T_PORT),$(T_ADDR),$(T_TIMEOUT=1))ADTED_TS_START")
   field(VAL, "0.0")
   field(DRVL, "0.0")
   field(PREC, "3")
@@ -41,9 +37,9 @@ record(ao, "$(P)$(R)TSStart") {
   field(ASG, "BEAMLINE")
   info(autosaveFields, "VAL")
 }
-record(ai, "$(P)$(R)TSStart_RBV") {
+record(ai, "$(P)$(T)TSStart_RBV") {
   field(DTYP, "asynFloat64")
-  field(INP,  "@asyn($(PORT),$(ADDR=0),$(TIMEOUT=1))ADTED_TS_START")
+  field(INP,  "@asyn($(T_PORT),$(T_ADDR),$(T_TIMEOUT=1))ADTED_TS_START")
   field(PREC, "3")
   field(EGU, "us")
   field(SCAN, "I/O Intr")
@@ -52,11 +48,11 @@ record(ai, "$(P)$(R)TSStart_RBV") {
 # ///
 # /// Set the bin size of the time series data (in microseconds)
 # ///
-record(ao, "$(P)$(R)TSBinSize") {
+record(ao, "$(P)$(T)TSBinSize") {
   field(DESC, "Time Series Bin Size")
   field(PINI, "YES")
   field(DTYP, "asynFloat64")
-  field(OUT,  "@asyn($(PORT),$(ADDR=0),$(TIMEOUT=1))ADTED_TS_BINSIZE")
+  field(OUT,  "@asyn($(T_PORT),$(T_ADDR),$(T_TIMEOUT=1))ADTED_TS_BINSIZE")
   field(VAL, "0.0")
   field(DRVL, "0.0")
   field(PREC, "3")
@@ -64,9 +60,9 @@ record(ao, "$(P)$(R)TSBinSize") {
   field(ASG, "BEAMLINE")
   info(autosaveFields, "VAL")
 }
-record(ai, "$(P)$(R)TSBinSize_RBV") {
+record(ai, "$(P)$(T)TSBinSize_RBV") {
   field(DTYP, "asynFloat64")
-  field(INP,  "@asyn($(PORT),$(ADDR=0),$(TIMEOUT=1))ADTED_TS_BINSIZE")
+  field(INP,  "@asyn($(T_PORT),$(T_ADDR),$(T_TIMEOUT=1))ADTED_TS_BINSIZE")
   field(PREC, "3")
   field(EGU, "us")
   field(SCAN, "I/O Intr")
@@ -75,19 +71,19 @@ record(ai, "$(P)$(R)TSBinSize_RBV") {
 # ///
 # /// Set the number of time series bins
 # ///
-record(longout, "$(P)$(R)TSSize") {
+record(longout, "$(P)$(T)TSSize") {
   field(DESC, "Time Series Size")
   field(PINI, "YES")
   field(DTYP, "asynInt32")
-  field(OUT,  "@asyn($(PORT),$(ADDR=0),$(TIMEOUT=1))ADTED_TS_SIZE")
+  field(OUT,  "@asyn($(T_PORT),$(T_ADDR),$(T_TIMEOUT=1))ADTED_TS_SIZE")
   field(VAL, "0")
   field(DRVL, "0")
   field(ASG, "BEAMLINE")
   info(autosaveFields, "VAL")
 }
-record(longin, "$(P)$(R)TSSize_RBV") {
+record(longin, "$(P)$(T)TSSize_RBV") {
   field(DTYP, "asynInt32")
-  field(INP,  "@asyn($(PORT),$(ADDR=0),$(TIMEOUT=1))ADTED_TS_SIZE")
+  field(INP,  "@asyn($(T_PORT),$(T_ADDR),$(T_TIMEOUT=1))ADTED_TS_SIZE")
   field(SCAN, "I/O Intr")
 }
 
@@ -96,28 +92,28 @@ record(longin, "$(P)$(R)TSSize_RBV") {
 # /// This is a driver constructor parameter and can be changed via
 # /// the ADtEDConfig function in the IOC startup script.
 # ///
-record(longin, "$(P)$(R)TSMaxSize_RBV") {
+record(longin, "$(P)$(T)TSMaxSize_RBV") {
   field(DTYP, "asynInt32")
-  field(INP,  "@asyn($(PORT),$(ADDR=0),$(TIMEOUT=1))ADTED_TS_MAXSIZE")
+  field(INP,  "@asyn($(T_PORT),$(T_ADDR),$(T_TIMEOUT=1))ADTED_TS_MAXSIZE")
   field(SCAN, "I/O Intr")
 }
 
 # ///
 # /// Trigger output of the NDArray objects for the TS data.
 # ///
-record(bo, "$(P)$(R)TSTrigger") {
+record(bo, "$(P)$(T)TSTrigger") {
   field(DESC, "Trigger TS Output")
   field(DTYP,"asynInt32")
-  field(OUT, "@asyn($(PORT),$(CHAN),$(TIMEOUT=1))ADTED_TS_TRIGGER")
+  field(OUT, "@asyn($(T_PORT),$(T_ADDR),$(T_TIMEOUT=1))ADTED_TS_TRIGGER")
   field(VAL, "0")
   field(ZNAM, " ")
   field(ONAM, "Time Series Trigger")
   info(archive, "Monitor, 00:00:01, VAL")
 }
-record(bi, "$(P)$(R)TSTrigger_RBV") {
+record(bi, "$(P)$(T)TSTrigger_RBV") {
   field(DESC, "Trigger TS Output")
   field(DTYP, "asynInt32")
-  field(INP,  "@asyn($(PORT),$(CHAN),$(TIMEOUT=1))ADTED_TS_COUNT")
+  field(INP,  "@asyn($(T_PORT),$(ADDR),$(T_TIMEOUT=1))ADTED_TS_COUNT")
   field(ZNAM, " ")
   field(ONAM, "Time Series Trigger")
   field(SCAN, "I/O Intr")
@@ -127,19 +123,19 @@ record(bi, "$(P)$(R)TSTrigger_RBV") {
 # ///
 # /// Select a single time slice from the TS and produce an NDArray object.
 # ///
-record(longout, "$(P)$(R)TSSelect") {
+record(longout, "$(P)$(T)TSSelect") {
   field(DESC, "Select Single TS")
   field(PINI, "YES")
   field(DTYP,"asynInt32")
-  field(OUT, "@asyn($(PORT),$(CHAN),$(TIMEOUT=1))ADTED_TS_SELECT")
+  field(OUT, "@asyn($(T_PORT),$(T_ADDR),$(T_TIMEOUT=1))ADTED_TS_SELECT")
   field(VAL, "0")
   field(DRVL, "0")
   info(archive, "Monitor, 00:00:01, VAL")
 }
-record(longin, "$(P)$(R)TSSelect_RBV") {
+record(longin, "$(P)$(T)TSSelect_RBV") {
   field(DESC, "Selected Single TS")
   field(DTYP, "asynInt32")
-  field(INP,  "@asyn($(PORT),$(CHAN),$(TIMEOUT=1))ADTED_TS_SELECT")
+  field(INP,  "@asyn($(T_PORT),$(T_ADDR),$(T_TIMEOUT=1))ADTED_TS_SELECT")
   field(SCAN, "I/O Intr")
   info(archive, "Monitor, 00:00:01, VAL")   
 }

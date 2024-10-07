@@ -7,12 +7,8 @@
 # Matt Pearson
 # Sept 24
 #
-# Macros:
-# P - base PV name
-# R - middle part of PV name (eg. T1)
-# PORT - asyn port name
-# ADDR - Asyn address (optional, default=0)
-# TIMEOUT - asyn timeout (optional, default=1)
+# Additional Macros:
+# None
 #
 #####################################################################
 
@@ -28,36 +24,36 @@ include "ADtEDDataTS.template"
 # ///
 # /// Set the start of the pixel ID range
 # ///
-record(longout, "$(P)$(R)PixelIDStart") {
+record(longout, "$(P)$(T)PixelIDStart") {
   field(DESC, "Pixel ID Range Start")
   field(PINI, "YES")
   field(DTYP, "asynInt32")
-  field(OUT,  "@asyn($(PORT),$(ADDR=0),$(TIMEOUT=1))ADTED_PIXEL_ID_START")
+  field(OUT,  "@asyn($(T_PORT),$(T_ADDR),$(T_TIMEOUT=1))ADTED_PIXEL_ID_START")
   field(VAL, "0")
   field(ASG, "BEAMLINE")
   info(autosaveFields, "VAL")
 }
-record(longin, "$(P)$(R)PixelIDStart_RBV") {
+record(longin, "$(P)$(T)PixelIDStart_RBV") {
   field(DTYP, "asynInt32")
-  field(INP,  "@asyn($(PORT),$(ADDR=0),$(TIMEOUT=1))ADTED_PIXEL_ID_START")
+  field(INP,  "@asyn($(T_PORT),$(T_ADDR),$(T_TIMEOUT=1))ADTED_PIXEL_ID_START")
   field(SCAN, "I/O Intr")
 }
 
 # ///
 # /// Set the end of the pixel ID range
 # ///
-record(longout, "$(P)$(R)PixelIDEnd") {
+record(longout, "$(P)$(T)PixelIDEnd") {
   field(DESC, "Pixel ID Range End")
   field(PINI, "YES")
   field(DTYP, "asynInt32")
-  field(OUT,  "@asyn($(PORT),$(ADDR=0),$(TIMEOUT=1))ADTED_PIXEL_ID_END")
+  field(OUT,  "@asyn($(T_PORT),$(T_ADDR),$(T_TIMEOUT=1))ADTED_PIXEL_ID_END")
   field(VAL, "0")
   field(ASG, "BEAMLINE")
   info(autosaveFields, "VAL")
 }
-record(longin, "$(P)$(R)PixelIDEnd_RBV") {
+record(longin, "$(P)$(T)PixelIDEnd_RBV") {
   field(DTYP, "asynInt32")
-  field(INP,  "@asyn($(PORT),$(ADDR=0),$(TIMEOUT=1))ADTED_PIXEL_ID_END")
+  field(INP,  "@asyn($(T_PORT),$(T_ADDR),$(T_TIMEOUT=1))ADTED_PIXEL_ID_END")
   field(SCAN, "I/O Intr")
 }
 
@@ -67,11 +63,11 @@ record(longin, "$(P)$(R)PixelIDEnd_RBV") {
 # /// The standard time resolution at the SNS is 0.1us, which means
 # /// 0=0.1us, 1=0.2us, etc.
 # ///
-record(ao, "$(P)$(R)TimeRes") {
+record(ao, "$(P)$(T)TimeRes") {
   field(DESC, "Time Resolution")
   field(PINI, "YES")
   field(DTYP, "asynFloat64")
-  field(OUT,  "@asyn($(PORT),$(ADDR=0),$(TIMEOUT=1))ADTED_TIME_RES")
+  field(OUT,  "@asyn($(T_PORT),$(T_ADDR),$(T_TIMEOUT=1))ADTED_TIME_RES")
   field(VAL, "0.1")
   field(DRVL, "0.0")
   field(PREC, "3")
@@ -79,9 +75,9 @@ record(ao, "$(P)$(R)TimeRes") {
   field(ASG, "BEAMLINE")
   info(autosaveFields, "VAL")
 }
-record(ai, "$(P)$(R)TimeRes_RBV") {
+record(ai, "$(P)$(T)TimeRes_RBV") {
   field(DTYP, "asynFloat64")
-  field(INP,  "@asyn($(PORT),$(ADDR=0),$(TIMEOUT=1))ADTED_TIME_RES")
+  field(INP,  "@asyn($(T_PORT),$(T_ADDR),$(T_TIMEOUT=1))ADTED_TIME_RES")
   field(PREC, "3")
   field(EGU, "us")
   field(SCAN, "I/O Intr")

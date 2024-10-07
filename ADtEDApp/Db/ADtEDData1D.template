@@ -8,12 +8,8 @@
 # Matt Pearson
 # Sept 24
 #
-# Macros:
-# P - base PV name
-# R - middle part of PV name (eg. T1)
-# PORT - asyn port name
-# ADDR - Asyn address (optional, default=0)
-# TIMEOUT - asyn timeout (optional, default=1)
+# Additional Macros:
+# None
 #
 #####################################################################
 
@@ -21,26 +17,41 @@ substitute "D=1D"
 include "ADtEDDataCommon.template"
 
 #####################################################################
-# 1D plugins
+# 1D plugins (listens to NDArray address 0 on port $(PORT))
 
+substitute "R=$(T)1DROI:"
+substitute "PORT=$(T_PORT).1DROI"
+substitute "ADDR=0"
+substitute "NDARRAY_PORT=$(T_PORT)"
+substitute "NDARRAY_ADDR=$(T_ADDR)"
+substitute "ENABLED=1"
+include "NDROI.template"
+
+substitute "R=$(T)1DPVA:"
+substitute "PORT=$(T_PORT).1DPVA"
+substitute "ADDR=0"
+substitute "NDARRAY_PORT=$(T_PORT)"
+substitute "NDARRAY_ADDR=$(T_ADDR)"
+substitute "ENABLED=1"
+include "NDPva.template"
 
 #####################################################################
 
 # ///
 # /// Set the size of the 1D array
 # ///
-record(longout, "$(P)$(R)1DSize") {
+record(longout, "$(P)$(T)1DSize") {
   field(DESC, "1D Data Array Size")
   field(PINI, "YES")
   field(DTYP, "asynInt32")
-  field(OUT,  "@asyn($(PORT),$(ADDR=0),$(TIMEOUT=1))ADTED_1D_SIZE")
+  field(OUT,  "@asyn($(T_PORT),$(T_ADDR),$(T_TIMEOUT=1))ADTED_1D_SIZE")
   field(VAL, "0")
   field(ASG, "BEAMLINE")
   info(autosaveFields, "VAL")
 }
-record(longin, "$(P)$(R)1DSize_RBV") {
+record(longin, "$(P)$(T)1DSize_RBV") {
   field(DTYP, "asynInt32")
-  field(INP,  "@asyn($(PORT),$(ADDR=0),$(TIMEOUT=1))ADTED_1D_SIZE")
+  field(INP,  "@asyn($(T_PORT),$(T_ADDR),$(T_TIMEOUT=1))ADTED_1D_SIZE")
   field(SCAN, "I/O Intr")
 }
 
@@ -49,9 +60,9 @@ record(longin, "$(P)$(R)1DSize_RBV") {
 # /// constructor parameter and can be changed via the ADtEDConfig
 # /// function in the IOC startup script.
 # ///
-record(longin, "$(P)$(R)1DMaxSize_RBV") {
+record(longin, "$(P)$(T)1DMaxSize_RBV") {
   field(DTYP, "asynInt32")
-  field(INP,  "@asyn($(PORT),$(ADDR=0),$(TIMEOUT=1))ADTED_1D_MAXSIZE")
+  field(INP,  "@asyn($(T_PORT),$(T_ADDR),$(T_TIMEOUT=1))ADTED_1D_MAXSIZE")
   field(SCAN, "I/O Intr")
 }
 
@@ -60,35 +71,35 @@ record(longin, "$(P)$(R)1DMaxSize_RBV") {
 # /// Since this will be used for 1D TOF data it can be used to scale (or offset) the data
 # /// into the available array, if needed. This is not used for the time slice 2D data. 
 # ///
-record(ao, "$(P)$(R)1DScale") {
+record(ao, "$(P)$(T)1DScale") {
   field(DESC, "1D Scale Factor")
   field(PINI, "YES")
   field(DTYP, "asynFloat64")
-  field(OUT,  "@asyn($(PORT),$(ADDR=0),$(TIMEOUT=1))ADTED_1D_SCALE")
+  field(OUT,  "@asyn($(T_PORT),$(T_ADDR),$(T_TIMEOUT=1))ADTED_1D_SCALE")
   field(VAL, "1.0")
   field(PREC, "6")
   field(ASG, "BEAMLINE")
   info(autosaveFields, "VAL")
 }
-record(ai, "$(P)$(R)1DScale_RBV") {
+record(ai, "$(P)$(T)1DScale_RBV") {
   field(DTYP, "asynFloat64")
-  field(INP,  "@asyn($(PORT),$(ADDR=0),$(TIMEOUT=1))ADTED_1D_SCALE")
+  field(INP,  "@asyn($(T_PORT),$(T_ADDR),$(T_TIMEOUT=1))ADTED_1D_SCALE")
   field(PREC, "6")
   field(SCAN, "I/O Intr")
 }
-record(ao, "$(P)$(R)1DOffset") {
+record(ao, "$(P)$(T)1DOffset") {
   field(DESC, "1D Offset")
   field(PINI, "YES")
   field(DTYP, "asynFloat64")
-  field(OUT,  "@asyn($(PORT),$(ADDR=0),$(TIMEOUT=1))ADTED_1D_OFFSET")
+  field(OUT,  "@asyn($(T_PORT),$(T_ADDR),$(T_TIMEOUT=1))ADTED_1D_OFFSET")
   field(VAL, "0.0")
   field(PREC, "6")
   field(ASG, "BEAMLINE")
   info(autosaveFields, "VAL")
 }
-record(ai, "$(P)$(R)1DOffset_RBV") {
+record(ai, "$(P)$(T)1DOffset_RBV") {
   field(DTYP, "asynFloat64")
-  field(INP,  "@asyn($(PORT),$(ADDR=0),$(TIMEOUT=1))ADTED_1D_OFFSET")
+  field(INP,  "@asyn($(T_PORT),$(T_ADDR),$(T_TIMEOUT=1))ADTED_1D_OFFSET")
   field(PREC, "6")
   field(SCAN, "I/O Intr")
 }

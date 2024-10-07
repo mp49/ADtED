@@ -7,23 +7,19 @@
 # Matt Pearson
 # Sept 24
 #
-# Macros:
-# P - base PV name
-# R - middle part of PV name (eg. T1)
-# PORT - asyn port name
+# Additional Macros:
 # CHAN - channel asyn address (0-based, cannot exceed a max value hard coded in driver)
-# TIMEOUT - asyn timeout (optional, default=1)
 #
 #####################################################################
 
 # ///
 # /// The PVAccess PV name for channel $(CHAN)
 # ///
-record(waveform, "$(P)$(R)PVName$(CHAN)")
+record(waveform, "$(P)$(T)PVName$(CHAN)")
 {
   field(PINI, "YES")
   field(DTYP, "asynOctetWrite")
-  field(INP,  "@asyn($(PORT),$(CHAN),$(TIMEOUT=1))ADTED_PV_NAME")
+  field(INP,  "@asyn($(T_PORT),$(CHAN),$(T_TIMEOUT=1))ADTED_PV_NAME")
   field(FTVL, "CHAR")
   field(NELM, "256")
   info(autosaveFields, "VAL")
@@ -33,10 +29,10 @@ record(waveform, "$(P)$(R)PVName$(CHAN)")
 # ///
 # /// Readback for the V4 pvAccess PV name for channel $(CHAN)
 # ///
-record(waveform, "$(P)$(R)PVName$(CHAN)_RBV")
+record(waveform, "$(P)$(T)PVName$(CHAN)_RBV")
 {
   field(DTYP, "asynOctetRead")
-  field(INP,  "@asyn($(PORT),$(CHAN),$(TIMEOUT=1))ADTED_PV_NAME")
+  field(INP,  "@asyn($(T_PORT),$(CHAN),$(T_TIMEOUT=1))ADTED_PV_NAME")
   field(FTVL, "CHAR")
   field(NELM, "256")
   field(SCAN, "I/O Intr")
@@ -45,11 +41,11 @@ record(waveform, "$(P)$(R)PVName$(CHAN)_RBV")
 # ///
 # /// Number of packets in current acquisition from channel $(CHAN)
 # ///
-record(longin, "$(P)$(R)SeqCounter$(CHAN)_RBV")
+record(longin, "$(P)$(T)SeqCounter$(CHAN)_RBV")
 {
   field(PINI, "YES")
   field(DTYP, "asynInt32")
-  field(INP,  "@asyn($(PORT),$(CHAN),$(TIMEOUT=1))ADTED_SEQ_COUNTER")
+  field(INP,  "@asyn($(T_PORT),$(CHAN),$(T_TIMEOUT=1))ADTED_SEQ_COUNTER")
   field(SCAN, "I/O Intr")
   info(archive, "Scan, 00:00:10, VAL")
 }
@@ -57,11 +53,11 @@ record(longin, "$(P)$(R)SeqCounter$(CHAN)_RBV")
 # ///
 # /// Current rate of packets from channel $(CHAN)
 # ///
-record(ai, "$(P)$(R)SeqRate$(CHAN)_RBV")
+record(ai, "$(P)$(T)SeqRate$(CHAN)_RBV")
 {
   field(PINI, "YES")
   field(DTYP, "asynFloat64")
-  field(INP,  "@asyn($(PORT),$(CHAN),$(TIMEOUT=1))ADTED_SEQ_RATE")
+  field(INP,  "@asyn($(T_PORT),$(CHAN),$(T_TIMEOUT=1))ADTED_SEQ_RATE")
   field(SCAN, "I/O Intr")
   field(EGU, "pks/s")
   info(archive, "Scan, 00:00:10, VAL")
@@ -72,11 +68,11 @@ record(ai, "$(P)$(R)SeqRate$(CHAN)_RBV")
 # /// This is not the pulse ID. It is a unique ID sent by the server 
 # /// with every packet. Note: the timeStamp NT is used to delineate pulses.
 # ///
-record(longin, "$(P)$(R)SeqID$(CHAN)_RBV")
+record(longin, "$(P)$(T)SeqID$(CHAN)_RBV")
 {
   field(PINI, "YES")
   field(DTYP, "asynInt32")
-  field(INP,  "@asyn($(PORT),$(CHAN),$(TIMEOUT=1))ADTED_SEQ_ID")
+  field(INP,  "@asyn($(T_PORT),$(CHAN),$(T_TIMEOUT=1))ADTED_SEQ_ID")
   field(SCAN, "I/O Intr")
   info(archive, "Scan, 00:00:10, VAL")
 }
@@ -85,11 +81,11 @@ record(longin, "$(P)$(R)SeqID$(CHAN)_RBV")
 # /// This will be non-zero if any missing packets are detected on channel $(CHAN). 
 # /// This record will be updated with the latest missing sequence ID.
 # ///
-record(longin, "$(P)$(R)SeqID$(CHAN)Missing_RBV")
+record(longin, "$(P)$(T)SeqID$(CHAN)Missing_RBV")
 {
   field(PINI, "YES")
   field(DTYP, "asynInt32")
-  field(INP,  "@asyn($(PORT),$(CHAN),$(TIMEOUT=1))ADTED_SEQ_ID_MISSING")
+  field(INP,  "@asyn($(T_PORT),$(CHAN),$(T_TIMEOUT=1))ADTED_SEQ_ID_MISSING")
   field(SCAN, "I/O Intr")
   field(LOLO, "-1")
   field(HIHI, "1")
@@ -101,11 +97,11 @@ record(longin, "$(P)$(R)SeqID$(CHAN)Missing_RBV")
 # ///
 # /// This is the number of missing packets on channel $(CHAN), if any have been detected.
 # ///
-record(longin, "$(P)$(R)SeqID$(CHAN)NumMissing_RBV")
+record(longin, "$(P)$(T)SeqID$(CHAN)NumMissing_RBV")
 {
   field(PINI, "YES")
   field(DTYP, "asynInt32")
-  field(INP,  "@asyn($(PORT),$(CHAN),$(TIMEOUT=1))ADTED_SEQ_ID_NUM_MISSING")
+  field(INP,  "@asyn($(T_PORT),$(CHAN),$(T_TIMEOUT=1))ADTED_SEQ_ID_NUM_MISSING")
   field(SCAN, "I/O Intr")
   field(LOLO, "-1")
   field(HIHI, "1")
@@ -119,10 +115,10 @@ record(longin, "$(P)$(R)SeqID$(CHAN)NumMissing_RBV")
 # /// or in the future). We do expect packets with some level of backwards timestamp due to packets being received out
 # /// of order from newer DSPs (eg, the previous frame, 16ms). 
 # ///
-record(bo, "$(P)$(R)CheckTimeStamp$(CHAN)") {
+record(bo, "$(P)$(T)CheckTimeStamp$(CHAN)") {
   field(PINI, "YES")
   field(DTYP,"asynInt32")
-  field(OUT, "@asyn($(PORT),$(CHAN),$(TIMEOUT=1))ADTED_CHECK_TIMESTAMP")
+  field(OUT, "@asyn($(T_PORT),$(CHAN),$(T_TIMEOUT=1))ADTED_CHECK_TIMESTAMP")
   field(VAL, "0")
   field(ZNAM, "Disabled")
   field(ONAM, "Enabled")
@@ -134,11 +130,11 @@ record(bo, "$(P)$(R)CheckTimeStamp$(CHAN)") {
 # ///
 # /// Allowed timestamp window for the CheckTimestamp option. 
 # ///
-record(ao, "$(P)$(R)CheckTimeWin$(CHAN)") {
+record(ao, "$(P)$(T)CheckTimeWin$(CHAN)") {
   field(DESC, "Check Time Window")
   field(PINI, "YES")
   field(DTYP, "asynFloat64")
-  field(OUT,  "@asyn($(PORT),$(CHAN),$(TIMEOUT=1))ADTED_CHECK_TIMEWIN")
+  field(OUT,  "@asyn($(T_PORT),$(CHAN),$(T_TIMEOUT=1))ADTED_CHECK_TIMEWIN")
   field(PREC, "1")
   field(VAL, "10000")
   field(DRVL, "0")
@@ -147,10 +143,10 @@ record(ao, "$(P)$(R)CheckTimeWin$(CHAN)") {
   info(autosaveFields, "VAL")
   info(archive, "Monitor, 00:00:01, VAL")   
 }
-record(ai, "$(P)$(R)CheckTimeWin$(CHAN)_RBV") {
+record(ai, "$(P)$(T)CheckTimeWin$(CHAN)_RBV") {
   field(DESC, "Check Time Window")
   field(DTYP, "asynFloat64")
-  field(INP,  "@asyn($(PORT),$(CHAN),$(TIMEOUT=1))ADTED_CHECK_TIMEWIN")
+  field(INP,  "@asyn($(T_PORT),$(CHAN),$(T_TIMEOUT=1))ADTED_CHECK_TIMEWIN")
   field(PREC, "1")
   field(SCAN, "I/O Intr")
   field(EGU, "ms")
@@ -161,10 +157,10 @@ record(ai, "$(P)$(R)CheckTimeWin$(CHAN)_RBV") {
 # /// This is a flag to indicate I detected a bad timestamp (too far out using
 # /// the window defined above) on channel $(CHAN).
 # ///
-record(bi, "$(P)$(R)BadTimeStamp$(CHAN)_RBV") {
+record(bi, "$(P)$(T)BadTimeStamp$(CHAN)_RBV") {
   field(PINI, "YES")
   field(DTYP, "asynInt32")
-  field(INP,  "@asyn($(PORT),$(CHAN),$(TIMEOUT=1))ADTED_BAD_TIMESTAMP")
+  field(INP,  "@asyn($(T_PORT),$(CHAN),$(T_TIMEOUT=1))ADTED_BAD_TIMESTAMP")
   field(SCAN, "I/O Intr")
   field(ZNAM, "Ok")
   field(ONAM, "Error")
@@ -187,21 +183,21 @@ record(bi, "$(P)$(R)BadTimeStamp$(CHAN)_RBV") {
 # ///       and then we change request type, we will get no data. We need to do
 # ///       another stop()/start() to get data.
 # ///
-record(bo, "$(P)$(R)ReqType$(CHAN)") {
+record(bo, "$(P)$(T)ReqType$(CHAN)") {
   field(PINI, "YES")
   field(VAL, "0")
   field(DTYP, "asynInt32")
-  field(OUT,  "@asyn($(PORT),$(CHAN),$(TIMEOUT=1))ADTED_REQ_TYPE")
+  field(OUT,  "@asyn($(T_PORT),$(CHAN),$(T_TIMEOUT=1))ADTED_REQ_TYPE")
   field(ZNAM, "Default")
   field(ONAM, "No Pixel Data")
   field(ASG, "BEAMLINE")
   info(autosaveFields, "VAL")   
   info(archive, "Monitor, 00:00:01, VAL")
 }
-record(bi, "$(P)$(R)ReqType$(CHAN)_RBV") {
+record(bi, "$(P)$(T)ReqType$(CHAN)_RBV") {
   field(PINI, "YES")
   field(DTYP, "asynInt32")
-  field(INP,  "@asyn($(PORT),$(CHAN),$(TIMEOUT=1))ADTED_REQ_TYPE")
+  field(INP,  "@asyn($(T_PORT),$(CHAN),$(T_TIMEOUT=1))ADTED_REQ_TYPE")
   field(SCAN, "I/O Intr")
   field(ZNAM, "Default")
   field(ONAM, "No Pixel Data")
@@ -216,7 +212,7 @@ record(bi, "$(P)$(R)ReqType$(CHAN)_RBV") {
 # ///
 # /// The alarm record and control
 # ///
-record(bo, "$(P)$(R)Seq$(CHAN)Alarm") {
+record(bo, "$(P)$(T)Seq$(CHAN)Alarm") {
   field(PINI, "YES")
   field(VAL, "0")
   field(ZNAM, "OK")
@@ -224,33 +220,33 @@ record(bo, "$(P)$(R)Seq$(CHAN)Alarm") {
   field(OSV, "MAJOR")   
   info(archive, "Monitor, 00:00:01, VAL")
 }
-record(bo, "$(P)$(R)Seq$(CHAN)AlarmCtrl") {
+record(bo, "$(P)$(T)Seq$(CHAN)AlarmCtrl") {
   field(ASG, "BEAMLINE")
   field(PINI, "YES")
   field(VAL, "0")
   field(ZNAM, "Enabled")
   field(ONAM, "Disabled")
   field(OSV, "MINOR")
-  field(FLNK, "$(P)$(R)Seq$(CHAN)AlarmCalc")
+  field(FLNK, "$(P)$(T)Seq$(CHAN)AlarmCalc")
   info(autosaveFields, "VAL")   
   info(archive, "Monitor, 00:00:01, VAL")
 }
 
 # ///
-# /// This allows us to ignore negative numbers for the $(P)$(R)SeqID$(CHAN)NumMissing_RBV
+# /// This allows us to ignore negative numbers for the $(P)$(T)SeqID$(CHAN)NumMissing_RBV
 # /// record. This can happen if we restart the server while we are acquiring data. This causes
 # /// the sequence ID numbers to reset to zero, and ADnED to put a potentially large negative 
 # /// number for the NumMissing_RBV. This is a per-channel setting, in case we are sourcing data
 # /// from multiple servers that may restart at different times. 
 # ///
-record(bo, "$(P)$(R)Seq$(CHAN)AlarmDetectNeg") {
+record(bo, "$(P)$(T)Seq$(CHAN)AlarmDetectNeg") {
   field(ASG, "BEAMLINE")
   field(PINI, "YES")
   field(VAL, "0")
   field(ZNAM, "Enabled")
   field(ONAM, "Disabled")
   field(OSV, "MINOR")
-  field(FLNK, "$(P)$(R)Seq$(CHAN)AlarmCalc")
+  field(FLNK, "$(P)$(T)Seq$(CHAN)AlarmCalc")
   info(autosaveFields, "VAL")   
   info(archive, "Monitor, 00:00:01, VAL")
 }
@@ -258,13 +254,13 @@ record(bo, "$(P)$(R)Seq$(CHAN)AlarmDetectNeg") {
 # ///
 # /// Set alarm limit for % missing packets within the time period
 # ///
-record(ao, "$(P)$(R)Seq$(CHAN)AlarmRatio") {
+record(ao, "$(P)$(T)Seq$(CHAN)AlarmRatio") {
   field(ASG, "BEAMLINE")
   field(PINI, "YES")
   field(VAL, "10")
   field(PREC, "3")
   field(EGU, "%")
-  field(OUT, "$(P)$(R)Seq$(CHAN)AlarmRatioResult.HIHI PP")
+  field(OUT, "$(P)$(T)Seq$(CHAN)AlarmRatioResult.HIHI PP")
   info(autosaveFields, "VAL")   
   info(archive, "Monitor, 00:00:01, VAL")
 }
@@ -273,7 +269,7 @@ record(ao, "$(P)$(R)Seq$(CHAN)AlarmRatio") {
 # /// Alarm time period. 
 # /// We only alarm if we see AlarmRatio missing within this last time period. 
 # ///
-record(longout, "$(P)$(R)Seq$(CHAN)AlarmSecs") {
+record(longout, "$(P)$(T)Seq$(CHAN)AlarmSecs") {
   field(ASG, "BEAMLINE")
   field(PINI, "YES")
   field(VAL, "10")
@@ -287,95 +283,95 @@ record(longout, "$(P)$(R)Seq$(CHAN)AlarmSecs") {
 # ///
 # /// Periodic alarm calculation
 # ///
-record(calcout, "$(P)$(R)Seq$(CHAN)AlarmTimer") {
-  field(INPA, "$(P)$(R)Seq$(CHAN)AlarmTimer")
+record(calcout, "$(P)$(T)Seq$(CHAN)AlarmTimer") {
+  field(INPA, "$(P)$(T)Seq$(CHAN)AlarmTimer")
   field(CALC, "A+1")
   field(EGU, "s")
   field(SCAN, "1 second")
-  field(FLNK, "$(P)$(R)Seq$(CHAN)AlarmProc")
+  field(FLNK, "$(P)$(T)Seq$(CHAN)AlarmProc")
 }
-record(calcout, "$(P)$(R)Seq$(CHAN)AlarmProc") {
-  field(INPA, "$(P)$(R)Seq$(CHAN)AlarmTimer")
-  field(INPB, "$(P)$(R)Seq$(CHAN)AlarmSecs")
-  field(INPC, "$(P)$(R)DetectorState_RBV")
+record(calcout, "$(P)$(T)Seq$(CHAN)AlarmProc") {
+  field(INPA, "$(P)$(T)Seq$(CHAN)AlarmTimer")
+  field(INPB, "$(P)$(T)Seq$(CHAN)AlarmSecs")
+  field(INPC, "$(P)$(T)DetectorState_RBV")
   field(CALC, "(C=1)&&((A%B)=0)")
   field(DOPT, "Use CALC")
   field(OOPT, "When Non-zero")
-  field(OUT, "$(P)$(R)Seq$(CHAN)AlarmMissingCalc.PROC PP")
+  field(OUT, "$(P)$(T)Seq$(CHAN)AlarmMissingCalc.PROC PP")
 }
-record(calc, "$(P)$(R)Seq$(CHAN)AlarmMissingCalc") {
+record(calc, "$(P)$(T)Seq$(CHAN)AlarmMissingCalc") {
   field(PINI, "YES")
-  field(INPA, "$(P)$(R)Seq$(CHAN)AlarmMissingStored")
-  field(INPB, "$(P)$(R)SeqID$(CHAN)NumMissing_RBV")
+  field(INPA, "$(P)$(T)Seq$(CHAN)AlarmMissingStored")
+  field(INPB, "$(P)$(T)SeqID$(CHAN)NumMissing_RBV")
   field(CALC, "B-A")
-  field(FLNK, "$(P)$(R)Seq$(CHAN)AlarmCounterCalc")
+  field(FLNK, "$(P)$(T)Seq$(CHAN)AlarmCounterCalc")
 }
-record(calc, "$(P)$(R)Seq$(CHAN)AlarmCounterCalc") {
-  field(INPA, "$(P)$(R)Seq$(CHAN)AlarmCounterStored")
-  field(INPB, "$(P)$(R)SeqCounter$(CHAN)_RBV")
+record(calc, "$(P)$(T)Seq$(CHAN)AlarmCounterCalc") {
+  field(INPA, "$(P)$(T)Seq$(CHAN)AlarmCounterStored")
+  field(INPB, "$(P)$(T)SeqCounter$(CHAN)_RBV")
   field(CALC, "B-A")
-  field(FLNK, "$(P)$(R)Seq$(CHAN)AlarmRatioCalc")
+  field(FLNK, "$(P)$(T)Seq$(CHAN)AlarmRatioCalc")
 }
-record(calcout, "$(P)$(R)Seq$(CHAN)AlarmRatioCalc") {
-  field(INPA, "$(P)$(R)Seq$(CHAN)AlarmMissingCalc")
-  field(INPB, "$(P)$(R)Seq$(CHAN)AlarmCounterCalc")
+record(calcout, "$(P)$(T)Seq$(CHAN)AlarmRatioCalc") {
+  field(INPA, "$(P)$(T)Seq$(CHAN)AlarmMissingCalc")
+  field(INPB, "$(P)$(T)Seq$(CHAN)AlarmCounterCalc")
   field(CALC, "(B>0)?((A/B)*100):0")
   field(DOPT, "Use CALC")
   field(OOPT, "Every Time")
-  field(OUT, "$(P)$(R)Seq$(CHAN)AlarmRatioResult PP")
-  field(FLNK, "$(P)$(R)Seq$(CHAN)AlarmCalc")
+  field(OUT, "$(P)$(T)Seq$(CHAN)AlarmRatioResult PP")
+  field(FLNK, "$(P)$(T)Seq$(CHAN)AlarmCalc")
 }
-record(ao, "$(P)$(R)Seq$(CHAN)AlarmRatioResult") {
+record(ao, "$(P)$(T)Seq$(CHAN)AlarmRatioResult") {
   field(PREC, "3")
   field(EGU, "%")   
   field(HHSV, "MINOR")
   info(archive, "Monitor, 00:00:01, VAL")
 }
-record(calcout, "$(P)$(R)Seq$(CHAN)AlarmCalc") {
-  field(INPA, "$(P)$(R)Seq$(CHAN)AlarmCtrl")
-  field(INPB, "$(P)$(R)Seq$(CHAN)AlarmRatioResult")
-  field(INPC, "$(P)$(R)Seq$(CHAN)AlarmRatio")
-  field(INPD, "$(P)$(R)Seq$(CHAN)Alarm")
-  field(INPE, "$(P)$(R)SeqID$(CHAN)NumMissing_RBV")
-  field(INPF, "$(P)$(R)Seq$(CHAN)AlarmDetectNeg")
+record(calcout, "$(P)$(T)Seq$(CHAN)AlarmCalc") {
+  field(INPA, "$(P)$(T)Seq$(CHAN)AlarmCtrl")
+  field(INPB, "$(P)$(T)Seq$(CHAN)AlarmRatioResult")
+  field(INPC, "$(P)$(T)Seq$(CHAN)AlarmRatio")
+  field(INPD, "$(P)$(T)Seq$(CHAN)Alarm")
+  field(INPE, "$(P)$(T)SeqID$(CHAN)NumMissing_RBV")
+  field(INPF, "$(P)$(T)Seq$(CHAN)AlarmDetectNeg")
   field(CALC, "(A=1)?0:((D=1)||(B>=C)||((!F)&&(E<0)))")
   field(DOPT, "Use CALC")
   field(OOPT, "Every Time")
-  field(OUT, "$(P)$(R)Seq$(CHAN)Alarm PP")
-  field(FLNK, "$(P)$(R)Seq$(CHAN)AlarmMissingStore")
+  field(OUT, "$(P)$(T)Seq$(CHAN)Alarm PP")
+  field(FLNK, "$(P)$(T)Seq$(CHAN)AlarmMissingStore")
 }
 
 # ///
 # /// Store number of packets and missing packets since last check
 # ///
-record(dfanout, "$(P)$(R)Seq$(CHAN)AlarmMissingStore") {
+record(dfanout, "$(P)$(T)Seq$(CHAN)AlarmMissingStore") {
   field(OMSL, "closed_loop")
-  field(DOL, "$(P)$(R)SeqID$(CHAN)NumMissing_RBV")
-  field(OUTA, "$(P)$(R)Seq$(CHAN)AlarmMissingStored PP")
-  field(FLNK, "$(P)$(R)Seq$(CHAN)AlarmCounterStore")
+  field(DOL, "$(P)$(T)SeqID$(CHAN)NumMissing_RBV")
+  field(OUTA, "$(P)$(T)Seq$(CHAN)AlarmMissingStored PP")
+  field(FLNK, "$(P)$(T)Seq$(CHAN)AlarmCounterStore")
 }
-record(longin, "$(P)$(R)Seq$(CHAN)AlarmMissingStored") {
+record(longin, "$(P)$(T)Seq$(CHAN)AlarmMissingStored") {
   field(HIHI, "1")
   field(HHSV, "MINOR")
 }
-record(dfanout, "$(P)$(R)Seq$(CHAN)AlarmCounterStore") {
+record(dfanout, "$(P)$(T)Seq$(CHAN)AlarmCounterStore") {
   field(OMSL, "closed_loop")
-  field(DOL, "$(P)$(R)SeqCounter$(CHAN)_RBV")
-  field(OUTA, "$(P)$(R)Seq$(CHAN)AlarmCounterStored PP")
+  field(DOL, "$(P)$(T)SeqCounter$(CHAN)_RBV")
+  field(OUTA, "$(P)$(T)Seq$(CHAN)AlarmCounterStored PP")
 }
-record(longin, "$(P)$(R)Seq$(CHAN)AlarmCounterStored") {
+record(longin, "$(P)$(T)Seq$(CHAN)AlarmCounterStored") {
 }
 
 # ///
 # /// This record resets some of the above when we start acqusition
 # ///
-record(dfanout, "$(P)$(R)Seq$(CHAN)AlarmReset") {
+record(dfanout, "$(P)$(T)Seq$(CHAN)AlarmReset") {
   field(VAL, "0")
-  field(OUTA, "$(P)$(R)Seq$(CHAN)Alarm PP")
-  field(OUTB, "$(P)$(R)Seq$(CHAN)AlarmTimer PP")
-  field(OUTC, "$(P)$(R)Seq$(CHAN)AlarmMissingStored PP")
-  field(OUTD, "$(P)$(R)Seq$(CHAN)AlarmCounterStored PP")
-  field(OUTE, "$(P)$(R)Seq$(CHAN)AlarmRatioResult PP")
+  field(OUTA, "$(P)$(T)Seq$(CHAN)Alarm PP")
+  field(OUTB, "$(P)$(T)Seq$(CHAN)AlarmTimer PP")
+  field(OUTC, "$(P)$(T)Seq$(CHAN)AlarmMissingStored PP")
+  field(OUTD, "$(P)$(T)Seq$(CHAN)AlarmCounterStored PP")
+  field(OUTE, "$(P)$(T)Seq$(CHAN)AlarmRatioResult PP")
 }
 
 #######################################################################

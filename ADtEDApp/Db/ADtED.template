@@ -9,35 +9,38 @@
 #
 # Macros:
 # P - base PV name (eg. BL10:Det:)
-# R - middle part of PV name (eg: T1:)
-# PORT - Asyn port name
-# ADDR - Asyn address (optional, default=0)
-# TIMEOUT - Asyn timeout (optional, default=1)
+# T - middle part of PV name (eg: T1:)
+# T_PORT - Asyn port name
+# T_ADDR - Asyn address (normally 0)
+# T_TIMEOUT - Asyn timeout (optional, default=1)
 #
 #####################################################################
 
+substitute "R=$(T)"
+substitute "PORT=$(T_PORT)"
+substitute "ADDR=$(T_ADDR)"
 include "ADBase.template" 
 
 # /// 
 # /// Reset the counts without starting. This clears the same parameters
 # /// as we do on a start. It also resets the plugins where applicable.
 # ///
-record(bo, "$(P)$(R)Reset")
+record(bo, "$(P)$(T)Reset")
 {
   field(DTYP,"asynInt32")
-  field(OUT, "@asyn($(PORT),$(ADDR=0),$(TIMEOUT=1))ADTED_RESET")
+  field(OUT, "@asyn($(T_PORT),$(T_ADDR),$(T_TIMEOUT=1))ADTED_RESET")
   field(ZNAM,"Done")  
   field(ONAM,"Reset")
-  field(FLNK, "$(P)$(R)ResetPlugins")
+  field(FLNK, "$(P)$(T)ResetPlugins")
 }
 
 # /// 
 # /// Events debug (prints event data to stdout).
 # ///
-record(bo, "$(P)$(R)EventDebug")
+record(bo, "$(P)$(T)EventDebug")
 {
   field(DTYP,"asynInt32")
-  field(OUT, "@asyn($(PORT),$(ADDR=0),$(TIMEOUT=1))ADTED_EVENT_DEBUG")
+  field(OUT, "@asyn($(T_PORT),$(T_ADDR),$(T_TIMEOUT=1))ADTED_EVENT_DEBUG")
   field(ZNAM,"Off")  
   field(ONAM,"On")
 }
@@ -47,15 +50,15 @@ record(bo, "$(P)$(R)EventDebug")
 # /// There could be multiple packets with the same timestamp. 
 # /// (see eventHandler function in ADtED.cpp)
 # ///
-record(longin, "$(P)$(R)PulseCounter_RBV") {
+record(longin, "$(P)$(T)PulseCounter_RBV") {
   field(DTYP, "asynInt32")
-  field(INP,  "@asyn($(PORT),$(ADDR=0),$(TIMEOUT=1))ADTED_PULSE_COUNTER")
+  field(INP,  "@asyn($(T_PORT),$(T_ADDR),$(T_TIMEOUT=1))ADTED_PULSE_COUNTER")
   field(SCAN, "I/O Intr")
   info(archive, "Scan, 00:00:10, VAL")
 }
-record(calc, "$(P)$(R)PulseRate") {
-  field(INPA, "$(P)$(R)PulseRate.B NMS") 
-  field(INPB, "$(P)$(R)PulseCounter_RBV NMS")
+record(calc, "$(P)$(T)PulseRate") {
+  field(INPA, "$(P)$(T)PulseRate.B NMS") 
+  field(INPB, "$(P)$(T)PulseCounter_RBV NMS")
   field(INPC, "1")                         
   field(CALC, "((B-A)<0)?0:(B-A)/C")
   field(PREC, "1")
@@ -67,11 +70,11 @@ record(calc, "$(P)$(R)PulseRate") {
 # ///
 # /// Event rate
 # ///
-record(longin, "$(P)$(R)EventRate_RBV")
+record(longin, "$(P)$(T)EventRate_RBV")
 {
   field(PINI, "YES")
   field(DTYP, "asynInt32")
-  field(INP,  "@asyn($(PORT),$(ADDR=0),$(TIMEOUT=1))ADTED_EVENT_RATE")
+  field(INP,  "@asyn($(T_PORT),$(T_ADDR),$(T_TIMEOUT=1))ADTED_EVENT_RATE")
   field(SCAN, "I/O Intr")
   field(EGU, "e/s")
   info(archive, "Scan, 00:00:10, VAL")
@@ -80,11 +83,11 @@ record(longin, "$(P)$(R)EventRate_RBV")
 # ///
 # /// Event total
 # ///
-record(ai, "$(P)$(R)EventTotal_RBV")
+record(ai, "$(P)$(T)EventTotal_RBV")
 {
   field(PINI, "YES")
   field(DTYP, "asynFloat64")
-  field(INP,  "@asyn($(PORT),$(ADDR=0),$(TIMEOUT=1))ADTED_EVENT_TOTAL")
+  field(INP,  "@asyn($(T_PORT),$(T_ADDR),$(T_TIMEOUT=1))ADTED_EVENT_TOTAL")
   field(SCAN, "I/O Intr")
   field(EGU, "events")
   info(archive, "Scan, 00:00:10, VAL")
@@ -93,12 +96,12 @@ record(ai, "$(P)$(R)EventTotal_RBV")
 # ///
 # /// Time between updates (ms) from the event thread.
 # ///
-record(ao, "$(P)$(R)EventUpdatePeriod")
+record(ao, "$(P)$(T)EventUpdatePeriod")
 {
   field(DESC, "Event Update Period")
   field(PINI, "YES")
   field(DTYP, "asynFloat64")
-  field(OUT,  "@asyn($(PORT),$(ADDR=0),$(TIMEOUT=1))ADTED_EVENT_UPDATE_PERIOD")
+  field(OUT,  "@asyn($(T_PORT),$(T_ADDR),$(T_TIMEOUT=1))ADTED_EVENT_UPDATE_PERIOD")
   field(PREC, "0")
   field(VAL, "100")
   field(DRVL, "0")
@@ -112,11 +115,11 @@ record(ao, "$(P)$(R)EventUpdatePeriod")
 # ///
 # /// Time between updates (ms) from the event thread (readback).
 # ///
-record(ai, "$(P)$(R)EventUpdatePeriod_RBV")
+record(ai, "$(P)$(T)EventUpdatePeriod_RBV")
 {
   field(DESC, "Event Update Period")
   field(DTYP, "asynFloat64")
-  field(INP,  "@asyn($(PORT),$(ADDR=0),$(TIMEOUT=1))ADTED_EVENT_UPDATE_PERIOD")
+  field(INP,  "@asyn($(T_PORT),$(T_ADDR),$(T_TIMEOUT=1))ADTED_EVENT_UPDATE_PERIOD")
   field(PREC, "0")
   field(SCAN, "I/O Intr")
   field(EGU, "ms")	
@@ -127,11 +130,11 @@ record(ai, "$(P)$(R)EventUpdatePeriod_RBV")
 # /// Number of PVAccess channels. This cannot exceed a maximum number
 # /// hardcoded in the driver).
 # ///
-record(longout, "$(P)$(R)NumChannels")
+record(longout, "$(P)$(T)NumChannels")
 {
   field(DESC, "Num Channels")
   field(DTYP, "asynInt32")
-  field(OUT,  "@asyn($(PORT),$(ADDR=0),$(TIMEOUT=1))ADTED_NUM_CHANNELS")
+  field(OUT,  "@asyn($(T_PORT),$(T_ADDR),$(T_TIMEOUT=1))ADTED_NUM_CHANNELS")
   field(VAL, "1")
   field(PINI, "YES")
   info(autosaveFields, "VAL")
@@ -141,11 +144,11 @@ record(longout, "$(P)$(R)NumChannels")
 # ///
 # /// Number of PVAccess channels (readback)
 # ///
-record(longin, "$(P)$(R)NumChannels_RBV")
+record(longin, "$(P)$(T)NumChannels_RBV")
 {
   field(DESC, "Num Channels")
   field(DTYP, "asynInt32")
-  field(INP,  "@asyn($(PORT),$(ADDR=0),$(TIMEOUT=1))ADTED_NUM_CHANNELS")
+  field(INP,  "@asyn($(T_PORT),$(T_ADDR),$(T_TIMEOUT=1))ADTED_NUM_CHANNELS")
   field(SCAN, "I/O Intr")
 }
 
@@ -153,12 +156,12 @@ record(longin, "$(P)$(R)NumChannels_RBV")
 # /// Time between NDArray updates (ms) from the frame thread.
 # /// This controls how often NDArray objects are created and how often the plugins run.
 # ///
-record(ao, "$(P)$(R)FrameUpdatePeriod")
+record(ao, "$(P)$(T)FrameUpdatePeriod")
 {
   field(DESC, "Frame Update Period")
   field(PINI, "YES")
   field(DTYP, "asynFloat64")
-  field(OUT,  "@asyn($(PORT),$(ADDR=0),$(TIMEOUT=1))ADTED_FRAME_UPDATE_PERIOD")
+  field(OUT,  "@asyn($(T_PORT),$(T_ADDR),$(T_TIMEOUT=1))ADTED_FRAME_UPDATE_PERIOD")
   field(PREC, "0")
   field(VAL, "100")
   field(DRVL, "0")
@@ -172,11 +175,11 @@ record(ao, "$(P)$(R)FrameUpdatePeriod")
 # ///
 # /// Time between NDArray updates (ms) from the frame thread (readback).
 # ///
-record(ai, "$(P)$(R)FrameUpdatePeriod_RBV")
+record(ai, "$(P)$(T)FrameUpdatePeriod_RBV")
 {
   field(DESC, "Frame Update Period")
   field(DTYP, "asynFloat64")
-  field(INP,  "@asyn($(PORT),$(ADDR=0),$(TIMEOUT=1))ADTED_FRAME_UPDATE_PERIOD")
+  field(INP,  "@asyn($(T_PORT),$(T_ADDR),$(T_TIMEOUT=1))ADTED_FRAME_UPDATE_PERIOD")
   field(PREC, "0")
   field(SCAN, "I/O Intr")
   field(EGU, "ms")	
@@ -186,11 +189,11 @@ record(ai, "$(P)$(R)FrameUpdatePeriod_RBV")
 # ///
 # /// The latest RTDL proton charge
 # ///
-record(ai, "$(P)$(R)PCharge_RBV")
+record(ai, "$(P)$(T)PCharge_RBV")
 {
   field(DESC, "Latest Proton Charge")
   field(DTYP, "asynFloat64")
-  field(INP,  "@asyn($(PORT),$(ADDR=0),$(TIMEOUT=1))ADTED_PCHARGE")
+  field(INP,  "@asyn($(T_PORT),$(T_ADDR),$(T_TIMEOUT=1))ADTED_PCHARGE")
   field(PREC, "4")
   field(SCAN, "I/O Intr")
   field(EGU, "C")	
@@ -199,24 +202,24 @@ record(ai, "$(P)$(R)PCharge_RBV")
 # ///
 # /// The integrated RTDL proton charge
 # ///
-record(ai, "$(P)$(R)PChargeIntegrated_RBV")
+record(ai, "$(P)$(T)PChargeIntegrated_RBV")
 {
   field(DESC, "Integrated Proton Charge")
   field(DTYP, "asynFloat64")
-  field(INP,  "@asyn($(PORT),$(ADDR=0),$(TIMEOUT=1))ADTED_PCHARGE_INT")
+  field(INP,  "@asyn($(T_PORT),$(T_ADDR),$(T_TIMEOUT=1))ADTED_PCHARGE_INT")
   field(PREC, "4")
   field(SCAN, "I/O Intr")
   field(EGU, "C")
-  field(FLNK, "$(P)$(R)PChargeIntegrated_pC")
+  field(FLNK, "$(P)$(T)PChargeIntegrated_pC")
   info(archive, "Scan, 00:00:10, VAL")	
 }
 # ///
 # /// We autosave the EGU and CALC so we can easily change units.
 # /// The default units are pico coulombs.
 # ///
-record(calc, "$(P)$(R)PChargeIntegrated_pC")
+record(calc, "$(P)$(T)PChargeIntegrated_pC")
 {
-  field(INPA, "$(P)$(R)PChargeIntegrated_RBV")
+  field(INPA, "$(P)$(T)PChargeIntegrated_RBV")
   field(CALC, "A*1e12")
   field(EGU, "pC")
   info(autosaveFields, "EGU CALC")   
@@ -228,16 +231,16 @@ record(calc, "$(P)$(R)PChargeIntegrated_pC")
 # /// of those params have been changed, and the function hasn't already
 # /// been called.
 # ///
-record(bo, "$(P)$(R)AllocSpace")
+record(bo, "$(P)$(T)AllocSpace")
 {
   field(DTYP,"asynInt32")
-  field(OUT, "@asyn($(PORT),$(ADDR=0),$(TIMEOUT=1))ADTED_ALLOC_SPACE")
+  field(OUT, "@asyn($(T_PORT),$(T_ADDR),$(T_TIMEOUT=1))ADTED_ALLOC_SPACE")
   field(ASG, "EXPERT")
 }
-record(mbbi, "$(P)$(R)AllocSpaceStatus_RBV")
+record(mbbi, "$(P)$(T)AllocSpaceStatus_RBV")
 {
   field(DTYP,"asynInt32")
-  field(INP, "@asyn($(PORT),$(ADDR=0),$(TIMEOUT=1))ADTED_ALLOC_SPACE_STATUS")
+  field(INP, "@asyn($(T_PORT),$(T_ADDR),$(T_TIMEOUT=1))ADTED_ALLOC_SPACE_STATUS")
   field(ZRST,"Ok")
   field(ZRVL, "0")
   field(ZRSV, "NO_ALARM")
@@ -256,22 +259,22 @@ record(mbbi, "$(P)$(R)AllocSpaceStatus_RBV")
 # /// start process. The standard Acquire record blocks until we stop.
 # /// It initially resets the downstream plugins.
 # ///
-record(bo, "$(P)$(R)Start") {
+record(bo, "$(P)$(T)Start") {
   field(VAL, "1")
-  field(OUT, "$(P)$(R)ResetPlugins.PROC PP")
-  field(FLNK, "$(P)$(R)StartCalc.PROC")
+  field(OUT, "$(P)$(T)ResetPlugins.PROC PP")
+  field(FLNK, "$(P)$(T)StartCalc.PROC")
 }
-record(calcout, "$(P)$(R)StartCalc") {
-  field(INPA, "$(P)$(R)DetectorState_RBV")
+record(calcout, "$(P)$(T)StartCalc") {
+  field(INPA, "$(P)$(T)DetectorState_RBV")
   field(CALC, "A!=1")
   field(OOPT, "When Non-zero")
   field(DOPT, "Use CALC")
-  field(OUT, "$(P)$(R)StartBusy PP")
-  field(FLNK, "$(P)$(R)ClearPause")
+  field(OUT, "$(P)$(T)StartBusy PP")
+  field(FLNK, "$(P)$(T)ClearPause")
 }
-record(busy, "$(P)$(R)StartBusy") {
+record(busy, "$(P)$(T)StartBusy") {
   field(DTYP, "asynInt32")
-  field(OUT, "@asyn($(PORT),$(ADDR=0),$(TIMEOUT=1))ADTED_START")
+  field(OUT, "@asyn($(T_PORT),$(T_ADDR),$(T_TIMEOUT=1))ADTED_START")
   field(ZNAM, "Done")
   field(ONAM, "Acquire")
   field(VAL,  "0")
@@ -282,21 +285,21 @@ record(busy, "$(P)$(R)StartBusy") {
 # /// when we have completed stop process. This will ensure that
 # /// all the monitors have been stopped and the status PVs updated.
 # ///
-record(bo, "$(P)$(R)Stop") {
+record(bo, "$(P)$(T)Stop") {
   field(VAL, "1")
-  field(OUT, "$(P)$(R)StopCalc.PROC PP")
+  field(OUT, "$(P)$(T)StopCalc.PROC PP")
 }
-record(calcout, "$(P)$(R)StopCalc") {
-  field(INPA, "$(P)$(R)DetectorState_RBV")
+record(calcout, "$(P)$(T)StopCalc") {
+  field(INPA, "$(P)$(T)DetectorState_RBV")
   field(CALC, "A==1")
   field(OOPT, "When Non-zero")
   field(DOPT, "Use CALC")
-  field(OUT, "$(P)$(R)StopBusy PP")
-  field(FLNK, "$(P)$(R)ClearPause")	
+  field(OUT, "$(P)$(T)StopBusy PP")
+  field(FLNK, "$(P)$(T)ClearPause")	
 }
-record(busy, "$(P)$(R)StopBusy") {
+record(busy, "$(P)$(T)StopBusy") {
   field(DTYP, "asynInt32")
-  field(OUT, "@asyn($(PORT),$(ADDR=0),$(TIMEOUT=1))ADTED_STOP")
+  field(OUT, "@asyn($(T_PORT),$(T_ADDR),$(T_TIMEOUT=1))ADTED_STOP")
   field(ZNAM, "Stopped")
   field(ONAM, "Stopping")
   field(VAL,  "0")
@@ -310,27 +313,27 @@ record(busy, "$(P)$(R)StopBusy") {
 # /// are still enabled, we just ignore events if this is enabled.
 # /// A Stop or Start will clear this. 
 # ///
-record(bo, "$(P)$(R)Pause") {
+record(bo, "$(P)$(T)Pause") {
   field(DESC, "Pause Counting")
   field(PINI, "YES")
   field(DTYP,"asynInt32")
-  field(OUT, "@asyn($(PORT),$(ADDR=0),$(TIMEOUT=1))ADTED_PAUSE")
+  field(OUT, "@asyn($(T_PORT),$(T_ADDR),$(T_TIMEOUT=1))ADTED_PAUSE")
   field(VAL, "0")
   field(ZNAM,"Not Paused")  
   field(ONAM,"Paused")
   field(OSV, "MINOR")
   info(archive, "Monitor, 00:00:01, VAL")
 }
-record(bo, "$(P)$(R)ClearPause")
+record(bo, "$(P)$(T)ClearPause")
 {
-  field(OUT, "$(P)$(R)Pause PP")
+  field(OUT, "$(P)$(T)Pause PP")
   field(VAL,"0")  
 }
 
 # ///
 # /// Add archive tag to DetectorState_RBV
 # ///
-record(mbbi, "$(P)$(R)DetectorState_RBV")
+record(mbbi, "$(P)$(T)DetectorState_RBV")
 {
   info(archive, "Monitor, 00:00:01, VAL")   
 }
@@ -338,12 +341,12 @@ record(mbbi, "$(P)$(R)DetectorState_RBV")
 # ///
 # /// The timer for the current acquire (readback only, updated
 # /// at the same rate as the other records controlled via 
-# /// $(P)$(R)EventUpdatePeriod)
+# /// $(P)$(T)EventUpdatePeriod)
 # ///
-record(ai, "$(P)$(R)AcquireTimer_RBV") {
+record(ai, "$(P)$(T)AcquireTimer_RBV") {
   field(DESC, "AcquireTimer")
   field(DTYP, "asynFloat64")
-  field(INP,  "@asyn($(PORT),$(ADDR=0),$(TIMEOUT=1))ADTED_ACQUIRE_TIMER")
+  field(INP,  "@asyn($(T_PORT),$(T_ADDR),$(T_TIMEOUT=1))ADTED_ACQUIRE_TIMER")
   field(PREC, "1")
   field(SCAN, "I/O Intr")
   field(EGU, "s")	
@@ -353,12 +356,12 @@ record(ai, "$(P)$(R)AcquireTimer_RBV") {
 # /// The timer for the current active counting period, which takes
 # /// the paused status into account (readback only, updated
 # /// at the same rate as the other records controlled via 
-# /// $(P)$(R)EventUpdatePeriod)
+# /// $(P)$(T)EventUpdatePeriod)
 # ///
-record(ai, "$(P)$(R)CountTimer_RBV") {
+record(ai, "$(P)$(T)CountTimer_RBV") {
   field(DESC, "Count Timer")
   field(DTYP, "asynFloat64")
-  field(INP,  "@asyn($(PORT),$(ADDR=0),$(TIMEOUT=1))ADTED_COUNT_TIMER")
+  field(INP,  "@asyn($(T_PORT),$(T_ADDR),$(T_TIMEOUT=1))ADTED_COUNT_TIMER")
   field(PREC, "1")
   field(SCAN, "I/O Intr")
   field(EGU, "s")	
@@ -370,11 +373,11 @@ record(ai, "$(P)$(R)CountTimer_RBV") {
 # /// immedately after stopping, for example in an alignment scan. This
 # /// allows time for the plugins to process, since they run in a different thread.
 # ///
-record(ao, "$(P)$(R)StopDelay") {
+record(ao, "$(P)$(T)StopDelay") {
   field(DESC, "Stop Delay")
   field(PINI, "YES")
   field(DTYP, "asynFloat64")
-  field(OUT,  "@asyn($(PORT),$(ADDR=0),$(TIMEOUT=1))ADTED_STOP_DELAY")
+  field(OUT,  "@asyn($(T_PORT),$(T_ADDR),$(T_TIMEOUT=1))ADTED_STOP_DELAY")
   field(PREC, "0")
   field(VAL, "0")
   field(DRVL, "0")
@@ -384,10 +387,10 @@ record(ao, "$(P)$(R)StopDelay") {
   info(autosaveFields, "VAL")
   info(archive, "Monitor, 00:00:01, VAL")   
 }
-record(ai, "$(P)$(R)StopDelay_RBV") {
+record(ai, "$(P)$(T)StopDelay_RBV") {
   field(DESC, "Stop Delay")
   field(DTYP, "asynFloat64")
-  field(INP,  "@asyn($(PORT),$(ADDR=0),$(TIMEOUT=1))ADTED_STOP_DELAY")
+  field(INP,  "@asyn($(T_PORT),$(T_ADDR),$(T_TIMEOUT=1))ADTED_STOP_DELAY")
   field(PREC, "0")
   field(SCAN, "I/O Intr")
   field(EGU, "ms")
@@ -413,29 +416,29 @@ include "ADtEDData.template"
 # /// Reset the plugins - this is TBD until we know what plugins we need
 # /// For now just reset the channel alarms.
 # ///
-record(dfanout, "$(P)$(R)ResetPlugins") {
+record(dfanout, "$(P)$(T)ResetPlugins") {
    field(VAL, "1")
-   field(FLNK, "$(P)$(R)SeqAlarmReset PP")
+   field(FLNK, "$(P)$(T)SeqAlarmReset PP")
 }
 
 # ///
 # /// Reset the seqID alarm logic
 # /// If we add channels, add them as additional input links
 # ///
-record(dfanout, "$(P)$(R)SeqAlarmReset") {
+record(dfanout, "$(P)$(T)SeqAlarmReset") {
   field(VAL, "1")
-  field(OUTA, "$(P)$(R)Seq0AlarmReset.PROC PP")
+  field(OUTA, "$(P)$(T)Seq0AlarmReset.PROC PP")
 }
 
 # ///
 # /// Calculate bad time stamp summary status
 # /// If we add channels, add them as additional input links
 # ///
-record(calc, "$(P)$(R)AlarmCalcTimeStamp") {
+record(calc, "$(P)$(T)AlarmCalcTimeStamp") {
   field(DESC, "Calc Time Stamp Alarm")
   field(PINI, "YES")
   field(VAL, "0")
-  field(INPA, "$(P)$(R)BadTimeStamp0_RBV CP MS")
+  field(INPA, "$(P)$(T)BadTimeStamp0_RBV CP MS")
   field(CALC, "A")
 }
 
@@ -443,32 +446,32 @@ record(calc, "$(P)$(R)AlarmCalcTimeStamp") {
 # /// Calculate missing sequence ID summary status 
 # /// If we add channels, add them as additional input links
 # ///
-record(calc, "$(P)$(R)AlarmCalcSeqID") {
+record(calc, "$(P)$(T)AlarmCalcSeqID") {
   field(DESC, "Calc Channel Alarm")
   field(PINI, "YES")
   field(VAL, "0")
-  field(INPA, "$(P)$(R)Seq0Alarm CP MS")
+  field(INPA, "$(P)$(T)Seq0Alarm CP MS")
   field(CALC, "A")
 }
 
 # ///
 # /// Calculate an overall alarm
 # ///
-record(calcout, "$(P)$(R)AlarmCalc") {
+record(calcout, "$(P)$(T)AlarmCalc") {
   field(DESC, "Calc Overall Alarm")
   field(PINI, "YES")
   field(VAL, "0")
-  field(INPA, "$(P)$(R)AlarmCtrl CP MS")
-  field(INPB, "$(P)$(R)DetectorState_RBV CP MS")
-  field(INPC, "$(P)$(R)AllocSpaceStatus_RBV CP MS")
-  field(INPD, "$(P)$(R)AlarmCalcTimeStamp CP MS")
-  field(INPE, "$(P)$(R)AlarmCalcSeqID CP MS")
+  field(INPA, "$(P)$(T)AlarmCtrl CP MS")
+  field(INPB, "$(P)$(T)DetectorState_RBV CP MS")
+  field(INPC, "$(P)$(T)AllocSpaceStatus_RBV CP MS")
+  field(INPD, "$(P)$(T)AlarmCalcTimeStamp CP MS")
+  field(INPE, "$(P)$(T)AlarmCalcSeqID CP MS")
   field(CALC, "(!A)&&((B>1)||(C>1)||D||E)?1:0")
   field(OOPT, "Every Time")
   field(DOPT, "Use CALC")
-  field(OUT, "$(P)$(R)Alarm PP")
+  field(OUT, "$(P)$(T)Alarm PP")
 }
-record(bo, "$(P)$(R)AlarmCtrl") {
+record(bo, "$(P)$(T)AlarmCtrl") {
   field(DESC, "Control Overall Alarm")
   field(PINI, "YES")
   field(VAL, "0")
@@ -478,7 +481,7 @@ record(bo, "$(P)$(R)AlarmCtrl") {
   info(autosaveFields, "VAL")
   info(archive, "Monitor, 00:00:01, VAL")
 }
-record(bi, "$(P)$(R)Alarm") {
+record(bi, "$(P)$(T)Alarm") {
   field(DESC, "Overall Alarm")
   field(VAL, "0")
   field(ZNAM, "Ok")

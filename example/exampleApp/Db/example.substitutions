@@ -1,7 +1,7 @@
 
 file ADtED.template
 {
-pattern {P,         R,   PORT}
-	{ST99:Det:, T1:, T1}
+pattern {P,         T,   T_PORT, T_ADDR}
+	{ST99:Det:, T1:, T1,     0}
 }
 

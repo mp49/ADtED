@@ -8,12 +8,8 @@
 # Matt Pearson
 # Sept 24
 #
-# Macros:
-# P - base PV name
-# R - middle part of PV name (eg. T1)
-# PORT - asyn port name
-# ADDR - Asyn address (optional, default=0)
-# TIMEOUT - asyn timeout (optional, default=1)
+# Additional Macros:
+# None
 #
 #####################################################################
 
@@ -29,47 +25,47 @@ include "ADtEDDataCommon.template"
 # ///
 # /// Set the size of the 2D array in the X dimension
 # ///
-record(longout, "$(P)$(R)2DSizeX") {
+record(longout, "$(P)$(T)2DSizeX") {
   field(DESC, "2D Data Array Size X")
   field(PINI, "YES")
   field(DTYP, "asynInt32")
-  field(OUT,  "@asyn($(PORT),$(ADDR=0),$(TIMEOUT=1))ADTED_2D_SIZEX")
+  field(OUT,  "@asyn($(T_PORT),$(T_ADDR),$(T_TIMEOUT=1))ADTED_2D_SIZEX")
   field(VAL, "0")
   field(DRVL, "0")
   field(ASG, "BEAMLINE")
   info(autosaveFields, "VAL")
 }
-record(longin, "$(P)$(R)2DSizeX_RBV") {
+record(longin, "$(P)$(T)2DSizeX_RBV") {
   field(DTYP, "asynInt32")
-  field(INP,  "@asyn($(PORT),$(ADDR=0),$(TIMEOUT=1))ADTED_2D_SIZEX")
+  field(INP,  "@asyn($(T_PORT),$(T_ADDR),$(T_TIMEOUT=1))ADTED_2D_SIZEX")
   field(SCAN, "I/O Intr")
 }
 
 # ///
 # /// Set the size of the 2D array in the Y dimension
 # ///
-record(longout, "$(P)$(R)2DSizeY") {
+record(longout, "$(P)$(T)2DSizeY") {
   field(DESC, "2D Data Array Size Y")
   field(PINI, "YES")
   field(DTYP, "asynInt32")
-  field(OUT,  "@asyn($(PORT),$(ADDR=0),$(TIMEOUT=1))ADTED_2D_SIZEY")
+  field(OUT,  "@asyn($(T_PORT),$(T_ADDR),$(T_TIMEOUT=1))ADTED_2D_SIZEY")
   field(VAL, "0")
   field(DRVL, "0")
   field(ASG, "BEAMLINE")
   info(autosaveFields, "VAL")
 }
-record(longin, "$(P)$(R)2DSizeY_RBV") {
+record(longin, "$(P)$(T)2DSizeY_RBV") {
   field(DTYP, "asynInt32")
-  field(INP,  "@asyn($(PORT),$(ADDR=0),$(TIMEOUT=1))ADTED_2D_SIZEY")
+  field(INP,  "@asyn($(T_PORT),$(T_ADDR),$(T_TIMEOUT=1))ADTED_2D_SIZEY")
   field(SCAN, "I/O Intr")
 }
 
 # ///
 # /// The size of the 2D array based on the X and Y size inputs
 # ///
-record(longin, "$(P)$(R)2DSize_RBV") {
+record(longin, "$(P)$(T)2DSize_RBV") {
   field(DTYP, "asynInt32")
-  field(INP,  "@asyn($(PORT),$(ADDR=0),$(TIMEOUT=1))ADTED_2D_SIZE")
+  field(INP,  "@asyn($(T_PORT),$(T_ADDR),$(T_TIMEOUT=1))ADTED_2D_SIZE")
   field(SCAN, "I/O Intr")
 }
 
@@ -78,9 +74,9 @@ record(longin, "$(P)$(R)2DSize_RBV") {
 # /// This is a driver constructor parameter and can be changed via
 # /// the ADtEDConfig function in the IOC startup script.
 # ///
-record(longin, "$(P)$(R)2DMaxSizeX_RBV") {
+record(longin, "$(P)$(T)2DMaxSizeX_RBV") {
   field(DTYP, "asynInt32")
-  field(INP,  "@asyn($(PORT),$(ADDR=0),$(TIMEOUT=1))ADTED_2D_MAXSIZEX")
+  field(INP,  "@asyn($(T_PORT),$(T_ADDR),$(T_TIMEOUT=1))ADTED_2D_MAXSIZEX")
   field(SCAN, "I/O Intr")
 }
 
@@ -89,9 +85,9 @@ record(longin, "$(P)$(R)2DMaxSizeX_RBV") {
 # /// This is a driver constructor parameter and can be changed via
 # /// the ADtEDConfig function in the IOC startup script.
 # ///
-record(longin, "$(P)$(R)2DMaxSizeY_RBV") {
+record(longin, "$(P)$(T)2DMaxSizeY_RBV") {
   field(DTYP, "asynInt32")
-  field(INP,  "@asyn($(PORT),$(ADDR=0),$(TIMEOUT=1))ADTED_2D_MAXSIZEY")
+  field(INP,  "@asyn($(T_PORT),$(T_ADDR),$(T_TIMEOUT=1))ADTED_2D_MAXSIZEY")
   field(SCAN, "I/O Intr")
 }
 
