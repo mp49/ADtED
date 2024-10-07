@@ -427,12 +427,6 @@ record(dfanout, "$(P)$(R)SeqAlarmReset") {
   field(OUTA, "$(P)$(R)Seq0AlarmReset.PROC PP")
 }
 
-##########################################################################
-# TBD - Add plugins here
-
-
-##########################################################################
-
 # ///
 # /// Calculate bad time stamp summary status
 # /// If we add channels, add them as additional input links

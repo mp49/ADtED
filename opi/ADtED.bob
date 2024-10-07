@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!--Saved on 2024-10-04 17:57:08 by mkp-->
+<!--Saved on 2024-10-04 18:22:13 by mkp-->
 <display version="2.0.0">
   <name>$(BL) ADtED Timepix</name>
-  <width>1100</width>
+  <width>1800</width>
   <height>900</height>
   <grid_step_x>5</grid_step_x>
   <grid_step_y>5</grid_step_y>
@@ -501,11 +501,11 @@
     </widget>
   </widget>
   <widget type="group" version="3.0.0">
-    <name>ADtED Data Integration Control &amp; Statistics</name>
-    <x>900</x>
-    <y>310</y>
-    <width>465</width>
-    <height>400</height>
+    <name>ADtED Data Integration Control &amp; Plugin Control</name>
+    <x>895</x>
+    <y>300</y>
+    <width>735</width>
+    <height>595</height>
     <font>
       <font name="Default Bold" family="Liberation Sans" style="BOLD" size="14.0">
       </font>
@@ -1129,8 +1129,8 @@
   </widget>
   <widget type="group" version="3.0.0">
     <name>Array Update Control &amp; Load Statistics</name>
-    <x>915</x>
-    <y>30</y>
+    <x>1090</x>
+    <y>20</y>
     <width>440</width>
     <height>275</height>
     <font>
