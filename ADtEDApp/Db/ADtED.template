@@ -14,6 +14,7 @@
 # T_ADDR - Asyn address (normally 0)
 # T_TIMEOUT - Asyn timeout (optional, default=1)
 # 1D_MAXSIZE - The max size of the array for the 1D plot X-axis
+# TS_MAXSIZE - The max size of the arrays for the time series
 #
 #####################################################################
 

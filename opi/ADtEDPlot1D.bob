@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!--Saved on 2024-10-07 17:05:57 by mkp-->
+<!--Saved on 2024-10-07 18:12:41 by mkp-->
 <display version="2.0.0">
   <name>$(BL) ADtED Timepix 1D Plot</name>
   <width>1200</width>
@@ -562,44 +562,6 @@
       <height>25</height>
       <vertical_alignment>1</vertical_alignment>
     </widget>
-    <widget type="textupdate" version="2.0.0">
-      <name>Text Update_68</name>
-      <pv_name>$(P)$(R)1DPVA:Codec_RBV</pv_name>
-      <x>172</x>
-      <y>252</y>
-      <width>80</width>
-      <height>25</height>
-      <vertical_alignment>1</vertical_alignment>
-    </widget>
-    <widget type="textupdate" version="2.0.0">
-      <name>Text Update_69</name>
-      <pv_name>$(P)$(R)1DPVA:CompressedSize_RBV</pv_name>
-      <x>172</x>
-      <y>282</y>
-      <width>80</width>
-      <height>25</height>
-      <vertical_alignment>1</vertical_alignment>
-    </widget>
-    <widget type="label" version="2.0.0">
-      <name>Label_78</name>
-      <text>Compression Codec</text>
-      <x>32</x>
-      <y>252</y>
-      <width>135</width>
-      <height>25</height>
-      <horizontal_alignment>2</horizontal_alignment>
-      <vertical_alignment>1</vertical_alignment>
-    </widget>
-    <widget type="label" version="2.0.0">
-      <name>Label_79</name>
-      <text>Compressed Size</text>
-      <x>32</x>
-      <y>282</y>
-      <width>135</width>
-      <height>25</height>
-      <horizontal_alignment>2</horizontal_alignment>
-      <vertical_alignment>1</vertical_alignment>
-    </widget>
     <widget type="label" version="2.0.0">
       <name>Label_81</name>
       <text>Dropped Arrays</text>
@@ -632,7 +594,7 @@
         </action>
       </actions>
       <x>172</x>
-      <y>312</y>
+      <y>252</y>
       <width>80</width>
       <tooltip>$(actions)</tooltip>
     </widget>
@@ -653,10 +615,10 @@
   </widget>
   <widget type="group" version="3.0.0">
     <name>Define X Axis Array</name>
-    <x>475</x>
-    <y>430</y>
-    <width>350</width>
-    <height>365</height>
+    <x>870</x>
+    <y>530</y>
+    <width>270</width>
+    <height>275</height>
     <font>
       <font name="Default Bold" family="Liberation Sans" style="BOLD" size="14.0">
       </font>
@@ -1042,6 +1004,39 @@
       <y>317</y>
       <width>80</width>
       <tooltip>$(actions)</tooltip>
+    </widget>
+  </widget>
+  <widget type="group" version="3.0.0">
+    <name>ROIs</name>
+    <x>15</x>
+    <y>430</y>
+    <width>795</width>
+    <height>280</height>
+    <font>
+      <font name="Default Bold" family="Liberation Sans" style="BOLD" size="14.0">
+      </font>
+    </font>
+    <widget type="combo" version="2.0.0">
+      <name>Combo Box_16</name>
+      <pv_name>$(P)$(R)1DROIS:0:Use</pv_name>
+      <x>42</x>
+      <y>32</y>
+      <width>85</width>
+      <background_color>
+        <color name="Write_Background" red="128" green="255" blue="255">
+        </color>
+      </background_color>
+      <border_alarm_sensitive>false</border_alarm_sensitive>
+    </widget>
+    <widget type="label" version="2.0.0">
+      <name>Label_88</name>
+      <text>1</text>
+      <x>12</x>
+      <y>32</y>
+      <width>30</width>
+      <height>30</height>
+      <horizontal_alignment>1</horizontal_alignment>
+      <vertical_alignment>1</vertical_alignment>
     </widget>
   </widget>
 </display>
