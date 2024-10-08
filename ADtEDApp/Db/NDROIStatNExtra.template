@@ -1,0 +1,84 @@
+# This template is meant to augment NDROIStatN.template from ADCore
+# It should be loaded after NDROIStatN.template
+
+# Additional Macros
+# SIZE1 - PV for the size of the plot in science units (eg 16.666 ms)
+# SIZE2 - PV for the size of the array (eg. 16666 bins)
+# SIZE3 - PV for the start of the plot in science units (eg. 2 ms, if we plot from 2 to 16)
+# PREC - The precision to use for the ROI setpoints and readbacks
+
+record(ai, "$(P)$(R)Min") {
+  field(PINI, "YES")
+  field(VAL, "0")
+  field(PREC, "$(PREC)")
+  field(FLNK, "$(P)$(R)CalcMin")
+  field(ASG, "ALWAYS")
+  info(autosaveFields, "VAL")
+}
+
+record(ai, "$(P)$(R)Size") {
+  field(PINI, "YES")
+  field(VAL, "0")
+  field(PREC, "$(PREC)")
+  field(FLNK, "$(P)$(R)CalcSize")
+  field(ASG, "ALWAYS")
+  info(autosaveFields, "VAL")
+}
+
+record(calcout, "$(P)$(R)CalcMin") {
+  field(INPA, "$(P)$(R)Min")
+  field(INPB, "$(SIZE1) CP")
+  field(INPC, "$(SIZE2) CP")
+  field(INPD, "$(SIZE3) CP")
+  field(CALC, "(((A-D)/B)*C)")
+  field(OUT, "$(P)$(R)MinX PP")
+}
+
+record(calcout, "$(P)$(R)CalcSize") {
+  field(INPA, "$(P)$(R)Size CP")
+  field(INPB, "$(SIZE1) CP")
+  field(INPC, "$(SIZE2) CP")
+  field(CALC, "(A/B)*C")
+  field(OUT, "$(P)$(R)SizeX PP")
+}
+
+record(ai, "$(P)$(R)MeanValue_RBV")
+{
+   field(PREC, "$(PREC)")
+}
+
+record(bo, "$(P)$(R)Use")
+{
+  field(ASG, "ALWAYS")
+}
+
+record(bo, "$(P)$(R)Reset")
+{
+  field(ASG, "ALWAYS")
+}
+
+record(stringout, "$(P)$(R)Name")
+{
+  field(ASG, "ALWAYS")
+}
+
+record(longout, "$(P)$(R)MinX")
+{
+  field(ASG, "ALWAYS")
+}
+
+record(longout, "$(P)$(R)MinY")
+{
+  field(ASG, "ALWAYS")
+}
+
+record(longout, "$(P)$(R)SizeX")
+{
+  field(ASG, "ALWAYS")
+}
+
+record(longout, "$(P)$(R)SizeY")
+{
+  field(ASG, "ALWAYS")
+}
+

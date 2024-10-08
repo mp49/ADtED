@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!--Saved on 2024-10-07 16:56:27 by mkp-->
+<!--Saved on 2024-10-08 12:28:33 by mkp-->
 <display version="2.0.0">
   <name>$(BL) ADtED Timepix</name>
   <width>1800</width>
@@ -660,32 +660,6 @@
       <horizontal_alignment>1</horizontal_alignment>
       <vertical_alignment>1</vertical_alignment>
     </widget>
-    <widget type="action_button" version="3.0.0">
-      <name>Action Button_6</name>
-      <actions>
-        <action type="open_display">
-          <description>ROI</description>
-          <file>../../adcore/ADApp/op/bob/autoconvert/NDROI.bob</file>
-          <macros>
-            <R>$(R)1DROI:</R>
-          </macros>
-          <target>replace</target>
-        </action>
-        <action type="open_display">
-          <description>PVA</description>
-          <file>../../adcore/ADApp/op/bob/autoconvert/NDPva.bob</file>
-          <macros>
-            <R>$(R)1DPVA:</R>
-          </macros>
-          <target>replace</target>
-        </action>
-      </actions>
-      <text>1D Plugin Menu</text>
-      <x>507</x>
-      <y>42</y>
-      <width>120</width>
-      <tooltip>$(actions)</tooltip>
-    </widget>
     <widget type="label" version="2.0.0">
       <name>Label_52</name>
       <text>Plugin Details</text>
@@ -719,6 +693,20 @@
       <height>30</height>
       <horizontal_alignment>1</horizontal_alignment>
       <vertical_alignment>1</vertical_alignment>
+    </widget>
+    <widget type="action_button" version="3.0.0">
+      <name>Action Button_7</name>
+      <actions>
+        <action type="open_display">
+          <description>1D Plugins</description>
+          <file>ADtEDPlugins1D.bob</file>
+          <target>tab</target>
+        </action>
+      </actions>
+      <x>507</x>
+      <y>42</y>
+      <width>120</width>
+      <tooltip>$(actions)</tooltip>
     </widget>
   </widget>
   <widget type="group" version="3.0.0">
