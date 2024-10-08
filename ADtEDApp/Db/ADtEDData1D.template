@@ -77,6 +77,14 @@ substitute "ENABLED=1"
 include "NDPva.template"
 
 #####################################################################
+# Reset 1D Plugins
+
+record(dfanout, "$(P)$(T)Reset1DPlugins") {
+  field(VAL, "1")
+  field(OUTA, "$(P)$(T)1DROIS:ResetAll PP")
+}
+
+#####################################################################
 
 # ///
 # /// Set the size of the 1D array

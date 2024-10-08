@@ -419,8 +419,9 @@ include "ADtEDData.template"
 # /// For now just reset the channel alarms.
 # ///
 record(dfanout, "$(P)$(T)ResetPlugins") {
-   field(VAL, "1")
-   field(FLNK, "$(P)$(T)SeqAlarmReset PP")
+  field(VAL, "1")
+  field(OUTA, "$(P)$(T)Reset1DPlugins.PROC PP")
+  field(FLNK, "$(P)$(T)SeqAlarmReset PP")
 }
 
 # ///
