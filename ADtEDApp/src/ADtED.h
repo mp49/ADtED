@@ -97,8 +97,8 @@
 #define ADtEDAllocSpaceParamString         "ADTED_ALLOC_SPACE"
 #define ADtEDAllocSpaceStatusParamString   "ADTED_ALLOC_SPACE_STATUS"
 
-#define ADtED1DArrayResetParamString       "ADTED_1D_ARRAY_RESET"
-#define ADtED2DArrayResetParamString       "ADTED_2D_ARRAY_RESET"
+#define ADtED1DArrayResetParamString       "ADTED_1D_RESET"
+#define ADtED2DArrayResetParamString       "ADTED_2D_RESET"
 
 // Parameters to control overall data integration, memory allocation and
 // NDArray callbacks for each type of data (1D, 2D and TS)

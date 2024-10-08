@@ -153,6 +153,16 @@ record(ai, "$(P)$(T)1DOffset_RBV") {
   field(SCAN, "I/O Intr")
 }
 
+# ///
+# /// Reset the 1D data array (write a 0 or 1 to this record)
+# ///
+record(bo, "$(P)$(T)1DReset") {
+  field(DESC, "Reset 1D Array")
+  field(DTYP,"asynInt32")
+  field(OUT, "@asyn($(T_PORT),$(T_ADDR),$(T_TIMEOUT=1))ADTED_1D_RESET")
+  field(ASG, "BEAMLINE")
+}
+
 #####################################################################
 # Calculate an array for the 1D plot X-axis  
 

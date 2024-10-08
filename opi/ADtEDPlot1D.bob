@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!--Saved on 2024-10-08 12:25:19 by mkp-->
+<!--Saved on 2024-10-08 16:58:05 by mkp-->
 <display version="2.0.0">
   <name>$(BL) ADtED Timepix 1D Plot</name>
-  <width>1200</width>
-  <height>1000</height>
+  <width>1280</width>
+  <height>800</height>
   <grid_step_x>5</grid_step_x>
   <grid_step_y>5</grid_step_y>
   <widget type="group" version="3.0.0">
@@ -99,10 +99,10 @@
     <vertical_alignment>1</vertical_alignment>
   </widget>
   <widget type="group" version="3.0.0">
-    <name>Setup X Axis Array</name>
+    <name>Configure X Axis Scale</name>
     <x>910</x>
     <y>490</y>
-    <width>270</width>
+    <width>260</width>
     <height>295</height>
     <font>
       <font name="Default Bold" family="Liberation Sans" style="BOLD" size="14.0">
@@ -111,7 +111,7 @@
     <widget type="textentry" version="3.0.0">
       <name>Text Entry_6</name>
       <pv_name>$(P)$(R)1DXAxis_Start</pv_name>
-      <x>102</x>
+      <x>112</x>
       <y>52</y>
       <width>80</width>
       <height>30</height>
@@ -119,9 +119,8 @@
     <widget type="label" version="2.0.0">
       <name>Label_22</name>
       <text>Start</text>
-      <x>22</x>
+      <x>7</x>
       <y>52</y>
-      <width>75</width>
       <height>30</height>
       <horizontal_alignment>2</horizontal_alignment>
       <vertical_alignment>1</vertical_alignment>
@@ -129,9 +128,8 @@
     <widget type="label" version="2.0.0">
       <name>Label_23</name>
       <text>Size</text>
-      <x>22</x>
+      <x>7</x>
       <y>87</y>
-      <width>75</width>
       <height>30</height>
       <horizontal_alignment>2</horizontal_alignment>
       <vertical_alignment>1</vertical_alignment>
@@ -139,7 +137,7 @@
     <widget type="textentry" version="3.0.0">
       <name>Text Entry_7</name>
       <pv_name>$(P)$(R)1DXAxis_Size</pv_name>
-      <x>102</x>
+      <x>112</x>
       <y>87</y>
       <width>80</width>
       <height>30</height>
@@ -147,9 +145,8 @@
     <widget type="label" version="2.0.0">
       <name>Label_24</name>
       <text>Bin Size</text>
-      <x>22</x>
+      <x>7</x>
       <y>122</y>
-      <width>75</width>
       <height>30</height>
       <horizontal_alignment>2</horizontal_alignment>
       <vertical_alignment>1</vertical_alignment>
@@ -157,7 +154,7 @@
     <widget type="textupdate" version="2.0.0">
       <name>Text Update_14</name>
       <pv_name>$(P)$(R)1DXAxis_NumBins.DRVH</pv_name>
-      <x>102</x>
+      <x>112</x>
       <y>192</y>
       <width>80</width>
       <height>30</height>
@@ -166,10 +163,9 @@
     </widget>
     <widget type="label" version="2.0.0">
       <name>Label_25</name>
-      <text>Max Size</text>
-      <x>22</x>
+      <text>Max Num Bins</text>
+      <x>7</x>
       <y>192</y>
-      <width>75</width>
       <height>30</height>
       <horizontal_alignment>2</horizontal_alignment>
       <vertical_alignment>1</vertical_alignment>
@@ -177,9 +173,8 @@
     <widget type="label" version="2.0.0">
       <name>Label_26</name>
       <text>Num Bins</text>
-      <x>22</x>
+      <x>7</x>
       <y>157</y>
-      <width>75</width>
       <height>30</height>
       <horizontal_alignment>2</horizontal_alignment>
       <vertical_alignment>1</vertical_alignment>
@@ -187,7 +182,7 @@
     <widget type="combo" version="2.0.0">
       <name>Combo Box_11</name>
       <pv_name>$(P)$(R)1DXAxis_Auto</pv_name>
-      <x>102</x>
+      <x>112</x>
       <y>17</y>
       <width>80</width>
       <background_color>
@@ -199,9 +194,8 @@
     <widget type="label" version="2.0.0">
       <name>Label_108</name>
       <text>Auto</text>
-      <x>22</x>
+      <x>7</x>
       <y>17</y>
-      <width>75</width>
       <height>30</height>
       <horizontal_alignment>2</horizontal_alignment>
       <vertical_alignment>1</vertical_alignment>
@@ -209,7 +203,7 @@
     <widget type="textupdate" version="2.0.0">
       <name>Text Update_112</name>
       <pv_name>$(P)$(R)1DXAxis_NumBins</pv_name>
-      <x>102</x>
+      <x>112</x>
       <y>157</y>
       <width>80</width>
       <height>30</height>
@@ -219,7 +213,7 @@
     <widget type="textupdate" version="2.0.0">
       <name>Text Update_111</name>
       <pv_name>$(P)$(R)1DXAxis_BinSize</pv_name>
-      <x>102</x>
+      <x>112</x>
       <y>122</y>
       <width>80</width>
       <height>30</height>
@@ -231,7 +225,7 @@
     <name>Binning &amp; Scaling Control</name>
     <x>910</x>
     <y>45</y>
-    <width>295</width>
+    <width>330</width>
     <height>175</height>
     <font>
       <font name="Default Bold" family="Liberation Sans" style="BOLD" size="14.0">
@@ -240,9 +234,9 @@
     <widget type="label" version="2.0.0">
       <name>Label_85</name>
       <text>Divisor Ctrl</text>
-      <x>2</x>
+      <x>17</x>
       <y>17</y>
-      <width>75</width>
+      <width>90</width>
       <height>30</height>
       <horizontal_alignment>2</horizontal_alignment>
       <vertical_alignment>1</vertical_alignment>
@@ -250,7 +244,7 @@
     <widget type="combo" version="2.0.0">
       <name>Combo Box_15</name>
       <pv_name>$(P)$(R)1DROI:EnableScale</pv_name>
-      <x>82</x>
+      <x>112</x>
       <y>17</y>
       <width>80</width>
       <background_color>
@@ -262,7 +256,7 @@
     <widget type="textupdate" version="2.0.0">
       <name>Text Update_78</name>
       <pv_name>$(P)$(R)1DROI:EnableScale_RBV</pv_name>
-      <x>167</x>
+      <x>197</x>
       <y>17</y>
       <width>80</width>
       <height>30</height>
@@ -272,7 +266,7 @@
     <widget type="textentry" version="3.0.0">
       <name>Text Entry_10</name>
       <pv_name>$(P)$(R)1DROI:Scale</pv_name>
-      <x>82</x>
+      <x>112</x>
       <y>52</y>
       <width>80</width>
       <height>30</height>
@@ -280,9 +274,9 @@
     <widget type="label" version="2.0.0">
       <name>Label_86</name>
       <text>Divisor</text>
-      <x>2</x>
+      <x>17</x>
       <y>52</y>
-      <width>75</width>
+      <width>90</width>
       <height>30</height>
       <horizontal_alignment>2</horizontal_alignment>
       <vertical_alignment>1</vertical_alignment>
@@ -290,7 +284,7 @@
     <widget type="textupdate" version="2.0.0">
       <name>Text Update_79</name>
       <pv_name>$(P)$(R)1DROI:Scale_RBV</pv_name>
-      <x>167</x>
+      <x>197</x>
       <y>52</y>
       <width>80</width>
       <height>30</height>
@@ -300,9 +294,9 @@
     <widget type="label" version="2.0.0">
       <name>Label_87</name>
       <text>Binning</text>
-      <x>2</x>
+      <x>17</x>
       <y>87</y>
-      <width>75</width>
+      <width>90</width>
       <height>30</height>
       <horizontal_alignment>2</horizontal_alignment>
       <vertical_alignment>1</vertical_alignment>
@@ -310,7 +304,7 @@
     <widget type="textentry" version="3.0.0">
       <name>Text Entry_11</name>
       <pv_name>$(P)$(R)1DROI:BinX</pv_name>
-      <x>82</x>
+      <x>112</x>
       <y>87</y>
       <width>80</width>
       <height>30</height>
@@ -318,7 +312,7 @@
     <widget type="textupdate" version="2.0.0">
       <name>Text Update_80</name>
       <pv_name>$(P)$(R)1DROI:BinX_RBV</pv_name>
-      <x>167</x>
+      <x>197</x>
       <y>87</y>
       <width>80</width>
       <height>30</height>
@@ -800,6 +794,37 @@
       <height>25</height>
       <horizontal_alignment>1</horizontal_alignment>
       <vertical_alignment>1</vertical_alignment>
+    </widget>
+  </widget>
+  <widget type="group" version="3.0.0">
+    <name>Reset/Clear Array</name>
+    <x>910</x>
+    <y>220</y>
+    <width>330</width>
+    <height>95</height>
+    <font>
+      <font name="Default Bold" family="Liberation Sans" style="BOLD" size="14.0">
+      </font>
+    </font>
+    <widget type="action_button" version="3.0.0">
+      <name>Action Button_4</name>
+      <actions>
+        <action type="write_pv">
+          <description>Reset Data</description>
+          <pv_name>$(pv_name)</pv_name>
+          <value>1</value>
+        </action>
+      </actions>
+      <pv_name>$(P)$(R)1DReset</pv_name>
+      <x>112</x>
+      <y>17</y>
+      <width>165</width>
+      <background_color>
+        <color name="Write_Background" red="128" green="255" blue="255">
+        </color>
+      </background_color>
+      <tooltip>$(actions)</tooltip>
+      <border_alarm_sensitive>false</border_alarm_sensitive>
     </widget>
   </widget>
 </display>
