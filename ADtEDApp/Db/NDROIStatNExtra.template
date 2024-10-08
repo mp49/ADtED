@@ -67,17 +67,7 @@ record(longout, "$(P)$(R)MinX")
   field(ASG, "ALWAYS")
 }
 
-record(longout, "$(P)$(R)MinY")
-{
-  field(ASG, "ALWAYS")
-}
-
 record(longout, "$(P)$(R)SizeX")
-{
-  field(ASG, "ALWAYS")
-}
-
-record(longout, "$(P)$(R)SizeY")
 {
   field(ASG, "ALWAYS")
 }

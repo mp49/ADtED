@@ -1,0 +1,46 @@
+# This template is meant to augment NDROIStatN.template from ADCore
+# It should be loaded after NDROIStatN.template
+
+# Additional Macros
+# PREC - The precision to use for the ROI setpoints and readbacks
+
+record(ai, "$(P)$(R)MeanValue_RBV")
+{
+   field(PREC, "$(PREC)")
+}
+
+record(bo, "$(P)$(R)Use")
+{
+  field(ASG, "ALWAYS")
+}
+
+record(bo, "$(P)$(R)Reset")
+{
+  field(ASG, "ALWAYS")
+}
+
+record(stringout, "$(P)$(R)Name")
+{
+  field(ASG, "ALWAYS")
+}
+
+record(longout, "$(P)$(R)MinX")
+{
+  field(ASG, "ALWAYS")
+}
+
+record(longout, "$(P)$(R)MinY")
+{
+  field(ASG, "ALWAYS")
+}
+
+record(longout, "$(P)$(R)SizeX")
+{
+  field(ASG, "ALWAYS")
+}
+
+record(longout, "$(P)$(R)SizeY")
+{
+  field(ASG, "ALWAYS")
+}
+
