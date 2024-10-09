@@ -72,8 +72,7 @@ record(calc, "$(P)$(T)PulseRate") {
 # ///
 # /// Event rate
 # ///
-record(longin, "$(P)$(T)EventRate_RBV")
-{
+record(longin, "$(P)$(T)EventRate_RBV") {
   field(PINI, "YES")
   field(DTYP, "asynInt32")
   field(INP,  "@asyn($(T_PORT),$(T_ADDR),$(T_TIMEOUT=1))ADTED_EVENT_RATE")
@@ -85,10 +84,9 @@ record(longin, "$(P)$(T)EventRate_RBV")
 # ///
 # /// Event total
 # ///
-record(ai, "$(P)$(T)EventTotal_RBV")
-{
+record(int64in, "$(P)$(T)EventTotal_RBV") {
   field(PINI, "YES")
-  field(DTYP, "asynFloat64")
+  field(DTYP, "asynInt64")
   field(INP,  "@asyn($(T_PORT),$(T_ADDR),$(T_TIMEOUT=1))ADTED_EVENT_TOTAL")
   field(SCAN, "I/O Intr")
   field(EGU, "events")

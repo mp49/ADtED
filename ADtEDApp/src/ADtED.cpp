@@ -82,8 +82,8 @@ ADtED::ADtED(const char *portName, int maxSizeX, int maxSizeY, int maxSize1D, in
              0,
              maxBuffers,
              maxMemory,
-             asynInt32Mask | asynInt32ArrayMask | asynFloat64Mask | asynFloat32ArrayMask | asynFloat64ArrayMask | asynDrvUserMask | asynOctetMask | asynGenericPointerMask, /* Interface mask */
-             asynInt32Mask | asynInt32ArrayMask | asynFloat64Mask | asynFloat32ArrayMask | asynFloat64ArrayMask | asynOctetMask | asynGenericPointerMask,  /* Interrupt mask */
+             asynInt32Mask | asynInt32ArrayMask | asynInt64Mask | asynFloat64Mask | asynFloat32ArrayMask | asynFloat64ArrayMask | asynDrvUserMask | asynOctetMask | asynGenericPointerMask, /* Interface mask */
+             asynInt32Mask | asynInt32ArrayMask | asynInt64Mask | asynFloat64Mask | asynFloat32ArrayMask | asynFloat64ArrayMask | asynOctetMask | asynGenericPointerMask,  /* Interrupt mask */
              ASYN_CANBLOCK | ASYN_MULTIDEVICE, /* asynFlags.*/
              1, /* Autoconnect */
              0, /* default priority */
@@ -134,7 +134,9 @@ ADtED::ADtED(const char *portName, int maxSizeX, int maxSizeY, int maxSize1D, in
   createParam(ADtEDSeqRateParamString,            asynParamFloat64,  &ADtEDSeqRateParam);
   createParam(ADtEDPulseCounterParamString,       asynParamInt32,    &ADtEDPulseCounterParam);
   createParam(ADtEDEventRateParamString,          asynParamInt32,    &ADtEDEventRateParam);
-  createParam(ADtEDEventTotalParamString,         asynParamFloat64,  &ADtEDEventTotalParam);
+  createParam(ADtEDCountRateParamString,          asynParamInt32,    &ADtEDCountRateParam);
+  createParam(ADtEDEventTotalParamString,         asynParamInt64,    &ADtEDEventTotalParam);
+  createParam(ADtEDCountTotalParamString,         asynParamInt64,    &ADtEDCountTotalParam);
   createParam(ADtEDAcquireTimerParamString,       asynParamFloat64,  &ADtEDAcquireTimerParam);
   createParam(ADtEDCountTimerParamString,         asynParamFloat64,  &ADtEDCountTimerParam);
   
@@ -221,7 +223,9 @@ ADtED::ADtED(const char *portName, int maxSizeX, int maxSizeY, int maxSize1D, in
   m_detSizeValue = 0;
   m_detPixelMappingEnabled = 0;
   m_eventsSinceLastUpdate = 0;
+  m_countsSinceLastUpdate = 0;
   m_totalEvents = 0;
+  m_totalCounts = 0;
   
   // Create the thread that reads the events and does integration 
   status = (epicsThreadCreate("ADtEDEventTask",
@@ -283,7 +287,9 @@ ADtED::ADtED(const char *portName, int maxSizeX, int maxSizeY, int maxSize1D, in
   paramStatus = ((setIntegerParam(ADtEDEventDebugParam, 0) == asynSuccess) && paramStatus);
   paramStatus = ((setIntegerParam(ADtEDPulseCounterParam, 0) == asynSuccess) && paramStatus);
   paramStatus = ((setIntegerParam(ADtEDEventRateParam, 0) == asynSuccess) && paramStatus);
-  paramStatus = ((setDoubleParam(ADtEDEventTotalParam, 0) == asynSuccess) && paramStatus);
+  paramStatus = ((setIntegerParam(ADtEDCountRateParam, 0) == asynSuccess) && paramStatus);
+  paramStatus = ((setInteger64Param(ADtEDEventTotalParam, 0) == asynSuccess) && paramStatus);
+  paramStatus = ((setInteger64Param(ADtEDCountTotalParam, 0) == asynSuccess) && paramStatus);
   paramStatus = ((setDoubleParam(ADtEDPChargeParam, 0.0) == asynSuccess) && paramStatus);
   paramStatus = ((setDoubleParam(ADtEDPChargeIntParam, 0.0) == asynSuccess) && paramStatus);
   paramStatus = ((setIntegerParam(ADtEDNumChannelsParam, 0) == asynSuccess) && paramStatus);
@@ -958,6 +964,7 @@ asynStatus ADtED::checkPixelMap()
 void ADtED::updateEvents()
 {
   epicsUInt32 eventRate = 0;
+  epicsUInt32 countRate = 0;
   int seqRate = 0;
   double acquireTime = 0.0;
   double countTime = 0.0;
@@ -981,9 +988,13 @@ void ADtED::updateEvents()
   //Other params
   setIntegerParam(ADtEDPulseCounterParam, m_pulseCounter);
   eventRate = static_cast<epicsUInt32>(std::floor(m_eventsSinceLastUpdate/m_timeDiffSecs));
+  countRate = static_cast<epicsUInt32>(std::floor(m_countsSinceLastUpdate/m_timeDiffSecs));
   setIntegerParam(ADtEDEventRateParam, eventRate);
-  setDoubleParam(ADtEDEventTotalParam, m_totalEvents);
+  setIntegerParam(ADtEDCountRateParam, countRate);
+  setInteger64Param(ADtEDEventTotalParam, m_totalEvents);
+  setInteger64Param(ADtEDCountTotalParam, m_totalCounts);
   m_eventsSinceLastUpdate = 0;
+  m_countsSinceLastUpdate = 0;
 
   setDoubleParam(ADtEDPChargeParam, m_pCharge);
   setDoubleParam(ADtEDPChargeIntParam, m_pChargeInt);
@@ -1250,6 +1261,9 @@ void ADtED::eventHandler(shared_ptr<epics::pvData::PVStructure> const &pv_struct
 	  // Ignore any pixel ID that was mapped out of range
 	  if (mappedPixelIndex >= 0) {
 
+	    ++m_totalCounts;
+	    ++m_countsSinceLastUpdate;
+	    
 	    // Get TOF and convert to microseconds
 	    tof = static_cast<epicsFloat64>(tofData[i]);
 	    tof_us = tof*timeRes;
@@ -1377,6 +1391,7 @@ asynStatus ADtED::clearData(void)
   m_pChargeInt = 0.0;
   m_pulseCounter = 0;
   m_eventsSinceLastUpdate = 0;
+  m_countsSinceLastUpdate = 0;
 
   status = (clearAllArrays() == asynSuccess) && status;
   
@@ -1397,7 +1412,9 @@ asynStatus ADtED::clearData(void)
   }
 
   m_totalEvents = 0.0;
-  setDoubleParam(ADtEDEventTotalParam, m_totalEvents);
+  m_totalCounts = 0.0;
+  setInteger64Param(ADtEDEventTotalParam, m_totalEvents);
+  setInteger64Param(ADtEDCountTotalParam, m_totalCounts);
   callParamCallbacks();
 
   if (!status) {
@@ -1563,7 +1580,9 @@ void ADtED::eventTask(void)
 
 	// Zero the event rate params and channel packet rate
 	setIntegerParam(ADtEDEventRateParam, 0);
+	setIntegerParam(ADtEDCountRateParam, 0);
 	m_eventsSinceLastUpdate = 0;
+	m_countsSinceLastUpdate = 0;
 	for (int chan=0; chan<=numChannels; chan++) {
 	  setDoubleParam(chan, ADtEDSeqRateParam, 0.0);
 	  callParamCallbacks(chan);

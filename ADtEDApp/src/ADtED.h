@@ -51,7 +51,9 @@
 #define ADtEDSeqRateParamString            "ADTED_SEQ_RATE"
 #define ADtEDPulseCounterParamString       "ADTED_PULSE_COUNTER"
 #define ADtEDEventRateParamString          "ADTED_EVENT_RATE"
+#define ADtEDCountRateParamString          "ADTED_COUNT_RATE"
 #define ADtEDEventTotalParamString         "ADTED_EVENT_TOTAL"
+#define ADtEDCountTotalParamString         "ADTED_COUNT_TOTAL"
 #define ADtEDSeqIDParamString              "ADTED_SEQ_ID"
 #define ADtEDSeqIDMissingParamString       "ADTED_SEQ_ID_MISSING"
 #define ADtEDSeqIDNumMissingParamString    "ADTED_SEQ_ID_NUM_MISSING"
@@ -216,7 +218,9 @@ class ADtED : public ADDriver {
   int m_detSizeValue;
   int m_detPixelMappingEnabled;
   epicsUInt32 m_eventsSinceLastUpdate;
-  epicsFloat64 m_totalEvents;
+  epicsUInt32 m_countsSinceLastUpdate;
+  epicsUInt64 m_totalEvents;
+  epicsUInt64 m_totalCounts;
   epicsFloat64 m_timeResolution;
   
   epics::pvAccess::ChannelProvider::shared_pointer p_ChannelProvider;
@@ -247,7 +251,9 @@ class ADtED : public ADDriver {
   int ADtEDSeqRateParam;
   int ADtEDPulseCounterParam;
   int ADtEDEventRateParam;
+  int ADtEDCountRateParam;
   int ADtEDEventTotalParam;
+  int ADtEDCountTotalParam;
   int ADtEDSeqIDParam;
   int ADtEDSeqIDMissingParam;
   int ADtEDSeqIDNumMissingParam;

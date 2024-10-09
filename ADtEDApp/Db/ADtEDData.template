@@ -83,5 +83,29 @@ record(ai, "$(P)$(T)TimeRes_RBV") {
   field(SCAN, "I/O Intr")
 }
 
+# ///
+# /// Count rate (event rate in the pixel ID range and which are valid after pixel mapping)
+# ///
+record(longin, "$(P)$(T)CountRate_RBV") {
+  field(PINI, "YES")
+  field(DTYP, "asynInt32")
+  field(INP,  "@asyn($(T_PORT),$(T_ADDR),$(T_TIMEOUT=1))ADTED_COUNT_RATE")
+  field(SCAN, "I/O Intr")
+  field(EGU, "c/s")
+  info(archive, "Scan, 00:00:10, VAL")
+}
+
+# ///
+# /// Count total (events in the pixel ID range and which are valid after pixel mapping)
+# ///
+record(int64in, "$(P)$(T)CountTotal_RBV") {
+  field(PINI, "YES")
+  field(DTYP, "asynInt64")
+  field(INP,  "@asyn($(T_PORT),$(T_ADDR),$(T_TIMEOUT=1))ADTED_COUNT_TOTAL")
+  field(SCAN, "I/O Intr")
+  field(EGU, "counts")
+  info(archive, "Scan, 00:00:10, VAL")
+}
+
 
 
