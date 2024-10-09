@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!--Saved on 2024-10-08 15:57:23 by mkp-->
+<!--Saved on 2024-10-09 11:19:13 by mkp-->
 <display version="2.0.0">
-  <name>$(BL) ADtED Timepix 1D Plugins</name>
+  <name>$(BL) ADtED Timepix 2D Plugins</name>
   <width>1400</width>
   <height>800</height>
   <grid_step_x>5</grid_step_x>
@@ -28,7 +28,7 @@
     </widget>
     <widget type="combo" version="2.0.0">
       <name>Combo Box_6</name>
-      <pv_name>$(P)$(R)1DCOD:EnableCallbacks</pv_name>
+      <pv_name>$(P)$(R)2DCOD:EnableCallbacks</pv_name>
       <x>117</x>
       <y>157</y>
       <width>80</width>
@@ -40,7 +40,7 @@
     </widget>
     <widget type="textupdate" version="2.0.0">
       <name>Text Update_34</name>
-      <pv_name>$(P)$(R)1DCOD:EnableCallbacks_RBV</pv_name>
+      <pv_name>$(P)$(R)2DCOD:EnableCallbacks_RBV</pv_name>
       <x>202</x>
       <y>157</y>
       <width>80</width>
@@ -60,7 +60,7 @@
     </widget>
     <widget type="combo" version="2.0.0">
       <name>Combo Box_8</name>
-      <pv_name>$(P)$(R)1DCOD:Compressor</pv_name>
+      <pv_name>$(P)$(R)2DCOD:Compressor</pv_name>
       <x>117</x>
       <y>297</y>
       <width>80</width>
@@ -71,7 +71,7 @@
     </widget>
     <widget type="textupdate" version="2.0.0">
       <name>Text Update_36</name>
-      <pv_name>$(P)$(R)1DCOD:Compressor_RBV</pv_name>
+      <pv_name>$(P)$(R)2DCOD:Compressor_RBV</pv_name>
       <x>202</x>
       <y>297</y>
       <width>80</width>
@@ -90,7 +90,7 @@
     </widget>
     <widget type="combo" version="2.0.0">
       <name>Combo Box_9</name>
-      <pv_name>$(P)$(R)1DCOD:ArrayCallbacks</pv_name>
+      <pv_name>$(P)$(R)2DCOD:ArrayCallbacks</pv_name>
       <x>117</x>
       <y>192</y>
       <width>80</width>
@@ -102,7 +102,7 @@
     </widget>
     <widget type="textupdate" version="2.0.0">
       <name>Text Update_41</name>
-      <pv_name>$(P)$(R)1DCOD:ArrayCallbacks_RBV</pv_name>
+      <pv_name>$(P)$(R)2DCOD:ArrayCallbacks_RBV</pv_name>
       <x>202</x>
       <y>192</y>
       <width>80</width>
@@ -132,7 +132,7 @@
     </widget>
     <widget type="textupdate" version="2.0.0">
       <name>Text Update_32</name>
-      <pv_name>$(P)$(R)1DCOD:QueueFree</pv_name>
+      <pv_name>$(P)$(R)2DCOD:QueueFree</pv_name>
       <x>202</x>
       <y>437</y>
       <width>80</width>
@@ -151,7 +151,7 @@
     </widget>
     <widget type="textupdate" version="2.0.0">
       <name>Text Update_33</name>
-      <pv_name>$(P)$(R)1DCOD:QueueUse</pv_name>
+      <pv_name>$(P)$(R)2DCOD:QueueUse</pv_name>
       <x>202</x>
       <y>472</y>
       <width>80</width>
@@ -160,7 +160,7 @@
     </widget>
     <widget type="textupdate" version="2.0.0">
       <name>Text Update_59</name>
-      <pv_name>$(P)$(R)1DCOD:QueueSize_RBV</pv_name>
+      <pv_name>$(P)$(R)2DCOD:QueueSize_RBV</pv_name>
       <x>202</x>
       <y>402</y>
       <width>80</width>
@@ -179,7 +179,7 @@
     </widget>
     <widget type="textupdate" version="2.0.0">
       <name>Text Update_60</name>
-      <pv_name>$(P)$(R)1DCOD:ArrayRate_RBV</pv_name>
+      <pv_name>$(P)$(R)2DCOD:ArrayRate_RBV</pv_name>
       <x>202</x>
       <y>542</y>
       <width>80</width>
@@ -198,7 +198,7 @@
     </widget>
     <widget type="textupdate" version="2.0.0">
       <name>Text Update_61</name>
-      <pv_name>$(P)$(R)1DCOD:ExecutionTime_RBV</pv_name>
+      <pv_name>$(P)$(R)2DCOD:ExecutionTime_RBV</pv_name>
       <x>202</x>
       <y>507</y>
       <width>80</width>
@@ -237,7 +237,7 @@
     </widget>
     <widget type="textupdate" version="2.0.0">
       <name>Text Update_87</name>
-      <pv_name>$(P)$(R)1DCOD:PluginType_RBV</pv_name>
+      <pv_name>$(P)$(R)2DCOD:PluginType_RBV</pv_name>
       <x>117</x>
       <y>17</y>
       <width>165</width>
@@ -248,7 +248,7 @@
     </widget>
     <widget type="textupdate" version="2.0.0">
       <name>Text Update_88</name>
-      <pv_name>$(P)$(R)1DCOD:PortName_RBV</pv_name>
+      <pv_name>$(P)$(R)2DCOD:PortName_RBV</pv_name>
       <x>117</x>
       <y>52</y>
       <width>165</width>
@@ -259,7 +259,7 @@
     </widget>
     <widget type="textupdate" version="2.0.0">
       <name>Text Update_89</name>
-      <pv_name>$(P)$(R)1DCOD:NDArrayPort_RBV</pv_name>
+      <pv_name>$(P)$(R)2DCOD:NDArrayPort_RBV</pv_name>
       <x>117</x>
       <y>87</y>
       <width>165</width>
@@ -280,7 +280,7 @@
     </widget>
     <widget type="combo" version="2.0.0">
       <name>Combo Box_7</name>
-      <pv_name>$(P)$(R)1DCOD:Mode</pv_name>
+      <pv_name>$(P)$(R)2DCOD:Mode</pv_name>
       <x>117</x>
       <y>262</y>
       <width>80</width>
@@ -291,7 +291,7 @@
     </widget>
     <widget type="textupdate" version="2.0.0">
       <name>Text Update_35</name>
-      <pv_name>$(P)$(R)1DCOD:Mode_RBV</pv_name>
+      <pv_name>$(P)$(R)2DCOD:Mode_RBV</pv_name>
       <x>202</x>
       <y>262</y>
       <width>80</width>
@@ -310,7 +310,7 @@
     </widget>
     <widget type="textupdate" version="2.0.0">
       <name>Text Update_95</name>
-      <pv_name>$(P)$(R)1DCOD:NDArrayAddress_RBV</pv_name>
+      <pv_name>$(P)$(R)2DCOD:NDArrayAddress_RBV</pv_name>
       <x>117</x>
       <y>122</y>
       <width>165</width>
@@ -331,7 +331,7 @@
     </widget>
     <widget type="textentry" version="3.0.0">
       <name>Text Entry_2</name>
-      <pv_name>$(P)$(R)1DCOD:MinCallbackTime</pv_name>
+      <pv_name>$(P)$(R)2DCOD:MinCallbackTime</pv_name>
       <x>117</x>
       <y>227</y>
       <width>80</width>
@@ -339,7 +339,7 @@
     </widget>
     <widget type="textupdate" version="2.0.0">
       <name>Text Update_96</name>
-      <pv_name>$(P)$(R)1DCOD:MinCallbackTime_RBV</pv_name>
+      <pv_name>$(P)$(R)2DCOD:MinCallbackTime_RBV</pv_name>
       <x>202</x>
       <y>227</y>
       <width>80</width>
@@ -359,7 +359,7 @@
     </widget>
     <widget type="textupdate" version="2.0.0">
       <name>Text Update_70</name>
-      <pv_name>$(P)$(R)1DCOD:CodecStatus</pv_name>
+      <pv_name>$(P)$(R)2DCOD:CodecStatus</pv_name>
       <x>202</x>
       <y>332</y>
       <width>80</width>
@@ -378,7 +378,7 @@
     </widget>
     <widget type="textupdate" version="2.0.0">
       <name>Text Update_67</name>
-      <pv_name>$(P)$(R)1DCOD:CompFactor_RBV</pv_name>
+      <pv_name>$(P)$(R)2DCOD:CompFactor_RBV</pv_name>
       <x>202</x>
       <y>367</y>
       <width>80</width>
@@ -393,7 +393,7 @@
           <description>Details</description>
           <file>../../adcore/ADApp/op/bob/autoconvert/NDCodec.bob</file>
           <macros>
-            <R>$(R)1DCOD:</R>
+            <R>$(R)2DCOD:</R>
           </macros>
           <target>tab</target>
         </action>
@@ -426,7 +426,7 @@
     </widget>
     <widget type="combo" version="2.0.0">
       <name>Combo Box_10</name>
-      <pv_name>$(P)$(R)1DPVA:EnableCallbacks</pv_name>
+      <pv_name>$(P)$(R)2DPVA:EnableCallbacks</pv_name>
       <x>117</x>
       <y>157</y>
       <width>80</width>
@@ -438,7 +438,7 @@
     </widget>
     <widget type="textupdate" version="2.0.0">
       <name>Text Update_42</name>
-      <pv_name>$(P)$(R)1DPVA:EnableCallbacks_RBV</pv_name>
+      <pv_name>$(P)$(R)2DPVA:EnableCallbacks_RBV</pv_name>
       <x>202</x>
       <y>157</y>
       <width>80</width>
@@ -458,7 +458,7 @@
     </widget>
     <widget type="combo" version="2.0.0">
       <name>Combo Box_13</name>
-      <pv_name>$(P)$(R)1DPVA:ArrayCallbacks</pv_name>
+      <pv_name>$(P)$(R)2DPVA:ArrayCallbacks</pv_name>
       <x>117</x>
       <y>192</y>
       <width>80</width>
@@ -470,7 +470,7 @@
     </widget>
     <widget type="textupdate" version="2.0.0">
       <name>Text Update_50</name>
-      <pv_name>$(P)$(R)1DPVA:ArrayCallbacks_RBV</pv_name>
+      <pv_name>$(P)$(R)2DPVA:ArrayCallbacks_RBV</pv_name>
       <x>202</x>
       <y>192</y>
       <width>80</width>
@@ -500,7 +500,7 @@
     </widget>
     <widget type="textupdate" version="2.0.0">
       <name>Text Update_62</name>
-      <pv_name>$(P)$(R)1DPVA:QueueFree</pv_name>
+      <pv_name>$(P)$(R)2DPVA:QueueFree</pv_name>
       <x>202</x>
       <y>297</y>
       <width>80</width>
@@ -519,7 +519,7 @@
     </widget>
     <widget type="textupdate" version="2.0.0">
       <name>Text Update_63</name>
-      <pv_name>$(P)$(R)1DPVA:QueueUse</pv_name>
+      <pv_name>$(P)$(R)2DPVA:QueueUse</pv_name>
       <x>202</x>
       <y>332</y>
       <width>80</width>
@@ -528,7 +528,7 @@
     </widget>
     <widget type="textupdate" version="2.0.0">
       <name>Text Update_64</name>
-      <pv_name>$(P)$(R)1DPVA:QueueSize_RBV</pv_name>
+      <pv_name>$(P)$(R)2DPVA:QueueSize_RBV</pv_name>
       <x>202</x>
       <y>262</y>
       <width>80</width>
@@ -547,7 +547,7 @@
     </widget>
     <widget type="textupdate" version="2.0.0">
       <name>Text Update_65</name>
-      <pv_name>$(P)$(R)1DPVA:ArrayRate_RBV</pv_name>
+      <pv_name>$(P)$(R)2DPVA:ArrayRate_RBV</pv_name>
       <x>202</x>
       <y>402</y>
       <width>80</width>
@@ -566,7 +566,7 @@
     </widget>
     <widget type="textupdate" version="2.0.0">
       <name>Text Update_66</name>
-      <pv_name>$(P)$(R)1DPVA:ExecutionTime_RBV</pv_name>
+      <pv_name>$(P)$(R)2DPVA:ExecutionTime_RBV</pv_name>
       <x>202</x>
       <y>367</y>
       <width>80</width>
@@ -580,7 +580,7 @@
           <description>Details</description>
           <file>../../adcore/ADApp/op/bob/autoconvert/NDPva.bob</file>
           <macros>
-            <R>$(R)1DPVA:</R>
+            <R>$(R)2DPVA:</R>
           </macros>
           <target>tab</target>
         </action>
@@ -622,7 +622,7 @@
     </widget>
     <widget type="textupdate" version="2.0.0">
       <name>Text Update_90</name>
-      <pv_name>$(P)$(R)1DPVA:PluginType_RBV</pv_name>
+      <pv_name>$(P)$(R)2DPVA:PluginType_RBV</pv_name>
       <x>117</x>
       <y>17</y>
       <width>165</width>
@@ -633,7 +633,7 @@
     </widget>
     <widget type="textupdate" version="2.0.0">
       <name>Text Update_91</name>
-      <pv_name>$(P)$(R)1DPVA:PortName_RBV</pv_name>
+      <pv_name>$(P)$(R)2DPVA:PortName_RBV</pv_name>
       <x>117</x>
       <y>52</y>
       <width>165</width>
@@ -644,7 +644,7 @@
     </widget>
     <widget type="textupdate" version="2.0.0">
       <name>Text Update_92</name>
-      <pv_name>$(P)$(R)1DPVA:NDArrayPort_RBV</pv_name>
+      <pv_name>$(P)$(R)2DPVA:NDArrayPort_RBV</pv_name>
       <x>117</x>
       <y>87</y>
       <width>165</width>
@@ -665,7 +665,7 @@
     </widget>
     <widget type="textentry" version="3.0.0">
       <name>Text Entry_3</name>
-      <pv_name>$(P)$(R)1DPVA:MinCallbackTime</pv_name>
+      <pv_name>$(P)$(R)2DPVA:MinCallbackTime</pv_name>
       <x>117</x>
       <y>227</y>
       <width>80</width>
@@ -673,7 +673,7 @@
     </widget>
     <widget type="textupdate" version="2.0.0">
       <name>Text Update_97</name>
-      <pv_name>$(P)$(R)1DPVA:MinCallbackTime_RBV</pv_name>
+      <pv_name>$(P)$(R)2DPVA:MinCallbackTime_RBV</pv_name>
       <x>202</x>
       <y>227</y>
       <width>80</width>
@@ -693,7 +693,7 @@
     </widget>
     <widget type="textupdate" version="2.0.0">
       <name>Text Update_98</name>
-      <pv_name>$(P)$(R)1DPVA:NDArrayAddress_RBV</pv_name>
+      <pv_name>$(P)$(R)2DPVA:NDArrayAddress_RBV</pv_name>
       <x>117</x>
       <y>122</y>
       <width>165</width>
@@ -705,7 +705,7 @@
   </widget>
   <widget type="label" version="2.0.0">
     <name>Label</name>
-    <text>ADtED Timepix 1D Expert Plugin Control - $(P)$(R)</text>
+    <text>ADtED Timepix Fully Integrated 2D Expert Plugin Control - $(P)$(R)</text>
     <x>5</x>
     <y>5</y>
     <width>1000</width>
@@ -739,7 +739,7 @@
     </widget>
     <widget type="combo" version="2.0.0">
       <name>Combo Box_12</name>
-      <pv_name>$(P)$(R)1DROI:EnableCallbacks</pv_name>
+      <pv_name>$(P)$(R)2DROI:EnableCallbacks</pv_name>
       <x>117</x>
       <y>157</y>
       <width>80</width>
@@ -751,7 +751,7 @@
     </widget>
     <widget type="textupdate" version="2.0.0">
       <name>Text Update_37</name>
-      <pv_name>$(P)$(R)1DROI:EnableCallbacks_RBV</pv_name>
+      <pv_name>$(P)$(R)2DROI:EnableCallbacks_RBV</pv_name>
       <x>202</x>
       <y>157</y>
       <width>80</width>
@@ -771,7 +771,7 @@
     </widget>
     <widget type="combo" version="2.0.0">
       <name>Combo Box_14</name>
-      <pv_name>$(P)$(R)1DROI:ArrayCallbacks</pv_name>
+      <pv_name>$(P)$(R)2DROI:ArrayCallbacks</pv_name>
       <x>117</x>
       <y>192</y>
       <width>80</width>
@@ -783,7 +783,7 @@
     </widget>
     <widget type="textupdate" version="2.0.0">
       <name>Text Update_43</name>
-      <pv_name>$(P)$(R)1DROI:ArrayCallbacks_RBV</pv_name>
+      <pv_name>$(P)$(R)2DROI:ArrayCallbacks_RBV</pv_name>
       <x>202</x>
       <y>192</y>
       <width>80</width>
@@ -793,7 +793,7 @@
     </widget>
     <widget type="textupdate" version="2.0.0">
       <name>Text Update_73</name>
-      <pv_name>$(P)$(R)1DROI:QueueSize_RBV</pv_name>
+      <pv_name>$(P)$(R)2DROI:QueueSize_RBV</pv_name>
       <x>202</x>
       <y>262</y>
       <width>80</width>
@@ -802,7 +802,7 @@
     </widget>
     <widget type="textupdate" version="2.0.0">
       <name>Text Update_74</name>
-      <pv_name>$(P)$(R)1DROI:QueueFree</pv_name>
+      <pv_name>$(P)$(R)2DROI:QueueFree</pv_name>
       <x>202</x>
       <y>297</y>
       <width>80</width>
@@ -811,7 +811,7 @@
     </widget>
     <widget type="textupdate" version="2.0.0">
       <name>Text Update_75</name>
-      <pv_name>$(P)$(R)1DROI:QueueUse</pv_name>
+      <pv_name>$(P)$(R)2DROI:QueueUse</pv_name>
       <x>202</x>
       <y>332</y>
       <width>80</width>
@@ -820,7 +820,7 @@
     </widget>
     <widget type="textupdate" version="2.0.0">
       <name>Text Update_76</name>
-      <pv_name>$(P)$(R)1DROI:ExecutionTime_RBV</pv_name>
+      <pv_name>$(P)$(R)2DROI:ExecutionTime_RBV</pv_name>
       <x>202</x>
       <y>367</y>
       <width>80</width>
@@ -829,7 +829,7 @@
     </widget>
     <widget type="textupdate" version="2.0.0">
       <name>Text Update_77</name>
-      <pv_name>$(P)$(R)1DROI:ArrayRate_RBV</pv_name>
+      <pv_name>$(P)$(R)2DROI:ArrayRate_RBV</pv_name>
       <x>202</x>
       <y>402</y>
       <width>80</width>
@@ -893,7 +893,7 @@
           <description>Details</description>
           <file>../../adcore/ADApp/op/bob/autoconvert/NDROI.bob</file>
           <macros>
-            <R>$(R)1DROI:</R>
+            <R>$(R)2DROI:</R>
           </macros>
           <target>tab</target>
         </action>
@@ -905,7 +905,7 @@
     </widget>
     <widget type="textentry" version="3.0.0">
       <name>Text Entry</name>
-      <pv_name>$(P)$(R)1DROI:MinCallbackTime</pv_name>
+      <pv_name>$(P)$(R)2DROI:MinCallbackTime</pv_name>
       <x>117</x>
       <y>227</y>
       <width>80</width>
@@ -913,7 +913,7 @@
     </widget>
     <widget type="textupdate" version="2.0.0">
       <name>Text Update_44</name>
-      <pv_name>$(P)$(R)1DROI:MinCallbackTime_RBV</pv_name>
+      <pv_name>$(P)$(R)2DROI:MinCallbackTime_RBV</pv_name>
       <x>202</x>
       <y>227</y>
       <width>80</width>
@@ -933,7 +933,7 @@
     </widget>
     <widget type="textupdate" version="2.0.0">
       <name>Text Update_45</name>
-      <pv_name>$(P)$(R)1DROI:PluginType_RBV</pv_name>
+      <pv_name>$(P)$(R)2DROI:PluginType_RBV</pv_name>
       <x>117</x>
       <y>17</y>
       <width>165</width>
@@ -944,7 +944,7 @@
     </widget>
     <widget type="textupdate" version="2.0.0">
       <name>Text Update_46</name>
-      <pv_name>$(P)$(R)1DROI:PortName_RBV</pv_name>
+      <pv_name>$(P)$(R)2DROI:PortName_RBV</pv_name>
       <x>117</x>
       <y>52</y>
       <width>165</width>
@@ -975,7 +975,7 @@
     </widget>
     <widget type="textupdate" version="2.0.0">
       <name>Text Update_47</name>
-      <pv_name>$(P)$(R)1DROI:NDArrayPort_RBV</pv_name>
+      <pv_name>$(P)$(R)2DROI:NDArrayPort_RBV</pv_name>
       <x>117</x>
       <y>87</y>
       <width>165</width>
@@ -1006,7 +1006,7 @@
     </widget>
     <widget type="textupdate" version="2.0.0">
       <name>Text Update_93</name>
-      <pv_name>$(P)$(R)1DROI:NDArrayAddress_RBV</pv_name>
+      <pv_name>$(P)$(R)2DROI:NDArrayAddress_RBV</pv_name>
       <x>117</x>
       <y>122</y>
       <width>165</width>
@@ -1038,7 +1038,7 @@
     </widget>
     <widget type="combo" version="2.0.0">
       <name>Combo Box_15</name>
-      <pv_name>$(P)$(R)1DROIS:EnableCallbacks</pv_name>
+      <pv_name>$(P)$(R)2DROIS:EnableCallbacks</pv_name>
       <x>117</x>
       <y>157</y>
       <width>80</width>
@@ -1050,7 +1050,7 @@
     </widget>
     <widget type="textupdate" version="2.0.0">
       <name>Text Update_48</name>
-      <pv_name>$(P)$(R)1DROIS:EnableCallbacks_RBV</pv_name>
+      <pv_name>$(P)$(R)2DROIS:EnableCallbacks_RBV</pv_name>
       <x>202</x>
       <y>157</y>
       <width>80</width>
@@ -1070,7 +1070,7 @@
     </widget>
     <widget type="combo" version="2.0.0">
       <name>Combo Box_16</name>
-      <pv_name>$(P)$(R)1DROIS:ArrayCallbacks</pv_name>
+      <pv_name>$(P)$(R)2DROIS:ArrayCallbacks</pv_name>
       <x>117</x>
       <y>192</y>
       <width>80</width>
@@ -1082,7 +1082,7 @@
     </widget>
     <widget type="textupdate" version="2.0.0">
       <name>Text Update_49</name>
-      <pv_name>$(P)$(R)1DROIS:ArrayCallbacks_RBV</pv_name>
+      <pv_name>$(P)$(R)2DROIS:ArrayCallbacks_RBV</pv_name>
       <x>202</x>
       <y>192</y>
       <width>80</width>
@@ -1092,7 +1092,7 @@
     </widget>
     <widget type="textupdate" version="2.0.0">
       <name>Text Update_78</name>
-      <pv_name>$(P)$(R)1DROIS:QueueSize_RBV</pv_name>
+      <pv_name>$(P)$(R)2DROIS:QueueSize_RBV</pv_name>
       <x>202</x>
       <y>262</y>
       <width>80</width>
@@ -1101,7 +1101,7 @@
     </widget>
     <widget type="textupdate" version="2.0.0">
       <name>Text Update_79</name>
-      <pv_name>$(P)$(R)1DROIS:QueueFree</pv_name>
+      <pv_name>$(P)$(R)2DROIS:QueueFree</pv_name>
       <x>202</x>
       <y>297</y>
       <width>80</width>
@@ -1110,7 +1110,7 @@
     </widget>
     <widget type="textupdate" version="2.0.0">
       <name>Text Update_80</name>
-      <pv_name>$(P)$(R)1DROIS:QueueUse</pv_name>
+      <pv_name>$(P)$(R)2DROIS:QueueUse</pv_name>
       <x>202</x>
       <y>332</y>
       <width>80</width>
@@ -1119,7 +1119,7 @@
     </widget>
     <widget type="textupdate" version="2.0.0">
       <name>Text Update_81</name>
-      <pv_name>$(P)$(R)1DROIS:ExecutionTime_RBV</pv_name>
+      <pv_name>$(P)$(R)2DROIS:ExecutionTime_RBV</pv_name>
       <x>202</x>
       <y>367</y>
       <width>80</width>
@@ -1128,7 +1128,7 @@
     </widget>
     <widget type="textupdate" version="2.0.0">
       <name>Text Update_82</name>
-      <pv_name>$(P)$(R)1DROIS:ArrayRate_RBV</pv_name>
+      <pv_name>$(P)$(R)2DROIS:ArrayRate_RBV</pv_name>
       <x>202</x>
       <y>402</y>
       <width>80</width>
@@ -1192,7 +1192,7 @@
           <description>Details</description>
           <file>../../adcore/ADApp/op/bob/autoconvert/NDROIStat.bob</file>
           <macros>
-            <R>$(R)1DROIS:</R>
+            <R>$(R)2DROIS:</R>
           </macros>
           <target>tab</target>
         </action>
@@ -1204,7 +1204,7 @@
     </widget>
     <widget type="textentry" version="3.0.0">
       <name>Text Entry_1</name>
-      <pv_name>$(P)$(R)1DROIS:MinCallbackTime</pv_name>
+      <pv_name>$(P)$(R)2DROIS:MinCallbackTime</pv_name>
       <x>117</x>
       <y>227</y>
       <width>80</width>
@@ -1212,7 +1212,7 @@
     </widget>
     <widget type="textupdate" version="2.0.0">
       <name>Text Update_83</name>
-      <pv_name>$(P)$(R)1DROIS:MinCallbackTime_RBV</pv_name>
+      <pv_name>$(P)$(R)2DROIS:MinCallbackTime_RBV</pv_name>
       <x>202</x>
       <y>227</y>
       <width>80</width>
@@ -1232,7 +1232,7 @@
     </widget>
     <widget type="textupdate" version="2.0.0">
       <name>Text Update_84</name>
-      <pv_name>$(P)$(R)1DROIS:PluginType_RBV</pv_name>
+      <pv_name>$(P)$(R)2DROIS:PluginType_RBV</pv_name>
       <x>117</x>
       <y>17</y>
       <width>165</width>
@@ -1243,7 +1243,7 @@
     </widget>
     <widget type="textupdate" version="2.0.0">
       <name>Text Update_85</name>
-      <pv_name>$(P)$(R)1DROIS:PortName_RBV</pv_name>
+      <pv_name>$(P)$(R)2DROIS:PortName_RBV</pv_name>
       <x>117</x>
       <y>52</y>
       <width>165</width>
@@ -1274,7 +1274,7 @@
     </widget>
     <widget type="textupdate" version="2.0.0">
       <name>Text Update_86</name>
-      <pv_name>$(P)$(R)1DROIS:NDArrayPort_RBV</pv_name>
+      <pv_name>$(P)$(R)2DROIS:NDArrayPort_RBV</pv_name>
       <x>117</x>
       <y>87</y>
       <width>165</width>
@@ -1305,7 +1305,7 @@
     </widget>
     <widget type="textupdate" version="2.0.0">
       <name>Text Update_94</name>
-      <pv_name>$(P)$(R)1DROIS:NDArrayAddress_RBV</pv_name>
+      <pv_name>$(P)$(R)2DROIS:NDArrayAddress_RBV</pv_name>
       <x>117</x>
       <y>122</y>
       <width>165</width>

@@ -85,6 +85,16 @@ record(dfanout, "$(P)$(T)Reset1DPlugins") {
 }
 
 #####################################################################
+# Reserve the 1DROIS:0 ROI
+
+record(stringout, "$(P)$(T)1DROIS:Reserve") {
+  field(PINI, "YES")
+  field(VAL, "Reserved")
+  field(OUT, "$(P)$(T)1DROIS:0:Name PP")
+}
+
+
+#####################################################################
 
 # ///
 # /// Set the size of the 1D array

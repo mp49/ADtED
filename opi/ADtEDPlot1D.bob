@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!--Saved on 2024-10-08 16:58:05 by mkp-->
+<!--Saved on 2024-10-09 11:30:45 by mkp-->
 <display version="2.0.0">
   <name>$(BL) ADtED Timepix 1D Plot</name>
   <width>1280</width>
@@ -742,9 +742,6 @@
         <action type="open_display">
           <description>Details</description>
           <file>ADtEDPlot1DROI.bob</file>
-          <macros>
-            <R>$(R)1DROIS:</R>
-          </macros>
           <target>tab</target>
         </action>
       </actions>

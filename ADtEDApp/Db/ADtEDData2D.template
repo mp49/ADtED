@@ -85,6 +85,15 @@ record(dfanout, "$(P)$(T)Reset2DPlugins") {
 }
 
 #####################################################################
+# Reserve the 2DROIS:0 ROI
+
+record(stringout, "$(P)$(T)2DROIS:Reserve") {
+  field(PINI, "YES")
+  field(VAL, "Reserved")
+  field(OUT, "$(P)$(T)2DROIS:0:Name PP")
+}
+
+#####################################################################
 
 # ///
 # /// Set the size of the 2D array in the X dimension
@@ -155,4 +164,13 @@ record(longin, "$(P)$(T)2DMaxSizeY_RBV") {
   field(SCAN, "I/O Intr")
 }
 
+# ///
+# /// Reset the 2D data array (write a 0 or 1 to this record)
+# ///
+record(bo, "$(P)$(T)2DReset") {
+  field(DESC, "Reset 2D Array")
+  field(DTYP,"asynInt32")
+  field(OUT, "@asyn($(T_PORT),$(T_ADDR),$(T_TIMEOUT=1))ADTED_2D_RESET")
+  field(ASG, "BEAMLINE")
+}
 
