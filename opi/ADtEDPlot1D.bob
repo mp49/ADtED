@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!--Saved on 2024-10-09 11:30:45 by mkp-->
+<!--Saved on 2024-10-09 16:40:26 by mkp-->
 <display version="2.0.0">
   <name>$(BL) ADtED Timepix 1D Plot</name>
   <width>1280</width>
@@ -100,10 +100,10 @@
   </widget>
   <widget type="group" version="3.0.0">
     <name>Configure X Axis Scale</name>
-    <x>910</x>
+    <x>655</x>
     <y>490</y>
-    <width>260</width>
-    <height>295</height>
+    <width>255</width>
+    <height>270</height>
     <font>
       <font name="Default Bold" family="Liberation Sans" style="BOLD" size="14.0">
       </font>
@@ -224,8 +224,8 @@
   <widget type="group" version="3.0.0">
     <name>Binning &amp; Scaling Control</name>
     <x>910</x>
-    <y>45</y>
-    <width>330</width>
+    <y>210</y>
+    <width>350</width>
     <height>175</height>
     <font>
       <font name="Default Bold" family="Liberation Sans" style="BOLD" size="14.0">
@@ -234,9 +234,9 @@
     <widget type="label" version="2.0.0">
       <name>Label_85</name>
       <text>Divisor Ctrl</text>
-      <x>17</x>
+      <x>7</x>
       <y>17</y>
-      <width>90</width>
+      <width>80</width>
       <height>30</height>
       <horizontal_alignment>2</horizontal_alignment>
       <vertical_alignment>1</vertical_alignment>
@@ -244,9 +244,9 @@
     <widget type="combo" version="2.0.0">
       <name>Combo Box_15</name>
       <pv_name>$(P)$(R)1DROI:EnableScale</pv_name>
-      <x>112</x>
+      <x>92</x>
       <y>17</y>
-      <width>80</width>
+      <width>90</width>
       <background_color>
         <color name="Write_Background" red="128" green="255" blue="255">
         </color>
@@ -256,9 +256,9 @@
     <widget type="textupdate" version="2.0.0">
       <name>Text Update_78</name>
       <pv_name>$(P)$(R)1DROI:EnableScale_RBV</pv_name>
-      <x>197</x>
+      <x>187</x>
       <y>17</y>
-      <width>80</width>
+      <width>90</width>
       <height>30</height>
       <vertical_alignment>1</vertical_alignment>
       <border_alarm_sensitive>false</border_alarm_sensitive>
@@ -266,17 +266,17 @@
     <widget type="textentry" version="3.0.0">
       <name>Text Entry_10</name>
       <pv_name>$(P)$(R)1DROI:Scale</pv_name>
-      <x>112</x>
+      <x>92</x>
       <y>52</y>
-      <width>80</width>
+      <width>90</width>
       <height>30</height>
     </widget>
     <widget type="label" version="2.0.0">
       <name>Label_86</name>
       <text>Divisor</text>
-      <x>17</x>
+      <x>7</x>
       <y>52</y>
-      <width>90</width>
+      <width>80</width>
       <height>30</height>
       <horizontal_alignment>2</horizontal_alignment>
       <vertical_alignment>1</vertical_alignment>
@@ -284,9 +284,9 @@
     <widget type="textupdate" version="2.0.0">
       <name>Text Update_79</name>
       <pv_name>$(P)$(R)1DROI:Scale_RBV</pv_name>
-      <x>197</x>
+      <x>187</x>
       <y>52</y>
-      <width>80</width>
+      <width>90</width>
       <height>30</height>
       <vertical_alignment>1</vertical_alignment>
       <border_alarm_sensitive>false</border_alarm_sensitive>
@@ -294,9 +294,9 @@
     <widget type="label" version="2.0.0">
       <name>Label_87</name>
       <text>Binning</text>
-      <x>17</x>
+      <x>7</x>
       <y>87</y>
-      <width>90</width>
+      <width>80</width>
       <height>30</height>
       <horizontal_alignment>2</horizontal_alignment>
       <vertical_alignment>1</vertical_alignment>
@@ -304,17 +304,17 @@
     <widget type="textentry" version="3.0.0">
       <name>Text Entry_11</name>
       <pv_name>$(P)$(R)1DROI:BinX</pv_name>
-      <x>112</x>
+      <x>92</x>
       <y>87</y>
-      <width>80</width>
+      <width>90</width>
       <height>30</height>
     </widget>
     <widget type="textupdate" version="2.0.0">
       <name>Text Update_80</name>
       <pv_name>$(P)$(R)1DROI:BinX_RBV</pv_name>
-      <x>197</x>
+      <x>187</x>
       <y>87</y>
-      <width>80</width>
+      <width>90</width>
       <height>30</height>
       <vertical_alignment>1</vertical_alignment>
       <border_alarm_sensitive>false</border_alarm_sensitive>
@@ -324,8 +324,8 @@
     <name>ROIs</name>
     <x>5</x>
     <y>490</y>
-    <width>905</width>
-    <height>295</height>
+    <width>650</width>
+    <height>270</height>
     <font>
       <font name="Default Bold" family="Liberation Sans" style="BOLD" size="14.0">
       </font>
@@ -333,9 +333,9 @@
     <widget type="label" version="2.0.0">
       <name>Label_89</name>
       <text>Start</text>
-      <x>297</x>
+      <x>167</x>
       <y>12</y>
-      <width>80</width>
+      <width>60</width>
       <height>25</height>
       <horizontal_alignment>1</horizontal_alignment>
       <vertical_alignment>1</vertical_alignment>
@@ -343,9 +343,9 @@
     <widget type="label" version="2.0.0">
       <name>Label_90</name>
       <text>Size</text>
-      <x>382</x>
+      <x>232</x>
       <y>12</y>
-      <width>80</width>
+      <width>60</width>
       <height>25</height>
       <horizontal_alignment>1</horizontal_alignment>
       <vertical_alignment>1</vertical_alignment>
@@ -353,9 +353,9 @@
     <widget type="label" version="2.0.0">
       <name>Label_91</name>
       <text>Min</text>
-      <x>472</x>
+      <x>297</x>
       <y>12</y>
-      <width>80</width>
+      <width>70</width>
       <height>25</height>
       <horizontal_alignment>1</horizontal_alignment>
       <vertical_alignment>1</vertical_alignment>
@@ -363,9 +363,9 @@
     <widget type="label" version="2.0.0">
       <name>Label_92</name>
       <text>Max</text>
-      <x>557</x>
+      <x>372</x>
       <y>12</y>
-      <width>80</width>
+      <width>70</width>
       <height>25</height>
       <horizontal_alignment>1</horizontal_alignment>
       <vertical_alignment>1</vertical_alignment>
@@ -373,9 +373,9 @@
     <widget type="label" version="2.0.0">
       <name>Label_93</name>
       <text>Mean</text>
-      <x>642</x>
+      <x>447</x>
       <y>12</y>
-      <width>80</width>
+      <width>70</width>
       <height>25</height>
       <horizontal_alignment>1</horizontal_alignment>
       <vertical_alignment>1</vertical_alignment>
@@ -383,9 +383,9 @@
     <widget type="label" version="2.0.0">
       <name>Label_94</name>
       <text>Total</text>
-      <x>727</x>
+      <x>522</x>
       <y>12</y>
-      <width>80</width>
+      <width>70</width>
       <height>25</height>
       <horizontal_alignment>1</horizontal_alignment>
       <vertical_alignment>1</vertical_alignment>
@@ -393,9 +393,9 @@
     <widget type="label" version="2.0.0">
       <name>Label_102</name>
       <text>Enable</text>
-      <x>47</x>
+      <x>37</x>
       <y>12</y>
-      <width>125</width>
+      <width>120</width>
       <height>25</height>
       <horizontal_alignment>1</horizontal_alignment>
       <vertical_alignment>1</vertical_alignment>
@@ -403,7 +403,7 @@
     <widget type="combo" version="2.0.0">
       <name>Combo Box_18</name>
       <pv_name>$(P)$(R)1DROIS:1:Use</pv_name>
-      <x>47</x>
+      <x>37</x>
       <y>37</y>
       <width>65</width>
       <background_color>
@@ -415,7 +415,7 @@
     <widget type="label" version="2.0.0">
       <name>Label_103</name>
       <text>1</text>
-      <x>12</x>
+      <x>7</x>
       <y>37</y>
       <width>30</width>
       <height>30</height>
@@ -425,9 +425,9 @@
     <widget type="textupdate" version="2.0.0">
       <name>Text Update_91</name>
       <pv_name>$(P)$(R)1DROIS:1:Use_RBV</pv_name>
-      <x>117</x>
+      <x>107</x>
       <y>37</y>
-      <width>55</width>
+      <width>50</width>
       <height>30</height>
       <horizontal_alignment>1</horizontal_alignment>
       <vertical_alignment>1</vertical_alignment>
@@ -435,59 +435,59 @@
     <widget type="textentry" version="3.0.0">
       <name>Text Entry_16</name>
       <pv_name>$(P)$(R)1DROIS:1:Min</pv_name>
-      <x>297</x>
+      <x>167</x>
       <y>37</y>
-      <width>80</width>
+      <width>60</width>
       <height>30</height>
     </widget>
     <widget type="textentry" version="3.0.0">
       <name>Text Entry_17</name>
       <pv_name>$(P)$(R)1DROIS:1:Size</pv_name>
-      <x>382</x>
+      <x>232</x>
       <y>37</y>
-      <width>80</width>
+      <width>60</width>
       <height>30</height>
     </widget>
     <widget type="textupdate" version="2.0.0">
       <name>Text Update_92</name>
       <pv_name>$(P)$(R)1DROIS:1:MinValue_RBV</pv_name>
-      <x>472</x>
+      <x>297</x>
       <y>37</y>
-      <width>80</width>
+      <width>70</width>
       <height>30</height>
       <vertical_alignment>1</vertical_alignment>
     </widget>
     <widget type="textupdate" version="2.0.0">
       <name>Text Update_93</name>
       <pv_name>$(P)$(R)1DROIS:1:MaxValue_RBV</pv_name>
-      <x>557</x>
+      <x>372</x>
       <y>37</y>
-      <width>80</width>
+      <width>70</width>
       <height>30</height>
       <vertical_alignment>1</vertical_alignment>
     </widget>
     <widget type="textupdate" version="2.0.0">
       <name>Text Update_94</name>
       <pv_name>$(P)$(R)1DROIS:1:MeanValue_RBV</pv_name>
-      <x>642</x>
+      <x>447</x>
       <y>37</y>
-      <width>80</width>
+      <width>70</width>
       <height>30</height>
       <vertical_alignment>1</vertical_alignment>
     </widget>
     <widget type="textupdate" version="2.0.0">
       <name>Text Update_95</name>
       <pv_name>$(P)$(R)1DROIS:1:Total_RBV</pv_name>
-      <x>727</x>
+      <x>522</x>
       <y>37</y>
-      <width>80</width>
+      <width>70</width>
       <height>30</height>
       <vertical_alignment>1</vertical_alignment>
     </widget>
     <widget type="combo" version="2.0.0">
       <name>Combo Box_19</name>
       <pv_name>$(P)$(R)1DROIS:2:Use</pv_name>
-      <x>47</x>
+      <x>37</x>
       <y>72</y>
       <width>65</width>
       <background_color>
@@ -499,7 +499,7 @@
     <widget type="label" version="2.0.0">
       <name>Label_104</name>
       <text>2</text>
-      <x>12</x>
+      <x>7</x>
       <y>72</y>
       <width>30</width>
       <height>30</height>
@@ -509,9 +509,9 @@
     <widget type="textupdate" version="2.0.0">
       <name>Text Update_96</name>
       <pv_name>$(P)$(R)1DROIS:2:Use_RBV</pv_name>
-      <x>117</x>
+      <x>107</x>
       <y>72</y>
-      <width>55</width>
+      <width>50</width>
       <height>30</height>
       <horizontal_alignment>1</horizontal_alignment>
       <vertical_alignment>1</vertical_alignment>
@@ -519,59 +519,59 @@
     <widget type="textentry" version="3.0.0">
       <name>Text Entry_18</name>
       <pv_name>$(P)$(R)1DROIS:2:Min</pv_name>
-      <x>297</x>
+      <x>167</x>
       <y>72</y>
-      <width>80</width>
+      <width>60</width>
       <height>30</height>
     </widget>
     <widget type="textentry" version="3.0.0">
       <name>Text Entry_19</name>
       <pv_name>$(P)$(R)1DROIS:2:Size</pv_name>
-      <x>382</x>
+      <x>232</x>
       <y>72</y>
-      <width>80</width>
+      <width>60</width>
       <height>30</height>
     </widget>
     <widget type="textupdate" version="2.0.0">
       <name>Text Update_97</name>
       <pv_name>$(P)$(R)1DROIS:2:MinValue_RBV</pv_name>
-      <x>472</x>
+      <x>297</x>
       <y>72</y>
-      <width>80</width>
+      <width>70</width>
       <height>30</height>
       <vertical_alignment>1</vertical_alignment>
     </widget>
     <widget type="textupdate" version="2.0.0">
       <name>Text Update_98</name>
       <pv_name>$(P)$(R)1DROIS:2:MaxValue_RBV</pv_name>
-      <x>557</x>
+      <x>372</x>
       <y>72</y>
-      <width>80</width>
+      <width>70</width>
       <height>30</height>
       <vertical_alignment>1</vertical_alignment>
     </widget>
     <widget type="textupdate" version="2.0.0">
       <name>Text Update_99</name>
       <pv_name>$(P)$(R)1DROIS:2:MeanValue_RBV</pv_name>
-      <x>642</x>
+      <x>447</x>
       <y>72</y>
-      <width>80</width>
+      <width>70</width>
       <height>30</height>
       <vertical_alignment>1</vertical_alignment>
     </widget>
     <widget type="textupdate" version="2.0.0">
       <name>Text Update_100</name>
       <pv_name>$(P)$(R)1DROIS:2:Total_RBV</pv_name>
-      <x>727</x>
+      <x>522</x>
       <y>72</y>
-      <width>80</width>
+      <width>70</width>
       <height>30</height>
       <vertical_alignment>1</vertical_alignment>
     </widget>
     <widget type="combo" version="2.0.0">
       <name>Combo Box_20</name>
       <pv_name>$(P)$(R)1DROIS:3:Use</pv_name>
-      <x>47</x>
+      <x>37</x>
       <y>107</y>
       <width>65</width>
       <background_color>
@@ -583,7 +583,7 @@
     <widget type="label" version="2.0.0">
       <name>Label_105</name>
       <text>3</text>
-      <x>12</x>
+      <x>7</x>
       <y>107</y>
       <width>30</width>
       <height>30</height>
@@ -593,9 +593,9 @@
     <widget type="textupdate" version="2.0.0">
       <name>Text Update_101</name>
       <pv_name>$(P)$(R)1DROIS:3:Use_RBV</pv_name>
-      <x>117</x>
+      <x>107</x>
       <y>107</y>
-      <width>55</width>
+      <width>50</width>
       <height>30</height>
       <horizontal_alignment>1</horizontal_alignment>
       <vertical_alignment>1</vertical_alignment>
@@ -603,59 +603,59 @@
     <widget type="textentry" version="3.0.0">
       <name>Text Entry_20</name>
       <pv_name>$(P)$(R)1DROIS:3:Min</pv_name>
-      <x>297</x>
+      <x>167</x>
       <y>107</y>
-      <width>80</width>
+      <width>60</width>
       <height>30</height>
     </widget>
     <widget type="textentry" version="3.0.0">
       <name>Text Entry_21</name>
       <pv_name>$(P)$(R)1DROIS:3:Size</pv_name>
-      <x>382</x>
+      <x>232</x>
       <y>107</y>
-      <width>80</width>
+      <width>60</width>
       <height>30</height>
     </widget>
     <widget type="textupdate" version="2.0.0">
       <name>Text Update_102</name>
       <pv_name>$(P)$(R)1DROIS:3:MinValue_RBV</pv_name>
-      <x>472</x>
+      <x>297</x>
       <y>107</y>
-      <width>80</width>
+      <width>70</width>
       <height>30</height>
       <vertical_alignment>1</vertical_alignment>
     </widget>
     <widget type="textupdate" version="2.0.0">
       <name>Text Update_103</name>
       <pv_name>$(P)$(R)1DROIS:3:MaxValue_RBV</pv_name>
-      <x>557</x>
+      <x>372</x>
       <y>107</y>
-      <width>80</width>
+      <width>70</width>
       <height>30</height>
       <vertical_alignment>1</vertical_alignment>
     </widget>
     <widget type="textupdate" version="2.0.0">
       <name>Text Update_104</name>
       <pv_name>$(P)$(R)1DROIS:3:MeanValue_RBV</pv_name>
-      <x>642</x>
+      <x>447</x>
       <y>107</y>
-      <width>80</width>
+      <width>70</width>
       <height>30</height>
       <vertical_alignment>1</vertical_alignment>
     </widget>
     <widget type="textupdate" version="2.0.0">
       <name>Text Update_105</name>
       <pv_name>$(P)$(R)1DROIS:3:Total_RBV</pv_name>
-      <x>727</x>
+      <x>522</x>
       <y>107</y>
-      <width>80</width>
+      <width>70</width>
       <height>30</height>
       <vertical_alignment>1</vertical_alignment>
     </widget>
     <widget type="combo" version="2.0.0">
       <name>Combo Box_21</name>
       <pv_name>$(P)$(R)1DROIS:4:Use</pv_name>
-      <x>47</x>
+      <x>37</x>
       <y>142</y>
       <width>65</width>
       <background_color>
@@ -667,7 +667,7 @@
     <widget type="label" version="2.0.0">
       <name>Label_106</name>
       <text>4</text>
-      <x>12</x>
+      <x>7</x>
       <y>142</y>
       <width>30</width>
       <height>30</height>
@@ -677,9 +677,9 @@
     <widget type="textupdate" version="2.0.0">
       <name>Text Update_106</name>
       <pv_name>$(P)$(R)1DROIS:4:Use_RBV</pv_name>
-      <x>117</x>
+      <x>107</x>
       <y>142</y>
-      <width>55</width>
+      <width>50</width>
       <height>30</height>
       <horizontal_alignment>1</horizontal_alignment>
       <vertical_alignment>1</vertical_alignment>
@@ -687,52 +687,52 @@
     <widget type="textentry" version="3.0.0">
       <name>Text Entry_22</name>
       <pv_name>$(P)$(R)1DROIS:4:Min</pv_name>
-      <x>297</x>
+      <x>167</x>
       <y>142</y>
-      <width>80</width>
+      <width>60</width>
       <height>30</height>
     </widget>
     <widget type="textentry" version="3.0.0">
       <name>Text Entry_23</name>
       <pv_name>$(P)$(R)1DROIS:4:Size</pv_name>
-      <x>382</x>
+      <x>232</x>
       <y>142</y>
-      <width>80</width>
+      <width>60</width>
       <height>30</height>
     </widget>
     <widget type="textupdate" version="2.0.0">
       <name>Text Update_107</name>
       <pv_name>$(P)$(R)1DROIS:4:MinValue_RBV</pv_name>
-      <x>472</x>
+      <x>297</x>
       <y>142</y>
-      <width>80</width>
+      <width>70</width>
       <height>30</height>
       <vertical_alignment>1</vertical_alignment>
     </widget>
     <widget type="textupdate" version="2.0.0">
       <name>Text Update_108</name>
       <pv_name>$(P)$(R)1DROIS:4:MaxValue_RBV</pv_name>
-      <x>557</x>
+      <x>372</x>
       <y>142</y>
-      <width>80</width>
+      <width>70</width>
       <height>30</height>
       <vertical_alignment>1</vertical_alignment>
     </widget>
     <widget type="textupdate" version="2.0.0">
       <name>Text Update_109</name>
       <pv_name>$(P)$(R)1DROIS:4:MeanValue_RBV</pv_name>
-      <x>642</x>
+      <x>447</x>
       <y>142</y>
-      <width>80</width>
+      <width>70</width>
       <height>30</height>
       <vertical_alignment>1</vertical_alignment>
     </widget>
     <widget type="textupdate" version="2.0.0">
       <name>Text Update_110</name>
       <pv_name>$(P)$(R)1DROIS:4:Total_RBV</pv_name>
-      <x>727</x>
+      <x>522</x>
       <y>142</y>
-      <width>80</width>
+      <width>70</width>
       <height>30</height>
       <vertical_alignment>1</vertical_alignment>
     </widget>
@@ -745,60 +745,89 @@
           <target>tab</target>
         </action>
       </actions>
-      <x>727</x>
+      <x>522</x>
       <y>177</y>
-      <width>80</width>
+      <width>70</width>
       <tooltip>$(actions)</tooltip>
     </widget>
-    <widget type="textentry" version="3.0.0">
-      <name>Text Entry_24</name>
-      <pv_name>$(P)$(R)1DROIS:1:Name</pv_name>
-      <x>177</x>
-      <y>37</y>
-      <width>110</width>
+  </widget>
+  <widget type="group" version="3.0.0">
+    <name>Counting Statistics</name>
+    <x>910</x>
+    <y>45</y>
+    <width>350</width>
+    <height>165</height>
+    <font>
+      <font name="Default Bold" family="Liberation Sans" style="BOLD" size="14.0">
+      </font>
+    </font>
+    <widget type="textupdate" version="2.0.0">
+      <name>Text Update_85</name>
+      <pv_name>$(P)$(R)1DCount_RBV</pv_name>
+      <x>187</x>
+      <y>87</y>
+      <width>90</width>
       <height>30</height>
-    </widget>
-    <widget type="textentry" version="3.0.0">
-      <name>Text Entry_25</name>
-      <pv_name>$(P)$(R)1DROIS:2:Name</pv_name>
-      <x>177</x>
-      <y>72</y>
-      <width>110</width>
-      <height>30</height>
-    </widget>
-    <widget type="textentry" version="3.0.0">
-      <name>Text Entry_26</name>
-      <pv_name>$(P)$(R)1DROIS:3:Name</pv_name>
-      <x>177</x>
-      <y>107</y>
-      <width>110</width>
-      <height>30</height>
-    </widget>
-    <widget type="textentry" version="3.0.0">
-      <name>Text Entry_27</name>
-      <pv_name>$(P)$(R)1DROIS:4:Name</pv_name>
-      <x>177</x>
-      <y>142</y>
-      <width>110</width>
-      <height>30</height>
+      <horizontal_alignment>1</horizontal_alignment>
+      <vertical_alignment>1</vertical_alignment>
     </widget>
     <widget type="label" version="2.0.0">
-      <name>Label_107</name>
-      <text>Description</text>
-      <x>177</x>
-      <y>12</y>
-      <width>110</width>
-      <height>25</height>
+      <name>Label_112</name>
+      <text>1D Counting Ctrl</text>
+      <x>47</x>
+      <y>87</y>
+      <width>135</width>
+      <height>30</height>
+      <horizontal_alignment>2</horizontal_alignment>
+      <vertical_alignment>1</vertical_alignment>
+    </widget>
+    <widget type="textupdate" version="2.0.0">
+      <name>Text Update_86</name>
+      <pv_name>$(P)$(R)CountTotal_RBV</pv_name>
+      <x>187</x>
+      <y>17</y>
+      <width>90</width>
+      <height>30</height>
       <horizontal_alignment>1</horizontal_alignment>
+      <vertical_alignment>1</vertical_alignment>
+    </widget>
+    <widget type="label" version="2.0.0">
+      <name>Label_113</name>
+      <text>Count Rate</text>
+      <x>57</x>
+      <y>52</y>
+      <width>125</width>
+      <height>30</height>
+      <horizontal_alignment>2</horizontal_alignment>
+      <vertical_alignment>1</vertical_alignment>
+    </widget>
+    <widget type="textupdate" version="2.0.0">
+      <name>Text Update_87</name>
+      <pv_name>$(P)$(R)CountRate_RBV</pv_name>
+      <x>187</x>
+      <y>52</y>
+      <width>90</width>
+      <height>30</height>
+      <horizontal_alignment>1</horizontal_alignment>
+      <vertical_alignment>1</vertical_alignment>
+    </widget>
+    <widget type="label" version="2.0.0">
+      <name>Label_114</name>
+      <text>Total Counts</text>
+      <x>87</x>
+      <y>17</y>
+      <width>95</width>
+      <height>30</height>
+      <horizontal_alignment>2</horizontal_alignment>
       <vertical_alignment>1</vertical_alignment>
     </widget>
   </widget>
   <widget type="group" version="3.0.0">
     <name>Reset/Clear Array</name>
     <x>910</x>
-    <y>220</y>
-    <width>330</width>
-    <height>95</height>
+    <y>385</y>
+    <width>350</width>
+    <height>105</height>
     <font>
       <font name="Default Bold" family="Liberation Sans" style="BOLD" size="14.0">
       </font>
@@ -812,10 +841,10 @@
           <value>1</value>
         </action>
       </actions>
-      <pv_name>$(P)$(R)1DReset</pv_name>
-      <x>112</x>
+      <pv_name>$(P)$(R)2DReset</pv_name>
+      <x>92</x>
       <y>17</y>
-      <width>165</width>
+      <width>185</width>
       <background_color>
         <color name="Write_Background" red="128" green="255" blue="255">
         </color>
