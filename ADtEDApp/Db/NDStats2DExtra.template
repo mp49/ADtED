@@ -1,0 +1,14 @@
+# This template is meant to augment NDStats.template from ADCore
+# It should be loaded after NDStats.template
+
+# Additional Macros
+# None
+
+record(bo, "$(P)$(R)CursorX") {
+  field(ASG, "ALWAYS")
+}
+
+record(bo, "$(P)$(R)CursorY") {
+  field(ASG, "ALWAYS")
+}
+

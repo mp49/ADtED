@@ -15,6 +15,7 @@ DB += ADtEDData2D.template
 DB += ADtEDDataTS.template
 DB += NDROIStatN1DExtra.template
 DB += NDROIStatN2DExtra.template
+DB += NDStats2DExtra.template
 
 #----------------------------------------------------
 # If <anyname>.db template is not named <anyname>*.template add
