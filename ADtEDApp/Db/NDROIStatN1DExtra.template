@@ -42,6 +42,19 @@ record(calcout, "$(P)$(R)CalcSize") {
   field(OUT, "$(P)$(R)SizeX PP")
 }
 
+# ///
+# /// This can be used to control wether an ROI is visible on a GUI
+# ///
+record(bo, "$(P)$(R)Show") {
+  field(DESC, "Show/Hide ROI")
+  field(PINI, "YES")
+  field(VAL, "0")
+  field(ZNAM, "Hide")
+  field(ONAM, "Show")
+  field(ASG, "ALWAYS")
+  info(autosaveFields, "VAL")
+}
+
 record(ai, "$(P)$(R)MeanValue_RBV")
 {
    field(PREC, "$(PREC)")
