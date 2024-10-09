@@ -13,7 +13,8 @@ DB += ADtEDDataCommon.template
 DB += ADtEDData1D.template
 DB += ADtEDData2D.template
 DB += ADtEDDataTS.template
-DB += NDROIStatNExtra.template
+DB += NDROIStatN1DExtra.template
+DB += NDROIStatN2DExtra.template
 
 #----------------------------------------------------
 # If <anyname>.db template is not named <anyname>*.template add
