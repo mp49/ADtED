@@ -13,7 +13,9 @@
 # T_PORT - Asyn port name
 # T_ADDR - Asyn address (normally 0)
 # T_TIMEOUT - Asyn timeout (optional, default=1)
-# 1D_MAXSIZE - The max size of the array for the 1D plot X-axis
+# 1D_MAXSIZE  - The max size of the array for the 1D plot
+# 2D_MAXSIZEX - The max size of the array for the 2D plot in the X-axis
+# 2D_MAXSIZEY - The max size of the array for the 2D plot in the Y-axis
 # TS_MAXSIZE - The max size of the arrays for the time series
 #
 #####################################################################

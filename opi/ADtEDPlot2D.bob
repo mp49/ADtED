@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!--Saved on 2024-10-09 17:54:40 by mkp-->
+<!--Saved on 2024-10-10 15:00:11 by mkp-->
 <display version="2.0.0">
   <name>$(BL) ADtED Timepix 2D Plot</name>
   <width>1280</width>
@@ -11,7 +11,7 @@
     <x>5</x>
     <y>45</y>
     <width>655</width>
-    <height>600</height>
+    <height>610</height>
     <font>
       <font name="Default Bold" family="Liberation Sans" style="BOLD" size="14.0">
       </font>
@@ -45,6 +45,9 @@
       </rules>
       <limits_from_pv>true</limits_from_pv>
       <unsigned>true</unsigned>
+      <x_pv>$(P)$(R)2DSTAT:CursorX</x_pv>
+      <y_pv>$(P)$(R)2DSTAT:CursorY</y_pv>
+      <cursor_crosshair>true</cursor_crosshair>
     </widget>
   </widget>
   <widget type="label" version="2.0.0">
@@ -66,7 +69,7 @@
     <x>765</x>
     <y>210</y>
     <width>330</width>
-    <height>280</height>
+    <height>275</height>
     <font>
       <font name="Default Bold" family="Liberation Sans" style="BOLD" size="14.0">
       </font>
@@ -255,7 +258,7 @@
   <widget type="group" version="3.0.0">
     <name>ROIs</name>
     <x>5</x>
-    <y>645</y>
+    <y>655</y>
     <width>950</width>
     <height>295</height>
     <font>
@@ -913,9 +916,9 @@
   <widget type="group" version="3.0.0">
     <name>Reset/Clear Array</name>
     <x>765</x>
-    <y>490</y>
+    <y>485</y>
     <width>330</width>
-    <height>95</height>
+    <height>85</height>
     <font>
       <font name="Default Bold" family="Liberation Sans" style="BOLD" size="14.0">
       </font>
@@ -931,7 +934,7 @@
       </actions>
       <pv_name>$(P)$(R)2DReset</pv_name>
       <x>92</x>
-      <y>17</y>
+      <y>12</y>
       <width>185</width>
       <background_color>
         <color name="Write_Background" red="128" green="255" blue="255">
@@ -1017,7 +1020,7 @@
     <x>660</x>
     <y>45</y>
     <width>105</width>
-    <height>600</height>
+    <height>610</height>
     <font>
       <font name="Default Bold" family="Liberation Sans" style="BOLD" size="14.0">
       </font>
@@ -1026,7 +1029,7 @@
       <name>Scaled Slider</name>
       <pv_name>$(P)$(R)2DSlide</pv_name>
       <x>7</x>
-      <y>72</y>
+      <y>77</y>
       <width>50</width>
       <height>445</height>
       <horizontal>false</horizontal>
@@ -1035,13 +1038,14 @@
       <show_high>false</show_high>
       <show_low>false</show_low>
       <show_lolo>false</show_lolo>
+      <border_alarm_sensitive>false</border_alarm_sensitive>
     </widget>
     <widget type="checkbox" version="2.0.0">
       <name>Check Box</name>
       <pv_name>$(P)$(R)2DAutoScale</pv_name>
       <label>Auto</label>
       <x>7</x>
-      <y>2</y>
+      <y>7</y>
       <width>60</width>
       <height>30</height>
     </widget>
@@ -1049,7 +1053,7 @@
       <name>Text Entry_24</name>
       <pv_name>$(P)$(R)2DSlideMax</pv_name>
       <x>7</x>
-      <y>32</y>
+      <y>37</y>
       <width>50</width>
       <height>30</height>
     </widget>
@@ -1057,9 +1061,48 @@
       <name>Text Entry_25</name>
       <pv_name>$(P)$(R)2DSlideMin</pv_name>
       <x>7</x>
-      <y>527</y>
+      <y>532</y>
       <width>50</width>
       <height>30</height>
+    </widget>
+  </widget>
+  <widget type="group" version="3.0.0">
+    <name>Profile Plots</name>
+    <x>765</x>
+    <y>570</y>
+    <width>330</width>
+    <height>85</height>
+    <font>
+      <font name="Default Bold" family="Liberation Sans" style="BOLD" size="14.0">
+      </font>
+    </font>
+    <widget type="action_button" version="3.0.0">
+      <name>Action Button</name>
+      <actions>
+        <action type="open_display">
+          <description>Average Profiles</description>
+          <file>ADtEDProfile2DAverage.bob</file>
+          <macros>
+            <R>$(R)2DSTAT:</R>
+            <TITLE>Fully Integrated</TITLE>
+          </macros>
+          <target>tab</target>
+        </action>
+        <action type="open_display">
+          <description>Cursor Profiles</description>
+          <file>ADtEDProfile2DCursor.bob</file>
+          <macros>
+            <R>$(R)2DSTAT:</R>
+            <TITLE>Fully Integrated</TITLE>
+          </macros>
+          <target>tab</target>
+        </action>
+      </actions>
+      <text>Profile Plots</text>
+      <x>92</x>
+      <y>12</y>
+      <width>185</width>
+      <tooltip>$(actions)</tooltip>
     </widget>
   </widget>
 </display>

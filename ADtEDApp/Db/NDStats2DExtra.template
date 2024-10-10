@@ -4,11 +4,11 @@
 # Additional Macros
 # None
 
-record(bo, "$(P)$(R)CursorX") {
+record(longout, "$(P)$(R)CursorX") {
   field(ASG, "ALWAYS")
 }
 
-record(bo, "$(P)$(R)CursorY") {
+record(longout, "$(P)$(R)CursorY") {
   field(ASG, "ALWAYS")
 }
 

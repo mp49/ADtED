@@ -21,6 +21,7 @@ example_DBD += NDPluginPva.dbd
 example_DBD += NDFileTIFF.dbd
 example_DBD += ADtED.dbd
 example_DBD += busySupport.dbd
+example_DBD += calcSupport.dbd
 example_DBD += asSupport.dbd
 example_DBD += devIocStats.dbd
 
@@ -33,6 +34,7 @@ example_LIBS += ADBase
 example_LIBS += NDPlugin
 example_LIBS += ADtED
 example_LIBS += busy
+example_LIBS += calc
 example_LIBS += autosave
 example_LIBS += devIocStats
 
