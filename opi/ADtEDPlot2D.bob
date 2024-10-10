@@ -1,17 +1,17 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!--Saved on 2024-10-10 15:00:11 by mkp-->
+<!--Saved on 2024-10-10 17:51:50 by mkp-->
 <display version="2.0.0">
-  <name>$(BL) ADtED Timepix 2D Plot</name>
-  <width>1280</width>
-  <height>1000</height>
+  <name>$(BL) ADtED 2D Plot</name>
+  <width>1320</width>
+  <height>1100</height>
   <grid_step_x>5</grid_step_x>
   <grid_step_y>5</grid_step_y>
   <widget type="group" version="3.0.0">
     <name>Array Data</name>
     <x>5</x>
-    <y>45</y>
-    <width>655</width>
-    <height>610</height>
+    <y>40</y>
+    <width>830</width>
+    <height>770</height>
     <font>
       <font name="Default Bold" family="Liberation Sans" style="BOLD" size="14.0">
       </font>
@@ -21,8 +21,8 @@
       <pv_name>pva://$(P)$(R)2DPVA:Array</pv_name>
       <x>7</x>
       <y>7</y>
-      <width>600</width>
-      <height>550</height>
+      <width>760</width>
+      <height>720</height>
       <rules>
         <rule name="Min Rule" prop_id="minimum" out_exp="true">
           <exp bool_exp="pv0">
@@ -42,12 +42,17 @@
           </exp>
           <pv_name>$(P)$(R)2DAutoScale</pv_name>
         </rule>
+        <rule name="Cursor Visible Rule" prop_id="cursor_crosshair" out_exp="false">
+          <exp bool_exp="pv0">
+            <value>true</value>
+          </exp>
+          <pv_name>$(P)$(R)2DSTAT:CursorShow</pv_name>
+        </rule>
       </rules>
       <limits_from_pv>true</limits_from_pv>
       <unsigned>true</unsigned>
       <x_pv>$(P)$(R)2DSTAT:CursorX</x_pv>
       <y_pv>$(P)$(R)2DSTAT:CursorY</y_pv>
-      <cursor_crosshair>true</cursor_crosshair>
     </widget>
   </widget>
   <widget type="label" version="2.0.0">
@@ -66,8 +71,8 @@
   </widget>
   <widget type="group" version="3.0.0">
     <name>Binning &amp; Scaling Control</name>
-    <x>765</x>
-    <y>210</y>
+    <x>955</x>
+    <y>205</y>
     <width>330</width>
     <height>275</height>
     <font>
@@ -258,9 +263,9 @@
   <widget type="group" version="3.0.0">
     <name>ROIs</name>
     <x>5</x>
-    <y>655</y>
+    <y>810</y>
     <width>950</width>
-    <height>295</height>
+    <height>260</height>
     <font>
       <font name="Default Bold" family="Liberation Sans" style="BOLD" size="14.0">
       </font>
@@ -915,10 +920,10 @@
   </widget>
   <widget type="group" version="3.0.0">
     <name>Reset/Clear Array</name>
-    <x>765</x>
-    <y>485</y>
+    <x>955</x>
+    <y>480</y>
     <width>330</width>
-    <height>85</height>
+    <height>90</height>
     <font>
       <font name="Default Bold" family="Liberation Sans" style="BOLD" size="14.0">
       </font>
@@ -946,8 +951,8 @@
   </widget>
   <widget type="group" version="3.0.0">
     <name>Counting Statistics</name>
-    <x>765</x>
-    <y>45</y>
+    <x>955</x>
+    <y>40</y>
     <width>330</width>
     <height>165</height>
     <font>
@@ -1017,10 +1022,10 @@
   </widget>
   <widget type="group" version="3.0.0">
     <name>Scale</name>
-    <x>660</x>
-    <y>45</y>
-    <width>105</width>
-    <height>610</height>
+    <x>835</x>
+    <y>40</y>
+    <width>120</width>
+    <height>770</height>
     <font>
       <font name="Default Bold" family="Liberation Sans" style="BOLD" size="14.0">
       </font>
@@ -1028,10 +1033,10 @@
     <widget type="scaledslider" version="2.0.0">
       <name>Scaled Slider</name>
       <pv_name>$(P)$(R)2DSlide</pv_name>
-      <x>7</x>
+      <x>12</x>
       <y>77</y>
       <width>50</width>
-      <height>445</height>
+      <height>600</height>
       <horizontal>false</horizontal>
       <show_minor_ticks>false</show_minor_ticks>
       <show_hihi>false</show_hihi>
@@ -1044,7 +1049,7 @@
       <name>Check Box</name>
       <pv_name>$(P)$(R)2DAutoScale</pv_name>
       <label>Auto</label>
-      <x>7</x>
+      <x>12</x>
       <y>7</y>
       <width>60</width>
       <height>30</height>
@@ -1052,30 +1057,99 @@
     <widget type="textentry" version="3.0.0">
       <name>Text Entry_24</name>
       <pv_name>$(P)$(R)2DSlideMax</pv_name>
-      <x>7</x>
+      <x>12</x>
       <y>37</y>
-      <width>50</width>
+      <width>55</width>
       <height>30</height>
     </widget>
     <widget type="textentry" version="3.0.0">
       <name>Text Entry_25</name>
       <pv_name>$(P)$(R)2DSlideMin</pv_name>
-      <x>7</x>
-      <y>532</y>
-      <width>50</width>
+      <x>12</x>
+      <y>692</y>
+      <width>55</width>
       <height>30</height>
     </widget>
   </widget>
   <widget type="group" version="3.0.0">
-    <name>Profile Plots</name>
-    <x>765</x>
+    <name>Cursor Position &amp; Profile Plots</name>
+    <x>955</x>
     <y>570</y>
     <width>330</width>
-    <height>85</height>
+    <height>240</height>
     <font>
       <font name="Default Bold" family="Liberation Sans" style="BOLD" size="14.0">
       </font>
     </font>
+    <widget type="textupdate" version="2.0.0">
+      <name>Text Update_86</name>
+      <pv_name>$(P)$(R)2DSTAT:CursorX_RBV</pv_name>
+      <x>187</x>
+      <y>47</y>
+      <width>90</width>
+      <height>30</height>
+      <horizontal_alignment>1</horizontal_alignment>
+      <vertical_alignment>1</vertical_alignment>
+    </widget>
+    <widget type="textupdate" version="2.0.0">
+      <name>Text Update_87</name>
+      <pv_name>$(P)$(R)2DSTAT:CursorY_RBV</pv_name>
+      <x>187</x>
+      <y>82</y>
+      <width>90</width>
+      <height>30</height>
+      <horizontal_alignment>1</horizontal_alignment>
+      <vertical_alignment>1</vertical_alignment>
+    </widget>
+    <widget type="textupdate" version="2.0.0">
+      <name>Text Update_90</name>
+      <pv_name>$(P)$(R)2DSTAT:CursorVal</pv_name>
+      <x>187</x>
+      <y>117</y>
+      <width>90</width>
+      <height>30</height>
+      <horizontal_alignment>1</horizontal_alignment>
+      <vertical_alignment>1</vertical_alignment>
+    </widget>
+    <widget type="label" version="2.0.0">
+      <name>Label_117</name>
+      <text>Count Value</text>
+      <x>102</x>
+      <y>117</y>
+      <width>80</width>
+      <height>30</height>
+      <horizontal_alignment>2</horizontal_alignment>
+      <vertical_alignment>1</vertical_alignment>
+    </widget>
+    <widget type="label" version="2.0.0">
+      <name>Label_118</name>
+      <text>Y</text>
+      <x>102</x>
+      <y>82</y>
+      <width>80</width>
+      <height>30</height>
+      <horizontal_alignment>2</horizontal_alignment>
+      <vertical_alignment>1</vertical_alignment>
+    </widget>
+    <widget type="label" version="2.0.0">
+      <name>Label_119</name>
+      <text>X</text>
+      <x>102</x>
+      <y>47</y>
+      <width>80</width>
+      <height>30</height>
+      <horizontal_alignment>2</horizontal_alignment>
+      <vertical_alignment>1</vertical_alignment>
+    </widget>
+    <widget type="checkbox" version="2.0.0">
+      <name>Check Box_1</name>
+      <pv_name>$(P)$(R)2DSTAT:CursorShow</pv_name>
+      <label>Show</label>
+      <x>187</x>
+      <y>12</y>
+      <width>90</width>
+      <height>30</height>
+    </widget>
     <widget type="action_button" version="3.0.0">
       <name>Action Button</name>
       <actions>
@@ -1100,7 +1174,7 @@
       </actions>
       <text>Profile Plots</text>
       <x>92</x>
-      <y>12</y>
+      <y>152</y>
       <width>185</width>
       <tooltip>$(actions)</tooltip>
     </widget>

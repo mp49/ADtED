@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!--Saved on 2024-10-09 14:43:10 by mkp-->
+<!--Saved on 2024-10-10 17:30:53 by mkp-->
 <display version="2.0.0">
-  <name>$(BL) ADtED Timepix</name>
+  <name>$(BL) ADtED Details</name>
   <width>1800</width>
   <height>1000</height>
   <grid_step_x>5</grid_step_x>
