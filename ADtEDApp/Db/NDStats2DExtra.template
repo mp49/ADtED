@@ -4,6 +4,19 @@
 # Additional Macros
 # None
 
+# ///
+# /// This can be used to control wether the cursor is visible on a GUI
+# ///
+record(bo, "$(P)$(R)CursorShow") {
+  field(DESC, "Show/Hide Cursor")
+  field(PINI, "YES")
+  field(VAL, "0")
+  field(ZNAM, "Hide")
+  field(ONAM, "Show")
+  field(ASG, "ALWAYS")
+  info(autosaveFields, "VAL")
+}
+
 record(longout, "$(P)$(R)CursorX") {
   field(ASG, "ALWAYS")
 }
