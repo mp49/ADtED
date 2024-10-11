@@ -541,6 +541,31 @@ asynStatus ADtED::writeInt32(asynUser *pasynUser, epicsInt32 value)
     int size_ts = 0;
     getIntegerParam(ADtEDTSSizeParam, &size_ts);
     value = std::max(0, std::min(value, static_cast<int32_t>(size_ts)));
+
+    // If we are not acquiring data, permit the user to generate a single time
+    // slice from the series of 2D image data (addr 3). This allows single time
+    // slice visualization after acquisition has stopped.
+    if ((adStatus != ADStatusAcquire) && (checkArrays() == asynSuccess)) {
+      cout << "point1" << endl;
+      int count_ts = 0;
+      int alloc_ts = 0;
+      int size_x = 0;
+      int size_y = 0;
+      int select_t1 = 0;
+      int arrayCounter = 0;
+      epicsTimeStamp nowTime;
+      getIntegerParam(ADtEDDataTSCountParam, &count_ts);
+      getIntegerParam(ADtEDDataTSAllocParam, &alloc_ts);
+      getIntegerParam(ADtED2DSizeXParam, &size_x);
+      getIntegerParam(ADtED2DSizeYParam, &size_y);
+      getIntegerParam(ADtEDDataT1SelectParam, &select_t1);
+      getIntegerParam(NDArrayCounter, &arrayCounter);
+      epicsTimeGetCurrent(&nowTime);
+      if (count_ts && alloc_ts) {
+	int offset = size_x * size_y * select_t1;
+	generateNDArrayT(size_x, size_y, NDUInt32, m_DataIntTS, offset, arrayCounter, 3, nowTime); 
+      }
+    }
   } else if ((function == ADtEDData1DAllocParam) ||
 	     (function == ADtEDData2DAllocParam) ||
 	     (function == ADtEDDataTSAllocParam)) {
