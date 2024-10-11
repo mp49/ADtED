@@ -205,6 +205,18 @@ record(bo, "$(P)$(T)2DAutoScale") {
 }
 
 # ///
+# /// Manual slide value
+# /// This is the PV for the slide bar
+# ///
+record(longout, "$(P)$(T)2DSlide") {
+  field(DESC, "2D Slide Value")
+  field(PINI, "YES")
+  field(DRVL, "0")
+  field(ASG, "ALWAYS")
+  info(autosaveFields, "VAL")
+}
+
+# ///
 # /// Manual scale min value
 # ///
 record(longout, "$(P)$(T)2DSlideMin") {
@@ -226,17 +238,6 @@ record(longout, "$(P)$(T)2DSlideMax") {
   field(VAL, "10")
   field(DRVL, "0")
   field(OUT, "$(P)$(T)2DSlide.DRVH PP")
-  field(ASG, "ALWAYS")
-  info(autosaveFields, "VAL")
-}
-# ///
-# /// Manual slide value
-# /// This is the PV for the slide bar
-# ///
-record(longout, "$(P)$(T)2DSlide") {
-  field(DESC, "2D Slide Value")
-  field(PINI, "YES")
-  field(DRVL, "0")
   field(ASG, "ALWAYS")
   info(autosaveFields, "VAL")
 }

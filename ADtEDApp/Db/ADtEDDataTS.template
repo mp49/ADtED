@@ -4,7 +4,7 @@
 # template that should be instantiated in the ADnED.template 
 # file to provide time series (TS) data array control, counting
 # control and to instantiate the TS plugins. It also contains records
-# to permit control of the generation of the single time-sliced
+# to permit control of the generation of the single time-sliced (T1)
 # 2D array (and the associated plugins).
 #
 # Matt Pearson
@@ -221,22 +221,86 @@ record(bi, "$(P)$(T)TSTrigger_RBV") {
 }
 
 # ///
-# /// Select a single time slice from the TS and produce an NDArray object.
+# /// Select a single time slice (T1) from the TS and produce an NDArray object.
 # ///
-record(longout, "$(P)$(T)TSSelect") {
-  field(DESC, "Select Single TS")
+record(longout, "$(P)$(T)T1Select") {
+  field(DESC, "Select Single Time Slice")
   field(PINI, "YES")
   field(DTYP,"asynInt32")
-  field(OUT, "@asyn($(T_PORT),$(T_ADDR),$(T_TIMEOUT=1))ADTED_TS_SELECT")
+  field(OUT, "@asyn($(T_PORT),$(T_ADDR),$(T_TIMEOUT=1))ADTED_T1_SELECT")
   field(VAL, "0")
   field(DRVL, "0")
+  info(autosaveFields, "VAL")  
   info(archive, "Monitor, 00:00:01, VAL")
 }
-record(longin, "$(P)$(T)TSSelect_RBV") {
-  field(DESC, "Selected Single TS")
+record(longin, "$(P)$(T)T1Select_RBV") {
+  field(DESC, "Selected Single Time Slice")
   field(DTYP, "asynInt32")
-  field(INP,  "@asyn($(T_PORT),$(T_ADDR),$(T_TIMEOUT=1))ADTED_TS_SELECT")
+  field(INP,  "@asyn($(T_PORT),$(T_ADDR),$(T_TIMEOUT=1))ADTED_T1_SELECT")
   field(SCAN, "I/O Intr")
   info(archive, "Monitor, 00:00:01, VAL")   
 }
+record(longout, "$(P)$(T)T1SelectDRVH") {
+  field(PINI, "YES")
+  field(OMSL, "closed_loop")
+  field(DOL, "$(P)$(T)TSSize_RBV CP MS")
+  field(OUT, "$(P)$(T)T1Select.DRVH PP")
+}
 
+
+#####################################################################
+# Records to help switch between manual and autoscale for the T1 2D plot
+
+# ///
+# /// Autoscale control
+# ///
+record(bo, "$(P)$(T)T1AutoScale") {
+  field(DESC, "T1 Auto Scale")
+  field(PINI, "YES")
+  field(VAL, "0")
+  field(ZNAM, "No")
+  field(ONAM, "Yes")
+  field(ASG, "ALWAYS")
+  info(autosaveFields, "VAL")
+}
+
+# ///
+# /// Manual slide value
+# /// This is the PV for the slide bar
+# ///
+record(longout, "$(P)$(T)T1Slide") {
+  field(DESC, "T1 Slide Value")
+  field(PINI, "YES")
+  field(DRVL, "0")
+  field(ASG, "ALWAYS")
+  info(autosaveFields, "VAL")
+}
+
+# ///
+# /// Manual scale min value
+# ///
+record(longout, "$(P)$(T)T1SlideMin") {
+  field(DESC, "T1 Min Slide Value")
+  field(PINI, "YES")
+  field(VAL, "0")
+  field(DRVL, "0")
+  field(OUT, "$(P)$(T)T1Slide.DRVL PP")
+  field(ASG, "ALWAYS")
+  info(autosaveFields, "VAL")
+}
+
+# ///
+# /// Manual slide bar max value
+# ///
+record(longout, "$(P)$(T)T1SlideMax") {
+  field(DESC, "T1 Max Slide Value")
+  field(PINI, "YES")
+  field(VAL, "10")
+  field(DRVL, "0")
+  field(OUT, "$(P)$(T)T1Slide.DRVH PP")
+  field(ASG, "ALWAYS")
+  info(autosaveFields, "VAL")
+}
+
+
+#####################################################################
