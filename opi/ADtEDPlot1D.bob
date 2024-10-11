@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!--Saved on 2024-10-09 16:40:26 by mkp-->
+<!--Saved on 2024-10-11 16:29:10 by mkp-->
 <display version="2.0.0">
-  <name>$(BL) ADtED Timepix 1D Plot</name>
+  <name>$(BL) ADtED 1D Plot</name>
   <width>1280</width>
   <height>800</height>
   <grid_step_x>5</grid_step_x>
