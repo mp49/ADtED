@@ -111,7 +111,7 @@
 #define ADtEDData2DCountParamString      "ADTED_2D_COUNT"
 #define ADtEDDataTSCountParamString      "ADTED_TS_COUNT"
 #define ADtEDDataTSTriggerParamString    "ADTED_TS_TRIGGER"
-#define ADtEDDataTSSelectParamString     "ADTED_TS_SELECT"
+#define ADtEDDataT1SelectParamString     "ADTED_T1_SELECT"
 
 extern "C" {
   asynStatus ADtEDConfig(const char *portName, int maxSizeX, int maxSizeY, int maxSizeTOF, int maxSizeTS,
@@ -168,6 +168,8 @@ class ADtED : public ADDriver {
   void calculate2DSize(int sizeX, int sizeY);
   asynStatus rejectDuringAcquire(int paramIndex, int acquireStatus);
   void updateNDArrayTimestamp(NDArray *pNDArray, const epicsTimeStamp &nowTime);
+  template <typename T> void generateNDArrayT(size_t sizex, size_t sizey, NDDataType_t dataType, const std::vector<T> &arrayData,
+					      int offset, int arrayCounter, int addr, const epicsTimeStamp &nowTime);
  
   //Put private static data members here
   static const epicsInt32 s_ADTED_MAX_STRING_SIZE;
@@ -306,7 +308,7 @@ class ADtED : public ADDriver {
   int ADtEDData2DCountParam;
   int ADtEDDataTSCountParam;
   int ADtEDDataTSTriggerParam;
-  int ADtEDDataTSSelectParam;
+  int ADtEDDataT1SelectParam;
   
 
 };
