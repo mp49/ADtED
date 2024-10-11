@@ -546,7 +546,6 @@ asynStatus ADtED::writeInt32(asynUser *pasynUser, epicsInt32 value)
     // slice from the series of 2D image data (addr 3). This allows single time
     // slice visualization after acquisition has stopped.
     if ((adStatus != ADStatusAcquire) && (checkArrays() == asynSuccess)) {
-      cout << "point1" << endl;
       int count_ts = 0;
       int alloc_ts = 0;
       int size_x = 0;
@@ -562,7 +561,7 @@ asynStatus ADtED::writeInt32(asynUser *pasynUser, epicsInt32 value)
       getIntegerParam(NDArrayCounter, &arrayCounter);
       epicsTimeGetCurrent(&nowTime);
       if (count_ts && alloc_ts) {
-	int offset = size_x * size_y * select_t1;
+	int offset = size_x * size_y * value;
 	generateNDArrayT(size_x, size_y, NDUInt32, m_DataIntTS, offset, arrayCounter, 3, nowTime); 
       }
     }
@@ -1310,7 +1309,7 @@ void ADtED::eventHandler(shared_ptr<epics::pvData::PVStructure> const &pv_struct
 	      
 	      // 2D pixel time-series data
 	      if ((alloc_ts == 1) && (count_ts == 1)) {
-		ts_offset = static_cast<epicsUInt32>(std::floor((tof_us / ts_binsize) - ts_start)); 
+		ts_offset = static_cast<epicsUInt32>(std::floor((tof_us / ts_binsize) - ts_start));
 		if (ts_offset < static_cast<epicsUInt32>(ts_size)) {
 		  m_DataIntTS[(ts_offset*size_2d)+mappedPixelIndex]++;
 		}
