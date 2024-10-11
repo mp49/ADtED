@@ -550,14 +550,12 @@ asynStatus ADtED::writeInt32(asynUser *pasynUser, epicsInt32 value)
       int alloc_ts = 0;
       int size_x = 0;
       int size_y = 0;
-      int select_t1 = 0;
       int arrayCounter = 0;
       epicsTimeStamp nowTime;
       getIntegerParam(ADtEDDataTSCountParam, &count_ts);
       getIntegerParam(ADtEDDataTSAllocParam, &alloc_ts);
       getIntegerParam(ADtED2DSizeXParam, &size_x);
       getIntegerParam(ADtED2DSizeYParam, &size_y);
-      getIntegerParam(ADtEDDataT1SelectParam, &select_t1);
       getIntegerParam(NDArrayCounter, &arrayCounter);
       epicsTimeGetCurrent(&nowTime);
       if (count_ts && alloc_ts) {
