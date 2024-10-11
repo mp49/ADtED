@@ -3,7 +3,9 @@
 # areaDetector tED client template file. This is the 
 # template that should be instantiated in the ADnED.template 
 # file to provide time series (TS) data array control, counting
-# control and to instantiate the TS plugins.
+# control and to instantiate the TS plugins. It also contains records
+# to permit control of the generation of the single time-sliced
+# 2D array (and the associated plugins).
 #
 # Matt Pearson
 # Sept 24
@@ -17,8 +19,106 @@ substitute "D=TS"
 include "ADtEDDataCommon.template"
 
 #####################################################################
-# TS plugins
+# TS plugins (listens to NDArray address 2 on port $(T_PORT))
+# These are for the manual generation of the entire sequence of
+# 2D time-sliced arrays, making use of the time series capability of the
+# statistics plugin).
 
+
+
+#####################################################################
+# T1 plugins (listens to NDArray address 3 on port $(T_PORT))
+# These deal with an extracted single 2D time-sliced array.
+
+substitute "R=$(T)T1ROI:"
+substitute "PORT=$(T_PORT).T1ROI"
+substitute "ADDR=0"
+substitute "NDARRAY_PORT=$(T_PORT)"
+substitute "NDARRAY_ADDR=3"
+substitute "ENABLED=1"
+include "NDROI.template"
+
+substitute "R=$(T)T1ROIS:"
+substitute "PORT=$(T_PORT).T1ROIS"
+substitute "ADDR=0"
+substitute "NDARRAY_PORT=$(T_PORT).T1ROI"
+substitute "NDARRAY_ADDR=0"
+substitute "ENABLED=1"
+# Set NCHANS to 1 since we do not need the
+# NDROIStats time series for T1 data statistics.
+substitute "NCHANS=1"
+include "NDROIStat.template"
+
+substitute "PREC=3"
+substitute "R=$(T)T1ROIS:0:"
+substitute "ADDR=0"
+include "NDROIStatN.template"
+include "NDROIStatN2DExtra.template"
+substitute "R=$(T)T1ROIS:1:"
+substitute "ADDR=1"
+include "NDROIStatN.template"
+include "NDROIStatN2DExtra.template"
+substitute "R=$(T)T1ROIS:2:"
+substitute "ADDR=2"
+include "NDROIStatN.template"
+include "NDROIStatN2DExtra.template"
+substitute "R=$(T)T1ROIS:3:"
+substitute "ADDR=3"
+include "NDROIStatN.template"
+include "NDROIStatN2DExtra.template"
+substitute "R=$(T)T1ROIS:4:"
+substitute "ADDR=4"
+include "NDROIStatN.template"
+include "NDROIStatN2DExtra.template"
+
+substitute "R=$(T)T1STAT:"
+substitute "PORT=$(T_PORT).T1STAT"
+substitute "ADDR=0"
+substitute "NDARRAY_PORT=$(T_PORT).T1ROI"
+substitute "NDARRAY_ADDR=0"
+substitute "ENABLED=1"
+substitute "NCHANS=1"
+substitute "HIST_SIZE=1"
+substitute "XSIZE=$(2D_MAXSIZEX)"
+substitute "YSIZE=$(2D_MAXSIZEY)"
+include "NDStats.template"
+include "NDStats2DExtra.template"
+
+substitute "R=$(T)T1COD:"
+substitute "PORT=$(T_PORT).T1COD"
+substitute "ADDR=0"
+substitute "NDARRAY_PORT=$(T_PORT).T1ROI"
+substitute "NDARRAY_ADDR=0"
+substitute "ENABLED=1"
+include "NDCodec.template"
+
+substitute "R=$(T)T1PVA:"
+substitute "PORT=$(T_PORT).T1PVA"
+substitute "ADDR=0"
+substitute "NDARRAY_PORT=$(T_PORT).T1COD"
+substitute "NDARRAY_ADDR=0"
+substitute "ENABLED=1"
+include "NDPva.template"
+
+
+#####################################################################
+# Reset T1 Plugins
+
+record(dfanout, "$(P)$(T)ResetT1Plugins") {
+  field(VAL, "1")
+  field(OUTA, "$(P)$(T)T1ROIS:ResetAll PP")
+}
+
+#####################################################################
+# Reserve the T1ROIS:0 ROI
+
+record(stringout, "$(P)$(T)T1ROIS:Reserve") {
+  field(PINI, "YES")
+  field(VAL, "Reserved")
+  field(OUT, "$(P)$(T)T1ROIS:0:Name PP")
+}
+
+#####################################################################
 
 #####################################################################
 
@@ -139,3 +239,4 @@ record(longin, "$(P)$(T)TSSelect_RBV") {
   field(SCAN, "I/O Intr")
   info(archive, "Monitor, 00:00:01, VAL")   
 }
+

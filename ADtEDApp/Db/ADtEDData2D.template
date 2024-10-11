@@ -17,7 +17,8 @@ substitute "D=2D"
 include "ADtEDDataCommon.template"
 
 #####################################################################
-# 2D plugins (listens to NDArray address 1 on port $(PORT))
+# 2D plugins (listens to NDArray address 1 on port $(T_PORT))
+# These deal with the fully integrated 2D array.
 
 substitute "R=$(T)2DROI:"
 substitute "PORT=$(T_PORT).2DROI"

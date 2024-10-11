@@ -14,7 +14,7 @@ substitute "D=1D"
 include "ADtEDDataCommon.template"
 
 #####################################################################
-# 1D plugins (listens to NDArray address 0 on port $(PORT))
+# 1D plugins (listens to NDArray address 0 on port $(T_PORT))
 
 substitute "R=$(T)1DROI:"
 substitute "PORT=$(T_PORT).1DROI"
