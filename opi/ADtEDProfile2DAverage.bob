@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!--Saved on 2024-10-10 14:44:38 by mkp-->
 <display version="2.0.0">
-  <name>$(BL) ADtED Timepix 2D Average Profiles</name>
+  <name>$(BL) ADtED 2D Average Profiles</name>
   <width>1200</width>
   <height>700</height>
   <grid_step_x>5</grid_step_x>

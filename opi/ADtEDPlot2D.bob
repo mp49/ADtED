@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!--Saved on 2024-10-11 11:40:30 by mkp-->
+<!--Saved on 2024-10-11 13:38:46 by mkp-->
 <display version="2.0.0">
   <name>$(BL) ADtED 2D Plot</name>
   <width>1320</width>
@@ -681,6 +681,10 @@
         <action type="open_display">
           <description>Details</description>
           <file>ADtEDPlot2DROI.bob</file>
+          <macros>
+            <R>$(R)2DROIS:</R>
+            <TITLE>Fully Integrated</TITLE>
+          </macros>
           <target>tab</target>
         </action>
       </actions>
