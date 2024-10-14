@@ -1209,20 +1209,21 @@ void ADtED::eventHandler(shared_ptr<epics::pvData::PVStructure> const &pv_struct
     epicsInt32 count_1d = 0;
     epicsInt32 count_2d = 0;
     epicsInt32 count_ts = 0;
+    epicsInt32 pixelStart = 0;
+    epicsInt32 pixelEnd = 0;
+    epicsInt32 size_2d = 0;
+    epicsInt32 ts_size = 0;
     epicsUInt32 tofInt = 0;
+    epicsUInt32 ts_offset = 0;
+    epicsUInt32 mappedPixelIndex = 0;
     epicsFloat64 tof = 0.0;
     epicsFloat64 tof_us = 0.0;
     epicsFloat64 offset_1d = 0.0;
     epicsFloat64 scale_1d = 0.0;
-    epicsInt32 pixelStart = 0;
-    epicsInt32 pixelEnd = 0;
-    epicsUInt32 mappedPixelIndex = 0;
-    epicsInt32 size_2d = 0;
     epicsFloat64 ts_start = 0;
     epicsFloat64 ts_binsize = 0;
-    epicsInt32 ts_size = 0;
-    epicsUInt32 ts_offset = 0;
     epicsFloat64 timeRes = 0;
+ 
     getIntegerParam(ADtEDData1DAllocParam, &alloc_1d);
     getIntegerParam(ADtEDData2DAllocParam, &alloc_2d);
     getIntegerParam(ADtEDDataTSAllocParam, &alloc_ts);
