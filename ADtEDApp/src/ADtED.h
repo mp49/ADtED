@@ -175,6 +175,9 @@ class ADtED : public ADDriver {
   static const epicsInt32 s_ADTED_MAX_STRING_SIZE;
   static const epicsInt32 s_ADTED_MAX_ADDR;
   static const epicsInt32 s_ADTED_MAX_CHANNELS;
+  static const epicsUInt32 s_ADTED_NSEC_TO_SEC;
+  static const epicsUInt32 s_ADTED_MSEC_TO_SEC;
+  
   static const std::string s_className;
 
   // Status for alloc memory.
@@ -204,8 +207,8 @@ class ADtED : public ADDriver {
   std::vector<epicsUInt32> m_DataInt1D;
   std::vector<epicsUInt32> m_DataInt2D;
   std::vector<epicsUInt32> m_DataIntTS;
-  epicsUInt32 *p_PixelMap;
-  epicsUInt32 m_PixelMapSize;
+  epicsUInt32 *p_pixelMap;
+  epicsUInt32 m_pixelMapSize;
   bool m_dataAlloc;
   bool m_newMonitor[ADTED_MAX_CHANNELS];
   epicsUInt32 m_dataMaxSize;
@@ -215,10 +218,7 @@ class ADtED : public ADDriver {
   epics::pvData::TimeStamp m_TimeStamp[ADTED_MAX_CHANNELS];
   epics::pvData::TimeStamp m_TimeStampLast[ADTED_MAX_CHANNELS];
   epics::pvData::TimeStamp m_TimeStampLocal[ADTED_MAX_CHANNELS];
-  int m_detStartValue;
-  int m_detEndValue;
-  int m_detSizeValue;
-  int m_detPixelMappingEnabled;
+  int m_pixelMappingEnabled;
   epicsUInt32 m_eventsSinceLastUpdate;
   epicsUInt32 m_countsSinceLastUpdate;
   epicsUInt64 m_totalEvents;

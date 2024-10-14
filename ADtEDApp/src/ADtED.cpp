@@ -57,6 +57,8 @@ using tEDChannel::tEDMonitorRequester;
 const epicsInt32 ADtED::s_ADTED_MAX_STRING_SIZE = ADTED_MAX_STRING_SIZE;
 const epicsInt32 ADtED::s_ADTED_MAX_ADDR = ADTED_MAX_ADDR;
 const epicsInt32 ADtED::s_ADTED_MAX_CHANNELS = ADTED_MAX_CHANNELS;
+const epicsUInt32 ADtED::s_ADTED_NSEC_TO_SEC = ADTED_NSEC_TO_SEC;
+const epicsUInt32 ADtED::s_ADTED_MSEC_TO_SEC = ADTED_MSEC_TO_SEC;
 
 const string ADtED::s_className = "ADtED";
 
@@ -216,12 +218,9 @@ ADtED::ADtED(const char *portName, int maxSizeX, int maxSizeY, int maxSize1D, in
     m_TimeStampLocal[chan].put(0,0);
   }
 
-  p_PixelMap = NULL;
-  m_PixelMapSize = 0;
-  m_detStartValue = 0;
-  m_detEndValue = 0;
-  m_detSizeValue = 0;
-  m_detPixelMappingEnabled = 0;
+  p_pixelMap = NULL;
+  m_pixelMapSize = 0;
+  m_pixelMappingEnabled = 0;
   m_eventsSinceLastUpdate = 0;
   m_countsSinceLastUpdate = 0;
   m_totalEvents = 0;
@@ -430,7 +429,7 @@ asynStatus ADtED::writeInt32(asynUser *pasynUser, epicsInt32 value)
     //On a reset need to set the m_lastUpdateSecs to the current time so that the next update
     //to the PVs is synchronous to the reset.
     epicsTimeGetCurrent(&currentTime);
-    currentTimeSecs = currentTime.secPastEpoch + (currentTime.nsec / 1.e9);
+    currentTimeSecs = currentTime.secPastEpoch + (currentTime.nsec / s_ADTED_NSEC_TO_SEC);
     m_lastUpdateSecs = currentTimeSecs;
     if (clearData() != asynSuccess) {
       asynPrint(this->pasynUserSelf, ASYN_TRACE_ERROR, "%s: ERROR: failed to run clearData on reset.\n", functionName.c_str());
@@ -752,32 +751,32 @@ asynStatus ADtED::writeOctet(asynUser *pasynUser, const char *value,
     asynPrint(this->pasynUserSelf, ASYN_TRACE_FLOW, 
               "%s Set Pixel Map File: %s.\n", functionName.c_str(), value);
     
-    if (p_PixelMap) {
-      free(p_PixelMap);
-      p_PixelMap = NULL;
-      m_PixelMapSize = 0;
+    if (p_pixelMap) {
+      free(p_pixelMap);
+      p_pixelMap = NULL;
+      m_pixelMapSize = 0;
     }
     
     try {
       ADtEDFile file = ADtEDFile(value);
       if (file.getSize() != 0) {
-        m_PixelMapSize = file.getSize();
-        if (p_PixelMap == NULL) {
-          p_PixelMap = static_cast<epicsUInt32 *>(calloc(m_PixelMapSize, sizeof(epicsUInt32)));
+        m_pixelMapSize = file.getSize();
+        if (p_pixelMap == NULL) {
+          p_pixelMap = static_cast<epicsUInt32 *>(calloc(m_pixelMapSize, sizeof(epicsUInt32)));
         }
-        file.readDataIntoIntArray(&p_PixelMap);
+        file.readDataIntoIntArray(&p_pixelMap);
         
 	if ((status = checkPixelMap()) == asynError) {
-	  free(p_PixelMap);
-	  p_PixelMap = NULL;
+	  free(p_pixelMap);
+	  p_pixelMap = NULL;
 	}
         
       }
     } catch (std::exception &e) {
       asynPrint(this->pasynUserSelf, ASYN_TRACE_ERROR, 
                 "%s error parsing pixel mapping file. addr: %d. %s\n", functionName.c_str(), addr, e.what());
-      free(p_PixelMap);
-      p_PixelMap = NULL;
+      free(p_pixelMap);
+      p_pixelMap = NULL;
     }
   } 
   
@@ -923,10 +922,10 @@ asynStatus ADtED::checkArrays(void)
 void ADtED::printPixelMap()
 { 
   printf("ADtED::printPixelMap.\n");
-  if ((m_PixelMapSize > 0) && (p_PixelMap)) {
-    printf("m_PixelMapSize: %d\n", m_PixelMapSize);
-    for (epicsUInt32 index=0; index<m_PixelMapSize; ++index) {
-      printf("p_PixelMap[%d]: %d\n", index, (p_PixelMap)[index]);
+  if ((m_pixelMapSize > 0) && (p_pixelMap)) {
+    printf("m_pixelMapSize: %d\n", m_pixelMapSize);
+    for (epicsUInt32 index=0; index<m_pixelMapSize; ++index) {
+      printf("p_pixelMap[%d]: %d\n", index, (p_pixelMap)[index]);
     }
   } else {
     printf("No pixel mapping loaded.\n");
@@ -956,15 +955,15 @@ asynStatus ADtED::checkPixelMap()
   int detSizeValue = 0;
   getIntegerParam(ADtED2DSizeParam, &detSizeValue);
 
-  if ((m_PixelMapSize > 0) && (p_PixelMap)) {
-    for (epicsUInt32 index=0; index<m_PixelMapSize; ++index) {
-      if ((p_PixelMap[index] > static_cast<epicsUInt32>(detSizeValue)) 
-       && (p_PixelMap[index] != static_cast<epicsUInt32>(-1))) {
+  if ((m_pixelMapSize > 0) && (p_pixelMap)) {
+    for (epicsUInt32 index=0; index<m_pixelMapSize; ++index) {
+      if ((p_pixelMap[index] > static_cast<epicsUInt32>(detSizeValue)) 
+       && (p_pixelMap[index] != static_cast<epicsUInt32>(-1))) {
         asynPrint(this->pasynUserSelf, ASYN_TRACE_ERROR, 
                   "%s. Pixel ID %d in mapping array was out of allowed range. Must be less than %d.\n", 
                   functionName, index, detSizeValue);
-        memset(p_PixelMap, 0, m_PixelMapSize);
-        m_PixelMapSize = 0;
+        memset(p_pixelMap, 0, m_pixelMapSize);
+        m_pixelMapSize = 0;
         status = asynError;
       }
     }
@@ -1046,19 +1045,14 @@ void ADtED::updateEvents()
  */
 void ADtED::eventHandler(shared_ptr<epics::pvData::PVStructure> const &pv_struct, epicsUInt32 channelID)
 {
-  int eventDebug = 0;
-  int paused = 0;
   bool eventUpdate = false;
   bool newPulse = false;
-  epicsFloat64 updatePeriod = 0.0;
+  int eventDebug = 0;
+  int paused = 0;
   int numMissingPackets = 0;
-  // epicsUInt32 eventRate = 0;
-  //  int numChanOrDet = 0;
-  // double acquireTime = 0.0;
   int checkTimestamp = 0;
-  double checkTimeWin = 0.0;
-  //int lastSeqCounter = 0;
-  //int seqRate = 0;
+  epicsFloat64 updatePeriod = 0.0;
+  epicsFloat64 checkTimeWin = 0.0;
   string functionName(s_className + "::" + __func__);
 
   asynPrint(this->pasynUserSelf, ASYN_TRACE_FLOW,
@@ -1080,8 +1074,8 @@ void ADtED::eventHandler(shared_ptr<epics::pvData::PVStructure> const &pv_struct
   lock();
   getDoubleParam(ADtEDEventUpdatePeriodParam, &updatePeriod);
   epicsTimeGetCurrent(&m_nowTime);
-  m_nowTimeSecs = m_nowTime.secPastEpoch + (m_nowTime.nsec / 1.e9);
-  if ((m_nowTimeSecs - m_lastUpdateSecs) < (updatePeriod / 1000.0)) {
+  m_nowTimeSecs = m_nowTime.secPastEpoch + (m_nowTime.nsec / s_ADTED_NSEC_TO_SEC);
+  if ((m_nowTimeSecs - m_lastUpdateSecs) < (updatePeriod / s_ADTED_NSEC_TO_SEC)) {
     eventUpdate = false;
   } else {
     eventUpdate = true;
@@ -1117,7 +1111,7 @@ void ADtED::eventHandler(shared_ptr<epics::pvData::PVStructure> const &pv_struct
         // Get current wall clock time, and compare incoming timestamp to that.
         m_TimeStampLocal[channelID].getCurrent();
         double timeDiff =  epics::pvData::TimeStamp::diff(m_TimeStamp[channelID], m_TimeStampLocal[channelID]);
-        if (fabs(timeDiff) > (checkTimeWin/1000.0)) {
+        if (fabs(timeDiff) > (checkTimeWin/s_ADTED_MSEC_TO_SEC)) {
           int badTimeStampState = 0;
           getIntegerParam(channelID, ADtEDBadTimeStampParam, &badTimeStampState);
           if (!badTimeStampState) {
@@ -1208,7 +1202,7 @@ void ADtED::eventHandler(shared_ptr<epics::pvData::PVStructure> const &pv_struct
 
   if (!paused) {
 
-    int tofBins = 0;
+    epicsInt32 tofBins = 0;
     epicsInt32 alloc_1d = 0;
     epicsInt32 alloc_2d = 0;
     epicsInt32 alloc_ts = 0;
@@ -1244,6 +1238,7 @@ void ADtED::eventHandler(shared_ptr<epics::pvData::PVStructure> const &pv_struct
     getDoubleParam(ADtEDTSBinSizeParam, &ts_binsize);
     getIntegerParam(ADtEDTSSizeParam, &ts_size);
     getDoubleParam(ADtEDTimeResParam, &timeRes);
+    ts_binsize = 1.0 / ts_binsize;
     
     if (channelReqType == 0) {
       
@@ -1274,9 +1269,9 @@ void ADtED::eventHandler(shared_ptr<epics::pvData::PVStructure> const &pv_struct
 	  // Offset pixel ID here so this detector pixel ID range starts at 0
 	  mappedPixelIndex = pixelsData[i] - pixelStart;
 	  // Perform pixel ID mapping if enabled. This will convert logical ID to display ID.
-          if (m_detPixelMappingEnabled) {
-            if ((size_2d > 0) && (p_PixelMap)) {
-              mappedPixelIndex = p_PixelMap[mappedPixelIndex];
+          if (m_pixelMappingEnabled) {
+            if ((size_2d > 0) && (p_pixelMap)) {
+              mappedPixelIndex = p_pixelMap[mappedPixelIndex];
             }
           }
 
@@ -1307,7 +1302,7 @@ void ADtED::eventHandler(shared_ptr<epics::pvData::PVStructure> const &pv_struct
 	      
 	      // 2D pixel time-series data
 	      if ((alloc_ts == 1) && (count_ts == 1)) {
-		ts_offset = static_cast<epicsUInt32>(std::floor((tof_us / ts_binsize) - ts_start));
+		ts_offset = static_cast<epicsUInt32>(std::floor((tof_us * ts_binsize) - ts_start));
 		if (ts_offset < static_cast<epicsUInt32>(ts_size)) {
 		  m_DataIntTS[(ts_offset*size_2d)+mappedPixelIndex]++;
 		}
@@ -1511,7 +1506,7 @@ void ADtED::eventTask(void)
 
         // Get the start time
         epicsTimeGetCurrent(&m_startTime);
-        m_startTimeSecs = m_startTime.secPastEpoch + (m_startTime.nsec / 1.e9);
+        m_startTimeSecs = m_startTime.secPastEpoch + (m_startTime.nsec / s_ADTED_NSEC_TO_SEC);
 	m_pauseTimeSecs = 0.0;
 
 	// On a start need to set the m_lastUpdateSecs to the current time so that the next update
@@ -1615,7 +1610,7 @@ void ADtED::eventTask(void)
 	getDoubleParam(ADtEDStopDelayParam, &stopDelay);
 	if (stopDelay > 0) {
 	  setStringParam(ADStatusMessage, "Stop Delay");
-	  epicsThreadSleep(stopDelay/1000.0);
+	  epicsThreadSleep(stopDelay/s_ADTED_MSEC_TO_SEC);
 	}
 	setIntegerParam(ADtEDStopParam, 0);
 	callParamCallbacks();
@@ -1782,7 +1777,7 @@ void ADtED::frameTask(void)
 
       // Read the update period and adjust timeout if needed
       getDoubleParam(ADtEDFrameUpdatePeriodParam, &updatePeriod);
-      timeout = updatePeriod / 1000.0;
+      timeout = updatePeriod / s_ADTED_MSEC_TO_SEC;
       
       // Wait for a stop event
       eventStatus = epicsEventWaitWithTimeout(m_stopFrame, timeout);
@@ -1889,7 +1884,7 @@ void ADtED::generateNDArrayT(size_t sizex, size_t sizey, NDDataType_t dataType, 
 
 void ADtED::updateNDArrayTimestamp(NDArray *pNDArray, const epicsTimeStamp &nowTime)
 { 
-  pNDArray->timeStamp = nowTime.secPastEpoch + nowTime.nsec / 1.e9;
+  pNDArray->timeStamp = nowTime.secPastEpoch + nowTime.nsec / s_ADTED_NSEC_TO_SEC;
   pNDArray->pAttributeList->add("TIMESTAMP", "Host Timestamp", NDAttrFloat64, &(pNDArray->timeStamp));
   updateTimeStamp(&pNDArray->epicsTS);
   setDoubleParam(NDTimeStamp, pNDArray->timeStamp);
