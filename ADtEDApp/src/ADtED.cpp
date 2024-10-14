@@ -429,7 +429,7 @@ asynStatus ADtED::writeInt32(asynUser *pasynUser, epicsInt32 value)
     //On a reset need to set the m_lastUpdateSecs to the current time so that the next update
     //to the PVs is synchronous to the reset.
     epicsTimeGetCurrent(&currentTime);
-    currentTimeSecs = currentTime.secPastEpoch + (currentTime.nsec / s_ADTED_NSEC_TO_SEC);
+    currentTimeSecs = currentTime.secPastEpoch + (static_cast<epicsFloat64>(currentTime.nsec) / s_ADTED_NSEC_TO_SEC);
     m_lastUpdateSecs = currentTimeSecs;
     if (clearData() != asynSuccess) {
       asynPrint(this->pasynUserSelf, ASYN_TRACE_ERROR, "%s: ERROR: failed to run clearData on reset.\n", functionName.c_str());
@@ -1074,8 +1074,8 @@ void ADtED::eventHandler(shared_ptr<epics::pvData::PVStructure> const &pv_struct
   lock();
   getDoubleParam(ADtEDEventUpdatePeriodParam, &updatePeriod);
   epicsTimeGetCurrent(&m_nowTime);
-  m_nowTimeSecs = m_nowTime.secPastEpoch + (m_nowTime.nsec / s_ADTED_NSEC_TO_SEC);
-  if ((m_nowTimeSecs - m_lastUpdateSecs) < (updatePeriod / s_ADTED_NSEC_TO_SEC)) {
+  m_nowTimeSecs = m_nowTime.secPastEpoch + (static_cast<epicsFloat64>(m_nowTime.nsec) / s_ADTED_NSEC_TO_SEC);
+  if ((m_nowTimeSecs - m_lastUpdateSecs) < (updatePeriod / s_ADTED_MSEC_TO_SEC)) {
     eventUpdate = false;
   } else {
     eventUpdate = true;
@@ -1507,7 +1507,7 @@ void ADtED::eventTask(void)
 
         // Get the start time
         epicsTimeGetCurrent(&m_startTime);
-        m_startTimeSecs = m_startTime.secPastEpoch + (m_startTime.nsec / s_ADTED_NSEC_TO_SEC);
+        m_startTimeSecs = m_startTime.secPastEpoch + (static_cast<epicsFloat64>(m_startTime.nsec) / s_ADTED_NSEC_TO_SEC);
 	m_pauseTimeSecs = 0.0;
 
 	// On a start need to set the m_lastUpdateSecs to the current time so that the next update
@@ -1895,7 +1895,7 @@ void ADtED::generateNDArrayT(size_t sizex, size_t sizey, NDDataType_t dataType, 
  */			    
 void ADtED::updateNDArrayTimestamp(NDArray *pNDArray, const epicsTimeStamp &nowTime)
 { 
-  pNDArray->timeStamp = nowTime.secPastEpoch + nowTime.nsec / s_ADTED_NSEC_TO_SEC;
+  pNDArray->timeStamp = nowTime.secPastEpoch + (static_cast<epicsFloat64>(nowTime.nsec) / s_ADTED_NSEC_TO_SEC);
   pNDArray->pAttributeList->add("TIMESTAMP", "Host Timestamp", NDAttrFloat64, &(pNDArray->timeStamp));
   updateTimeStamp(&pNDArray->epicsTS);
   setDoubleParam(NDTimeStamp, pNDArray->timeStamp);
