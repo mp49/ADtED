@@ -15,8 +15,11 @@
  * array that is populated is expected to be managed by the 
  * calling code.
  * 
- * Much of this was copied from ADnED. 
+ * Much of this was copied from the old ADnED. 
  * Various updates were applied.
+ * 
+ * TODO: this class could be improved by the use of templated 
+ *       functions and the streams and stringstream libraries.
  *
  * \author Matt Pearson
  * \date Sept 2024
@@ -37,7 +40,7 @@ using std::string;
 const epicsUInt32 ADtEDFile::s_ADTEDFILE_MAX_STRING = ADTEDFILE_MAX_STRING;
 const epicsUInt32 ADtEDFile::s_ADTEDFILE_MAX_LINES = 1000000;
 const epicsUInt32 ADtEDFile::s_ADTEDFILE_STRTOL_BASE = 10;
-
+const string ADtEDFile::s_className = "ADtEDFile";
 
 /**
  * Constructor. This will open the file and try to read
@@ -46,8 +49,7 @@ const epicsUInt32 ADtEDFile::s_ADTEDFILE_STRTOL_BASE = 10;
  */
 ADtEDFile::ADtEDFile(const char *fileName) 
 {
-  
-  const char *functionName = "ADnEDFile::ADnEDFile";
+  string functionName(s_className + "::" + __func__);
 
   m_Size = 0;
   p_FILE = NULL;
@@ -55,10 +57,10 @@ ADtEDFile::ADtEDFile(const char *fileName)
 
   if (strlen(fileName) != 0) {
 
-    printf("%s. Opening File: %s\n", functionName, m_fileName);
+    printf("%s. Opening File: %s\n", functionName.c_str(), m_fileName);
     
     if ((p_FILE = fopen(m_fileName, "r")) == NULL) {
-      perror(functionName);
+      perror(functionName.c_str());
       throw runtime_error("File could not be opened.");
     }
     
@@ -70,9 +72,9 @@ ADtEDFile::ADtEDFile(const char *fileName)
     long int size = strtol(line, &end, s_ADTEDFILE_STRTOL_BASE);
     m_Size = static_cast<epicsUInt32>(size);
     if ((errno != ERANGE) && (end != line)) {
-      printf("%s. Expected number of lines: %d.\n", functionName, m_Size);
+      printf("%s. expected number of lines: %d.\n", functionName.c_str(), m_Size);
     } else {
-      fprintf(stderr, "%s. ERROR: Failed to get array size. line: %s\n", functionName, line);
+      fprintf(stderr, "%s. ERROR: failed to get array size. line: %s\n", functionName.c_str(), line);
       throw runtime_error("Failed to read size");
     }
     
@@ -85,13 +87,12 @@ ADtEDFile::ADtEDFile(const char *fileName)
  */
 ADtEDFile::~ADtEDFile()
 {
-  const char *functionName = "ADtEDFile::~ADtEDFile";
+  string functionName(s_className + "::" + __func__);
   
-  if (p_FILE!=NULL) {
+  if (p_FILE != NULL) {
     if (fclose(p_FILE)) {
-      perror(functionName);
+      perror(functionName.c_str());
     } else {
-      //printf("%s. Closed File: %s\n", functionName, m_fileName);
       p_FILE = NULL;
     }
   }
@@ -121,7 +122,8 @@ void ADtEDFile::readDataIntoIntArray(epicsUInt32 **pArray)
   char line[s_ADTEDFILE_MAX_STRING] = {0};
   char *end = NULL;
   epicsUInt32 index = 0;
-  const char *functionName = "ADtEDFile::readDataIntoIntArray";
+
+  string functionName(s_className + "::" + __func__);
   
   if (p_FILE == NULL) {
     throw runtime_error("p_FILE is NULL.");
@@ -133,7 +135,7 @@ void ADtEDFile::readDataIntoIntArray(epicsUInt32 **pArray)
 
   while (fgets(line, s_ADTEDFILE_MAX_STRING-1, p_FILE)) {
     if (index >= m_Size) {
-      fprintf(stderr, "%s. More lines than expected. Stopping.\n", functionName);
+      fprintf(stderr, "%s. More lines than expected. Stopping.\n", functionName.c_str());
       break;
     }
     //Remove newline
@@ -146,16 +148,16 @@ void ADtEDFile::readDataIntoIntArray(epicsUInt32 **pArray)
         (*pArray)[index] = static_cast<epicsUInt32>(new_index);
         ++index;
       } else {
-        fprintf(stderr, "%s: Stopping due to bad reading in line: %s.\n", functionName, line);
+        fprintf(stderr, "%s: Stopping due to bad reading in line: %s.\n", functionName.c_str(), line);
         throw runtime_error("Could not convert line to int.");
       }
     } else {
-      fprintf(stderr, "%s: Stopping due to whitespace in line: %s.\n", functionName, line);
+      fprintf(stderr, "%s: Stopping due to whitespace in line: %s.\n", functionName.c_str(), line);
       throw runtime_error("Whitespace in file not allowed.");
     }
     memset(line, 0, sizeof(line));
   }
-  printf("%s. Read %d data lines.\n", functionName, index);
+  printf("%s. Read %d data lines.\n", functionName.c_str(), index);
   
 }
 
@@ -173,7 +175,8 @@ void ADtEDFile::readDataIntoDoubleArray(epicsFloat64 **pArray)
   char line[s_ADTEDFILE_MAX_STRING] = {0};
   char *end = NULL;
   epicsUInt32 index = 0;
-  const char *functionName = "ADtEDFile::readDataIntoDoubleArray";
+
+  string functionName(s_className + "::" + __func__);
   
   if (p_FILE == NULL) {
     throw runtime_error("p_FILE is NULL.");
@@ -185,7 +188,7 @@ void ADtEDFile::readDataIntoDoubleArray(epicsFloat64 **pArray)
 
   while (fgets(line, s_ADTEDFILE_MAX_STRING-1, p_FILE)) {
     if (index >= m_Size) {
-      fprintf(stderr, "%s. More lines than expected. Stopping.\n", functionName);
+      fprintf(stderr, "%s. More lines than expected. Stopping.\n", functionName.c_str());
       break;
     }
     //Remove newline
@@ -198,16 +201,16 @@ void ADtEDFile::readDataIntoDoubleArray(epicsFloat64 **pArray)
         (*pArray)[index] = static_cast<epicsFloat64>(factor);
         ++index;
       } else {
-        fprintf(stderr, "%s: Stopping due to bad reading in line: %s.\n", functionName, line);
+        fprintf(stderr, "%s: Stopping due to bad reading in line: %s.\n", functionName.c_str(), line);
         throw runtime_error("Could not convert line to double.");
       }
     } else {
-      fprintf(stderr, "%s: Stopping due to whitespace in line: %s.\n", functionName, line);
+      fprintf(stderr, "%s: Stopping due to whitespace in line: %s.\n", functionName.c_str(), line);
       throw runtime_error("Whitespace in file not allowed.");
     }
     memset(line, 0, sizeof(line));
   }
-  printf("%s. Read %d data lines.\n", functionName, index);
+  printf("%s. Read %d data lines.\n", functionName.c_str(), index);
 
 }
 
