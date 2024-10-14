@@ -24,7 +24,41 @@ include "ADtEDDataCommon.template"
 # 2D time-sliced arrays, making use of the time series capability of the
 # statistics plugin).
 
+substitute "R=$(T)TSROI:"
+substitute "PORT=$(T_PORT).TSROI"
+substitute "ADDR=0"
+substitute "NDARRAY_PORT=$(T_PORT)"
+substitute "NDARRAY_ADDR=2"
+substitute "ENABLED=1"
+include "NDROI.template"
 
+substitute "R=$(T)TSSTAT:"
+substitute "PORT=$(T_PORT).TSSTAT"
+substitute "ADDR=0"
+substitute "NDARRAY_PORT=$(T_PORT).TSROI"
+substitute "NDARRAY_ADDR=0"
+substitute "ENABLED=1"
+substitute "NCHANS=$(TS_MAXSIZE)"
+substitute "HIST_SIZE=1"
+substitute "XSIZE=$(2D_MAXSIZEX)"
+substitute "YSIZE=$(2D_MAXSIZEY)"
+include "NDStats.template"
+
+substitute "R=$(T)TSSTAT:TS:"
+substitute "PORT=$(T_PORT).TSSTAT_TS"
+substitute "ADDR=0"
+substitute "NDARRAY_PORT=$(T_PORT).TSSTAT"
+substitute "NDARRAY_ADDR=0"
+substitute "ENABLED=1"
+include "NDTimeSeries.template"
+
+#####################################################################
+# Reset TS Plugins
+
+record(dfanout, "$(P)$(T)ResetTSPlugins") {
+  field(VAL, "1")
+  field(OUTA, "$(P)$(T)TSSTAT:Reset.PROC PP")
+}
 
 #####################################################################
 # T1 plugins (listens to NDArray address 3 on port $(T_PORT))
@@ -107,6 +141,7 @@ include "NDPva.template"
 record(dfanout, "$(P)$(T)ResetT1Plugins") {
   field(VAL, "1")
   field(OUTA, "$(P)$(T)T1ROIS:ResetAll PP")
+  field(OUTB, "$(P)$(T)T1STAT:Reset.PROC PP")
 }
 
 #####################################################################

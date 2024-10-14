@@ -96,6 +96,7 @@ include "NDPva.template"
 record(dfanout, "$(P)$(T)Reset2DPlugins") {
   field(VAL, "1")
   field(OUTA, "$(P)$(T)2DROIS:ResetAll PP")
+  field(OUTB, "$(P)$(T)2DSTAT:Reset.PROC PP")
 }
 
 #####################################################################
