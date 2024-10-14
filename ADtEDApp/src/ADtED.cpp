@@ -1719,32 +1719,27 @@ asynStatus ADtED::setupChannelMonitor(const char *pvName, int channel)
  */
 void ADtED::frameTask(void)
 {
-  epicsEventWaitStatus eventStatus;
-  epicsFloat64 timeout = 0.001;
   bool acquire = false;
   bool stopping = false;
-  int arrayCounter = 0;
-  int arrayCallbacks = 0;
+  epicsInt32 arrayCounter = 0;
+  epicsInt32 arrayCallbacks = 0;
+  epicsInt32 count_1d = 0;
+  epicsInt32 count_2d = 0;
+  epicsInt32 count_ts = 0;
+  epicsInt32 alloc_1d = 0;
+  epicsInt32 alloc_2d = 0;
+  epicsInt32 alloc_ts = 0;
+  epicsInt32 trigger_ts = 0;
+  epicsInt32 select_t1 = 0;
+  epicsInt32 size_x = 0;
+  epicsInt32 size_y = 0;
+  epicsInt32 size_2d = 0;
+  epicsInt32 offset = 0;
+  epicsFloat64 timeout = 0.001;
   epicsFloat64 updatePeriod = 0.0;
   epicsTimeStamp nowTime;
-  //NDArray *pNDArray = NULL;
-  //NDArrayInfo_t arrayInfo;
-  //int detArrayReset = 0;
-  //int addr = 0;
-  //int ndims = 0;
-  //size_t dims[2] = {0};
-  int count_1d = 0;
-  int count_2d = 0;
-  int count_ts = 0;
-  int alloc_1d = 0;
-  int alloc_2d = 0;
-  int alloc_ts = 0;
-  int trigger_ts = 0;
-  int select_t1 = 0;
-  int size_x = 0;
-  int size_y = 0;
-  int size_2d = 0;
-  int offset = 0;
+  epicsEventWaitStatus eventStatus;
+  
   string functionName(s_className + "::" + __func__);  
   
   asynPrint(this->pasynUserSelf, ASYN_TRACE_FLOW, "%s entry.\n", functionName.c_str());
@@ -1768,8 +1763,6 @@ void ADtED::frameTask(void)
       arrayCounter = 0;
       lock();
       setIntegerParam(NDArrayCounter, arrayCounter);
-      //setIntegerParam(ADtEDFrameStatus, ADStatusAcquire);
-      //setStringParam(ADtEDFrameStatusMessage, "Acquiring Frames");
       callParamCallbacks();
       unlock();
     }
@@ -1846,9 +1839,22 @@ void ADtED::frameTask(void)
     
   } // end of while(1)
 
-    asynPrint(this->pasynUserSelf, ASYN_TRACE_ERROR, "%s: ERROR: exiting ADtEDFrameTask main loop.\n", functionName.c_str());
+  asynPrint(this->pasynUserSelf, ASYN_TRACE_ERROR, "%s: ERROR: exiting ADtEDFrameTask main loop.\n", functionName.c_str());
 }
 
+/**
+ * Generate an NDArray object using the input vector, datatype, size and time information.
+ * This is a templated function to deal with vectors of different data types.
+ * 
+ * /param sizex The size of the array in the X dimension
+ * /param sizey The size of the array in the Y dimension
+ * /param dataType The data type of the NDArray (NDDataType_t)
+ * /param arrayData A reference to the vector of type T containing the raw data
+ * /param offset An offset to use into the arrayData
+ * /param arrayCounter An index to use for the NDArray uniqueID
+ * /param addr The Asyn address to use for the NDArray callback
+ * /param nowTime A reference to the epicsTimeStamp (used to set the NDArray timestamp)
+ */
 template <typename T>
 void ADtED::generateNDArrayT(size_t sizex, size_t sizey, NDDataType_t dataType, const std::vector<T> &arrayData,
 			     int offset, int arrayCounter, int addr, const epicsTimeStamp &nowTime)
@@ -1881,8 +1887,12 @@ void ADtED::generateNDArrayT(size_t sizex, size_t sizey, NDDataType_t dataType, 
   }	 
 }
 
-			    
-
+/**
+ * Set the NDArray timestamp information using the input epicsTimeStamp.
+ *
+ * /param pNDArray A pointer to the NDArray object
+ * /param nowTime A reference to the epicsTimeStamp
+ */			    
 void ADtED::updateNDArrayTimestamp(NDArray *pNDArray, const epicsTimeStamp &nowTime)
 { 
   pNDArray->timeStamp = nowTime.secPastEpoch + nowTime.nsec / s_ADTED_NSEC_TO_SEC;
@@ -1892,7 +1902,9 @@ void ADtED::updateNDArrayTimestamp(NDArray *pNDArray, const epicsTimeStamp &nowT
 }
 
 
-//Global C utility functions to tie in with EPICS
+/**
+ * Global C utility functions to tie in with EPICS
+ */
 static void ADtEDFrameTaskC(void *drvPvt)
 {
   ADtED *pPvt = (ADtED *)drvPvt;
