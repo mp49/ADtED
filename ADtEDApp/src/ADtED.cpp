@@ -984,13 +984,13 @@ asynStatus ADtED::checkPixelMap()
  */
 void ADtED::updateEvents()
 {
+  epicsInt32 lastSeqCounter = 0;
+  epicsInt32 numChan = 0;
   epicsUInt32 eventRate = 0;
   epicsUInt32 countRate = 0;
-  int seqRate = 0;
-  double acquireTime = 0.0;
-  double countTime = 0.0;
-  epicsInt32 lastSeqCounter;
-  int numChan = 0;
+  epicsFloat64 seqRate = 0.0;
+  epicsFloat64 acquireTime = 0.0;
+  epicsFloat64 countTime = 0.0;
   string functionName(s_className + "::" + __func__);
   
   getIntegerParam(ADtEDNumChannelsParam, &numChan);
