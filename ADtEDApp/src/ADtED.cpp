@@ -453,6 +453,7 @@ asynStatus ADtED::writeInt32(asynUser *pasynUser, epicsInt32 value)
         }
 	asynPrint(this->pasynUserSelf, ASYN_TRACE_FLOW, "%s start reading events.\n", functionName.c_str());
         setIntegerParam(ADtEDPauseParam, 0);
+	setIntegerParam(ADtEDDataTSTriggerParam, 0);
         epicsEventSignal(this->m_startEvent);
       } else {
         // If we have tried to Start while still acquiring, we need
