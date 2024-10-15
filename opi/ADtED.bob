@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!--Saved on 2024-10-15 16:50:42 by mkp-->
+<!--Saved on 2024-10-15 17:33:28 by mkp-->
 <display version="2.0.0">
   <name>$(BL) ADtED Details</name>
   <width>1800</width>
@@ -47,7 +47,16 @@
         <color name="Write_Background" red="128" green="255" blue="255">
         </color>
       </background_color>
+      <rules>
+        <rule name="Enable Rule" prop_id="enabled" out_exp="false">
+          <exp bool_exp="pv0!=1">
+            <value>true</value>
+          </exp>
+          <pv_name>$(P)$(R)DetectorState_RBV</pv_name>
+        </rule>
+      </rules>
       <tooltip>$(actions)</tooltip>
+      <enabled>false</enabled>
     </widget>
     <widget type="action_button" version="3.0.0">
       <name>Action Button_1</name>
@@ -66,7 +75,16 @@
         <color name="Write_Background" red="128" green="255" blue="255">
         </color>
       </background_color>
+      <rules>
+        <rule name="Enable Rule" prop_id="enabled" out_exp="false">
+          <exp bool_exp="pv0==1">
+            <value>true</value>
+          </exp>
+          <pv_name>$(P)$(R)DetectorState_RBV</pv_name>
+        </rule>
+      </rules>
       <tooltip>$(actions)</tooltip>
+      <enabled>false</enabled>
     </widget>
     <widget type="textupdate" version="2.0.0">
       <name>Text Update</name>
@@ -505,7 +523,7 @@
     <x>895</x>
     <y>25</y>
     <width>735</width>
-    <height>420</height>
+    <height>310</height>
     <font>
       <font name="Default Bold" family="Liberation Sans" style="BOLD" size="14.0">
       </font>
@@ -583,30 +601,11 @@
         </color>
       </background_color>
     </widget>
-    <widget type="action_button" version="3.0.0">
-      <name>Action Button_4</name>
-      <actions>
-        <action type="write_pv">
-          <description>Generate Time Slice Arrays</description>
-          <pv_name>$(pv_name)</pv_name>
-          <value>1</value>
-        </action>
-      </actions>
-      <pv_name>$(P)$(R)TSTrigger</pv_name>
-      <x>132</x>
-      <y>147</y>
-      <width>245</width>
-      <background_color>
-        <color name="Write_Background" red="128" green="255" blue="255">
-        </color>
-      </background_color>
-      <tooltip>$(actions)</tooltip>
-    </widget>
     <widget type="label" version="2.0.0">
       <name>Label_47</name>
       <text>Select Time Slice</text>
       <x>7</x>
-      <y>267</y>
+      <y>147</y>
       <width>120</width>
       <height>30</height>
       <horizontal_alignment>2</horizontal_alignment>
@@ -616,7 +615,7 @@
       <name>Text Entry_13</name>
       <pv_name>$(P)$(R)T1Select</pv_name>
       <x>132</x>
-      <y>267</y>
+      <y>147</y>
       <width>120</width>
       <height>30</height>
     </widget>
@@ -624,7 +623,7 @@
       <name>Text Update_38</name>
       <pv_name>$(P)$(R)T1Select_RBV</pv_name>
       <x>257</x>
-      <y>267</y>
+      <y>147</y>
       <width>120</width>
       <height>30</height>
       <horizontal_alignment>1</horizontal_alignment>
@@ -740,7 +739,7 @@
       <name>Label_54</name>
       <text>Total Counts</text>
       <x>77</x>
-      <y>312</y>
+      <y>192</y>
       <width>175</width>
       <height>30</height>
       <horizontal_alignment>2</horizontal_alignment>
@@ -750,7 +749,7 @@
       <name>Text Update_50</name>
       <pv_name>$(P)$(R)CountTotal_RBV</pv_name>
       <x>257</x>
-      <y>312</y>
+      <y>192</y>
       <width>120</width>
       <height>30</height>
       <horizontal_alignment>1</horizontal_alignment>
@@ -760,7 +759,7 @@
       <name>Label_57</name>
       <text>Count Rate</text>
       <x>127</x>
-      <y>347</y>
+      <y>227</y>
       <width>125</width>
       <height>30</height>
       <horizontal_alignment>2</horizontal_alignment>
@@ -770,7 +769,7 @@
       <name>Text Update_51</name>
       <pv_name>$(P)$(R)CountRate_RBV</pv_name>
       <x>257</x>
-      <y>347</y>
+      <y>227</y>
       <width>120</width>
       <height>30</height>
       <horizontal_alignment>1</horizontal_alignment>
@@ -786,7 +785,7 @@
         </action>
       </actions>
       <x>382</x>
-      <y>267</y>
+      <y>147</y>
       <width>120</width>
       <tooltip>$(actions)</tooltip>
     </widget>
@@ -800,7 +799,7 @@
         </action>
       </actions>
       <x>507</x>
-      <y>267</y>
+      <y>147</y>
       <width>120</width>
       <tooltip>$(actions)</tooltip>
     </widget>
@@ -831,46 +830,6 @@
       <y>112</y>
       <width>120</width>
       <tooltip>$(actions)</tooltip>
-    </widget>
-    <widget type="textupdate" version="2.0.0">
-      <name>Text Update_52</name>
-      <pv_name>$(P)$(R)TSROIS:TSNumPoints</pv_name>
-      <x>257</x>
-      <y>182</y>
-      <width>120</width>
-      <height>30</height>
-      <horizontal_alignment>1</horizontal_alignment>
-      <vertical_alignment>1</vertical_alignment>
-    </widget>
-    <widget type="textupdate" version="2.0.0">
-      <name>Text Update_53</name>
-      <pv_name>$(P)$(R)TSROIS:TSCurrentPoint</pv_name>
-      <x>257</x>
-      <y>217</y>
-      <width>120</width>
-      <height>30</height>
-      <horizontal_alignment>1</horizontal_alignment>
-      <vertical_alignment>1</vertical_alignment>
-    </widget>
-    <widget type="label" version="2.0.0">
-      <name>Label_58</name>
-      <text>Num Time Slices</text>
-      <x>97</x>
-      <y>182</y>
-      <width>155</width>
-      <height>30</height>
-      <horizontal_alignment>2</horizontal_alignment>
-      <vertical_alignment>1</vertical_alignment>
-    </widget>
-    <widget type="label" version="2.0.0">
-      <name>Label_59</name>
-      <text>Current Time Slice</text>
-      <x>97</x>
-      <y>217</y>
-      <width>155</width>
-      <height>30</height>
-      <horizontal_alignment>2</horizontal_alignment>
-      <vertical_alignment>1</vertical_alignment>
     </widget>
   </widget>
   <widget type="group" version="3.0.0">

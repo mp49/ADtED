@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!--Saved on 2024-10-15 17:06:21 by mkp-->
+<!--Saved on 2024-10-15 17:41:26 by mkp-->
 <display version="2.0.0">
   <name>$(BL) ADtED TS Plot</name>
   <width>1280</width>
-  <height>800</height>
+  <height>900</height>
   <grid_step_x>5</grid_step_x>
   <grid_step_y>5</grid_step_y>
   <widget type="group" version="3.0.0">
@@ -112,7 +112,7 @@
       <name>Text Update_85</name>
       <pv_name>$(P)$(R)TSCount_RBV</pv_name>
       <x>187</x>
-      <y>87</y>
+      <y>157</y>
       <width>90</width>
       <height>30</height>
       <horizontal_alignment>1</horizontal_alignment>
@@ -122,7 +122,7 @@
       <name>Label_112</name>
       <text>TS Counting Ctrl</text>
       <x>47</x>
-      <y>87</y>
+      <y>157</y>
       <width>135</width>
       <height>30</height>
       <horizontal_alignment>2</horizontal_alignment>
@@ -132,7 +132,7 @@
       <name>Text Update_86</name>
       <pv_name>$(P)$(R)CountTotal_RBV</pv_name>
       <x>187</x>
-      <y>17</y>
+      <y>87</y>
       <width>90</width>
       <height>30</height>
       <horizontal_alignment>1</horizontal_alignment>
@@ -142,7 +142,7 @@
       <name>Label_113</name>
       <text>Count Rate</text>
       <x>57</x>
-      <y>52</y>
+      <y>122</y>
       <width>125</width>
       <height>30</height>
       <horizontal_alignment>2</horizontal_alignment>
@@ -152,7 +152,7 @@
       <name>Text Update_87</name>
       <pv_name>$(P)$(R)CountRate_RBV</pv_name>
       <x>187</x>
-      <y>52</y>
+      <y>122</y>
       <width>90</width>
       <height>30</height>
       <horizontal_alignment>1</horizontal_alignment>
@@ -162,11 +162,87 @@
       <name>Label_114</name>
       <text>Total Counts</text>
       <x>87</x>
-      <y>17</y>
+      <y>87</y>
       <width>95</width>
       <height>30</height>
       <horizontal_alignment>2</horizontal_alignment>
       <vertical_alignment>1</vertical_alignment>
+    </widget>
+    <widget type="textupdate" version="2.0.0">
+      <name>Text Update_168</name>
+      <pv_name>$(P)$(R)DetectorState_RBV</pv_name>
+      <x>92</x>
+      <y>52</y>
+      <width>90</width>
+      <height>30</height>
+      <horizontal_alignment>1</horizontal_alignment>
+      <vertical_alignment>1</vertical_alignment>
+    </widget>
+    <widget type="textupdate" version="2.0.0">
+      <name>Text Update_169</name>
+      <pv_name>$(P)$(R)Pause</pv_name>
+      <x>187</x>
+      <y>52</y>
+      <width>90</width>
+      <height>30</height>
+      <horizontal_alignment>1</horizontal_alignment>
+      <vertical_alignment>1</vertical_alignment>
+    </widget>
+    <widget type="action_button" version="3.0.0">
+      <name>Action Button_8</name>
+      <actions>
+        <action type="write_pv">
+          <description>Stop</description>
+          <pv_name>$(pv_name)</pv_name>
+          <value>1</value>
+        </action>
+      </actions>
+      <pv_name>$(P)$(R)Stop</pv_name>
+      <x>187</x>
+      <y>17</y>
+      <width>90</width>
+      <background_color>
+        <color name="Write_Background" red="128" green="255" blue="255">
+        </color>
+      </background_color>
+      <rules>
+        <rule name="Enable Rule" prop_id="enabled" out_exp="false">
+          <exp bool_exp="pv0==1">
+            <value>true</value>
+          </exp>
+          <pv_name>$(P)$(R)DetectorState_RBV</pv_name>
+        </rule>
+      </rules>
+      <tooltip>$(actions)</tooltip>
+      <enabled>false</enabled>
+    </widget>
+    <widget type="action_button" version="3.0.0">
+      <name>Action Button_9</name>
+      <actions>
+        <action type="write_pv">
+          <description>Start</description>
+          <pv_name>$(pv_name)</pv_name>
+          <value>1</value>
+        </action>
+      </actions>
+      <pv_name>$(P)$(R)Start</pv_name>
+      <x>92</x>
+      <y>17</y>
+      <width>90</width>
+      <background_color>
+        <color name="Write_Background" red="128" green="255" blue="255">
+        </color>
+      </background_color>
+      <rules>
+        <rule name="Enable Rule" prop_id="enabled" out_exp="false">
+          <exp bool_exp="pv0!=1">
+            <value>true</value>
+          </exp>
+          <pv_name>$(P)$(R)DetectorState_RBV</pv_name>
+        </rule>
+      </rules>
+      <tooltip>$(actions)</tooltip>
+      <enabled>false</enabled>
     </widget>
   </widget>
   <widget type="group" version="3.0.0">
@@ -174,7 +250,7 @@
     <x>5</x>
     <y>625</y>
     <width>790</width>
-    <height>160</height>
+    <height>180</height>
     <font>
       <font name="Default Bold" family="Liberation Sans" style="BOLD" size="14.0">
       </font>
@@ -460,6 +536,16 @@
       <y>12</y>
       <width>105</width>
       <height>25</height>
+      <horizontal_alignment>1</horizontal_alignment>
+      <vertical_alignment>1</vertical_alignment>
+    </widget>
+    <widget type="label" version="2.0.0">
+      <name>Label_131</name>
+      <text>Note: The partial area ROI is automatically set based on the ROI 1 on the single time-slice 2D screen.</text>
+      <x>27</x>
+      <y>107</y>
+      <width>690</width>
+      <height>30</height>
       <horizontal_alignment>1</horizontal_alignment>
       <vertical_alignment>1</vertical_alignment>
     </widget>

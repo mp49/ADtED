@@ -283,7 +283,7 @@ record(busy, "$(P)$(T)StartBusy") {
 }
 
 # ///
-# /// Stop ADnED is we are acquiring data. This will callback
+# /// Stop ADnED if we are acquiring data. This will callback
 # /// when we have completed stop process. This will ensure that
 # /// all the monitors have been stopped and the status PVs updated.
 # ///
