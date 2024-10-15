@@ -48,7 +48,7 @@ substitute "R=$(T)TSSTAT:TS:"
 substitute "PORT=$(T_PORT).TSSTAT_TS"
 substitute "ADDR=0"
 substitute "NDARRAY_PORT=$(T_PORT).TSSTAT"
-substitute "NDARRAY_ADDR=0"
+substitute "NDARRAY_ADDR=1"
 substitute "ENABLED=1"
 include "NDTimeSeries.template"
 
