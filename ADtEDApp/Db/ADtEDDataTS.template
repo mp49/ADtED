@@ -282,7 +282,6 @@ record(longin, "$(P)$(T)T1Select_RBV") {
 # /// slices $(P)$(T)TSSize_RBV
 # ///
 record(dfanout, "$(P)$(T)TSSyncSize") {
-#  field(PINI, "YES")
   field(OMSL, "closed_loop")
   field(DOL, "$(P)$(T)TSSize_RBV CP MS")
   field(OUTA, "$(P)$(T)T1Select.DRVH PP")
