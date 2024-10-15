@@ -22,7 +22,7 @@ include "ADtEDDataCommon.template"
 # TS plugins (listens to NDArray address 2 on port $(T_PORT))
 # These are for the manual generation of the entire sequence of
 # 2D time-sliced arrays, making use of the time series capability of the
-# statistics plugin).
+# ROIStats plugin).
 
 substitute "R=$(T)TSROI:"
 substitute "PORT=$(T_PORT).TSROI"
@@ -390,6 +390,25 @@ record(dfanout, "$(P)$(T)TSSyncSize") {
   field(DOL, "$(P)$(T)TSSize_RBV CP MS")
   field(OUTA, "$(P)$(T)T1Select.DRVH PP")
   field(OUTB, "$(P)$(T)TSROIS:TSNumPoints PP")
+}
+
+# ///
+# /// Helpful record to erase/start the time series capture and also
+# /// generate the NDArray objects for the TS plugin chain.
+# ///
+record(bo, "$(P)$(T)TSGo") {
+  field(FLNK, "$(P)$(T)TSGo1")
+}
+record(sseq, "$(P)$(T)TSGo1") {
+  field(WAIT1, "Wait")
+  field(WAIT2, "Wait")
+  field(WAIT3, "Wait")
+  field(DOL1, "2")
+  field(LNK1, "$(P)$(T)TSROIS:TSControl CA")
+  field(DOL2, "0")
+  field(LNK2, "$(P)$(T)TSROIS:TSControl CA")
+  field(DOL3, "1")
+  field(LNK3, "$(P)$(T)TSTrigger CA")
 }
 
 
