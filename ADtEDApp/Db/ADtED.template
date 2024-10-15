@@ -422,7 +422,8 @@ record(dfanout, "$(P)$(T)ResetPlugins") {
   field(VAL, "1")
   field(OUTA, "$(P)$(T)Reset1DPlugins.PROC PP")
   field(OUTB, "$(P)$(T)Reset2DPlugins.PROC PP")
-  field(OUTC, "$(P)$(T)ResetT1Plugins.PROC PP")
+  field(OUTC, "$(P)$(T)ResetTSPlugins.PROC PP")
+  field(OUTD, "$(P)$(T)ResetT1Plugins.PROC PP")
   field(FLNK, "$(P)$(T)SeqAlarmReset PP")
 }
 
