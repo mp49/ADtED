@@ -45,6 +45,9 @@ substitute "PREC=3"
 substitute "R=$(T)TSROIS:0:"
 substitute "ADDR=0"
 include "NDROIStatN.template"
+substitute "R=$(T)TSROIS:1:"
+substitute "ADDR=1"
+include "NDROIStatN.template"
 
 #Note: the time series implemented in ROIStats
 #      has what we need, but this below section
@@ -169,11 +172,93 @@ record(dfanout, "$(P)$(T)ResetT1Plugins") {
 
 record(stringout, "$(P)$(T)T1ROIS:Reserve") {
   field(PINI, "YES")
-  field(VAL, "Reserved")
+  field(VAL, "Full Area")
   field(OUT, "$(P)$(T)T1ROIS:0:Name PP")
 }
 
 #####################################################################
+# Reserve & enable the two time series ROIs for the time series plots
+
+record(stringout, "$(P)$(T)TSROIS:0:Reserve") {
+  field(PINI, "YES")
+  field(VAL, "Full Area")
+  field(OUT, "$(P)$(T)TSROIS:0:Name PP")
+}
+record(bo, "$(P)$(T)TSROIS:0:SetUse") {
+  field(PINI, "YES")
+  field(VAL, "1")
+  field(OUT, "$(P)$(T)TSROIS:0:Use PP")
+}
+
+record(stringout, "$(P)$(T)TSROIS:1:Reserve") {
+  field(PINI, "YES")
+  field(VAL, "Partial Area")
+  field(OUT, "$(P)$(T)TSROIS:1:Name PP")
+}
+record(bo, "$(P)$(T)TSROIS:1:SetUse") {
+  field(PINI, "YES")
+  field(VAL, "1")
+  field(OUT, "$(P)$(T)TSROIS:1:Use PP")
+}
+
+# Set the TSROIS:0 equal to the full area (as determined by the output
+# from the T1ROI plugin). As the array size changes, first set the
+# min value, then set the size.
+
+record(longin, "$(P)$(T)TSROIS:0:XSync") {
+  field(INP, "$(P)$(T)T1ROI:ArraySizeX_RBV CP")
+  field(FLNK, "$(P)$(T)TSROIS:0:MinXSync")
+}
+record(longout, "$(P)$(T)TSROIS:0:MinXSync") {
+  field(VAL, "0")
+  field(OUT, "$(P)$(T)TSROIS:0:MinX PP")
+  field(FLNK, "$(P)$(T)TSROIS:0:SizeXSync")
+}
+record(longout, "$(P)$(T)TSROIS:0:SizeXSync") {
+  field(OMSL, "closed_loop")
+  field(DOL, "$(P)$(T)T1ROI:ArraySizeX_RBV")
+  field(OUT, "$(P)$(T)TSROIS:0:SizeX PP")
+}
+
+record(longin, "$(P)$(T)TSROIS:0:YSync") {
+  field(INP, "$(P)$(T)T1ROI:ArraySizeY_RBV CP")
+  field(FLNK, "$(P)$(T)TSROIS:0:MinYSync")
+}
+record(longout, "$(P)$(T)TSROIS:0:MinYSync") {
+  field(VAL, "0")
+  field(OUT, "$(P)$(T)TSROIS:0:MinY PP")
+  field(FLNK, "$(P)$(T)TSROIS:0:SizeYSync")
+}
+record(longout, "$(P)$(T)TSROIS:0:SizeYSync") {
+  field(OMSL, "closed_loop")
+  field(DOL, "$(P)$(T)T1ROI:ArraySizeY_RBV")
+  field(OUT, "$(P)$(T)TSROIS:0:SizeY PP")
+}
+
+# Set the TSROIS:1 equal to the partial area (as determined by the
+# user when they change T1ROIS:1 Min/Size parameters.
+
+record(longout, "$(P)$(T)TSROIS:1:MinXSync") {
+  field(OMSL, "closed_loop")
+  field(DOL, "$(P)$(T)T1ROIS:1:MinX_RBV CP")
+  field(OUT, "$(P)$(T)TSROIS:1:MinX PP")
+}
+record(longout, "$(P)$(T)TSROIS:1:SizeXSync") {
+  field(OMSL, "closed_loop")
+  field(DOL, "$(P)$(T)T1ROIS:1:SizeX_RBV CP")
+  field(OUT, "$(P)$(T)TSROIS:1:SizeX PP")
+}
+
+record(longout, "$(P)$(T)TSROIS:1:MinYSync") {
+  field(OMSL, "closed_loop")
+  field(DOL, "$(P)$(T)T1ROIS:1:MinY_RBV CP")
+  field(OUT, "$(P)$(T)TSROIS:1:MinY PP")
+}
+record(longout, "$(P)$(T)TSROIS:1:SizeYSync") {
+  field(OMSL, "closed_loop")
+  field(DOL, "$(P)$(T)T1ROIS:1:SizeY_RBV CP")
+  field(OUT, "$(P)$(T)TSROIS:1:SizeY PP")
+}
 
 #####################################################################
 

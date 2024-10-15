@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!--Saved on 2024-10-14 16:28:28 by mkp-->
+<!--Saved on 2024-10-15 16:50:42 by mkp-->
 <display version="2.0.0">
   <name>$(BL) ADtED Details</name>
   <width>1800</width>
@@ -505,7 +505,7 @@
     <x>895</x>
     <y>25</y>
     <width>735</width>
-    <height>365</height>
+    <height>420</height>
     <font>
       <font name="Default Bold" family="Liberation Sans" style="BOLD" size="14.0">
       </font>
@@ -606,7 +606,7 @@
       <name>Label_47</name>
       <text>Select Time Slice</text>
       <x>7</x>
-      <y>182</y>
+      <y>267</y>
       <width>120</width>
       <height>30</height>
       <horizontal_alignment>2</horizontal_alignment>
@@ -616,7 +616,7 @@
       <name>Text Entry_13</name>
       <pv_name>$(P)$(R)T1Select</pv_name>
       <x>132</x>
-      <y>182</y>
+      <y>267</y>
       <width>120</width>
       <height>30</height>
     </widget>
@@ -624,7 +624,7 @@
       <name>Text Update_38</name>
       <pv_name>$(P)$(R)T1Select_RBV</pv_name>
       <x>257</x>
-      <y>182</y>
+      <y>267</y>
       <width>120</width>
       <height>30</height>
       <horizontal_alignment>1</horizontal_alignment>
@@ -740,7 +740,7 @@
       <name>Label_54</name>
       <text>Total Counts</text>
       <x>77</x>
-      <y>227</y>
+      <y>312</y>
       <width>175</width>
       <height>30</height>
       <horizontal_alignment>2</horizontal_alignment>
@@ -750,7 +750,7 @@
       <name>Text Update_50</name>
       <pv_name>$(P)$(R)CountTotal_RBV</pv_name>
       <x>257</x>
-      <y>227</y>
+      <y>312</y>
       <width>120</width>
       <height>30</height>
       <horizontal_alignment>1</horizontal_alignment>
@@ -760,7 +760,7 @@
       <name>Label_57</name>
       <text>Count Rate</text>
       <x>127</x>
-      <y>262</y>
+      <y>347</y>
       <width>125</width>
       <height>30</height>
       <horizontal_alignment>2</horizontal_alignment>
@@ -770,7 +770,7 @@
       <name>Text Update_51</name>
       <pv_name>$(P)$(R)CountRate_RBV</pv_name>
       <x>257</x>
-      <y>262</y>
+      <y>347</y>
       <width>120</width>
       <height>30</height>
       <horizontal_alignment>1</horizontal_alignment>
@@ -786,7 +786,7 @@
         </action>
       </actions>
       <x>382</x>
-      <y>147</y>
+      <y>267</y>
       <width>120</width>
       <tooltip>$(actions)</tooltip>
     </widget>
@@ -800,7 +800,7 @@
         </action>
       </actions>
       <x>507</x>
-      <y>147</y>
+      <y>267</y>
       <width>120</width>
       <tooltip>$(actions)</tooltip>
     </widget>
@@ -831,6 +831,46 @@
       <y>112</y>
       <width>120</width>
       <tooltip>$(actions)</tooltip>
+    </widget>
+    <widget type="textupdate" version="2.0.0">
+      <name>Text Update_52</name>
+      <pv_name>$(P)$(R)TSROIS:TSNumPoints</pv_name>
+      <x>257</x>
+      <y>182</y>
+      <width>120</width>
+      <height>30</height>
+      <horizontal_alignment>1</horizontal_alignment>
+      <vertical_alignment>1</vertical_alignment>
+    </widget>
+    <widget type="textupdate" version="2.0.0">
+      <name>Text Update_53</name>
+      <pv_name>$(P)$(R)TSROIS:TSCurrentPoint</pv_name>
+      <x>257</x>
+      <y>217</y>
+      <width>120</width>
+      <height>30</height>
+      <horizontal_alignment>1</horizontal_alignment>
+      <vertical_alignment>1</vertical_alignment>
+    </widget>
+    <widget type="label" version="2.0.0">
+      <name>Label_58</name>
+      <text>Num Time Slices</text>
+      <x>97</x>
+      <y>182</y>
+      <width>155</width>
+      <height>30</height>
+      <horizontal_alignment>2</horizontal_alignment>
+      <vertical_alignment>1</vertical_alignment>
+    </widget>
+    <widget type="label" version="2.0.0">
+      <name>Label_59</name>
+      <text>Current Time Slice</text>
+      <x>97</x>
+      <y>217</y>
+      <width>155</width>
+      <height>30</height>
+      <horizontal_alignment>2</horizontal_alignment>
+      <vertical_alignment>1</vertical_alignment>
     </widget>
   </widget>
   <widget type="group" version="3.0.0">
@@ -1358,7 +1398,7 @@
   <widget type="group" version="3.0.0">
     <name>Array Update Control &amp; Load Statistics</name>
     <x>895</x>
-    <y>405</y>
+    <y>510</y>
     <width>440</width>
     <height>335</height>
     <font>
