@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!--Saved on 2024-10-15 17:33:28 by mkp-->
+<!--Saved on 2024-10-16 15:28:19 by mkp-->
 <display version="2.0.0">
   <name>$(BL) ADtED Details</name>
   <width>1800</width>
@@ -49,7 +49,7 @@
       </background_color>
       <rules>
         <rule name="Enable Rule" prop_id="enabled" out_exp="false">
-          <exp bool_exp="pv0!=1">
+          <exp bool_exp="(pv0==0)||(pv0==6)">
             <value>true</value>
           </exp>
           <pv_name>$(P)$(R)DetectorState_RBV</pv_name>

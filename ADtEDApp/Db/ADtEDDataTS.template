@@ -393,22 +393,44 @@ record(dfanout, "$(P)$(T)TSSyncSize") {
 }
 
 # ///
-# /// Helpful record to erase/start the time series capture and also
-# /// generate the NDArray objects for the TS plugin chain.
+# /// Helpful records to erase/start the time series capture and also
+# /// generate the NDArray objects for the TS plugin chain. This does
+# /// nothing if the time series acquisition is in progress, to avoid
+# /// inconsistent data.
 # ///
 record(bo, "$(P)$(T)TSGo") {
   field(FLNK, "$(P)$(T)TSGo1")
 }
-record(sseq, "$(P)$(T)TSGo1") {
+record(sseq, "$(P)$(T)TSStopStart") {
   field(WAIT1, "Wait")
   field(WAIT2, "Wait")
   field(WAIT3, "Wait")
+  field(DOL1, "1")
+  field(LNK1, "$(P)$(T)TSCheck.PROC CA")
+  field(DOL2, "2")
+  field(LNK2, "$(P)$(T)TSROIS:TSControl CA")
+  field(DOL3, "0")
+  field(LNK3, "$(P)$(T)TSROIS:TSControl CA")
+}
+record(sseq, "$(P)$(T)TSGo1") {
+  field(WAIT1, "Wait")
+  field(WAIT2, "Wait")
+  field(DOL1, "1")
+  field(LNK1, "$(P)$(T)TSStopStart.PROC CA")
+  field(DOL2, "1")
+  field(LNK2, "$(P)$(T)TSTrigger CA")
+}
+record(sseq, "$(P)$(T)TSStop") {
+  field(WAIT1, "Wait")
   field(DOL1, "2")
   field(LNK1, "$(P)$(T)TSROIS:TSControl CA")
-  field(DOL2, "0")
-  field(LNK2, "$(P)$(T)TSROIS:TSControl CA")
-  field(DOL3, "1")
-  field(LNK3, "$(P)$(T)TSTrigger CA")
+}
+record(calcout, "$(P)$(T)TSCheck") {
+  field(INPA, "$(P)$(T)TSROIS:TSAcquiring")
+  field(CALC, "A=1")
+  field(OOPT, "When Non-zero")
+  field(DOPT, "Use CALC")
+  field(OUT, "$(P)$(T)TSStopStart.ABORT PP")
 }
 
 

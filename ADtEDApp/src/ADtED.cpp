@@ -1457,7 +1457,6 @@ void ADtED::eventTask(void)
   bool acquire = 0;
   bool error = true;
   int numChannels = 0;
-  epicsFloat64 stopDelay = 0;
   char pvName[s_ADTED_MAX_CHANNELS][s_ADTED_MAX_STRING_SIZE] = {{0}};
   string functionName(s_className + "::" + __func__);
  
@@ -1475,9 +1474,9 @@ void ADtED::eventTask(void)
 
     lock();
     setIntegerParam(ADAcquire, 0);
-    if (!error) {
-      setStringParam(ADStatusMessage, "Idle");
-    }
+    //    if (!error) {
+    //setStringParam(ADStatusMessage, "Idle");
+    //}
     callParamCallbacks();
     unlock();
 
@@ -1568,7 +1567,7 @@ void ADtED::eventTask(void)
     if (error) {
       setIntegerParam(ADStatus, ADStatusError);    
       acquire = false;
-    }
+    } 
 
     // Complete start callback
     callParamCallbacks();
@@ -1587,8 +1586,6 @@ void ADtED::eventTask(void)
       if (!acquire) {
 	// We are stopping
         lock();
-        setIntegerParam(ADStatus, ADStatusIdle);
-        epicsEventSignal(this->m_stopFrame);
 
 	// Stop monitor here
 	for (int channel=0; channel<numChannels; ++channel) {
@@ -1596,6 +1593,10 @@ void ADtED::eventTask(void)
 	    p_Monitor[channel]->stop();
 	  }
 	}
+
+	setIntegerParam(ADStatus, ADStatusReadout);
+	setStringParam(ADStatusMessage, "Generating Final Arrays");
+        epicsEventSignal(this->m_stopFrame);
 
 	// Zero the event rate params and channel packet rate
 	setIntegerParam(ADtEDEventRateParam, 0);
@@ -1606,15 +1607,6 @@ void ADtED::eventTask(void)
 	  setDoubleParam(chan, ADtEDSeqRateParam, 0.0);
 	  callParamCallbacks(chan);
 	}
-	
-	// Complete stop callback
-	callParamCallbacks();
-	getDoubleParam(ADtEDStopDelayParam, &stopDelay);
-	if (stopDelay > 0) {
-	  setStringParam(ADStatusMessage, "Stop Delay");
-	  epicsThreadSleep(stopDelay/s_ADTED_MSEC_TO_SEC);
-	}
-	setIntegerParam(ADtEDStopParam, 0);
 	callParamCallbacks();
 	unlock();
       } 
@@ -1757,6 +1749,8 @@ void ADtED::frameTask(void)
     
     callParamCallbacks();
 
+    
+    
     eventStatus = epicsEventWait(m_startFrame);          
     if (eventStatus == epicsEventWaitOK) {
       asynPrint(this->pasynUserSelf, ASYN_TRACE_FLOW, "%s start frame event.\n", functionName.c_str());
@@ -1800,6 +1794,8 @@ void ADtED::frameTask(void)
 	  getIntegerParam(ADtED2DSizeXParam, &size_x);
 	  getIntegerParam(ADtED2DSizeYParam, &size_y);
 	  getIntegerParam(ADtED2DSizeParam, &size_2d);
+
+	  //lock();
 	  
 	  // 1D TOF data (addr 0)
 	  if (count_1d && alloc_1d) {
@@ -1817,6 +1813,7 @@ void ADtED::frameTask(void)
 	    for (int ts=0; ts<size_ts; ++ts) {
 	      offset = ts * size_2d;
 	      generateNDArrayT(size_x, size_y, NDUInt32, m_DataIntTS, offset, arrayCounter, 2, nowTime);
+	      //epicsThreadSleep(1); // TODO - this is to test slow output
 	    }
 	  }
 	  // Single time slice from the series of 2D image data (addr 3)
@@ -1837,6 +1834,22 @@ void ADtED::frameTask(void)
       } // end of if (acquire || stopping)
       
     } // end of while(acquire)
+
+    // Complete stop callback
+    lock();
+    epicsFloat64 stopDelay = 0;
+    getDoubleParam(ADtEDStopDelayParam, &stopDelay);
+    if (stopDelay > 0) {
+      setStringParam(ADStatusMessage, "Stop Delay");
+      callParamCallbacks();
+      epicsThreadSleep(stopDelay/s_ADTED_MSEC_TO_SEC);
+    }
+    setStringParam(ADStatusMessage, "Idle");
+    setIntegerParam(ADStatus, ADStatusIdle);
+    callParamCallbacks();
+    setIntegerParam(ADtEDStopParam, 0);
+    callParamCallbacks();
+    unlock();
     
   } // end of while(1)
 
