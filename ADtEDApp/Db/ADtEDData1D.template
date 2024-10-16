@@ -220,18 +220,43 @@ record(bo, "$(P)$(T)1DXAxis_Auto") {
 }
 
 # ///
+# /// Set 1DXAxis_Start and 1DXAxis_Size automatically
+# ///
+record(calcout, "$(P)$(T)1DXAxis_Start_Auto") {
+  field(INPA, "$(P)$(T)1DXAxis_Auto CP")
+  field(INPB, "$(P)$(T)1DOffset_RBV CP")
+  field(INPC, "1000")
+  field(CALC, "A")
+  field(OOPT, "When Non-zero")
+  field(DOPT, "Use OCAL")
+  field(OCAL, "B/C")
+  field(OUT, "$(P)$(T)1DXAxis_Start PP")
+}
+record(calcout, "$(P)$(T)1DXAxis_Size_Auto") {
+  field(INPA, "$(P)$(T)1DXAxis_Auto CP")
+  field(INPB, "$(P)$(T)1DSize_RBV CP")
+  field(INPC, "1000")
+  field(CALC, "A")
+  field(OOPT, "When Non-zero")
+  field(DOPT, "Use OCAL")
+  field(OCAL, "B/C")
+  field(OUT, "$(P)$(T)1DXAxis_Size PP")
+}
+
+# ///
 # /// Process $(P)$(T)1DXAxis if XAxis_Auto is enabled and the ROI binning changes
 # ///
 record(calcout, "$(P)$(T)1DXAxis_Auto_Proc") {
   field(INPA, "$(P)$(T)1DXAxis_Auto CP")
   field(INPB, "$(P)$(T)1DROI:BinX CP")
   field(INPC, "$(P)$(T)1DXAxis_Size CP")
-  field(INPD, "$(1D_MAXSIZE)")
+  field(INPD, "$(P)$(T)1DSize_RBV CP")
+  field(INPE, "$(P)$(T)1DXAxis_Start CP")
   field(CALC, "A")
   field(OOPT, "When Non-zero")
   field(DOPT, "Use OCAL")
   field(OCAL, "D/B")
-  field(OUT, "$(P)$(T)1DXAxis_SizeBins PP")
+  field(OUT, "$(P)$(T)1DXAxis_NumBins PP")
   field(FLNK, "$(P)$(T)1DXAxis_Auto_Proc2")
 }
 record(calcout, "$(P)$(T)1DXAxis_Auto_Proc2") {
