@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!--Saved on 2024-10-16 15:28:19 by mkp-->
+<!--Saved on 2024-10-16 16:33:35 by mkp-->
 <display version="2.0.0">
   <name>$(BL) ADtED Details</name>
   <width>1800</width>
@@ -523,7 +523,7 @@
     <x>895</x>
     <y>25</y>
     <width>735</width>
-    <height>310</height>
+    <height>355</height>
     <font>
       <font name="Default Bold" family="Liberation Sans" style="BOLD" size="14.0">
       </font>
@@ -739,7 +739,7 @@
       <name>Label_54</name>
       <text>Total Counts</text>
       <x>77</x>
-      <y>192</y>
+      <y>227</y>
       <width>175</width>
       <height>30</height>
       <horizontal_alignment>2</horizontal_alignment>
@@ -749,7 +749,7 @@
       <name>Text Update_50</name>
       <pv_name>$(P)$(R)CountTotal_RBV</pv_name>
       <x>257</x>
-      <y>192</y>
+      <y>227</y>
       <width>120</width>
       <height>30</height>
       <horizontal_alignment>1</horizontal_alignment>
@@ -759,7 +759,7 @@
       <name>Label_57</name>
       <text>Count Rate</text>
       <x>127</x>
-      <y>227</y>
+      <y>262</y>
       <width>125</width>
       <height>30</height>
       <horizontal_alignment>2</horizontal_alignment>
@@ -769,7 +769,7 @@
       <name>Text Update_51</name>
       <pv_name>$(P)$(R)CountRate_RBV</pv_name>
       <x>257</x>
-      <y>227</y>
+      <y>262</y>
       <width>120</width>
       <height>30</height>
       <horizontal_alignment>1</horizontal_alignment>
@@ -830,6 +830,70 @@
       <y>112</y>
       <width>120</width>
       <tooltip>$(actions)</tooltip>
+    </widget>
+    <widget type="textupdate" version="2.0.0">
+      <name>Text Update_54</name>
+      <pv_name>$(P)$(R)TSROIS:TSNumPoints</pv_name>
+      <x>322</x>
+      <y>182</y>
+      <width>55</width>
+      <height>30</height>
+      <horizontal_alignment>1</horizontal_alignment>
+      <vertical_alignment>1</vertical_alignment>
+    </widget>
+    <widget type="textupdate" version="2.0.0">
+      <name>Text Update_55</name>
+      <pv_name>$(P)$(R)TSROIS:TSCurrentPoint</pv_name>
+      <x>257</x>
+      <y>182</y>
+      <width>55</width>
+      <height>30</height>
+      <horizontal_alignment>1</horizontal_alignment>
+      <vertical_alignment>1</vertical_alignment>
+    </widget>
+    <widget type="label" version="2.0.0">
+      <name>Label_60</name>
+      <text>Time Slice Series</text>
+      <x>112</x>
+      <y>182</y>
+      <width>140</width>
+      <height>30</height>
+      <horizontal_alignment>2</horizontal_alignment>
+      <vertical_alignment>1</vertical_alignment>
+    </widget>
+    <widget type="label" version="2.0.0">
+      <name>Label_61</name>
+      <text>/</text>
+      <x>312</x>
+      <y>182</y>
+      <width>10</width>
+      <height>30</height>
+      <horizontal_alignment>1</horizontal_alignment>
+      <vertical_alignment>1</vertical_alignment>
+    </widget>
+    <widget type="progressbar" version="2.0.0">
+      <name>Progress Bar</name>
+      <pv_name>$(P)$(R)TSProgressBar</pv_name>
+      <x>382</x>
+      <y>182</y>
+      <width>245</width>
+      <height>30</height>
+      <fill_color>
+        <color red="0" green="200" blue="0">
+        </color>
+      </fill_color>
+      <rules>
+        <rule name="Color Rule" prop_id="fill_color" out_exp="false">
+          <exp bool_exp="pv0&lt;pv1">
+            <value>
+              <color name="Button_Background" red="210" green="210" blue="210">
+              </color>
+            </value>
+          </exp>
+          <pv_name>$(P)$(R)TSProgressBar</pv_name>
+          <pv_name>$(P)$(R)TSProgressBar.HOPR</pv_name>
+        </rule>
+      </rules>
     </widget>
   </widget>
   <widget type="group" version="3.0.0">

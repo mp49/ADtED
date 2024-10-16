@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!--Saved on 2024-10-16 15:32:08 by mkp-->
+<!--Saved on 2024-10-16 16:36:42 by mkp-->
 <display version="2.0.0">
   <name>$(BL) ADtED TS Plot</name>
   <width>1280</width>
@@ -642,8 +642,8 @@
       <name>Text Update_165</name>
       <pv_name>$(P)$(R)TSROIS:TSCurrentPoint</pv_name>
       <x>147</x>
-      <y>162</y>
-      <width>130</width>
+      <y>92</y>
+      <width>60</width>
       <height>30</height>
       <horizontal_alignment>1</horizontal_alignment>
       <vertical_alignment>1</vertical_alignment>
@@ -651,18 +651,18 @@
     <widget type="textupdate" version="2.0.0">
       <name>Text Update_166</name>
       <pv_name>$(P)$(R)TSROIS:TSNumPoints</pv_name>
-      <x>147</x>
-      <y>127</y>
-      <width>130</width>
+      <x>217</x>
+      <y>92</y>
+      <width>60</width>
       <height>30</height>
       <horizontal_alignment>1</horizontal_alignment>
       <vertical_alignment>1</vertical_alignment>
     </widget>
     <widget type="label" version="2.0.0">
       <name>Label_126</name>
-      <text>Num Time Slices</text>
+      <text>Time Slice Series</text>
       <x>7</x>
-      <y>127</y>
+      <y>92</y>
       <width>135</width>
       <height>30</height>
       <horizontal_alignment>2</horizontal_alignment>
@@ -670,12 +670,12 @@
     </widget>
     <widget type="label" version="2.0.0">
       <name>Label_127</name>
-      <text>Current Time Slice</text>
-      <x>7</x>
-      <y>162</y>
-      <width>135</width>
+      <text>/</text>
+      <x>207</x>
+      <y>92</y>
+      <width>10</width>
       <height>30</height>
-      <horizontal_alignment>2</horizontal_alignment>
+      <horizontal_alignment>1</horizontal_alignment>
       <vertical_alignment>1</vertical_alignment>
     </widget>
     <widget type="action_button" version="3.0.0">
@@ -731,6 +731,40 @@
       <x>17</x>
       <y>57</y>
       <width>125</width>
+      <height>30</height>
+      <horizontal_alignment>2</horizontal_alignment>
+      <vertical_alignment>1</vertical_alignment>
+    </widget>
+    <widget type="progressbar" version="2.0.0">
+      <name>Progress Bar</name>
+      <pv_name>$(P)$(R)TSProgressBar</pv_name>
+      <x>147</x>
+      <y>127</y>
+      <width>130</width>
+      <height>30</height>
+      <fill_color>
+        <color red="0" green="200" blue="0">
+        </color>
+      </fill_color>
+      <rules>
+        <rule name="Color Rule" prop_id="fill_color" out_exp="false">
+          <exp bool_exp="pv0&lt;pv1">
+            <value>
+              <color name="Button_Background" red="210" green="210" blue="210">
+              </color>
+            </value>
+          </exp>
+          <pv_name>$(P)$(R)TSProgressBar</pv_name>
+          <pv_name>$(P)$(R)TSProgressBar.HOPR</pv_name>
+        </rule>
+      </rules>
+    </widget>
+    <widget type="label" version="2.0.0">
+      <name>Label_132</name>
+      <text>Progress</text>
+      <x>7</x>
+      <y>127</y>
+      <width>135</width>
       <height>30</height>
       <horizontal_alignment>2</horizontal_alignment>
       <vertical_alignment>1</vertical_alignment>

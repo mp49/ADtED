@@ -390,6 +390,7 @@ record(dfanout, "$(P)$(T)TSSyncSize") {
   field(DOL, "$(P)$(T)TSSize_RBV CP MS")
   field(OUTA, "$(P)$(T)T1Select.DRVH PP")
   field(OUTB, "$(P)$(T)TSROIS:TSNumPoints PP")
+  field(OUTC, "$(P)$(T)TSProgressBar.HOPR PP")
 }
 
 # ///
@@ -433,6 +434,14 @@ record(calcout, "$(P)$(T)TSCheck") {
   field(OUT, "$(P)$(T)TSStopStart.ABORT PP")
 }
 
+# ///
+# /// Time series progress bar
+# /// HOPR is set via $(P)$(T)TSSyncSize
+# ///
+record(longin, "$(P)$(T)TSProgressBar") {
+  field(INP, "$(P)$(T)TSROIS:TSCurrentPoint CP MS")
+  field(LOPR, "0")
+}
 
 #####################################################################
 # Records to help switch between manual and autoscale for the T1 2D plot
