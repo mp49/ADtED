@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!--Saved on 2024-10-17 15:09:19 by mkp-->
+<!--Saved on 2024-10-17 17:50:50 by mkp-->
 <display version="2.0.0">
   <name>$(BL) ADtED TS Plot</name>
   <width>1280</width>
@@ -102,8 +102,8 @@
     <name>Counting Statistics</name>
     <x>795</x>
     <y>45</y>
-    <width>350</width>
-    <height>290</height>
+    <width>320</width>
+    <height>235</height>
     <font>
       <font name="Default Bold" family="Liberation Sans" style="BOLD" size="14.0">
       </font>
@@ -111,7 +111,7 @@
     <widget type="textupdate" version="2.0.0">
       <name>Text Update_85</name>
       <pv_name>$(P)$(R)TSCount_RBV</pv_name>
-      <x>187</x>
+      <x>152</x>
       <y>157</y>
       <width>90</width>
       <height>30</height>
@@ -121,7 +121,7 @@
     <widget type="label" version="2.0.0">
       <name>Label_112</name>
       <text>TS Counting Ctrl</text>
-      <x>47</x>
+      <x>12</x>
       <y>157</y>
       <width>135</width>
       <height>30</height>
@@ -131,7 +131,7 @@
     <widget type="textupdate" version="2.0.0">
       <name>Text Update_86</name>
       <pv_name>$(P)$(R)CountTotal_RBV</pv_name>
-      <x>187</x>
+      <x>152</x>
       <y>87</y>
       <width>90</width>
       <height>30</height>
@@ -143,7 +143,7 @@
     <widget type="label" version="2.0.0">
       <name>Label_113</name>
       <text>Count Rate</text>
-      <x>57</x>
+      <x>22</x>
       <y>122</y>
       <width>125</width>
       <height>30</height>
@@ -153,7 +153,7 @@
     <widget type="textupdate" version="2.0.0">
       <name>Text Update_87</name>
       <pv_name>$(P)$(R)CountRate_RBV</pv_name>
-      <x>187</x>
+      <x>152</x>
       <y>122</y>
       <width>90</width>
       <height>30</height>
@@ -163,7 +163,7 @@
     <widget type="label" version="2.0.0">
       <name>Label_114</name>
       <text>Total Counts</text>
-      <x>87</x>
+      <x>52</x>
       <y>87</y>
       <width>95</width>
       <height>30</height>
@@ -173,7 +173,7 @@
     <widget type="textupdate" version="2.0.0">
       <name>Text Update_168</name>
       <pv_name>$(P)$(R)DetectorState_RBV</pv_name>
-      <x>92</x>
+      <x>57</x>
       <y>52</y>
       <width>90</width>
       <height>30</height>
@@ -183,7 +183,7 @@
     <widget type="textupdate" version="2.0.0">
       <name>Text Update_169</name>
       <pv_name>$(P)$(R)Pause</pv_name>
-      <x>187</x>
+      <x>152</x>
       <y>52</y>
       <width>90</width>
       <height>30</height>
@@ -200,7 +200,7 @@
         </action>
       </actions>
       <pv_name>$(P)$(R)Stop</pv_name>
-      <x>187</x>
+      <x>152</x>
       <y>17</y>
       <width>90</width>
       <background_color>
@@ -228,7 +228,7 @@
         </action>
       </actions>
       <pv_name>$(P)$(R)Start</pv_name>
-      <x>92</x>
+      <x>57</x>
       <y>17</y>
       <width>90</width>
       <background_color>
@@ -633,9 +633,9 @@
   <widget type="group" version="3.0.0">
     <name>Generate &amp; Analyze Time Slices </name>
     <x>795</x>
-    <y>335</y>
-    <width>350</width>
-    <height>290</height>
+    <y>280</y>
+    <width>320</width>
+    <height>220</height>
     <font>
       <font name="Default Bold" family="Liberation Sans" style="BOLD" size="14.0">
       </font>
@@ -643,7 +643,7 @@
     <widget type="textupdate" version="2.0.0">
       <name>Text Update_165</name>
       <pv_name>$(P)$(R)TSROIS:TSCurrentPoint</pv_name>
-      <x>147</x>
+      <x>127</x>
       <y>92</y>
       <width>60</width>
       <height>30</height>
@@ -653,7 +653,7 @@
     <widget type="textupdate" version="2.0.0">
       <name>Text Update_166</name>
       <pv_name>$(P)$(R)TSROIS:TSNumPoints</pv_name>
-      <x>217</x>
+      <x>197</x>
       <y>92</y>
       <width>60</width>
       <height>30</height>
@@ -665,7 +665,7 @@
       <text>Time Slice Series</text>
       <x>7</x>
       <y>92</y>
-      <width>135</width>
+      <width>115</width>
       <height>30</height>
       <horizontal_alignment>2</horizontal_alignment>
       <vertical_alignment>1</vertical_alignment>
@@ -673,7 +673,7 @@
     <widget type="label" version="2.0.0">
       <name>Label_127</name>
       <text>/</text>
-      <x>207</x>
+      <x>187</x>
       <y>92</y>
       <width>10</width>
       <height>30</height>
@@ -690,7 +690,7 @@
         </action>
       </actions>
       <pv_name>$(P)$(R)TSGo</pv_name>
-      <x>147</x>
+      <x>127</x>
       <y>22</y>
       <width>130</width>
       <background_color>
@@ -710,7 +710,7 @@
     <widget type="textupdate" version="2.0.0">
       <name>Text Update_167</name>
       <pv_name>$(P)$(R)TSROIS:TSAcquiring</pv_name>
-      <x>147</x>
+      <x>127</x>
       <y>57</y>
       <width>130</width>
       <height>30</height>
@@ -720,9 +720,9 @@
     <widget type="label" version="2.0.0">
       <name>Label_128</name>
       <text>Generate Arrays</text>
-      <x>17</x>
+      <x>12</x>
       <y>22</y>
-      <width>125</width>
+      <width>110</width>
       <height>30</height>
       <horizontal_alignment>2</horizontal_alignment>
       <vertical_alignment>1</vertical_alignment>
@@ -730,9 +730,9 @@
     <widget type="label" version="2.0.0">
       <name>Label_129</name>
       <text>State</text>
-      <x>17</x>
+      <x>62</x>
       <y>57</y>
-      <width>125</width>
+      <width>60</width>
       <height>30</height>
       <horizontal_alignment>2</horizontal_alignment>
       <vertical_alignment>1</vertical_alignment>
@@ -740,7 +740,7 @@
     <widget type="progressbar" version="2.0.0">
       <name>Progress Bar</name>
       <pv_name>$(P)$(R)TSProgressBar</pv_name>
-      <x>147</x>
+      <x>127</x>
       <y>127</y>
       <width>130</width>
       <height>30</height>
@@ -764,11 +764,112 @@
     <widget type="label" version="2.0.0">
       <name>Label_132</name>
       <text>Progress</text>
-      <x>7</x>
+      <x>42</x>
       <y>127</y>
-      <width>135</width>
+      <width>80</width>
       <height>30</height>
       <horizontal_alignment>2</horizontal_alignment>
+      <vertical_alignment>1</vertical_alignment>
+    </widget>
+  </widget>
+  <widget type="group" version="3.0.0">
+    <name>Binning &amp; Orientation Setting (read-only)</name>
+    <x>795</x>
+    <y>500</y>
+    <width>320</width>
+    <height>305</height>
+    <font>
+      <font name="Default Bold" family="Liberation Sans" style="BOLD" size="14.0">
+      </font>
+    </font>
+    <widget type="textupdate" version="2.0.0">
+      <name>Text Update_170</name>
+      <pv_name>$(P)$(R)TSROI:BinX_RBV</pv_name>
+      <x>147</x>
+      <y>17</y>
+      <width>90</width>
+      <height>30</height>
+      <horizontal_alignment>1</horizontal_alignment>
+      <vertical_alignment>1</vertical_alignment>
+    </widget>
+    <widget type="textupdate" version="2.0.0">
+      <name>Text Update_172</name>
+      <pv_name>$(P)$(R)TSROI:BinY_RBV</pv_name>
+      <x>147</x>
+      <y>52</y>
+      <width>90</width>
+      <height>30</height>
+      <horizontal_alignment>1</horizontal_alignment>
+      <vertical_alignment>1</vertical_alignment>
+    </widget>
+    <widget type="textupdate" version="2.0.0">
+      <name>Text Update_173</name>
+      <pv_name>$(P)$(R)TSROI:ReverseX_RBV</pv_name>
+      <x>147</x>
+      <y>87</y>
+      <width>90</width>
+      <height>30</height>
+      <horizontal_alignment>1</horizontal_alignment>
+      <vertical_alignment>1</vertical_alignment>
+    </widget>
+    <widget type="textupdate" version="2.0.0">
+      <name>Text Update_174</name>
+      <pv_name>$(P)$(R)TSROI:ReverseY_RBV</pv_name>
+      <x>147</x>
+      <y>122</y>
+      <width>90</width>
+      <height>30</height>
+      <horizontal_alignment>1</horizontal_alignment>
+      <vertical_alignment>1</vertical_alignment>
+    </widget>
+    <widget type="label" version="2.0.0">
+      <name>Label_133</name>
+      <text>Binning X</text>
+      <x>27</x>
+      <y>17</y>
+      <width>115</width>
+      <height>30</height>
+      <horizontal_alignment>2</horizontal_alignment>
+      <vertical_alignment>1</vertical_alignment>
+    </widget>
+    <widget type="label" version="2.0.0">
+      <name>Label_135</name>
+      <text>Binning Y</text>
+      <x>27</x>
+      <y>52</y>
+      <width>115</width>
+      <height>30</height>
+      <horizontal_alignment>2</horizontal_alignment>
+      <vertical_alignment>1</vertical_alignment>
+    </widget>
+    <widget type="label" version="2.0.0">
+      <name>Label_136</name>
+      <text>Reverse X</text>
+      <x>27</x>
+      <y>87</y>
+      <width>115</width>
+      <height>30</height>
+      <horizontal_alignment>2</horizontal_alignment>
+      <vertical_alignment>1</vertical_alignment>
+    </widget>
+    <widget type="label" version="2.0.0">
+      <name>Label_137</name>
+      <text>Reverse Y</text>
+      <x>27</x>
+      <y>122</y>
+      <width>115</width>
+      <height>30</height>
+      <horizontal_alignment>2</horizontal_alignment>
+      <vertical_alignment>1</vertical_alignment>
+    </widget>
+    <widget type="label" version="2.0.0">
+      <name>Label_138</name>
+      <text>These are set via the main detail screen or the 2D image display screens.</text>
+      <x>22</x>
+      <y>172</y>
+      <width>240</width>
+      <height>75</height>
+      <horizontal_alignment>1</horizontal_alignment>
       <vertical_alignment>1</vertical_alignment>
     </widget>
   </widget>

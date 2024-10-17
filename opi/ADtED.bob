@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!--Saved on 2024-10-17 15:07:53 by mkp-->
+<!--Saved on 2024-10-17 17:37:48 by mkp-->
 <display version="2.0.0">
   <name>$(BL) ADtED Details</name>
   <width>1800</width>
@@ -525,9 +525,9 @@
   <widget type="group" version="3.0.0">
     <name>ADtED Data Integration Control &amp; Plugin Control</name>
     <x>895</x>
-    <y>25</y>
+    <y>390</y>
     <width>735</width>
-    <height>355</height>
+    <height>535</height>
     <font>
       <font name="Default Bold" family="Liberation Sans" style="BOLD" size="14.0">
       </font>
@@ -900,6 +900,144 @@
           <pv_name>$(P)$(R)TSProgressBar.HOPR</pv_name>
         </rule>
       </rules>
+    </widget>
+    <widget type="textentry" version="3.0.0">
+      <name>Text Entry_16</name>
+      <pv_name>$(P)$(R)BinX</pv_name>
+      <x>132</x>
+      <y>342</y>
+      <width>120</width>
+      <height>30</height>
+    </widget>
+    <widget type="label" version="2.0.0">
+      <name>Label_63</name>
+      <text>Bin X</text>
+      <x>7</x>
+      <y>342</y>
+      <width>120</width>
+      <height>30</height>
+      <horizontal_alignment>2</horizontal_alignment>
+      <vertical_alignment>1</vertical_alignment>
+    </widget>
+    <widget type="textupdate" version="2.0.0">
+      <name>Text Update_56</name>
+      <pv_name>$(P)$(R)BinX_RBV</pv_name>
+      <x>257</x>
+      <y>342</y>
+      <width>120</width>
+      <height>30</height>
+      <horizontal_alignment>1</horizontal_alignment>
+      <vertical_alignment>1</vertical_alignment>
+    </widget>
+    <widget type="label" version="2.0.0">
+      <name>Label_66</name>
+      <text>Bin Y</text>
+      <x>7</x>
+      <y>377</y>
+      <width>120</width>
+      <height>30</height>
+      <horizontal_alignment>2</horizontal_alignment>
+      <vertical_alignment>1</vertical_alignment>
+    </widget>
+    <widget type="textentry" version="3.0.0">
+      <name>Text Entry_17</name>
+      <pv_name>$(P)$(R)BinY</pv_name>
+      <x>132</x>
+      <y>377</y>
+      <width>120</width>
+      <height>30</height>
+    </widget>
+    <widget type="textupdate" version="2.0.0">
+      <name>Text Update_57</name>
+      <pv_name>$(P)$(R)BinY_RBV</pv_name>
+      <x>257</x>
+      <y>377</y>
+      <width>120</width>
+      <height>30</height>
+      <horizontal_alignment>1</horizontal_alignment>
+      <vertical_alignment>1</vertical_alignment>
+    </widget>
+    <widget type="label" version="2.0.0">
+      <name>Label_67</name>
+      <text>Reverse X</text>
+      <x>17</x>
+      <y>412</y>
+      <width>110</width>
+      <height>30</height>
+      <horizontal_alignment>2</horizontal_alignment>
+      <vertical_alignment>1</vertical_alignment>
+    </widget>
+    <widget type="combo" version="2.0.0">
+      <name>Combo Box_10</name>
+      <pv_name>$(P)$(R)ReverseX</pv_name>
+      <x>132</x>
+      <y>412</y>
+      <width>120</width>
+      <background_color>
+        <color name="Write_Background" red="128" green="255" blue="255">
+        </color>
+      </background_color>
+    </widget>
+    <widget type="textupdate" version="2.0.0">
+      <name>Text Update_58</name>
+      <pv_name>$(P)$(R)ReverseX_RBV</pv_name>
+      <x>257</x>
+      <y>412</y>
+      <width>120</width>
+      <height>30</height>
+      <horizontal_alignment>1</horizontal_alignment>
+      <vertical_alignment>1</vertical_alignment>
+    </widget>
+    <widget type="label" version="2.0.0">
+      <name>Label_68</name>
+      <text>Reverse Y</text>
+      <x>17</x>
+      <y>447</y>
+      <width>110</width>
+      <height>30</height>
+      <horizontal_alignment>2</horizontal_alignment>
+      <vertical_alignment>1</vertical_alignment>
+    </widget>
+    <widget type="combo" version="2.0.0">
+      <name>Combo Box_11</name>
+      <pv_name>$(P)$(R)ReverseY</pv_name>
+      <x>132</x>
+      <y>447</y>
+      <width>120</width>
+      <background_color>
+        <color name="Write_Background" red="128" green="255" blue="255">
+        </color>
+      </background_color>
+    </widget>
+    <widget type="textupdate" version="2.0.0">
+      <name>Text Update_59</name>
+      <pv_name>$(P)$(R)ReverseY_RBV</pv_name>
+      <x>257</x>
+      <y>447</y>
+      <width>120</width>
+      <height>30</height>
+      <horizontal_alignment>1</horizontal_alignment>
+      <vertical_alignment>1</vertical_alignment>
+    </widget>
+    <widget type="label" version="2.0.0">
+      <name>Label_69</name>
+      <text>Control Binning &amp; Orientation</text>
+      <x>132</x>
+      <y>312</y>
+      <width>245</width>
+      <height>30</height>
+      <horizontal_alignment>1</horizontal_alignment>
+      <vertical_alignment>1</vertical_alignment>
+    </widget>
+    <widget type="label" version="2.0.0">
+      <name>Label_70</name>
+      <text>These binning &amp; orientation settings affect all the 2D image displays and 2D image processing including the 2D file saving.</text>
+      <x>392</x>
+      <y>342</y>
+      <width>240</width>
+      <height>135</height>
+      <horizontal_alignment>1</horizontal_alignment>
+      <vertical_alignment>1</vertical_alignment>
     </widget>
   </widget>
   <widget type="group" version="3.0.0">
@@ -1427,7 +1565,7 @@
   <widget type="group" version="3.0.0">
     <name>Array Update Control &amp; Load Statistics</name>
     <x>895</x>
-    <y>510</y>
+    <y>50</y>
     <width>440</width>
     <height>335</height>
     <font>

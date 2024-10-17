@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!--Saved on 2024-10-17 15:08:25 by mkp-->
+<!--Saved on 2024-10-17 17:41:40 by mkp-->
 <display version="2.0.0">
   <name>$(BL) ADtED 2D Plot</name>
   <width>1320</width>
@@ -112,80 +112,19 @@
     <vertical_alignment>1</vertical_alignment>
   </widget>
   <widget type="group" version="3.0.0">
-    <name>Binning &amp; Scaling Control</name>
+    <name>Binning &amp; Orientation Control</name>
     <x>955</x>
     <y>275</y>
     <width>330</width>
-    <height>270</height>
     <font>
       <font name="Default Bold" family="Liberation Sans" style="BOLD" size="14.0">
       </font>
     </font>
     <widget type="label" version="2.0.0">
-      <name>Label_85</name>
-      <text>Divisor Ctrl</text>
-      <x>7</x>
-      <y>17</y>
-      <width>80</width>
-      <height>30</height>
-      <horizontal_alignment>2</horizontal_alignment>
-      <vertical_alignment>1</vertical_alignment>
-    </widget>
-    <widget type="combo" version="2.0.0">
-      <name>Combo Box_15</name>
-      <pv_name>$(P)$(R)2DROI:EnableScale</pv_name>
-      <x>92</x>
-      <y>17</y>
-      <width>90</width>
-      <background_color>
-        <color name="Write_Background" red="128" green="255" blue="255">
-        </color>
-      </background_color>
-      <border_alarm_sensitive>false</border_alarm_sensitive>
-    </widget>
-    <widget type="textupdate" version="2.0.0">
-      <name>Text Update_78</name>
-      <pv_name>$(P)$(R)2DROI:EnableScale_RBV</pv_name>
-      <x>187</x>
-      <y>17</y>
-      <width>90</width>
-      <height>30</height>
-      <vertical_alignment>1</vertical_alignment>
-      <border_alarm_sensitive>false</border_alarm_sensitive>
-    </widget>
-    <widget type="textentry" version="3.0.0">
-      <name>Text Entry_10</name>
-      <pv_name>$(P)$(R)2DROI:Scale</pv_name>
-      <x>92</x>
-      <y>52</y>
-      <width>90</width>
-      <height>30</height>
-    </widget>
-    <widget type="label" version="2.0.0">
-      <name>Label_86</name>
-      <text>Divisor</text>
-      <x>7</x>
-      <y>52</y>
-      <width>80</width>
-      <height>30</height>
-      <horizontal_alignment>2</horizontal_alignment>
-      <vertical_alignment>1</vertical_alignment>
-    </widget>
-    <widget type="textupdate" version="2.0.0">
-      <name>Text Update_79</name>
-      <pv_name>$(P)$(R)2DROI:Scale_RBV</pv_name>
-      <x>187</x>
-      <y>52</y>
-      <width>90</width>
-      <height>30</height>
-      <vertical_alignment>1</vertical_alignment>
-      <border_alarm_sensitive>false</border_alarm_sensitive>
-    </widget>
-    <widget type="label" version="2.0.0">
       <name>Label_87</name>
       <text>Binning X</text>
       <x>7</x>
-      <y>87</y>
+      <y>17</y>
       <width>80</width>
       <height>30</height>
       <horizontal_alignment>2</horizontal_alignment>
@@ -193,9 +132,9 @@
     </widget>
     <widget type="textentry" version="3.0.0">
       <name>Text Entry_11</name>
-      <pv_name>$(P)$(R)2DROI:BinX</pv_name>
+      <pv_name>$(P)$(R)BinX</pv_name>
       <x>92</x>
-      <y>87</y>
+      <y>17</y>
       <width>90</width>
       <height>30</height>
     </widget>
@@ -203,7 +142,7 @@
       <name>Text Update_80</name>
       <pv_name>$(P)$(R)2DROI:BinX_RBV</pv_name>
       <x>187</x>
-      <y>87</y>
+      <y>17</y>
       <width>90</width>
       <height>30</height>
       <vertical_alignment>1</vertical_alignment>
@@ -213,7 +152,7 @@
       <name>Label_98</name>
       <text>Binning Y</text>
       <x>7</x>
-      <y>122</y>
+      <y>52</y>
       <width>80</width>
       <height>30</height>
       <horizontal_alignment>2</horizontal_alignment>
@@ -221,9 +160,9 @@
     </widget>
     <widget type="textentry" version="3.0.0">
       <name>Text Entry_36</name>
-      <pv_name>$(P)$(R)2DROI:BinY</pv_name>
+      <pv_name>$(P)$(R)BinY</pv_name>
       <x>92</x>
-      <y>122</y>
+      <y>52</y>
       <width>90</width>
       <height>30</height>
     </widget>
@@ -231,7 +170,7 @@
       <name>Text Update_127</name>
       <pv_name>$(P)$(R)2DROI:BinY_RBV</pv_name>
       <x>187</x>
-      <y>122</y>
+      <y>52</y>
       <width>90</width>
       <height>30</height>
       <vertical_alignment>1</vertical_alignment>
@@ -239,9 +178,9 @@
     </widget>
     <widget type="combo" version="2.0.0">
       <name>Combo Box_16</name>
-      <pv_name>$(P)$(R)2DROI:ReverseX</pv_name>
+      <pv_name>$(P)$(R)ReverseX</pv_name>
       <x>92</x>
-      <y>157</y>
+      <y>87</y>
       <width>90</width>
       <background_color>
         <color name="Write_Background" red="128" green="255" blue="255">
@@ -253,7 +192,7 @@
       <name>Text Update_128</name>
       <pv_name>$(P)$(R)2DROI:ReverseX_RBV</pv_name>
       <x>187</x>
-      <y>157</y>
+      <y>87</y>
       <width>90</width>
       <height>30</height>
       <vertical_alignment>1</vertical_alignment>
@@ -263,7 +202,7 @@
       <name>Label_99</name>
       <text>Reverse X</text>
       <x>7</x>
-      <y>157</y>
+      <y>87</y>
       <width>80</width>
       <height>30</height>
       <horizontal_alignment>2</horizontal_alignment>
@@ -271,9 +210,9 @@
     </widget>
     <widget type="combo" version="2.0.0">
       <name>Combo Box_17</name>
-      <pv_name>$(P)$(R)2DROI:ReverseY</pv_name>
+      <pv_name>$(P)$(R)ReverseY</pv_name>
       <x>92</x>
-      <y>192</y>
+      <y>122</y>
       <width>90</width>
       <background_color>
         <color name="Write_Background" red="128" green="255" blue="255">
@@ -285,7 +224,7 @@
       <name>Text Update_129</name>
       <pv_name>$(P)$(R)2DROI:ReverseY_RBV</pv_name>
       <x>187</x>
-      <y>192</y>
+      <y>122</y>
       <width>90</width>
       <height>30</height>
       <vertical_alignment>1</vertical_alignment>
@@ -295,7 +234,7 @@
       <name>Label_100</name>
       <text>Reverse Y</text>
       <x>7</x>
-      <y>192</y>
+      <y>122</y>
       <width>80</width>
       <height>30</height>
       <horizontal_alignment>2</horizontal_alignment>
@@ -693,7 +632,7 @@
   <widget type="group" version="3.0.0">
     <name>Reset/Clear Array</name>
     <x>955</x>
-    <y>545</y>
+    <y>475</y>
     <width>330</width>
     <height>85</height>
     <font>
@@ -948,7 +887,7 @@
   <widget type="group" version="3.0.0">
     <name>Cursor Position &amp; Profile Plots</name>
     <x>955</x>
-    <y>630</y>
+    <y>560</y>
     <width>330</width>
     <height>180</height>
     <font>

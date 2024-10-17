@@ -107,5 +107,111 @@ record(int64in, "$(P)$(T)CountTotal_RBV") {
   info(archive, "Scan, 00:00:10, VAL")
 }
 
+#####################################################################
+# These records provide support for setting the 2DROI, T1ROI and TSROI
+# binning and reverse parameters. These are set in the first ROI plugin
+# in each plugin chain. These records redefine some from ADBase.
+
+# ///
+# /// Set the X binning
+# ///
+record(longout, "$(P)$(T)BinX") {
+  field(PINI, "YES")
+  field(DTYP, "asynInt32")
+  field(OUT,  "@asyn($(T_PORT),$(T_ADDR),$(T_TIMEOUT=1))BIN_X")
+  field(VAL,  "1")
+  field(DRVL, "1")
+  field(ASG, "BEAMLINE")
+  field(FLNK, "$(P)$(T)BinXFan")
+  info(autosaveFields, "VAL")
+}
+record(dfanout, "$(P)$(T)BinXFan") {
+  field(OMSL, "closed_loop")
+  field(DOL, "$(P)$(T)BinX")
+  field(OUTA, "$(P)$(T)2DROI:BinX PP")
+  field(OUTB, "$(P)$(T)T1ROI:BinX PP")
+  field(OUTC, "$(P)$(T)TSROI:BinX PP")
+}
+record(longout, "$(P)$(T)BinXDRVH") {
+  field(OMSL, "closed_loop")
+  field(DOL, "$(P)$(T)2DSizeX_RBV CP")
+  field(OUT, "$(P)$(T)BinX.DRVH PP")
+}
+
+# ///
+# /// Set the Y binning
+# ///
+record(longout, "$(P)$(T)BinY") {
+  field(PINI, "YES")
+  field(DTYP, "asynInt32")
+  field(OUT,  "@asyn($(T_PORT),$(T_ADDR),$(T_TIMEOUT=1))BIN_Y")
+  field(VAL,  "1")
+  field(DRVL, "1")
+  field(ASG, "BEAMLINE")
+  field(FLNK, "$(P)$(T)BinYFan")
+  info(autosaveFields, "VAL")
+}
+record(dfanout, "$(P)$(T)BinYFan") {
+  field(OMSL, "closed_loop")
+  field(DOL, "$(P)$(T)BinY")
+  field(OUTA, "$(P)$(T)2DROI:BinY PP")
+  field(OUTB, "$(P)$(T)T1ROI:BinY PP")
+  field(OUTC, "$(P)$(T)TSROI:BinY PP")
+}
+record(longout, "$(P)$(T)BinYDRVH") {
+  field(OMSL, "closed_loop")
+  field(DOL, "$(P)$(T)2DSizeY_RBV CP")
+  field(OUT, "$(P)$(T)BinY.DRVH PP")
+}
+
+# ///
+# /// Set the reverse X
+# ///
+record(bo, "$(P)$(T)ReverseX") {
+  field(PINI, "YES")
+  field(DTYP, "asynInt32")
+  field(OUT,  "@asyn($(T_PORT),$(T_ADDR),$(T_TIMEOUT=1))REVERSE_X")
+  field(ZNAM, "No")
+  field(ONAM, "Yes")
+  field(VAL,  "0")
+  field(ASG, "BEAMLINE")
+  field(FLNK, "$(P)$(T)ReverseXFan")
+  info(autosaveFields, "VAL")
+}
+record(dfanout, "$(P)$(T)ReverseXFan") {
+  field(OMSL, "closed_loop")
+  field(DOL, "$(P)$(T)ReverseX")
+  field(OUTA, "$(P)$(T)2DROI:ReverseX PP")
+  field(OUTB, "$(P)$(T)T1ROI:ReverseX PP")
+  field(OUTC, "$(P)$(T)TSROI:ReverseX PP")
+}
+
+# ///
+# /// Set the reverse Y
+# ///
+record(bo, "$(P)$(T)ReverseY") {
+  field(PINI, "YES")
+  field(DTYP, "asynInt32")
+  field(OUT,  "@asyn($(T_PORT),$(T_ADDR),$(T_TIMEOUT=1))REVERSE_Y")
+  field(ZNAM, "No")
+  field(ONAM, "Yes")
+  field(VAL,  "0")
+  field(ASG, "BEAMLINE")
+  field(FLNK, "$(P)$(T)ReverseYFan")
+  info(autosaveFields, "VAL")
+}
+record(dfanout, "$(P)$(T)ReverseYFan") {
+  field(OMSL, "closed_loop")
+  field(DOL, "$(P)$(T)ReverseY")
+  field(OUTA, "$(P)$(T)2DROI:ReverseY PP")
+  field(OUTB, "$(P)$(T)T1ROI:ReverseY PP")
+  field(OUTC, "$(P)$(T)TSROI:ReverseY PP")
+}
+
+
+
+
+
+
 
 
