@@ -168,12 +168,17 @@ record(dfanout, "$(P)$(T)ResetT1Plugins") {
 }
 
 #####################################################################
-# Reserve the T1ROIS:0 ROI
+# Reserve the T1ROIS:0/1 ROI
 
 record(stringout, "$(P)$(T)T1ROIS:Reserve") {
   field(PINI, "YES")
-  field(VAL, "Full Area")
+  field(VAL, "Reserved")
   field(OUT, "$(P)$(T)T1ROIS:0:Name PP")
+  field(FLNK, "$(P)$(T)T1ROIS:Reserve1")
+}
+record(stringout, "$(P)$(T)T1ROIS:Reserve1") {
+  field(VAL, "Time Series Partial Area")
+  field(OUT, "$(P)$(T)T1ROIS:1:Name PP")
 }
 
 #####################################################################

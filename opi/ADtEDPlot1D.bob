@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!--Saved on 2024-10-16 18:21:35 by mkp-->
+<!--Saved on 2024-10-17 10:15:12 by mkp-->
 <display version="2.0.0">
   <name>$(BL) ADtED 1D Plot</name>
-  <width>1280</width>
+  <width>1400</width>
   <height>800</height>
   <grid_step_x>5</grid_step_x>
   <grid_step_y>5</grid_step_y>
@@ -10,8 +10,8 @@
     <name>Array Data</name>
     <x>5</x>
     <y>45</y>
-    <width>905</width>
-    <height>445</height>
+    <width>1085</width>
+    <height>520</height>
     <font>
       <font name="Default Bold" family="Liberation Sans" style="BOLD" size="14.0">
       </font>
@@ -20,8 +20,8 @@
       <name>X/Y Plot</name>
       <x>2</x>
       <y>12</y>
-      <width>860</width>
-      <height>390</height>
+      <width>1040</width>
+      <height>470</height>
       <x_axis>
         <title>Time of Flight (ms)</title>
         <autoscale>true</autoscale>
@@ -99,11 +99,11 @@
     <vertical_alignment>1</vertical_alignment>
   </widget>
   <widget type="group" version="3.0.0">
-    <name>X Axis Scale Parameters</name>
+    <name>X Axis Scale Parameters (Automatically Generated)</name>
     <x>610</x>
-    <y>490</y>
-    <width>265</width>
-    <height>270</height>
+    <y>565</y>
+    <width>480</width>
+    <height>190</height>
     <font>
       <font name="Default Bold" family="Liberation Sans" style="BOLD" size="14.0">
       </font>
@@ -113,6 +113,7 @@
       <text>Start</text>
       <x>7</x>
       <y>52</y>
+      <width>80</width>
       <height>30</height>
       <horizontal_alignment>2</horizontal_alignment>
       <vertical_alignment>1</vertical_alignment>
@@ -122,6 +123,7 @@
       <text>Size</text>
       <x>7</x>
       <y>87</y>
+      <width>80</width>
       <height>30</height>
       <horizontal_alignment>2</horizontal_alignment>
       <vertical_alignment>1</vertical_alignment>
@@ -129,8 +131,8 @@
     <widget type="label" version="2.0.0">
       <name>Label_24</name>
       <text>Bin Size</text>
-      <x>7</x>
-      <y>122</y>
+      <x>187</x>
+      <y>17</y>
       <height>30</height>
       <horizontal_alignment>2</horizontal_alignment>
       <vertical_alignment>1</vertical_alignment>
@@ -138,8 +140,8 @@
     <widget type="textupdate" version="2.0.0">
       <name>Text Update_14</name>
       <pv_name>$(P)$(R)1DXAxis_NumBins.DRVH</pv_name>
-      <x>112</x>
-      <y>192</y>
+      <x>292</x>
+      <y>87</y>
       <width>80</width>
       <height>30</height>
       <horizontal_alignment>1</horizontal_alignment>
@@ -148,8 +150,8 @@
     <widget type="label" version="2.0.0">
       <name>Label_25</name>
       <text>Max Num Bins</text>
-      <x>7</x>
-      <y>192</y>
+      <x>187</x>
+      <y>87</y>
       <height>30</height>
       <horizontal_alignment>2</horizontal_alignment>
       <vertical_alignment>1</vertical_alignment>
@@ -157,8 +159,8 @@
     <widget type="label" version="2.0.0">
       <name>Label_26</name>
       <text>Num Bins</text>
-      <x>7</x>
-      <y>157</y>
+      <x>187</x>
+      <y>52</y>
       <height>30</height>
       <horizontal_alignment>2</horizontal_alignment>
       <vertical_alignment>1</vertical_alignment>
@@ -168,6 +170,7 @@
       <text>Auto</text>
       <x>7</x>
       <y>17</y>
+      <width>80</width>
       <height>30</height>
       <horizontal_alignment>2</horizontal_alignment>
       <vertical_alignment>1</vertical_alignment>
@@ -175,8 +178,8 @@
     <widget type="textupdate" version="2.0.0">
       <name>Text Update_112</name>
       <pv_name>$(P)$(R)1DXAxis_NumBins</pv_name>
-      <x>112</x>
-      <y>157</y>
+      <x>292</x>
+      <y>52</y>
       <width>80</width>
       <height>30</height>
       <horizontal_alignment>1</horizontal_alignment>
@@ -185,8 +188,8 @@
     <widget type="textupdate" version="2.0.0">
       <name>Text Update_111</name>
       <pv_name>$(P)$(R)1DXAxis_BinSize</pv_name>
-      <x>112</x>
-      <y>122</y>
+      <x>292</x>
+      <y>17</y>
       <width>80</width>
       <height>30</height>
       <horizontal_alignment>1</horizontal_alignment>
@@ -195,7 +198,7 @@
     <widget type="textupdate" version="2.0.0">
       <name>Text Update_113</name>
       <pv_name>$(P)$(R)1DXAxis_Start</pv_name>
-      <x>112</x>
+      <x>92</x>
       <y>52</y>
       <width>80</width>
       <height>30</height>
@@ -205,7 +208,7 @@
     <widget type="textupdate" version="2.0.0">
       <name>Text Update_114</name>
       <pv_name>$(P)$(R)1DXAxis_Size</pv_name>
-      <x>112</x>
+      <x>92</x>
       <y>87</y>
       <width>80</width>
       <height>30</height>
@@ -215,7 +218,7 @@
     <widget type="textupdate" version="2.0.0">
       <name>Text Update_115</name>
       <pv_name>$(P)$(R)1DXAxis_Auto</pv_name>
-      <x>112</x>
+      <x>92</x>
       <y>17</y>
       <width>80</width>
       <height>30</height>
@@ -225,7 +228,7 @@
   </widget>
   <widget type="group" version="3.0.0">
     <name>Binning &amp; Scaling Control</name>
-    <x>910</x>
+    <x>1090</x>
     <y>285</y>
     <width>320</width>
     <height>175</height>
@@ -325,7 +328,7 @@
   <widget type="group" version="3.0.0">
     <name>ROIs</name>
     <x>5</x>
-    <y>490</y>
+    <y>565</y>
     <width>605</width>
     <height>190</height>
     <font>
@@ -567,7 +570,7 @@
   </widget>
   <widget type="group" version="3.0.0">
     <name>Acquisition &amp; Statistics</name>
-    <x>910</x>
+    <x>1090</x>
     <y>45</y>
     <width>320</width>
     <height>240</height>
@@ -714,7 +717,7 @@
   </widget>
   <widget type="group" version="3.0.0">
     <name>Reset/Clear Array</name>
-    <x>910</x>
+    <x>1090</x>
     <y>460</y>
     <width>320</width>
     <height>105</height>

@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!--Saved on 2024-10-16 17:09:44 by mkp-->
+<!--Saved on 2024-10-17 11:27:10 by mkp-->
 <display version="2.0.0">
   <name>$(BL) ADtED 2D Plot</name>
   <width>1320</width>
@@ -48,6 +48,18 @@
           </exp>
           <pv_name>$(P)$(R)2DSTAT:CursorShow</pv_name>
         </rule>
+        <rule name="ROI 1 Visible Rule" prop_id="rois[0].visible" out_exp="false">
+          <exp bool_exp="pv0==1">
+            <value>true</value>
+          </exp>
+          <pv_name>$(P)$(R)2DROIS:1:Show</pv_name>
+        </rule>
+        <rule name="ROI 2 Visible Rule" prop_id="rois[1].visible" out_exp="false">
+          <exp bool_exp="pv0==1">
+            <value>true</value>
+          </exp>
+          <pv_name>$(P)$(R)2DROIS:2:Show</pv_name>
+        </rule>
       </rules>
       <limits_from_pv>true</limits_from_pv>
       <unsigned>true</unsigned>
@@ -60,7 +72,7 @@
             <color name="Write_Background" red="128" green="255" blue="255">
             </color>
           </color>
-          <visible>true</visible>
+          <visible>false</visible>
           <interactive>true</interactive>
           <x_pv>$(P)$(R)2DROIS:1:MinX</x_pv>
           <y_pv>$(P)$(R)2DROIS:1:MinY</y_pv>
@@ -74,7 +86,7 @@
             <color name="Background" red="255" green="255" blue="255">
             </color>
           </color>
-          <visible>true</visible>
+          <visible>false</visible>
           <interactive>true</interactive>
           <x_pv>$(P)$(R)2DROIS:2:MinX</x_pv>
           <y_pv>$(P)$(R)2DROIS:2:MinY</y_pv>
@@ -294,7 +306,7 @@
     <name>ROIs</name>
     <x>5</x>
     <y>810</y>
-    <width>950</width>
+    <width>955</width>
     <height>185</height>
     <font>
       <font name="Default Bold" family="Liberation Sans" style="BOLD" size="14.0">
@@ -303,7 +315,7 @@
     <widget type="label" version="2.0.0">
       <name>Label_89</name>
       <text>Start X</text>
-      <x>167</x>
+      <x>112</x>
       <y>12</y>
       <width>105</width>
       <height>25</height>
@@ -313,7 +325,7 @@
     <widget type="label" version="2.0.0">
       <name>Label_90</name>
       <text>Size X</text>
-      <x>277</x>
+      <x>222</x>
       <y>12</y>
       <height>25</height>
       <horizontal_alignment>1</horizontal_alignment>
@@ -322,7 +334,7 @@
     <widget type="label" version="2.0.0">
       <name>Label_91</name>
       <text>Min</text>
-      <x>607</x>
+      <x>552</x>
       <y>12</y>
       <width>65</width>
       <height>25</height>
@@ -332,7 +344,7 @@
     <widget type="label" version="2.0.0">
       <name>Label_92</name>
       <text>Max</text>
-      <x>677</x>
+      <x>622</x>
       <y>12</y>
       <width>65</width>
       <height>25</height>
@@ -342,7 +354,7 @@
     <widget type="label" version="2.0.0">
       <name>Label_93</name>
       <text>Mean</text>
-      <x>747</x>
+      <x>692</x>
       <y>12</y>
       <width>65</width>
       <height>25</height>
@@ -352,7 +364,7 @@
     <widget type="label" version="2.0.0">
       <name>Label_94</name>
       <text>Total</text>
-      <x>817</x>
+      <x>762</x>
       <y>12</y>
       <width>65</width>
       <height>25</height>
@@ -372,7 +384,7 @@
     <widget type="textentry" version="3.0.0">
       <name>Text Entry_16</name>
       <pv_name>$(P)$(R)2DROIS:1:MinX</pv_name>
-      <x>167</x>
+      <x>112</x>
       <y>37</y>
       <width>50</width>
       <height>30</height>
@@ -380,7 +392,7 @@
     <widget type="textentry" version="3.0.0">
       <name>Text Entry_17</name>
       <pv_name>$(P)$(R)2DROIS:1:SizeX</pv_name>
-      <x>277</x>
+      <x>222</x>
       <y>37</y>
       <width>50</width>
       <height>30</height>
@@ -388,7 +400,7 @@
     <widget type="textupdate" version="2.0.0">
       <name>Text Update_92</name>
       <pv_name>$(P)$(R)2DROIS:1:MinValue_RBV</pv_name>
-      <x>607</x>
+      <x>552</x>
       <y>37</y>
       <width>65</width>
       <height>30</height>
@@ -397,7 +409,7 @@
     <widget type="textupdate" version="2.0.0">
       <name>Text Update_93</name>
       <pv_name>$(P)$(R)2DROIS:1:MaxValue_RBV</pv_name>
-      <x>677</x>
+      <x>622</x>
       <y>37</y>
       <width>65</width>
       <height>30</height>
@@ -406,7 +418,7 @@
     <widget type="textupdate" version="2.0.0">
       <name>Text Update_94</name>
       <pv_name>$(P)$(R)2DROIS:1:MeanValue_RBV</pv_name>
-      <x>747</x>
+      <x>692</x>
       <y>37</y>
       <width>65</width>
       <height>30</height>
@@ -415,7 +427,7 @@
     <widget type="textupdate" version="2.0.0">
       <name>Text Update_95</name>
       <pv_name>$(P)$(R)2DROIS:1:Total_RBV</pv_name>
-      <x>817</x>
+      <x>762</x>
       <y>37</y>
       <width>65</width>
       <height>30</height>
@@ -434,7 +446,7 @@
     <widget type="textentry" version="3.0.0">
       <name>Text Entry_18</name>
       <pv_name>$(P)$(R)2DROIS:2:MinX</pv_name>
-      <x>167</x>
+      <x>112</x>
       <y>72</y>
       <width>50</width>
       <height>30</height>
@@ -442,7 +454,7 @@
     <widget type="textentry" version="3.0.0">
       <name>Text Entry_19</name>
       <pv_name>$(P)$(R)2DROIS:2:SizeX</pv_name>
-      <x>277</x>
+      <x>222</x>
       <y>72</y>
       <width>50</width>
       <height>30</height>
@@ -450,7 +462,7 @@
     <widget type="textupdate" version="2.0.0">
       <name>Text Update_97</name>
       <pv_name>$(P)$(R)2DROIS:2:MinValue_RBV</pv_name>
-      <x>607</x>
+      <x>552</x>
       <y>72</y>
       <width>65</width>
       <height>30</height>
@@ -459,7 +471,7 @@
     <widget type="textupdate" version="2.0.0">
       <name>Text Update_98</name>
       <pv_name>$(P)$(R)2DROIS:2:MaxValue_RBV</pv_name>
-      <x>677</x>
+      <x>622</x>
       <y>72</y>
       <width>65</width>
       <height>30</height>
@@ -468,7 +480,7 @@
     <widget type="textupdate" version="2.0.0">
       <name>Text Update_99</name>
       <pv_name>$(P)$(R)2DROIS:2:MeanValue_RBV</pv_name>
-      <x>747</x>
+      <x>692</x>
       <y>72</y>
       <width>65</width>
       <height>30</height>
@@ -477,7 +489,7 @@
     <widget type="textupdate" version="2.0.0">
       <name>Text Update_100</name>
       <pv_name>$(P)$(R)2DROIS:2:Total_RBV</pv_name>
-      <x>817</x>
+      <x>762</x>
       <y>72</y>
       <width>65</width>
       <height>30</height>
@@ -496,7 +508,7 @@
           <target>tab</target>
         </action>
       </actions>
-      <x>817</x>
+      <x>762</x>
       <y>112</y>
       <width>65</width>
       <tooltip>$(actions)</tooltip>
@@ -504,7 +516,7 @@
     <widget type="textupdate" version="2.0.0">
       <name>Text Update_111</name>
       <pv_name>$(P)$(R)2DROIS:1:MinX_RBV</pv_name>
-      <x>222</x>
+      <x>167</x>
       <y>37</y>
       <width>50</width>
       <height>30</height>
@@ -513,7 +525,7 @@
     <widget type="textupdate" version="2.0.0">
       <name>Text Update_112</name>
       <pv_name>$(P)$(R)2DROIS:2:MinX_RBV</pv_name>
-      <x>222</x>
+      <x>167</x>
       <y>72</y>
       <width>50</width>
       <height>30</height>
@@ -522,7 +534,7 @@
     <widget type="textupdate" version="2.0.0">
       <name>Text Update_115</name>
       <pv_name>$(P)$(R)2DROIS:1:SizeX_RBV</pv_name>
-      <x>327</x>
+      <x>272</x>
       <y>37</y>
       <width>50</width>
       <height>30</height>
@@ -531,7 +543,7 @@
     <widget type="textupdate" version="2.0.0">
       <name>Text Update_116</name>
       <pv_name>$(P)$(R)2DROIS:2:SizeX_RBV</pv_name>
-      <x>327</x>
+      <x>272</x>
       <y>72</y>
       <width>50</width>
       <height>30</height>
@@ -540,7 +552,7 @@
     <widget type="textupdate" version="2.0.0">
       <name>Text Update_119</name>
       <pv_name>$(P)$(R)2DROIS:1:MinY_RBV</pv_name>
-      <x>437</x>
+      <x>382</x>
       <y>37</y>
       <width>50</width>
       <height>30</height>
@@ -549,7 +561,7 @@
     <widget type="textupdate" version="2.0.0">
       <name>Text Update_120</name>
       <pv_name>$(P)$(R)2DROIS:2:MinY_RBV</pv_name>
-      <x>437</x>
+      <x>382</x>
       <y>72</y>
       <width>50</width>
       <height>30</height>
@@ -558,7 +570,7 @@
     <widget type="textupdate" version="2.0.0">
       <name>Text Update_123</name>
       <pv_name>$(P)$(R)2DROIS:1:SizeY_RBV</pv_name>
-      <x>547</x>
+      <x>492</x>
       <y>37</y>
       <width>50</width>
       <height>30</height>
@@ -567,7 +579,7 @@
     <widget type="textupdate" version="2.0.0">
       <name>Text Update_124</name>
       <pv_name>$(P)$(R)2DROIS:2:SizeY_RBV</pv_name>
-      <x>547</x>
+      <x>492</x>
       <y>72</y>
       <width>50</width>
       <height>30</height>
@@ -576,7 +588,7 @@
     <widget type="label" version="2.0.0">
       <name>Label_96</name>
       <text>Start Y</text>
-      <x>382</x>
+      <x>327</x>
       <y>12</y>
       <width>105</width>
       <height>25</height>
@@ -586,7 +598,7 @@
     <widget type="label" version="2.0.0">
       <name>Label_97</name>
       <text>Size Y</text>
-      <x>492</x>
+      <x>437</x>
       <y>12</y>
       <width>105</width>
       <height>25</height>
@@ -596,7 +608,7 @@
     <widget type="textentry" version="3.0.0">
       <name>Text Entry_32</name>
       <pv_name>$(P)$(R)2DROIS:1:MinY</pv_name>
-      <x>382</x>
+      <x>327</x>
       <y>37</y>
       <width>50</width>
       <height>30</height>
@@ -604,7 +616,7 @@
     <widget type="textentry" version="3.0.0">
       <name>Text Entry_33</name>
       <pv_name>$(P)$(R)2DROIS:1:SizeY</pv_name>
-      <x>492</x>
+      <x>437</x>
       <y>37</y>
       <width>50</width>
       <height>30</height>
@@ -612,7 +624,7 @@
     <widget type="textentry" version="3.0.0">
       <name>Text Entry_34</name>
       <pv_name>$(P)$(R)2DROIS:2:MinY</pv_name>
-      <x>382</x>
+      <x>327</x>
       <y>72</y>
       <width>50</width>
       <height>30</height>
@@ -620,46 +632,62 @@
     <widget type="textentry" version="3.0.0">
       <name>Text Entry_35</name>
       <pv_name>$(P)$(R)2DROIS:2:SizeY</pv_name>
-      <x>492</x>
+      <x>437</x>
       <y>72</y>
       <width>50</width>
       <height>30</height>
     </widget>
-    <widget type="checkbox" version="2.0.0">
-      <name>Check Box_2</name>
+    <widget type="combo" version="2.0.0">
+      <name>Combo Box_20</name>
       <pv_name>$(P)$(R)2DROIS:1:Use</pv_name>
-      <label>Use</label>
       <x>37</x>
       <y>37</y>
-      <width>55</width>
-      <height>30</height>
+      <width>65</width>
+      <background_color>
+        <color name="Write_Background" red="128" green="255" blue="255">
+        </color>
+      </background_color>
+      <border_alarm_sensitive>false</border_alarm_sensitive>
     </widget>
-    <widget type="checkbox" version="2.0.0">
-      <name>Check Box_3</name>
+    <widget type="combo" version="2.0.0">
+      <name>Combo Box_21</name>
       <pv_name>$(P)$(R)2DROIS:2:Use</pv_name>
-      <label>Use</label>
       <x>37</x>
       <y>72</y>
       <width>65</width>
+      <background_color>
+        <color name="Write_Background" red="128" green="255" blue="255">
+        </color>
+      </background_color>
+      <border_alarm_sensitive>false</border_alarm_sensitive>
+    </widget>
+    <widget type="checkbox" version="2.0.0">
+      <name>Check Box_7</name>
+      <pv_name>$(P)$(R)2DROIS:2:Show</pv_name>
+      <label>Show</label>
+      <x>837</x>
+      <y>72</y>
+      <width>60</width>
       <height>30</height>
     </widget>
     <widget type="checkbox" version="2.0.0">
       <name>Check Box_6</name>
       <pv_name>$(P)$(R)2DROIS:1:Show</pv_name>
       <label>Show</label>
-      <x>97</x>
+      <x>837</x>
       <y>37</y>
       <width>60</width>
       <height>30</height>
     </widget>
-    <widget type="checkbox" version="2.0.0">
-      <name>Check Box_7</name>
-      <pv_name>$(P)$(R)2DROIS:2:Show</pv_name>
-      <label>Show</label>
-      <x>97</x>
-      <y>72</y>
-      <width>60</width>
-      <height>30</height>
+    <widget type="label" version="2.0.0">
+      <name>Label_95</name>
+      <text>Enable</text>
+      <x>37</x>
+      <y>12</y>
+      <width>65</width>
+      <height>25</height>
+      <horizontal_alignment>1</horizontal_alignment>
+      <vertical_alignment>1</vertical_alignment>
     </widget>
   </widget>
   <widget type="group" version="3.0.0">
