@@ -1837,16 +1837,20 @@ void ADtED::frameTask(void)
 
     // Complete stop callback
     lock();
-    epicsFloat64 stopDelay = 0;
-    getDoubleParam(ADtEDStopDelayParam, &stopDelay);
-    if (stopDelay > 0) {
-      setStringParam(ADStatusMessage, "Stop Delay");
+    int adStatus = 0;
+    getIntegerParam(ADStatus, &adStatus);
+    if (adStatus != ADStatusError) { 
+      epicsFloat64 stopDelay = 0;
+      getDoubleParam(ADtEDStopDelayParam, &stopDelay);
+      if (stopDelay > 0) {
+	setStringParam(ADStatusMessage, "Stop Delay");
+	callParamCallbacks();
+	epicsThreadSleep(stopDelay/s_ADTED_MSEC_TO_SEC);
+      }
+      setStringParam(ADStatusMessage, "Idle");
+      setIntegerParam(ADStatus, ADStatusIdle);
       callParamCallbacks();
-      epicsThreadSleep(stopDelay/s_ADTED_MSEC_TO_SEC);
     }
-    setStringParam(ADStatusMessage, "Idle");
-    setIntegerParam(ADStatus, ADStatusIdle);
-    callParamCallbacks();
     setIntegerParam(ADtEDStopParam, 0);
     callParamCallbacks();
     unlock();
