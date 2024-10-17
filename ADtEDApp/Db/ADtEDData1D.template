@@ -174,41 +174,64 @@ record(bo, "$(P)$(T)1DReset") {
 }
 
 #####################################################################
-# Calculate an array for the 1D plot X-axis  
+# Records to support calculating an array for the 1D plot X-axis  
 
+# ///
+# /// The start position in milliseconds
+# /// This is automatically set based on $(P)$(T)1DOffset_RBV
+# ///
 record(ao, "$(P)$(T)1DXAxis_Start") {
   field(PINI, "YES")
   field(VAL, "0")
   field(PREC, "4")
+  field(EGU, "ms")
   field(ASG, "EXPERT")
   info(autosaveFields, "VAL")  
 }
 
+# ///
+# /// The size in engineering units
+# /// This is automatically set based on $(P)$(T)1DSize_RBV
+# ///
 record(ai, "$(P)$(T)1DXAxis_Size") {
   field(PINI, "YES")
   field(VAL, "0")
   field(PREC, "4")
+  field(EGU, "ms")
   field(ASG, "EXPERT")
   info(autosaveFields, "VAL")  
 }
 
+# ///
+# /// The number of bins in the plot.
+# /// This is automatically set based on $(P)$(T)1DSize_RBV
+# /// and the binning in the 1DROI plugin.
+# ///
 record(longout, "$(P)$(T)1DXAxis_NumBins") {
   field(PINI, "YES")
   field(VAL, "$(1D_MAXSIZE)")
   field(DRVL, "0")
   field(DRVH, "$(1D_MAXSIZE)")
   field(ASG, "EXPERT")
-  info(autosaveFields, "VAL")  
 }
 
+# ///
+# /// The bin size in milliseconds. This is automatically
+# /// calculated based on $(P)$(T)1DXAxis_Size and
+# /// $(P)$(T)1DXAxis_NumBins
+# ///
 record(ao, "$(P)$(T)1DXAxis_BinSize") {
   field(PINI, "YES")
   field(VAL, "1.0")
   field(PREC, "4")
-  field(ASG, "EXPERT")
-  info(autosaveFields, "VAL")  
+  field(EGU, "ms")
+  field(ASG, "EXPERT") 
 }
 
+# ///
+# /// This record controls the auto calculation of the
+# /// parameters and the array. Should normally be Yes.
+# ///
 record(bo, "$(P)$(T)1DXAxis_Auto") {
   field(DESC, "XAxis Auto Scale")
   field(PINI, "YES")
@@ -220,7 +243,7 @@ record(bo, "$(P)$(T)1DXAxis_Auto") {
 }
 
 # ///
-# /// Set 1DXAxis_Start and 1DXAxis_Size automatically
+# /// Calculate everything automatically
 # ///
 record(calcout, "$(P)$(T)1DXAxis_Start_Auto") {
   field(INPA, "$(P)$(T)1DXAxis_Auto CP")
@@ -231,6 +254,7 @@ record(calcout, "$(P)$(T)1DXAxis_Start_Auto") {
   field(DOPT, "Use OCAL")
   field(OCAL, "B/C")
   field(OUT, "$(P)$(T)1DXAxis_Start PP")
+  field(FLNK, "$(P)$(T)1DXAxis")
 }
 record(calcout, "$(P)$(T)1DXAxis_Size_Auto") {
   field(INPA, "$(P)$(T)1DXAxis_Auto CP")
@@ -241,25 +265,20 @@ record(calcout, "$(P)$(T)1DXAxis_Size_Auto") {
   field(DOPT, "Use OCAL")
   field(OCAL, "B/C")
   field(OUT, "$(P)$(T)1DXAxis_Size PP")
+  field(FLNK, "$(P)$(T)1DXAxis_NumBins_Auto")
 }
-
-# ///
-# /// Process $(P)$(T)1DXAxis if XAxis_Auto is enabled and the ROI binning changes
-# ///
-record(calcout, "$(P)$(T)1DXAxis_Auto_Proc") {
+record(calcout, "$(P)$(T)1DXAxis_NumBins_Auto") {
   field(INPA, "$(P)$(T)1DXAxis_Auto CP")
   field(INPB, "$(P)$(T)1DROI:BinX CP")
-  field(INPC, "$(P)$(T)1DXAxis_Size CP")
-  field(INPD, "$(P)$(T)1DSize_RBV CP")
-  field(INPE, "$(P)$(T)1DXAxis_Start CP")
+  field(INPC, "$(P)$(T)1DSize_RBV")
   field(CALC, "A")
   field(OOPT, "When Non-zero")
   field(DOPT, "Use OCAL")
-  field(OCAL, "D/B")
+  field(OCAL, "C/B")
   field(OUT, "$(P)$(T)1DXAxis_NumBins PP")
-  field(FLNK, "$(P)$(T)1DXAxis_Auto_Proc2")
+  field(FLNK, "$(P)$(T)1DXAxis_BinSize_Auto")
 }
-record(calcout, "$(P)$(T)1DXAxis_Auto_Proc2") {
+record(calcout, "$(P)$(T)1DXAxis_BinSize_Auto") {
   field(INPA, "$(P)$(T)1DXAxis_Size")
   field(INPB, "$(P)$(T)1DXAxis_NumBins")
   field(CALC, "A/B")
@@ -291,3 +310,4 @@ record(aSub, "$(P)$(T)1DXAxis") {
   field(NOVA, "$(1D_MAXSIZE)")
 }
 
+#####################################################################
