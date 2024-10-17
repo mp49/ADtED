@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!--Saved on 2024-10-17 10:15:12 by mkp-->
+<!--Saved on 2024-10-17 15:08:08 by mkp-->
 <display version="2.0.0">
   <name>$(BL) ADtED 1D Plot</name>
   <width>1400</width>
@@ -605,6 +605,8 @@
       <y>87</y>
       <width>90</width>
       <height>30</height>
+      <format>2</format>
+      <precision>4</precision>
       <horizontal_alignment>1</horizontal_alignment>
       <vertical_alignment>1</vertical_alignment>
     </widget>
