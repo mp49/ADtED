@@ -124,6 +124,7 @@ record(bo, "$(P)$(T)EnableScale") {
   field(ASG, "BEAMLINE")
   field(FLNK, "$(P)$(T)EnableScaleFan")
   info(autosaveFields, "VAL")
+  info(archive, "Monitor, 00:00:01, VAL")
 }
 record(dfanout, "$(P)$(T)EnableScaleFan") {
   field(OMSL, "closed_loop")
@@ -142,6 +143,7 @@ record(ao, "$(P)$(T)Scale") {
   field(ASG, "BEAMLINE")
   field(FLNK, "$(P)$(T)ScaleFan")
   info(autosaveFields, "VAL")
+  info(archive, "Monitor, 00:00:01, VAL")
 }
 record(dfanout, "$(P)$(T)ScaleFan") {
   field(OMSL, "closed_loop")
@@ -163,6 +165,7 @@ record(longout, "$(P)$(T)BinX") {
   field(ASG, "BEAMLINE")
   field(FLNK, "$(P)$(T)BinXFan")
   info(autosaveFields, "VAL")
+  info(archive, "Monitor, 00:00:01, VAL")
 }
 record(dfanout, "$(P)$(T)BinXFan") {
   field(OMSL, "closed_loop")
@@ -189,6 +192,7 @@ record(longout, "$(P)$(T)BinY") {
   field(ASG, "BEAMLINE")
   field(FLNK, "$(P)$(T)BinYFan")
   info(autosaveFields, "VAL")
+  info(archive, "Monitor, 00:00:01, VAL")
 }
 record(dfanout, "$(P)$(T)BinYFan") {
   field(OMSL, "closed_loop")
@@ -216,6 +220,7 @@ record(bo, "$(P)$(T)ReverseX") {
   field(ASG, "BEAMLINE")
   field(FLNK, "$(P)$(T)ReverseXFan")
   info(autosaveFields, "VAL")
+  info(archive, "Monitor, 00:00:01, VAL")
 }
 record(dfanout, "$(P)$(T)ReverseXFan") {
   field(OMSL, "closed_loop")
@@ -238,6 +243,7 @@ record(bo, "$(P)$(T)ReverseY") {
   field(ASG, "BEAMLINE")
   field(FLNK, "$(P)$(T)ReverseYFan")
   info(autosaveFields, "VAL")
+  info(archive, "Monitor, 00:00:01, VAL")
 }
 record(dfanout, "$(P)$(T)ReverseYFan") {
   field(OMSL, "closed_loop")
@@ -259,6 +265,7 @@ record(longout, "$(P)$(T)MinX") {
   field(ASG, "BEAMLINE")
   field(FLNK, "$(P)$(T)MinXFan")
   info(autosaveFields, "VAL")
+  info(archive, "Monitor, 00:00:01, VAL")
 }
 record(dfanout, "$(P)$(T)MinXFan") {
   field(OMSL, "closed_loop")
@@ -285,6 +292,7 @@ record(longout, "$(P)$(T)MinY") {
   field(ASG, "BEAMLINE")
   field(FLNK, "$(P)$(T)MinYFan")
   info(autosaveFields, "VAL")
+  info(archive, "Monitor, 00:00:01, VAL")
 }
 record(dfanout, "$(P)$(T)MinYFan") {
   field(OMSL, "closed_loop")
@@ -311,6 +319,7 @@ record(longout, "$(P)$(T)SizeX") {
   field(ASG, "BEAMLINE")
   field(FLNK, "$(P)$(T)SizeXFan")
   info(autosaveFields, "VAL")
+  info(archive, "Monitor, 00:00:01, VAL")
 }
 record(dfanout, "$(P)$(T)SizeXFan") {
   field(OMSL, "closed_loop")
@@ -337,6 +346,7 @@ record(longout, "$(P)$(T)SizeY") {
   field(ASG, "BEAMLINE")
   field(FLNK, "$(P)$(T)SizeYFan")
   info(autosaveFields, "VAL")
+  info(archive, "Monitor, 00:00:01, VAL")
 }
 record(dfanout, "$(P)$(T)SizeYFan") {
   field(OMSL, "closed_loop")
@@ -358,13 +368,15 @@ record(longout, "$(P)$(T)SizeYDRVH") {
 # ///
 # /// Set the data type
 # ///
-record(mbbo, "$(P)$(T)DataTypeTPX") {
+record(mbbo, "$(P)$(T)TPXDataType") {
   field(PINI, "YES")
   field(ZRST, "UInt16")
   field(ZRVL, "3")
   field(ONST, "UInt32")
   field(ONVL, "5")
   field(OUT, "$(P)$(T)DataType PP")
+  info(autosaveFields, "VAL")
+  info(archive, "Monitor, 00:00:01, VAL")
 }
 
 ######################################################################

@@ -279,8 +279,9 @@ record(ao, "$(P)$(T)TSStart") {
   field(DRVL, "0.0")
   field(PREC, "3")
   field(EGU, "us")
-  field(ASG, "BEAMLINE")
+  field(ASG, "DEFAULT")
   info(autosaveFields, "VAL")
+  info(archive, "Monitor, 00:00:01, VAL")
 }
 record(ai, "$(P)$(T)TSStart_RBV") {
   field(DTYP, "asynFloat64")
@@ -288,6 +289,7 @@ record(ai, "$(P)$(T)TSStart_RBV") {
   field(PREC, "3")
   field(EGU, "us")
   field(SCAN, "I/O Intr")
+  info(archive, "Monitor, 00:00:01, VAL")
 }
 
 # ///
@@ -302,8 +304,9 @@ record(ao, "$(P)$(T)TSBinSize") {
   field(DRVL, "0.0")
   field(PREC, "3")
   field(EGU, "us")
-  field(ASG, "BEAMLINE")
+  field(ASG, "DEFAULT")
   info(autosaveFields, "VAL")
+  info(archive, "Monitor, 00:00:01, VAL")
 }
 record(ai, "$(P)$(T)TSBinSize_RBV") {
   field(DTYP, "asynFloat64")
@@ -311,6 +314,7 @@ record(ai, "$(P)$(T)TSBinSize_RBV") {
   field(PREC, "3")
   field(EGU, "us")
   field(SCAN, "I/O Intr")
+  info(archive, "Monitor, 00:00:01, VAL")
 }
 
 # ///
@@ -323,13 +327,15 @@ record(longout, "$(P)$(T)TSSize") {
   field(OUT,  "@asyn($(T_PORT),$(T_ADDR),$(T_TIMEOUT=1))ADTED_TS_SIZE")
   field(VAL, "0")
   field(DRVL, "0")
-  field(ASG, "BEAMLINE")
+  field(ASG, "DEFAULT")
   info(autosaveFields, "VAL")
+  info(archive, "Monitor, 00:00:01, VAL")
 }
 record(longin, "$(P)$(T)TSSize_RBV") {
   field(DTYP, "asynInt32")
   field(INP,  "@asyn($(T_PORT),$(T_ADDR),$(T_TIMEOUT=1))ADTED_TS_SIZE")
   field(SCAN, "I/O Intr")
+  info(archive, "Monitor, 00:00:01, VAL")
 }
 
 # ///
@@ -373,12 +379,11 @@ record(bo, "$(P)$(T)TSTrigger") {
   field(VAL, "0")
   field(ZNAM, " ")
   field(ONAM, "Time Series Trigger")
-  info(archive, "Monitor, 00:00:01, VAL")
 }
 record(bi, "$(P)$(T)TSTrigger_RBV") {
   field(DESC, "Trigger TS Output")
   field(DTYP, "asynInt32")
-  field(INP,  "@asyn($(T_PORT),$(ADDR),$(T_TIMEOUT=1))ADTED_TS_COUNT")
+  field(INP,  "@asyn($(T_PORT),$(ADDR),$(T_TIMEOUT=1))ADTED_TS_TRIGGER")
   field(ZNAM, " ")
   field(ONAM, "Time Series Trigger")
   field(SCAN, "I/O Intr")
