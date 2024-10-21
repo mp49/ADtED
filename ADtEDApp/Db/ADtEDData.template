@@ -110,7 +110,46 @@ record(int64in, "$(P)$(T)CountTotal_RBV") {
 #####################################################################
 # These records provide support for setting the 2DROI, T1ROI and TSROI
 # size, binning and reverse parameters. These are set in the first ROI
-# plugin in each plugin chain. These records redefine some from ADBase.
+# plugin in each plugin chain. Some of these records redefine some
+# from ADBase.
+
+# ///
+# /// Control the divisor scale
+# ///
+record(bo, "$(P)$(T)EnableScale") {
+  field(PINI, "YES")
+  field(VAL, "0")
+  field(ZNAM, "Disable")
+  field(ONAM, "Enable")
+  field(ASG, "BEAMLINE")
+  field(FLNK, "$(P)$(T)EnableScaleFan")
+  info(autosaveFields, "VAL")
+}
+record(dfanout, "$(P)$(T)EnableScaleFan") {
+  field(OMSL, "closed_loop")
+  field(DOL, "$(P)$(T)EnableScale")
+  field(OUTA, "$(P)$(T)2DROI:EnableScale PP")
+  field(OUTB, "$(P)$(T)T1ROI:EnableScale PP")
+  field(OUTC, "$(P)$(T)TSROI:EnableScale PP")
+}
+
+# ///
+# /// Set the divisor scale factor
+# ///
+record(ao, "$(P)$(T)Scale") {
+  field(PINI, "YES")
+  field(VAL,  "1.0")
+  field(ASG, "BEAMLINE")
+  field(FLNK, "$(P)$(T)ScaleFan")
+  info(autosaveFields, "VAL")
+}
+record(dfanout, "$(P)$(T)ScaleFan") {
+  field(OMSL, "closed_loop")
+  field(DOL, "$(P)$(T)Scale")
+  field(OUTA, "$(P)$(T)2DROI:Scale PP")
+  field(OUTB, "$(P)$(T)T1ROI:Scale PP")
+  field(OUTC, "$(P)$(T)TSROI:Scale PP")
+}
 
 # ///
 # /// Set the X binning
@@ -312,7 +351,23 @@ record(longout, "$(P)$(T)SizeYDRVH") {
   field(OUT, "$(P)$(T)SizeY.DRVH PP")
 }
 
-#####################################################################
+######################################################################
+# The following provides a restricted choice for $(P)$(T)DataType
+# In practice we just need UInt16 and UInt32.
+
+# ///
+# /// Set the data type
+# ///
+record(mbbo, "$(P)$(T)DataTypeTPX") {
+  field(PINI, "YES")
+  field(ZRST, "UInt16")
+  field(ZRVL, "3")
+  field(ONST, "UInt32")
+  field(ONVL, "5")
+  field(OUT, "$(P)$(T)DataType PP")
+}
+
+######################################################################
 
 
 

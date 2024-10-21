@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!--Saved on 2024-10-17 15:08:08 by mkp-->
+<!--Saved on 2024-10-21 13:59:39 by mkp-->
 <display version="2.0.0">
   <name>$(BL) ADtED 1D Plot</name>
-  <width>1400</width>
+  <width>1500</width>
   <height>800</height>
   <grid_step_x>5</grid_step_x>
   <grid_step_y>5</grid_step_y>

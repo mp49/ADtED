@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!--Saved on 2024-10-21 11:48:31 by mkp-->
+<!--Saved on 2024-10-21 14:39:27 by mkp-->
 <display version="2.0.0">
   <name>$(BL) ADtED TS Plot</name>
   <width>1280</width>
@@ -9,7 +9,7 @@
   <widget type="group" version="3.0.0">
     <name>Total Counts (Full Area)</name>
     <x>5</x>
-    <y>45</y>
+    <y>40</y>
     <width>790</width>
     <height>290</height>
     <font>
@@ -99,7 +99,7 @@
     <vertical_alignment>1</vertical_alignment>
   </widget>
   <widget type="group" version="3.0.0">
-    <name>Counting Statistics</name>
+    <name>Acquisition &amp; Statistics</name>
     <x>795</x>
     <y>45</y>
     <width>320</width>
@@ -250,7 +250,7 @@
   <widget type="group" version="3.0.0">
     <name>ROIs (read-only - these are automatically defined)</name>
     <x>5</x>
-    <y>625</y>
+    <y>620</y>
     <width>790</width>
     <height>180</height>
     <font>
@@ -555,7 +555,7 @@
   <widget type="group" version="3.0.0">
     <name>Total Counts (Partial Area)</name>
     <x>5</x>
-    <y>335</y>
+    <y>330</y>
     <width>790</width>
     <height>290</height>
     <font>
@@ -777,7 +777,7 @@
     <x>795</x>
     <y>500</y>
     <width>320</width>
-    <height>415</height>
+    <height>490</height>
     <font>
       <font name="Default Bold" family="Liberation Sans" style="BOLD" size="14.0">
       </font>
@@ -786,7 +786,7 @@
       <name>Text Update_170</name>
       <pv_name>$(P)$(R)TSROI:BinX_RBV</pv_name>
       <x>147</x>
-      <y>17</y>
+      <y>87</y>
       <width>90</width>
       <height>30</height>
       <horizontal_alignment>1</horizontal_alignment>
@@ -796,7 +796,7 @@
       <name>Text Update_172</name>
       <pv_name>$(P)$(R)TSROI:BinY_RBV</pv_name>
       <x>147</x>
-      <y>52</y>
+      <y>122</y>
       <width>90</width>
       <height>30</height>
       <horizontal_alignment>1</horizontal_alignment>
@@ -806,7 +806,7 @@
       <name>Text Update_173</name>
       <pv_name>$(P)$(R)TSROI:ReverseX_RBV</pv_name>
       <x>147</x>
-      <y>87</y>
+      <y>157</y>
       <width>90</width>
       <height>30</height>
       <horizontal_alignment>1</horizontal_alignment>
@@ -816,7 +816,7 @@
       <name>Text Update_174</name>
       <pv_name>$(P)$(R)TSROI:ReverseY_RBV</pv_name>
       <x>147</x>
-      <y>122</y>
+      <y>192</y>
       <width>90</width>
       <height>30</height>
       <horizontal_alignment>1</horizontal_alignment>
@@ -826,7 +826,7 @@
       <name>Label_133</name>
       <text>Binning X</text>
       <x>27</x>
-      <y>17</y>
+      <y>87</y>
       <width>115</width>
       <height>30</height>
       <horizontal_alignment>2</horizontal_alignment>
@@ -836,7 +836,7 @@
       <name>Label_135</name>
       <text>Binning Y</text>
       <x>27</x>
-      <y>52</y>
+      <y>122</y>
       <width>115</width>
       <height>30</height>
       <horizontal_alignment>2</horizontal_alignment>
@@ -846,7 +846,7 @@
       <name>Label_136</name>
       <text>Reverse X</text>
       <x>27</x>
-      <y>87</y>
+      <y>157</y>
       <width>115</width>
       <height>30</height>
       <horizontal_alignment>2</horizontal_alignment>
@@ -856,7 +856,7 @@
       <name>Label_137</name>
       <text>Reverse Y</text>
       <x>27</x>
-      <y>122</y>
+      <y>192</y>
       <width>115</width>
       <height>30</height>
       <horizontal_alignment>2</horizontal_alignment>
@@ -866,9 +866,9 @@
       <name>Label_138</name>
       <text>These are set via the main detail screen or the 2D image display screens.</text>
       <x>22</x>
-      <y>297</y>
+      <y>372</y>
       <width>240</width>
-      <height>75</height>
+      <height>70</height>
       <horizontal_alignment>1</horizontal_alignment>
       <vertical_alignment>1</vertical_alignment>
     </widget>
@@ -876,7 +876,7 @@
       <name>Text Update_171</name>
       <pv_name>$(P)$(R)TSROI:MinX_RBV</pv_name>
       <x>147</x>
-      <y>157</y>
+      <y>227</y>
       <width>90</width>
       <height>30</height>
       <horizontal_alignment>1</horizontal_alignment>
@@ -886,7 +886,7 @@
       <name>Text Update_175</name>
       <pv_name>$(P)$(R)TSROI:MinY_RBV</pv_name>
       <x>147</x>
-      <y>192</y>
+      <y>262</y>
       <width>90</width>
       <height>30</height>
       <horizontal_alignment>1</horizontal_alignment>
@@ -896,7 +896,7 @@
       <name>Label_134</name>
       <text>Min X</text>
       <x>27</x>
-      <y>157</y>
+      <y>227</y>
       <width>115</width>
       <height>30</height>
       <horizontal_alignment>2</horizontal_alignment>
@@ -906,7 +906,7 @@
       <name>Label_139</name>
       <text>Min Y</text>
       <x>27</x>
-      <y>192</y>
+      <y>262</y>
       <width>115</width>
       <height>30</height>
       <horizontal_alignment>2</horizontal_alignment>
@@ -916,7 +916,7 @@
       <name>Text Update_176</name>
       <pv_name>$(P)$(R)TSROI:SizeX_RBV</pv_name>
       <x>147</x>
-      <y>227</y>
+      <y>297</y>
       <width>90</width>
       <height>30</height>
       <horizontal_alignment>1</horizontal_alignment>
@@ -926,7 +926,7 @@
       <name>Text Update_177</name>
       <pv_name>$(P)$(R)TSROI:SizeY_RBV</pv_name>
       <x>147</x>
-      <y>262</y>
+      <y>332</y>
       <width>90</width>
       <height>30</height>
       <horizontal_alignment>1</horizontal_alignment>
@@ -936,7 +936,7 @@
       <name>Label_140</name>
       <text>Size X</text>
       <x>27</x>
-      <y>227</y>
+      <y>297</y>
       <width>115</width>
       <height>30</height>
       <horizontal_alignment>2</horizontal_alignment>
@@ -946,8 +946,50 @@
       <name>Label_141</name>
       <text>Size Y</text>
       <x>27</x>
-      <y>262</y>
+      <y>332</y>
       <width>115</width>
+      <height>30</height>
+      <horizontal_alignment>2</horizontal_alignment>
+      <vertical_alignment>1</vertical_alignment>
+    </widget>
+    <widget type="textupdate" version="2.0.0">
+      <name>Text Update_79</name>
+      <pv_name>$(P)$(R)TSROI:Scale_RBV</pv_name>
+      <x>147</x>
+      <y>52</y>
+      <width>90</width>
+      <height>30</height>
+      <horizontal_alignment>1</horizontal_alignment>
+      <vertical_alignment>1</vertical_alignment>
+      <border_alarm_sensitive>false</border_alarm_sensitive>
+    </widget>
+    <widget type="textupdate" version="2.0.0">
+      <name>Text Update_80</name>
+      <pv_name>$(P)$(R)TSROI:EnableScale_RBV</pv_name>
+      <x>147</x>
+      <y>17</y>
+      <width>90</width>
+      <height>30</height>
+      <horizontal_alignment>1</horizontal_alignment>
+      <vertical_alignment>1</vertical_alignment>
+      <border_alarm_sensitive>false</border_alarm_sensitive>
+    </widget>
+    <widget type="label" version="2.0.0">
+      <name>Label_86</name>
+      <text>Divisor</text>
+      <x>67</x>
+      <y>52</y>
+      <width>75</width>
+      <height>30</height>
+      <horizontal_alignment>2</horizontal_alignment>
+      <vertical_alignment>1</vertical_alignment>
+    </widget>
+    <widget type="label" version="2.0.0">
+      <name>Label_85</name>
+      <text>Divisor Ctrl</text>
+      <x>67</x>
+      <y>17</y>
+      <width>75</width>
       <height>30</height>
       <horizontal_alignment>2</horizontal_alignment>
       <vertical_alignment>1</vertical_alignment>

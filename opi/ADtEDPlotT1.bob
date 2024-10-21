@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!--Saved on 2024-10-21 11:46:14 by mkp-->
+<!--Saved on 2024-10-21 14:38:05 by mkp-->
 <display version="2.0.0">
   <name>$(BL) ADtED T1 Plot</name>
   <width>1320</width>
@@ -116,7 +116,7 @@
     <x>955</x>
     <y>275</y>
     <width>330</width>
-    <height>345</height>
+    <height>410</height>
     <font>
       <font name="Default Bold" family="Liberation Sans" style="BOLD" size="14.0">
       </font>
@@ -125,7 +125,7 @@
       <name>Label_87</name>
       <text>Binning X</text>
       <x>7</x>
-      <y>17</y>
+      <y>87</y>
       <width>80</width>
       <height>30</height>
       <horizontal_alignment>2</horizontal_alignment>
@@ -135,7 +135,7 @@
       <name>Text Entry_11</name>
       <pv_name>$(P)$(R)BinX</pv_name>
       <x>92</x>
-      <y>17</y>
+      <y>87</y>
       <width>90</width>
       <height>30</height>
     </widget>
@@ -143,7 +143,7 @@
       <name>Text Update_80</name>
       <pv_name>$(P)$(R)T1ROI:BinX_RBV</pv_name>
       <x>187</x>
-      <y>17</y>
+      <y>87</y>
       <width>90</width>
       <height>30</height>
       <horizontal_alignment>1</horizontal_alignment>
@@ -154,7 +154,7 @@
       <name>Label_98</name>
       <text>Binning Y</text>
       <x>7</x>
-      <y>52</y>
+      <y>122</y>
       <width>80</width>
       <height>30</height>
       <horizontal_alignment>2</horizontal_alignment>
@@ -164,7 +164,7 @@
       <name>Text Entry_36</name>
       <pv_name>$(P)$(R)BinY</pv_name>
       <x>92</x>
-      <y>52</y>
+      <y>122</y>
       <width>90</width>
       <height>30</height>
     </widget>
@@ -172,7 +172,7 @@
       <name>Text Update_127</name>
       <pv_name>$(P)$(R)T1ROI:BinY_RBV</pv_name>
       <x>187</x>
-      <y>52</y>
+      <y>122</y>
       <width>90</width>
       <height>30</height>
       <horizontal_alignment>1</horizontal_alignment>
@@ -183,7 +183,7 @@
       <name>Combo Box_16</name>
       <pv_name>$(P)$(R)ReverseX</pv_name>
       <x>92</x>
-      <y>87</y>
+      <y>157</y>
       <width>90</width>
       <background_color>
         <color name="Write_Background" red="128" green="255" blue="255">
@@ -195,7 +195,7 @@
       <name>Text Update_128</name>
       <pv_name>$(P)$(R)T1ROI:ReverseX_RBV</pv_name>
       <x>187</x>
-      <y>87</y>
+      <y>157</y>
       <width>90</width>
       <height>30</height>
       <horizontal_alignment>1</horizontal_alignment>
@@ -206,7 +206,7 @@
       <name>Label_99</name>
       <text>Reverse X</text>
       <x>7</x>
-      <y>87</y>
+      <y>157</y>
       <width>80</width>
       <height>30</height>
       <horizontal_alignment>2</horizontal_alignment>
@@ -216,7 +216,7 @@
       <name>Combo Box_17</name>
       <pv_name>$(P)$(R)ReverseY</pv_name>
       <x>92</x>
-      <y>122</y>
+      <y>192</y>
       <width>90</width>
       <background_color>
         <color name="Write_Background" red="128" green="255" blue="255">
@@ -228,7 +228,7 @@
       <name>Text Update_129</name>
       <pv_name>$(P)$(R)T1ROI:ReverseY_RBV</pv_name>
       <x>187</x>
-      <y>122</y>
+      <y>192</y>
       <width>90</width>
       <height>30</height>
       <horizontal_alignment>1</horizontal_alignment>
@@ -239,7 +239,7 @@
       <name>Label_100</name>
       <text>Reverse Y</text>
       <x>7</x>
-      <y>122</y>
+      <y>192</y>
       <width>80</width>
       <height>30</height>
       <horizontal_alignment>2</horizontal_alignment>
@@ -249,7 +249,7 @@
       <name>Text Entry_20</name>
       <pv_name>$(P)$(R)MinX</pv_name>
       <x>92</x>
-      <y>157</y>
+      <y>227</y>
       <width>90</width>
       <height>30</height>
     </widget>
@@ -257,7 +257,7 @@
       <name>Text Entry_21</name>
       <pv_name>$(P)$(R)MinY</pv_name>
       <x>92</x>
-      <y>192</y>
+      <y>262</y>
       <width>90</width>
       <height>30</height>
     </widget>
@@ -265,7 +265,7 @@
       <name>Text Entry_22</name>
       <pv_name>$(P)$(R)SizeX</pv_name>
       <x>92</x>
-      <y>227</y>
+      <y>297</y>
       <width>90</width>
       <height>30</height>
     </widget>
@@ -273,7 +273,7 @@
       <name>Text Entry_23</name>
       <pv_name>$(P)$(R)SizeY</pv_name>
       <x>92</x>
-      <y>262</y>
+      <y>332</y>
       <width>90</width>
       <height>30</height>
     </widget>
@@ -281,7 +281,7 @@
       <name>Text Update_60</name>
       <pv_name>$(P)$(R)T1ROI:MinX_RBV</pv_name>
       <x>187</x>
-      <y>157</y>
+      <y>227</y>
       <width>90</width>
       <height>30</height>
       <horizontal_alignment>1</horizontal_alignment>
@@ -291,7 +291,7 @@
       <name>Text Update_61</name>
       <pv_name>$(P)$(R)T1ROI:MinY_RBV</pv_name>
       <x>187</x>
-      <y>192</y>
+      <y>262</y>
       <width>90</width>
       <height>30</height>
       <horizontal_alignment>1</horizontal_alignment>
@@ -301,7 +301,7 @@
       <name>Text Update_62</name>
       <pv_name>$(P)$(R)T1ROI:SizeX_RBV</pv_name>
       <x>187</x>
-      <y>227</y>
+      <y>297</y>
       <width>90</width>
       <height>30</height>
       <horizontal_alignment>1</horizontal_alignment>
@@ -311,7 +311,7 @@
       <name>Text Update_63</name>
       <pv_name>$(P)$(R)T1ROI:SizeY_RBV</pv_name>
       <x>187</x>
-      <y>262</y>
+      <y>332</y>
       <width>90</width>
       <height>30</height>
       <horizontal_alignment>1</horizontal_alignment>
@@ -321,7 +321,7 @@
       <name>Label_71</name>
       <text>Min X</text>
       <x>12</x>
-      <y>157</y>
+      <y>227</y>
       <width>75</width>
       <height>30</height>
       <horizontal_alignment>2</horizontal_alignment>
@@ -331,7 +331,7 @@
       <name>Label_72</name>
       <text>Min Y</text>
       <x>12</x>
-      <y>192</y>
+      <y>262</y>
       <width>75</width>
       <height>30</height>
       <horizontal_alignment>2</horizontal_alignment>
@@ -341,7 +341,7 @@
       <name>Label_73</name>
       <text>Size X</text>
       <x>12</x>
-      <y>227</y>
+      <y>297</y>
       <width>75</width>
       <height>30</height>
       <horizontal_alignment>2</horizontal_alignment>
@@ -351,11 +351,73 @@
       <name>Label_74</name>
       <text>Size Y</text>
       <x>12</x>
-      <y>262</y>
+      <y>332</y>
       <width>75</width>
       <height>30</height>
       <horizontal_alignment>2</horizontal_alignment>
       <vertical_alignment>1</vertical_alignment>
+    </widget>
+    <widget type="label" version="2.0.0">
+      <name>Label_85</name>
+      <text>Divisor Ctrl</text>
+      <x>12</x>
+      <y>17</y>
+      <width>75</width>
+      <height>30</height>
+      <horizontal_alignment>2</horizontal_alignment>
+      <vertical_alignment>1</vertical_alignment>
+    </widget>
+    <widget type="combo" version="2.0.0">
+      <name>Combo Box_15</name>
+      <pv_name>$(P)$(R)EnableScale</pv_name>
+      <x>92</x>
+      <y>17</y>
+      <width>90</width>
+      <background_color>
+        <color name="Write_Background" red="128" green="255" blue="255">
+        </color>
+      </background_color>
+      <border_alarm_sensitive>false</border_alarm_sensitive>
+    </widget>
+    <widget type="textupdate" version="2.0.0">
+      <name>Text Update_78</name>
+      <pv_name>$(P)$(R)T1ROI:EnableScale_RBV</pv_name>
+      <x>187</x>
+      <y>17</y>
+      <width>90</width>
+      <height>30</height>
+      <horizontal_alignment>1</horizontal_alignment>
+      <vertical_alignment>1</vertical_alignment>
+      <border_alarm_sensitive>false</border_alarm_sensitive>
+    </widget>
+    <widget type="textentry" version="3.0.0">
+      <name>Text Entry_10</name>
+      <pv_name>$(P)$(R)Scale</pv_name>
+      <x>92</x>
+      <y>52</y>
+      <width>90</width>
+      <height>30</height>
+    </widget>
+    <widget type="label" version="2.0.0">
+      <name>Label_86</name>
+      <text>Divisor</text>
+      <x>12</x>
+      <y>52</y>
+      <width>75</width>
+      <height>30</height>
+      <horizontal_alignment>2</horizontal_alignment>
+      <vertical_alignment>1</vertical_alignment>
+    </widget>
+    <widget type="textupdate" version="2.0.0">
+      <name>Text Update_79</name>
+      <pv_name>$(P)$(R)T1ROI:Scale_RBV</pv_name>
+      <x>187</x>
+      <y>52</y>
+      <width>90</width>
+      <height>30</height>
+      <horizontal_alignment>1</horizontal_alignment>
+      <vertical_alignment>1</vertical_alignment>
+      <border_alarm_sensitive>false</border_alarm_sensitive>
     </widget>
   </widget>
   <widget type="group" version="3.0.0">
@@ -757,7 +819,7 @@
     </widget>
   </widget>
   <widget type="group" version="3.0.0">
-    <name>Counting Statistics</name>
+    <name>Acquisition &amp; Statistics</name>
     <x>955</x>
     <y>40</y>
     <width>330</width>
@@ -983,7 +1045,7 @@
   <widget type="group" version="3.0.0">
     <name>Cursor Position &amp; Profile Plots</name>
     <x>955</x>
-    <y>620</y>
+    <y>685</y>
     <width>330</width>
     <height>190</height>
     <font>

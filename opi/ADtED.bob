@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!--Saved on 2024-10-21 11:29:30 by mkp-->
+<!--Saved on 2024-10-21 14:18:59 by mkp-->
 <display version="2.0.0">
   <name>$(BL) ADtED Details</name>
   <width>1800</width>
@@ -524,10 +524,10 @@
   </widget>
   <widget type="group" version="3.0.0">
     <name>ADtED Data Integration Control &amp; Plugin Control</name>
-    <x>895</x>
-    <y>390</y>
+    <x>960</x>
+    <y>400</y>
     <width>735</width>
-    <height>690</height>
+    <height>745</height>
     <font>
       <font name="Default Bold" family="Liberation Sans" style="BOLD" size="14.0">
       </font>
@@ -905,7 +905,7 @@
       <name>Text Entry_16</name>
       <pv_name>$(P)$(R)BinX</pv_name>
       <x>132</x>
-      <y>342</y>
+      <y>412</y>
       <width>120</width>
       <height>30</height>
     </widget>
@@ -913,7 +913,7 @@
       <name>Label_63</name>
       <text>Bin X</text>
       <x>7</x>
-      <y>342</y>
+      <y>412</y>
       <width>120</width>
       <height>30</height>
       <horizontal_alignment>2</horizontal_alignment>
@@ -923,7 +923,7 @@
       <name>Text Update_56</name>
       <pv_name>$(P)$(R)BinX_RBV</pv_name>
       <x>257</x>
-      <y>342</y>
+      <y>412</y>
       <width>120</width>
       <height>30</height>
       <horizontal_alignment>1</horizontal_alignment>
@@ -933,7 +933,7 @@
       <name>Label_66</name>
       <text>Bin Y</text>
       <x>7</x>
-      <y>377</y>
+      <y>447</y>
       <width>120</width>
       <height>30</height>
       <horizontal_alignment>2</horizontal_alignment>
@@ -943,7 +943,7 @@
       <name>Text Entry_17</name>
       <pv_name>$(P)$(R)BinY</pv_name>
       <x>132</x>
-      <y>377</y>
+      <y>447</y>
       <width>120</width>
       <height>30</height>
     </widget>
@@ -951,7 +951,7 @@
       <name>Text Update_57</name>
       <pv_name>$(P)$(R)BinY_RBV</pv_name>
       <x>257</x>
-      <y>377</y>
+      <y>447</y>
       <width>120</width>
       <height>30</height>
       <horizontal_alignment>1</horizontal_alignment>
@@ -961,7 +961,7 @@
       <name>Label_67</name>
       <text>Reverse X</text>
       <x>17</x>
-      <y>412</y>
+      <y>482</y>
       <width>110</width>
       <height>30</height>
       <horizontal_alignment>2</horizontal_alignment>
@@ -971,7 +971,7 @@
       <name>Combo Box_10</name>
       <pv_name>$(P)$(R)ReverseX</pv_name>
       <x>132</x>
-      <y>412</y>
+      <y>482</y>
       <width>120</width>
       <background_color>
         <color name="Write_Background" red="128" green="255" blue="255">
@@ -982,7 +982,7 @@
       <name>Text Update_58</name>
       <pv_name>$(P)$(R)ReverseX_RBV</pv_name>
       <x>257</x>
-      <y>412</y>
+      <y>482</y>
       <width>120</width>
       <height>30</height>
       <horizontal_alignment>1</horizontal_alignment>
@@ -992,7 +992,7 @@
       <name>Label_68</name>
       <text>Reverse Y</text>
       <x>17</x>
-      <y>447</y>
+      <y>517</y>
       <width>110</width>
       <height>30</height>
       <horizontal_alignment>2</horizontal_alignment>
@@ -1002,7 +1002,7 @@
       <name>Combo Box_11</name>
       <pv_name>$(P)$(R)ReverseY</pv_name>
       <x>132</x>
-      <y>447</y>
+      <y>517</y>
       <width>120</width>
       <background_color>
         <color name="Write_Background" red="128" green="255" blue="255">
@@ -1013,7 +1013,7 @@
       <name>Text Update_59</name>
       <pv_name>$(P)$(R)ReverseY_RBV</pv_name>
       <x>257</x>
-      <y>447</y>
+      <y>517</y>
       <width>120</width>
       <height>30</height>
       <horizontal_alignment>1</horizontal_alignment>
@@ -1021,7 +1021,7 @@
     </widget>
     <widget type="label" version="2.0.0">
       <name>Label_69</name>
-      <text>Control Size, Binning &amp; Orientation</text>
+      <text>Control 2D Size, Binning &amp; Orientation</text>
       <x>132</x>
       <y>312</y>
       <width>245</width>
@@ -1043,7 +1043,7 @@
       <name>Text Entry_18</name>
       <pv_name>$(P)$(R)MinX</pv_name>
       <x>132</x>
-      <y>482</y>
+      <y>552</y>
       <width>120</width>
       <height>30</height>
     </widget>
@@ -1051,7 +1051,7 @@
       <name>Label_71</name>
       <text>Min X</text>
       <x>7</x>
-      <y>482</y>
+      <y>552</y>
       <width>120</width>
       <height>30</height>
       <horizontal_alignment>2</horizontal_alignment>
@@ -1061,7 +1061,7 @@
       <name>Text Update_60</name>
       <pv_name>$(P)$(R)MinX_RBV</pv_name>
       <x>257</x>
-      <y>482</y>
+      <y>552</y>
       <width>120</width>
       <height>30</height>
       <horizontal_alignment>1</horizontal_alignment>
@@ -1071,7 +1071,7 @@
       <name>Label_72</name>
       <text>Min Y</text>
       <x>7</x>
-      <y>517</y>
+      <y>587</y>
       <width>120</width>
       <height>30</height>
       <horizontal_alignment>2</horizontal_alignment>
@@ -1081,7 +1081,7 @@
       <name>Text Entry_19</name>
       <pv_name>$(P)$(R)MinY</pv_name>
       <x>132</x>
-      <y>517</y>
+      <y>587</y>
       <width>120</width>
       <height>30</height>
     </widget>
@@ -1089,7 +1089,7 @@
       <name>Text Update_61</name>
       <pv_name>$(P)$(R)MinY_RBV</pv_name>
       <x>257</x>
-      <y>517</y>
+      <y>587</y>
       <width>120</width>
       <height>30</height>
       <horizontal_alignment>1</horizontal_alignment>
@@ -1099,7 +1099,7 @@
       <name>Text Entry_20</name>
       <pv_name>$(P)$(R)SizeX</pv_name>
       <x>132</x>
-      <y>552</y>
+      <y>622</y>
       <width>120</width>
       <height>30</height>
     </widget>
@@ -1107,7 +1107,7 @@
       <name>Label_73</name>
       <text>Size X</text>
       <x>7</x>
-      <y>552</y>
+      <y>622</y>
       <width>120</width>
       <height>30</height>
       <horizontal_alignment>2</horizontal_alignment>
@@ -1117,7 +1117,7 @@
       <name>Text Update_62</name>
       <pv_name>$(P)$(R)SizeX_RBV</pv_name>
       <x>257</x>
-      <y>552</y>
+      <y>622</y>
       <width>120</width>
       <height>30</height>
       <horizontal_alignment>1</horizontal_alignment>
@@ -1127,7 +1127,7 @@
       <name>Label_74</name>
       <text>Size Y</text>
       <x>7</x>
-      <y>587</y>
+      <y>657</y>
       <width>120</width>
       <height>30</height>
       <horizontal_alignment>2</horizontal_alignment>
@@ -1137,7 +1137,7 @@
       <name>Text Entry_21</name>
       <pv_name>$(P)$(R)SizeY</pv_name>
       <x>132</x>
-      <y>587</y>
+      <y>657</y>
       <width>120</width>
       <height>30</height>
     </widget>
@@ -1145,10 +1145,72 @@
       <name>Text Update_63</name>
       <pv_name>$(P)$(R)SizeY_RBV</pv_name>
       <x>257</x>
-      <y>587</y>
+      <y>657</y>
       <width>120</width>
       <height>30</height>
       <horizontal_alignment>1</horizontal_alignment>
+      <vertical_alignment>1</vertical_alignment>
+    </widget>
+    <widget type="combo" version="2.0.0">
+      <name>Combo Box_15</name>
+      <pv_name>$(P)$(R)EnableScale</pv_name>
+      <x>132</x>
+      <y>342</y>
+      <width>120</width>
+      <background_color>
+        <color name="Write_Background" red="128" green="255" blue="255">
+        </color>
+      </background_color>
+      <border_alarm_sensitive>false</border_alarm_sensitive>
+    </widget>
+    <widget type="textentry" version="3.0.0">
+      <name>Text Entry_22</name>
+      <pv_name>$(P)$(R)Scale</pv_name>
+      <x>132</x>
+      <y>377</y>
+      <width>120</width>
+      <height>30</height>
+    </widget>
+    <widget type="textupdate" version="2.0.0">
+      <name>Text Update_79</name>
+      <pv_name>$(P)$(R)EnableScale</pv_name>
+      <x>257</x>
+      <y>342</y>
+      <width>120</width>
+      <height>30</height>
+      <horizontal_alignment>1</horizontal_alignment>
+      <vertical_alignment>1</vertical_alignment>
+      <border_alarm_sensitive>false</border_alarm_sensitive>
+    </widget>
+    <widget type="textupdate" version="2.0.0">
+      <name>Text Update_80</name>
+      <pv_name>$(P)$(R)Scale</pv_name>
+      <x>257</x>
+      <y>377</y>
+      <width>120</width>
+      <height>30</height>
+      <horizontal_alignment>1</horizontal_alignment>
+      <vertical_alignment>1</vertical_alignment>
+      <border_alarm_sensitive>false</border_alarm_sensitive>
+    </widget>
+    <widget type="label" version="2.0.0">
+      <name>Label_75</name>
+      <text>Divisor</text>
+      <x>7</x>
+      <y>377</y>
+      <width>120</width>
+      <height>30</height>
+      <horizontal_alignment>2</horizontal_alignment>
+      <vertical_alignment>1</vertical_alignment>
+    </widget>
+    <widget type="label" version="2.0.0">
+      <name>Label_76</name>
+      <text>Divisor Ctrl</text>
+      <x>7</x>
+      <y>342</y>
+      <width>120</width>
+      <height>30</height>
+      <horizontal_alignment>2</horizontal_alignment>
       <vertical_alignment>1</vertical_alignment>
     </widget>
   </widget>
