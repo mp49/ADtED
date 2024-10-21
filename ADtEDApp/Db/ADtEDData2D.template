@@ -126,7 +126,7 @@ record(longout, "$(P)$(T)SizeX") {
 # /// Set the size of the 2D array in the Y dimension
 # /// This partially redefines $(P)$(T)SizeY from ADBase.template
 # ///
-record(longout, "$(P)$(T)2DSizeY") {
+record(longout, "$(P)$(T)SizeY") {
   field(DESC, "2D Data Array Size Y")
   field(VAL, "0")
   field(DRVL, "0")
