@@ -109,8 +109,8 @@ record(int64in, "$(P)$(T)CountTotal_RBV") {
 
 #####################################################################
 # These records provide support for setting the 2DROI, T1ROI and TSROI
-# binning and reverse parameters. These are set in the first ROI plugin
-# in each plugin chain. These records redefine some from ADBase.
+# size, binning and reverse parameters. These are set in the first ROI
+# plugin in each plugin chain. These records redefine some from ADBase.
 
 # ///
 # /// Set the X binning
@@ -208,10 +208,111 @@ record(dfanout, "$(P)$(T)ReverseYFan") {
   field(OUTC, "$(P)$(T)TSROI:ReverseY PP")
 }
 
+# ///
+# /// Set the X min
+# ///
+record(longout, "$(P)$(T)MinX") {
+  field(PINI, "YES")
+  field(DTYP, "asynInt32")
+  field(OUT,  "@asyn($(T_PORT),$(T_ADDR),$(T_TIMEOUT=1))MIN_X")
+  field(VAL,  "0")
+  field(DRVL, "0")
+  field(ASG, "BEAMLINE")
+  field(FLNK, "$(P)$(T)MinXFan")
+  info(autosaveFields, "VAL")
+}
+record(dfanout, "$(P)$(T)MinXFan") {
+  field(OMSL, "closed_loop")
+  field(DOL, "$(P)$(T)MinX")
+  field(OUTA, "$(P)$(T)2DROI:MinX PP")
+  field(OUTB, "$(P)$(T)T1ROI:MinX PP")
+  field(OUTC, "$(P)$(T)TSROI:MinX PP")
+}
+record(longout, "$(P)$(T)MinXDRVH") {
+  field(OMSL, "closed_loop")
+  field(DOL, "$(P)$(T)2DSizeX_RBV CP")
+  field(OUT, "$(P)$(T)MinX.DRVH PP")
+}
 
+# ///
+# /// Set the Y min
+# ///
+record(longout, "$(P)$(T)MinY") {
+  field(PINI, "YES")
+  field(DTYP, "asynInt32")
+  field(OUT,  "@asyn($(T_PORT),$(T_ADDR),$(T_TIMEOUT=1))MIN_Y")
+  field(VAL,  "0")
+  field(DRVL, "0")
+  field(ASG, "BEAMLINE")
+  field(FLNK, "$(P)$(T)MinYFan")
+  info(autosaveFields, "VAL")
+}
+record(dfanout, "$(P)$(T)MinYFan") {
+  field(OMSL, "closed_loop")
+  field(DOL, "$(P)$(T)MinY")
+  field(OUTA, "$(P)$(T)2DROI:MinY PP")
+  field(OUTB, "$(P)$(T)T1ROI:MinY PP")
+  field(OUTC, "$(P)$(T)TSROI:MinY PP")
+}
+record(longout, "$(P)$(T)MinYDRVH") {
+  field(OMSL, "closed_loop")
+  field(DOL, "$(P)$(T)2DSizeX_RBV CP")
+  field(OUT, "$(P)$(T)MinY.DRVH PP")
+}
 
+# ///
+# /// Set the X size
+# ///
+record(longout, "$(P)$(T)SizeX") {
+  field(PINI, "YES")
+  field(DTYP, "asynInt32")
+  field(OUT,  "@asyn($(T_PORT),$(T_ADDR),$(T_TIMEOUT=1))SIZE_X")
+  field(VAL,  "0")
+  field(DRVL, "0")
+  field(ASG, "BEAMLINE")
+  field(FLNK, "$(P)$(T)SizeXFan")
+  info(autosaveFields, "VAL")
+}
+record(dfanout, "$(P)$(T)SizeXFan") {
+  field(OMSL, "closed_loop")
+  field(DOL, "$(P)$(T)SizeX")
+  field(OUTA, "$(P)$(T)2DROI:SizeX PP")
+  field(OUTB, "$(P)$(T)T1ROI:SizeX PP")
+  field(OUTC, "$(P)$(T)TSROI:SizeX PP")
+}
+record(longout, "$(P)$(T)SizeXDRVH") {
+  field(OMSL, "closed_loop")
+  field(DOL, "$(P)$(T)2DSizeX_RBV CP")
+  field(OUT, "$(P)$(T)SizeX.DRVH PP")
+}
 
+# ///
+# /// Set the Y size
+# ///
+record(longout, "$(P)$(T)SizeY") {
+  field(PINI, "YES")
+  field(DTYP, "asynInt32")
+  field(OUT,  "@asyn($(T_PORT),$(T_ADDR),$(T_TIMEOUT=1))SIZE_Y")
+  field(VAL,  "0")
+  field(DRVL, "0")
+  field(ASG, "BEAMLINE")
+  field(FLNK, "$(P)$(T)SizeYFan")
+  info(autosaveFields, "VAL")
+}
+record(dfanout, "$(P)$(T)SizeYFan") {
+  field(OMSL, "closed_loop")
+  field(DOL, "$(P)$(T)SizeY")
+  field(OUTA, "$(P)$(T)2DROI:SizeY PP")
+  field(OUTB, "$(P)$(T)T1ROI:SizeY PP")
+  field(OUTC, "$(P)$(T)TSROI:SizeY PP")
+}
+record(longout, "$(P)$(T)SizeYDRVH") {
+  field(OMSL, "closed_loop")
+  field(DOL, "$(P)$(T)2DSizeX_RBV CP")
+  field(OUT, "$(P)$(T)SizeY.DRVH PP")
+}
 
+#####################################################################
 
 
 

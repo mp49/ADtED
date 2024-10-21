@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!--Saved on 2024-10-17 17:37:48 by mkp-->
+<!--Saved on 2024-10-21 11:29:30 by mkp-->
 <display version="2.0.0">
   <name>$(BL) ADtED Details</name>
   <width>1800</width>
-  <height>1000</height>
+  <height>1200</height>
   <grid_step_x>5</grid_step_x>
   <grid_step_y>5</grid_step_y>
   <widget type="label" version="2.0.0">
@@ -527,7 +527,7 @@
     <x>895</x>
     <y>390</y>
     <width>735</width>
-    <height>535</height>
+    <height>690</height>
     <font>
       <font name="Default Bold" family="Liberation Sans" style="BOLD" size="14.0">
       </font>
@@ -1021,7 +1021,7 @@
     </widget>
     <widget type="label" version="2.0.0">
       <name>Label_69</name>
-      <text>Control Binning &amp; Orientation</text>
+      <text>Control Size, Binning &amp; Orientation</text>
       <x>132</x>
       <y>312</y>
       <width>245</width>
@@ -1031,11 +1031,123 @@
     </widget>
     <widget type="label" version="2.0.0">
       <name>Label_70</name>
-      <text>These binning &amp; orientation settings affect all the 2D image displays and 2D image processing including the 2D file saving.</text>
+      <text>These size, binning &amp; orientation settings affect all the 2D image displays and 2D image processing including the 2D file saving.</text>
       <x>392</x>
       <y>342</y>
       <width>240</width>
       <height>135</height>
+      <horizontal_alignment>1</horizontal_alignment>
+      <vertical_alignment>1</vertical_alignment>
+    </widget>
+    <widget type="textentry" version="3.0.0">
+      <name>Text Entry_18</name>
+      <pv_name>$(P)$(R)MinX</pv_name>
+      <x>132</x>
+      <y>482</y>
+      <width>120</width>
+      <height>30</height>
+    </widget>
+    <widget type="label" version="2.0.0">
+      <name>Label_71</name>
+      <text>Min X</text>
+      <x>7</x>
+      <y>482</y>
+      <width>120</width>
+      <height>30</height>
+      <horizontal_alignment>2</horizontal_alignment>
+      <vertical_alignment>1</vertical_alignment>
+    </widget>
+    <widget type="textupdate" version="2.0.0">
+      <name>Text Update_60</name>
+      <pv_name>$(P)$(R)MinX_RBV</pv_name>
+      <x>257</x>
+      <y>482</y>
+      <width>120</width>
+      <height>30</height>
+      <horizontal_alignment>1</horizontal_alignment>
+      <vertical_alignment>1</vertical_alignment>
+    </widget>
+    <widget type="label" version="2.0.0">
+      <name>Label_72</name>
+      <text>Min Y</text>
+      <x>7</x>
+      <y>517</y>
+      <width>120</width>
+      <height>30</height>
+      <horizontal_alignment>2</horizontal_alignment>
+      <vertical_alignment>1</vertical_alignment>
+    </widget>
+    <widget type="textentry" version="3.0.0">
+      <name>Text Entry_19</name>
+      <pv_name>$(P)$(R)MinY</pv_name>
+      <x>132</x>
+      <y>517</y>
+      <width>120</width>
+      <height>30</height>
+    </widget>
+    <widget type="textupdate" version="2.0.0">
+      <name>Text Update_61</name>
+      <pv_name>$(P)$(R)MinY_RBV</pv_name>
+      <x>257</x>
+      <y>517</y>
+      <width>120</width>
+      <height>30</height>
+      <horizontal_alignment>1</horizontal_alignment>
+      <vertical_alignment>1</vertical_alignment>
+    </widget>
+    <widget type="textentry" version="3.0.0">
+      <name>Text Entry_20</name>
+      <pv_name>$(P)$(R)SizeX</pv_name>
+      <x>132</x>
+      <y>552</y>
+      <width>120</width>
+      <height>30</height>
+    </widget>
+    <widget type="label" version="2.0.0">
+      <name>Label_73</name>
+      <text>Size X</text>
+      <x>7</x>
+      <y>552</y>
+      <width>120</width>
+      <height>30</height>
+      <horizontal_alignment>2</horizontal_alignment>
+      <vertical_alignment>1</vertical_alignment>
+    </widget>
+    <widget type="textupdate" version="2.0.0">
+      <name>Text Update_62</name>
+      <pv_name>$(P)$(R)SizeX_RBV</pv_name>
+      <x>257</x>
+      <y>552</y>
+      <width>120</width>
+      <height>30</height>
+      <horizontal_alignment>1</horizontal_alignment>
+      <vertical_alignment>1</vertical_alignment>
+    </widget>
+    <widget type="label" version="2.0.0">
+      <name>Label_74</name>
+      <text>Size Y</text>
+      <x>7</x>
+      <y>587</y>
+      <width>120</width>
+      <height>30</height>
+      <horizontal_alignment>2</horizontal_alignment>
+      <vertical_alignment>1</vertical_alignment>
+    </widget>
+    <widget type="textentry" version="3.0.0">
+      <name>Text Entry_21</name>
+      <pv_name>$(P)$(R)SizeY</pv_name>
+      <x>132</x>
+      <y>587</y>
+      <width>120</width>
+      <height>30</height>
+    </widget>
+    <widget type="textupdate" version="2.0.0">
+      <name>Text Update_63</name>
+      <pv_name>$(P)$(R)SizeY_RBV</pv_name>
+      <x>257</x>
+      <y>587</y>
+      <width>120</width>
+      <height>30</height>
       <horizontal_alignment>1</horizontal_alignment>
       <vertical_alignment>1</vertical_alignment>
     </widget>

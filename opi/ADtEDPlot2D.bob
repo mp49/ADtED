@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!--Saved on 2024-10-17 17:41:40 by mkp-->
+<!--Saved on 2024-10-21 11:45:44 by mkp-->
 <display version="2.0.0">
   <name>$(BL) ADtED 2D Plot</name>
-  <width>1320</width>
+  <width>1400</width>
   <height>1100</height>
   <grid_step_x>5</grid_step_x>
   <grid_step_y>5</grid_step_y>
@@ -116,6 +116,7 @@
     <x>955</x>
     <y>275</y>
     <width>330</width>
+    <height>345</height>
     <font>
       <font name="Default Bold" family="Liberation Sans" style="BOLD" size="14.0">
       </font>
@@ -145,6 +146,7 @@
       <y>17</y>
       <width>90</width>
       <height>30</height>
+      <horizontal_alignment>1</horizontal_alignment>
       <vertical_alignment>1</vertical_alignment>
       <border_alarm_sensitive>false</border_alarm_sensitive>
     </widget>
@@ -173,6 +175,7 @@
       <y>52</y>
       <width>90</width>
       <height>30</height>
+      <horizontal_alignment>1</horizontal_alignment>
       <vertical_alignment>1</vertical_alignment>
       <border_alarm_sensitive>false</border_alarm_sensitive>
     </widget>
@@ -195,6 +198,7 @@
       <y>87</y>
       <width>90</width>
       <height>30</height>
+      <horizontal_alignment>1</horizontal_alignment>
       <vertical_alignment>1</vertical_alignment>
       <border_alarm_sensitive>false</border_alarm_sensitive>
     </widget>
@@ -227,6 +231,7 @@
       <y>122</y>
       <width>90</width>
       <height>30</height>
+      <horizontal_alignment>1</horizontal_alignment>
       <vertical_alignment>1</vertical_alignment>
       <border_alarm_sensitive>false</border_alarm_sensitive>
     </widget>
@@ -236,6 +241,118 @@
       <x>7</x>
       <y>122</y>
       <width>80</width>
+      <height>30</height>
+      <horizontal_alignment>2</horizontal_alignment>
+      <vertical_alignment>1</vertical_alignment>
+    </widget>
+    <widget type="textentry" version="3.0.0">
+      <name>Text Entry_20</name>
+      <pv_name>$(P)$(R)MinX</pv_name>
+      <x>92</x>
+      <y>157</y>
+      <width>90</width>
+      <height>30</height>
+    </widget>
+    <widget type="textentry" version="3.0.0">
+      <name>Text Entry_21</name>
+      <pv_name>$(P)$(R)MinY</pv_name>
+      <x>92</x>
+      <y>192</y>
+      <width>90</width>
+      <height>30</height>
+    </widget>
+    <widget type="textentry" version="3.0.0">
+      <name>Text Entry_22</name>
+      <pv_name>$(P)$(R)SizeX</pv_name>
+      <x>92</x>
+      <y>227</y>
+      <width>90</width>
+      <height>30</height>
+    </widget>
+    <widget type="textentry" version="3.0.0">
+      <name>Text Entry_23</name>
+      <pv_name>$(P)$(R)SizeY</pv_name>
+      <x>92</x>
+      <y>262</y>
+      <width>90</width>
+      <height>30</height>
+    </widget>
+    <widget type="textupdate" version="2.0.0">
+      <name>Text Update_60</name>
+      <pv_name>$(P)$(R)2DROI:MinX_RBV</pv_name>
+      <x>187</x>
+      <y>157</y>
+      <width>90</width>
+      <height>30</height>
+      <horizontal_alignment>1</horizontal_alignment>
+      <vertical_alignment>1</vertical_alignment>
+    </widget>
+    <widget type="textupdate" version="2.0.0">
+      <name>Text Update_61</name>
+      <pv_name>$(P)$(R)2DROI:MinY_RBV</pv_name>
+      <x>187</x>
+      <y>192</y>
+      <width>90</width>
+      <height>30</height>
+      <horizontal_alignment>1</horizontal_alignment>
+      <vertical_alignment>1</vertical_alignment>
+    </widget>
+    <widget type="textupdate" version="2.0.0">
+      <name>Text Update_62</name>
+      <pv_name>$(P)$(R)2DROI:SizeX_RBV</pv_name>
+      <x>187</x>
+      <y>227</y>
+      <width>90</width>
+      <height>30</height>
+      <horizontal_alignment>1</horizontal_alignment>
+      <vertical_alignment>1</vertical_alignment>
+    </widget>
+    <widget type="textupdate" version="2.0.0">
+      <name>Text Update_63</name>
+      <pv_name>$(P)$(R)2DROI:SizeY_RBV</pv_name>
+      <x>187</x>
+      <y>262</y>
+      <width>90</width>
+      <height>30</height>
+      <horizontal_alignment>1</horizontal_alignment>
+      <vertical_alignment>1</vertical_alignment>
+    </widget>
+    <widget type="label" version="2.0.0">
+      <name>Label_71</name>
+      <text>Min X</text>
+      <x>12</x>
+      <y>157</y>
+      <width>75</width>
+      <height>30</height>
+      <horizontal_alignment>2</horizontal_alignment>
+      <vertical_alignment>1</vertical_alignment>
+    </widget>
+    <widget type="label" version="2.0.0">
+      <name>Label_72</name>
+      <text>Min Y</text>
+      <x>12</x>
+      <y>192</y>
+      <width>75</width>
+      <height>30</height>
+      <horizontal_alignment>2</horizontal_alignment>
+      <vertical_alignment>1</vertical_alignment>
+    </widget>
+    <widget type="label" version="2.0.0">
+      <name>Label_73</name>
+      <text>Size X</text>
+      <x>12</x>
+      <y>227</y>
+      <width>75</width>
+      <height>30</height>
+      <horizontal_alignment>2</horizontal_alignment>
+      <vertical_alignment>1</vertical_alignment>
+    </widget>
+    <widget type="label" version="2.0.0">
+      <name>Label_74</name>
+      <text>Size Y</text>
+      <x>12</x>
+      <y>262</y>
+      <width>75</width>
       <height>30</height>
       <horizontal_alignment>2</horizontal_alignment>
       <vertical_alignment>1</vertical_alignment>
@@ -632,7 +749,7 @@
   <widget type="group" version="3.0.0">
     <name>Reset/Clear Array</name>
     <x>955</x>
-    <y>475</y>
+    <y>810</y>
     <width>330</width>
     <height>85</height>
     <font>
@@ -696,7 +813,7 @@
       <name>Label_109</name>
       <text>Total Counts</text>
       <x>32</x>
-      <y>92</y>
+      <y>87</y>
       <width>150</width>
       <height>30</height>
       <horizontal_alignment>2</horizontal_alignment>
@@ -726,7 +843,7 @@
       <name>Label_110</name>
       <text>Count Rate</text>
       <x>32</x>
-      <y>127</y>
+      <y>122</y>
       <width>150</width>
       <height>30</height>
       <horizontal_alignment>2</horizontal_alignment>
@@ -887,9 +1004,9 @@
   <widget type="group" version="3.0.0">
     <name>Cursor Position &amp; Profile Plots</name>
     <x>955</x>
-    <y>560</y>
+    <y>620</y>
     <width>330</width>
-    <height>180</height>
+    <height>190</height>
     <font>
       <font name="Default Bold" family="Liberation Sans" style="BOLD" size="14.0">
       </font>

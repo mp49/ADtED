@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!--Saved on 2024-10-17 17:50:50 by mkp-->
+<!--Saved on 2024-10-21 11:48:31 by mkp-->
 <display version="2.0.0">
   <name>$(BL) ADtED TS Plot</name>
   <width>1280</width>
-  <height>900</height>
+  <height>1000</height>
   <grid_step_x>5</grid_step_x>
   <grid_step_y>5</grid_step_y>
   <widget type="group" version="3.0.0">
@@ -777,7 +777,7 @@
     <x>795</x>
     <y>500</y>
     <width>320</width>
-    <height>305</height>
+    <height>415</height>
     <font>
       <font name="Default Bold" family="Liberation Sans" style="BOLD" size="14.0">
       </font>
@@ -866,10 +866,90 @@
       <name>Label_138</name>
       <text>These are set via the main detail screen or the 2D image display screens.</text>
       <x>22</x>
-      <y>172</y>
+      <y>297</y>
       <width>240</width>
       <height>75</height>
       <horizontal_alignment>1</horizontal_alignment>
+      <vertical_alignment>1</vertical_alignment>
+    </widget>
+    <widget type="textupdate" version="2.0.0">
+      <name>Text Update_171</name>
+      <pv_name>$(P)$(R)TSROI:MinX_RBV</pv_name>
+      <x>147</x>
+      <y>157</y>
+      <width>90</width>
+      <height>30</height>
+      <horizontal_alignment>1</horizontal_alignment>
+      <vertical_alignment>1</vertical_alignment>
+    </widget>
+    <widget type="textupdate" version="2.0.0">
+      <name>Text Update_175</name>
+      <pv_name>$(P)$(R)TSROI:MinY_RBV</pv_name>
+      <x>147</x>
+      <y>192</y>
+      <width>90</width>
+      <height>30</height>
+      <horizontal_alignment>1</horizontal_alignment>
+      <vertical_alignment>1</vertical_alignment>
+    </widget>
+    <widget type="label" version="2.0.0">
+      <name>Label_134</name>
+      <text>Min X</text>
+      <x>27</x>
+      <y>157</y>
+      <width>115</width>
+      <height>30</height>
+      <horizontal_alignment>2</horizontal_alignment>
+      <vertical_alignment>1</vertical_alignment>
+    </widget>
+    <widget type="label" version="2.0.0">
+      <name>Label_139</name>
+      <text>Min Y</text>
+      <x>27</x>
+      <y>192</y>
+      <width>115</width>
+      <height>30</height>
+      <horizontal_alignment>2</horizontal_alignment>
+      <vertical_alignment>1</vertical_alignment>
+    </widget>
+    <widget type="textupdate" version="2.0.0">
+      <name>Text Update_176</name>
+      <pv_name>$(P)$(R)TSROI:SizeX_RBV</pv_name>
+      <x>147</x>
+      <y>227</y>
+      <width>90</width>
+      <height>30</height>
+      <horizontal_alignment>1</horizontal_alignment>
+      <vertical_alignment>1</vertical_alignment>
+    </widget>
+    <widget type="textupdate" version="2.0.0">
+      <name>Text Update_177</name>
+      <pv_name>$(P)$(R)TSROI:SizeY_RBV</pv_name>
+      <x>147</x>
+      <y>262</y>
+      <width>90</width>
+      <height>30</height>
+      <horizontal_alignment>1</horizontal_alignment>
+      <vertical_alignment>1</vertical_alignment>
+    </widget>
+    <widget type="label" version="2.0.0">
+      <name>Label_140</name>
+      <text>Size X</text>
+      <x>27</x>
+      <y>227</y>
+      <width>115</width>
+      <height>30</height>
+      <horizontal_alignment>2</horizontal_alignment>
+      <vertical_alignment>1</vertical_alignment>
+    </widget>
+    <widget type="label" version="2.0.0">
+      <name>Label_141</name>
+      <text>Size Y</text>
+      <x>27</x>
+      <y>262</y>
+      <width>115</width>
+      <height>30</height>
+      <horizontal_alignment>2</horizontal_alignment>
       <vertical_alignment>1</vertical_alignment>
     </widget>
   </widget>
