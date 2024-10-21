@@ -126,6 +126,25 @@ record(longin, "$(P)$(T)1DMaxSize_RBV") {
 }
 
 # ///
+# /// The size of the 1D array in bytes
+# ///
+record(longin, "$(P)$(T)1DArraySize_RBV") {
+  field(DTYP, "asynInt32")
+  field(INP,  "@asyn($(T_PORT),$(T_ADDR),$(T_TIMEOUT=1))ADTED_1D_ARRAY_SIZE")
+  field(SCAN, "I/O Intr")
+  field(EGU, "Bytes")
+  field(FLNK, "$(P)$(T)1DArraySizeMB")
+}
+record(calc, "$(P)$(T)1DArraySizeMB") {
+  field(DESC, "1D Array Size (MB)")
+  field(INPA, "$(P)$(T)1DArraySize_RBV")
+  field(INPB, "1E6")
+  field(CALC, "A/B")
+  field(PREC, "4")
+  field(EGU, "MB")
+}
+
+# ///
 # /// Set the scale and offset parameters for the 1D array data
 # /// Since this will be used for 1D TOF data it can be used to scale (or offset) the data
 # /// into the available array, if needed. This is not used for the time slice 2D data. 

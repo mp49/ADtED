@@ -143,6 +143,19 @@ record(longin, "$(P)$(T)2DSize_RBV") {
   field(SCAN, "I/O Intr")
 }
 
+record(longin, "$(P)$(T)ArraySize_RBV") {
+  field(EGU, "Bytes")
+  field(FLNK, "$(P)$(T)ArraySizeMB")
+}
+record(calc, "$(P)$(T)ArraySizeMB") {
+  field(DESC, "2D Array Size (MB)")
+  field(INPA, "$(P)$(T)ArraySize_RBV")
+  field(INPB, "1E6")
+  field(CALC, "A/B")
+  field(PREC, "4")
+  field(EGU, "MB")
+}
+
 # ///
 # /// Reset the 2D data array (write a 0 or 1 to this record)
 # ///

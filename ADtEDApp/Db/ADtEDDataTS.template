@@ -344,6 +344,26 @@ record(longin, "$(P)$(T)TSMaxSize_RBV") {
 }
 
 # ///
+# /// The size of the time series in bytes
+# ///
+record(longin, "$(P)$(T)TSArraySize_RBV") {
+  field(DTYP, "asynInt32")
+  field(INP,  "@asyn($(T_PORT),$(T_ADDR),$(T_TIMEOUT=1))ADTED_TS_ARRAY_SIZE")
+  field(SCAN, "I/O Intr")
+  field(EGU, "Bytes")
+  field(FLNK, "$(P)$(T)TSArraySizeMB")
+}
+record(calc, "$(P)$(T)TSArraySizeMB") {
+  field(DESC, "TS Array Size (MB)")
+  field(INPA, "$(P)$(T)TSArraySize_RBV")
+  field(INPB, "1E6")
+  field(CALC, "A/B")
+  field(PREC, "4")
+  field(EGU, "MB")
+}
+
+
+# ///
 # /// Trigger output of the NDArray objects for the TS data.
 # ///
 record(bo, "$(P)$(T)TSTrigger") {

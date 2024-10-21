@@ -163,6 +163,8 @@ ADtED::ADtED(const char *portName, int maxSizeX, int maxSizeY, int maxSize1D, in
   createParam(ADtEDTSSizeParamString,      asynParamInt32,    &ADtEDTSSizeParam);
   createParam(ADtED1DMaxSizeParamString,    asynParamInt32,    &ADtED1DMaxSizeParam);
   createParam(ADtEDTSMaxSizeParamString,    asynParamInt32,    &ADtEDTSMaxSizeParam);
+  createParam(ADtED1DArraySizeParamString,    asynParamInt32,    &ADtED1DArraySizeParam);
+  createParam(ADtEDTSArraySizeParamString,    asynParamInt32,    &ADtEDTSArraySizeParam);
   
   createParam(ADtED1DOffsetParamString,  asynParamFloat64,  &ADtED1DOffsetParam);
   createParam(ADtED1DScaleParamString,   asynParamFloat64,  &ADtED1DScaleParam);
@@ -310,6 +312,9 @@ ADtED::ADtED(const char *portName, int maxSizeX, int maxSizeY, int maxSize1D, in
   paramStatus = ((setIntegerParam(ADtED1DSizeParam, 0) == asynSuccess) && paramStatus);
   paramStatus = ((setIntegerParam(ADSizeX, 0) == asynSuccess) && paramStatus);
   paramStatus = ((setIntegerParam(ADSizeY, 0) == asynSuccess) && paramStatus);
+  paramStatus = ((setIntegerParam(NDArraySize, 0) == asynSuccess) && paramStatus);
+  paramStatus = ((setIntegerParam(ADtED1DArraySizeParam, 0) == asynSuccess) && paramStatus);
+  paramStatus = ((setIntegerParam(ADtEDTSArraySizeParam, 0) == asynSuccess) && paramStatus);
   paramStatus = ((setIntegerParam(ADtED2DSizeParam, 0) == asynSuccess) && paramStatus);
   paramStatus = ((setDoubleParam(ADtEDTSStartParam, 0.0) == asynSuccess) && paramStatus);
   paramStatus = ((setDoubleParam(ADtEDTSBinSizeParam, 0.0) == asynSuccess) && paramStatus);
@@ -863,6 +868,11 @@ asynStatus ADtED::allocArray(void)
   }
 
   if (status == asynSuccess) {
+
+    setIntegerParam(ADtED1DArraySizeParam, m_DataInt1D.size()*sizeof(NDUInt32));
+    setIntegerParam(NDArraySize, m_DataInt2D.size()*sizeof(NDUInt32));
+    setIntegerParam(ADtEDTSArraySizeParam, m_DataIntTS.size()*sizeof(NDUInt32));
+    
     m_dataAlloc = false;
     setIntegerParam(ADtEDAllocSpaceStatusParam, static_cast<epicsUInt32>(e_alloc_status::ok));
   }
