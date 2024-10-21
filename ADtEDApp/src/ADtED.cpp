@@ -162,8 +162,6 @@ ADtED::ADtED(const char *portName, int maxSizeX, int maxSizeY, int maxSize1D, in
   createParam(ADtEDTSBinSizeParamString,      asynParamFloat64,    &ADtEDTSBinSizeParam);
   createParam(ADtEDTSSizeParamString,      asynParamInt32,    &ADtEDTSSizeParam);
   createParam(ADtED1DMaxSizeParamString,    asynParamInt32,    &ADtED1DMaxSizeParam);
-  createParam(ADtED2DMaxSizeXParamString,    asynParamInt32,    &ADtED2DMaxSizeXParam);
-  createParam(ADtED2DMaxSizeYParamString,    asynParamInt32,    &ADtED2DMaxSizeYParam);
   createParam(ADtEDTSMaxSizeParamString,    asynParamInt32,    &ADtEDTSMaxSizeParam);
   
   createParam(ADtED1DOffsetParamString,  asynParamFloat64,  &ADtED1DOffsetParam);
@@ -273,8 +271,8 @@ ADtED::ADtED(const char *portName, int maxSizeX, int maxSizeY, int maxSize1D, in
   paramStatus = ((setIntegerParam(ADAcquire, 0) == asynSuccess) && paramStatus);
   paramStatus = ((setIntegerParam(ADStatus, ADStatusIdle) == asynSuccess) && paramStatus);
   paramStatus = ((setIntegerParam(ADtED1DMaxSizeParam, m_maxSize1D) == asynSuccess) && paramStatus);
-  paramStatus = ((setIntegerParam(ADtED2DMaxSizeXParam, m_maxSizeX) == asynSuccess) && paramStatus);
-  paramStatus = ((setIntegerParam(ADtED2DMaxSizeYParam, m_maxSizeY) == asynSuccess) && paramStatus);
+  paramStatus = ((setIntegerParam(ADMaxSizeX, m_maxSizeX) == asynSuccess) && paramStatus);
+  paramStatus = ((setIntegerParam(ADMaxSizeY, m_maxSizeY) == asynSuccess) && paramStatus);
   paramStatus = ((setIntegerParam(ADtEDTSMaxSizeParam, m_maxSizeTS) == asynSuccess) && paramStatus);
   
   paramStatus = ((setIntegerParam(ADtEDResetParam, 0) == asynSuccess) && paramStatus);

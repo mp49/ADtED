@@ -78,8 +78,6 @@
 #define ADtEDTSSizeParamString             "ADTED_TS_SIZE"
 
 #define ADtED1DMaxSizeParamString          "ADTED_1D_MAXSIZE"
-#define ADtED2DMaxSizeXParamString         "ADTED_2D_MAXSIZEX"
-#define ADtED2DMaxSizeYParamString         "ADTED_2D_MAXSIZEY"
 #define ADtEDTSMaxSizeParamString          "ADTED_TS_MAXSIZE"
 
 #define ADtED1DOffsetParamString           "ADTED_1D_OFFSET"

@@ -144,28 +144,6 @@ record(longin, "$(P)$(T)2DSize_RBV") {
 }
 
 # ///
-# /// Maximum size of the 2D array in the X dimension (read only).
-# /// This is a driver constructor parameter and can be changed via
-# /// the ADtEDConfig function in the IOC startup script.
-# ///
-record(longin, "$(P)$(T)2DMaxSizeX_RBV") {
-  field(DTYP, "asynInt32")
-  field(INP,  "@asyn($(T_PORT),$(T_ADDR),$(T_TIMEOUT=1))ADTED_2D_MAXSIZEX")
-  field(SCAN, "I/O Intr")
-}
-
-# ///
-# /// Maximum size of the 2D array in the Y dimension (read only).
-# /// This is a driver constructor parameter and can be changed via
-# /// the ADtEDConfig function in the IOC startup script.
-# ///
-record(longin, "$(P)$(T)2DMaxSizeY_RBV") {
-  field(DTYP, "asynInt32")
-  field(INP,  "@asyn($(T_PORT),$(T_ADDR),$(T_TIMEOUT=1))ADTED_2D_MAXSIZEY")
-  field(SCAN, "I/O Intr")
-}
-
-# ///
 # /// Reset the 2D data array (write a 0 or 1 to this record)
 # ///
 record(bo, "$(P)$(T)2DReset") {
