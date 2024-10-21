@@ -71,8 +71,6 @@
 #define ADtEDPixelIDEndParamString         "ADTED_PIXEL_ID_END"
 
 #define ADtED1DSizeParamString             "ADTED_1D_SIZE"
-#define ADtED2DSizeXParamString            "ADTED_2D_SIZEX"
-#define ADtED2DSizeYParamString            "ADTED_2D_SIZEY"
 #define ADtED2DSizeParamString             "ADTED_2D_SIZE"
 
 #define ADtEDTSStartParamString            "ADTED_TS_START"
@@ -270,8 +268,6 @@ class ADtED : public ADDriver {
   int ADtEDPixelIDStartParam;
   int ADtEDPixelIDEndParam;
   int ADtED1DSizeParam;
-  int ADtED2DSizeXParam;
-  int ADtED2DSizeYParam;
   int ADtED2DSizeParam;
   int ADtEDTSStartParam;
   int ADtEDTSBinSizeParam;

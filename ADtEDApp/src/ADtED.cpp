@@ -157,8 +157,6 @@ ADtED::ADtED(const char *portName, int maxSizeX, int maxSizeY, int maxSize1D, in
   createParam(ADtEDPixelIDStartParamString,   asynParamInt32,    &ADtEDPixelIDStartParam);
   createParam(ADtEDPixelIDEndParamString,     asynParamInt32,    &ADtEDPixelIDEndParam);
   createParam(ADtED1DSizeParamString,    asynParamInt32,    &ADtED1DSizeParam);
-  createParam(ADtED2DSizeXParamString,    asynParamInt32,    &ADtED2DSizeXParam);
-  createParam(ADtED2DSizeYParamString,    asynParamInt32,    &ADtED2DSizeYParam);
   createParam(ADtED2DSizeParamString,    asynParamInt32,    &ADtED2DSizeParam);
   createParam(ADtEDTSStartParamString,      asynParamFloat64,    &ADtEDTSStartParam);
   createParam(ADtEDTSBinSizeParamString,      asynParamFloat64,    &ADtEDTSBinSizeParam);
@@ -312,8 +310,8 @@ ADtED::ADtED(const char *portName, int maxSizeX, int maxSizeY, int maxSize1D, in
   paramStatus = ((setIntegerParam(ADtEDPixelIDStartParam, 0) == asynSuccess) && paramStatus);
   paramStatus = ((setIntegerParam(ADtEDPixelIDEndParam, 0) == asynSuccess) && paramStatus);
   paramStatus = ((setIntegerParam(ADtED1DSizeParam, 0) == asynSuccess) && paramStatus);
-  paramStatus = ((setIntegerParam(ADtED2DSizeXParam, 0) == asynSuccess) && paramStatus);
-  paramStatus = ((setIntegerParam(ADtED2DSizeYParam, 0) == asynSuccess) && paramStatus);
+  paramStatus = ((setIntegerParam(ADSizeX, 0) == asynSuccess) && paramStatus);
+  paramStatus = ((setIntegerParam(ADSizeY, 0) == asynSuccess) && paramStatus);
   paramStatus = ((setIntegerParam(ADtED2DSizeParam, 0) == asynSuccess) && paramStatus);
   paramStatus = ((setDoubleParam(ADtEDTSStartParam, 0.0) == asynSuccess) && paramStatus);
   paramStatus = ((setDoubleParam(ADtEDTSBinSizeParam, 0.0) == asynSuccess) && paramStatus);
@@ -510,22 +508,22 @@ asynStatus ADtED::writeInt32(asynUser *pasynUser, epicsInt32 value)
     } else {
       return asynError;
     }
-  } else if (function == ADtED2DSizeXParam) {
+  } else if (function == ADSizeX) {
     if (rejectDuringAcquire(function, adStatus) == asynSuccess) {
       m_dataAlloc = true;
       value = std::max(1, std::min(value, static_cast<int32_t>(m_maxSizeX)));
       int sizeY = 0;
-      getIntegerParam(ADtED2DSizeYParam, &sizeY);
+      getIntegerParam(ADSizeY, &sizeY);
       calculate2DSize(value, sizeY);
     } else {
       return asynError;
     }
-  } else if (function == ADtED2DSizeYParam) {
+  } else if (function == ADSizeY) {
     if (rejectDuringAcquire(function, adStatus) == asynSuccess) {
       m_dataAlloc = true;
       value = std::max(1, std::min(value, static_cast<int32_t>(m_maxSizeY)));
       int sizeX = 0;
-      getIntegerParam(ADtED2DSizeXParam, &sizeX);
+      getIntegerParam(ADSizeX, &sizeX);
       calculate2DSize(sizeX, value);
     } else {
       return asynError;
@@ -554,8 +552,8 @@ asynStatus ADtED::writeInt32(asynUser *pasynUser, epicsInt32 value)
       epicsTimeStamp nowTime;
       getIntegerParam(ADtEDDataTSCountParam, &count_ts);
       getIntegerParam(ADtEDDataTSAllocParam, &alloc_ts);
-      getIntegerParam(ADtED2DSizeXParam, &size_x);
-      getIntegerParam(ADtED2DSizeYParam, &size_y);
+      getIntegerParam(ADSizeX, &size_x);
+      getIntegerParam(ADSizeY, &size_y);
       getIntegerParam(NDArrayCounter, &arrayCounter);
       epicsTimeGetCurrent(&nowTime);
       if (count_ts && alloc_ts) {
@@ -1791,8 +1789,8 @@ void ADtED::frameTask(void)
 	  getIntegerParam(ADtEDDataTSAllocParam, &alloc_ts);
 	  getIntegerParam(ADtEDDataTSTriggerParam, &trigger_ts);
 	  getIntegerParam(ADtEDDataT1SelectParam, &select_t1);
-	  getIntegerParam(ADtED2DSizeXParam, &size_x);
-	  getIntegerParam(ADtED2DSizeYParam, &size_y);
+	  getIntegerParam(ADSizeX, &size_x);
+	  getIntegerParam(ADSizeY, &size_y);
 	  getIntegerParam(ADtED2DSizeParam, &size_2d);
 
 	  //lock();

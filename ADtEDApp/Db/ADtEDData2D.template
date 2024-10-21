@@ -112,40 +112,26 @@ record(stringout, "$(P)$(T)2DROIS:Reserve") {
 
 # ///
 # /// Set the size of the 2D array in the X dimension
+# /// This partially redefines $(P)$(T)SizeX from ADBase.template
 # ///
-record(longout, "$(P)$(T)2DSizeX") {
+record(longout, "$(P)$(T)SizeX") {
   field(DESC, "2D Data Array Size X")
-  field(PINI, "YES")
-  field(DTYP, "asynInt32")
-  field(OUT,  "@asyn($(T_PORT),$(T_ADDR),$(T_TIMEOUT=1))ADTED_2D_SIZEX")
   field(VAL, "0")
   field(DRVL, "0")
   field(ASG, "BEAMLINE")
   info(autosaveFields, "VAL")
-}
-record(longin, "$(P)$(T)2DSizeX_RBV") {
-  field(DTYP, "asynInt32")
-  field(INP,  "@asyn($(T_PORT),$(T_ADDR),$(T_TIMEOUT=1))ADTED_2D_SIZEX")
-  field(SCAN, "I/O Intr")
 }
 
 # ///
 # /// Set the size of the 2D array in the Y dimension
+# /// This partially redefines $(P)$(T)SizeY from ADBase.template
 # ///
 record(longout, "$(P)$(T)2DSizeY") {
   field(DESC, "2D Data Array Size Y")
-  field(PINI, "YES")
-  field(DTYP, "asynInt32")
-  field(OUT,  "@asyn($(T_PORT),$(T_ADDR),$(T_TIMEOUT=1))ADTED_2D_SIZEY")
   field(VAL, "0")
   field(DRVL, "0")
   field(ASG, "BEAMLINE")
   info(autosaveFields, "VAL")
-}
-record(longin, "$(P)$(T)2DSizeY_RBV") {
-  field(DTYP, "asynInt32")
-  field(INP,  "@asyn($(T_PORT),$(T_ADDR),$(T_TIMEOUT=1))ADTED_2D_SIZEY")
-  field(SCAN, "I/O Intr")
 }
 
 # ///
