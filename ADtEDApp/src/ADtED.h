@@ -176,7 +176,7 @@ class ADtED : public ADDriver {
   template <typename T> void generateNDArrays(NDDataType_t dataType, const std::vector<T> &vec_1d, const std::vector<T> &vec_2d,
 					 const std::vector<T> &vec_ts, int arrayCounter,
 					 const epicsTimeStamp &nowTime, bool stopping);
-  template <typename T> void generateNDArray(int sizex, int sizey, NDDataType_t dataType,
+  template <typename T> void generateNDArray(size_t sizex, size_t sizey, NDDataType_t dataType,
 					     const std::vector<T> &arrayData, int offset,
 					     int arrayCounter, int addr, const epicsTimeStamp &nowTime);
   template <typename T> void integrateData(epics::pvData::uint32 pixelsLength,

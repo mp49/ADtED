@@ -1299,7 +1299,6 @@ void ADtED::integrateData(epics::pvData::uint32 pixelsLength,
   epicsUInt32 tofInt = 0;
   epicsUInt32 ts_offset = 0;
   epicsUInt32 mappedPixelIndex = 0;
-  epicsInt32 tofBins = 0;
   epicsInt32 alloc_1d = 0;
   epicsInt32 alloc_2d = 0;
   epicsInt32 alloc_ts = 0;
@@ -1937,7 +1936,7 @@ void ADtED::generateNDArrays(NDDataType_t dataType, const std::vector<T> &vec_1d
  * /param nowTime A reference to the epicsTimeStamp (used to set the NDArray timestamp)
  */
 template <typename T>
-void ADtED::generateNDArray(int sizex, int sizey, NDDataType_t dataType, const std::vector<T> &arrayData,
+void ADtED::generateNDArray(size_t sizex, size_t sizey, NDDataType_t dataType, const std::vector<T> &arrayData,
 			     int offset, int arrayCounter, int addr, const epicsTimeStamp &nowTime)
 {
   NDArray *pNDArray = NULL;
