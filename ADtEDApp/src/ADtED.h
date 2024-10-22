@@ -20,6 +20,7 @@
 #include <fcntl.h>
 #include <sys/stat.h>
 #include <unistd.h>
+#include <memory>
 
 #include <epicsTime.h>
 #include <epicsTypes.h>
@@ -106,9 +107,7 @@
 #define ADtEDData1DAllocParamString      "ADTED_1D_ALLOC"
 #define ADtEDData2DAllocParamString      "ADTED_2D_ALLOC"
 #define ADtEDDataTSAllocParamString      "ADTED_TS_ALLOC"
-#define ADtEDData1DCountParamString      "ADTED_1D_COUNT"
-#define ADtEDData2DCountParamString      "ADTED_2D_COUNT"
-#define ADtEDDataTSCountParamString      "ADTED_TS_COUNT"
+#define ADtEDDataCountParamString      "ADTED_COUNT"
 #define ADtEDDataTSTriggerParamString    "ADTED_TS_TRIGGER"
 #define ADtEDDataT1SelectParamString     "ADTED_T1_SELECT"
 
@@ -143,15 +142,9 @@ class ADtED : public ADDriver {
   void eventTask(void);
   void frameTask(void);
   void eventHandler(std::tr1::shared_ptr<epics::pvData::PVStructure> const &pv_struct, epicsUInt32 channelID);
-  asynStatus allocArray(void);
-  asynStatus checkArrays(void);
-  asynStatus clear1DArray(void);
-  asynStatus clear2DArray(void);
-  asynStatus clearAllArrays(void);
-  asynStatus clearArrays(bool clear1D, bool clear2D, bool clearTS);
-  asynStatus clearData(void);
-
-  void updateEvents();
+  
+  
+  
 
   
 
@@ -167,8 +160,29 @@ class ADtED : public ADDriver {
   void calculate2DSize(int sizeX, int sizeY);
   asynStatus rejectDuringAcquire(int paramIndex, int acquireStatus);
   void updateNDArrayTimestamp(NDArray *pNDArray, const epicsTimeStamp &nowTime);
-  template <typename T> void generateNDArrayT(size_t sizex, size_t sizey, NDDataType_t dataType, const std::vector<T> &arrayData,
-					      int offset, int arrayCounter, int addr, const epicsTimeStamp &nowTime);
+  
+  asynStatus allocArray(void);
+  asynStatus clear1DArray(void);
+  asynStatus clear2DArray(void);
+  asynStatus clearAllArrays(void);
+  asynStatus clearArrays(bool clear1D, bool clear2D, bool clearTS);
+  asynStatus clearData(void);
+  void updateEvents();
+  
+  template <typename T> asynStatus checkArrays(const std::vector<T> &vec_1d,
+					       const std::vector<T> &vec_2d,
+					       const std::vector<T> &vec_ts);
+  template <typename T> size_t resizeArray(std::vector<T> &vec, int size, int asynParam);
+  template <typename T> void generateNDArrays(NDDataType_t dataType, const std::vector<T> &vec_1d, const std::vector<T> &vec_2d,
+					 const std::vector<T> &vec_ts, int arrayCounter,
+					 const epicsTimeStamp &nowTime, bool stopping);
+  template <typename T> void generateNDArray(int sizex, int sizey, NDDataType_t dataType,
+					     const std::vector<T> &arrayData, int offset,
+					     int arrayCounter, int addr, const epicsTimeStamp &nowTime);
+  template <typename T> void integrateData(epics::pvData::uint32 pixelsLength,
+					   const epics::pvData::shared_vector<const epics::pvData::uint32> &pixelsData,
+					   const epics::pvData::shared_vector<const epics::pvData::uint32> &tofData,
+					   std::vector<T> &vec_1d, std::vector<T> &vec_2d, std::vector<T> &vec_ts);
  
   //Put private static data members here
   static const epicsInt32 s_ADTED_MAX_STRING_SIZE;
@@ -203,9 +217,12 @@ class ADtED : public ADDriver {
   double m_lastTimeSecs;
   double m_pauseTimeSecs;
   double m_timeDiffSecs;
-  std::vector<epicsUInt32> m_DataInt1D;
-  std::vector<epicsUInt32> m_DataInt2D;
-  std::vector<epicsUInt32> m_DataIntTS;
+  std::vector<epicsUInt32> m_DataInt32_1D;
+  std::vector<epicsUInt32> m_DataInt32_2D;
+  std::vector<epicsUInt32> m_DataInt32_TS;
+  std::vector<epicsUInt16> m_DataInt16_1D;
+  std::vector<epicsUInt16> m_DataInt16_2D;
+  std::vector<epicsUInt16> m_DataInt16_TS;
   epicsUInt32 *p_pixelMap;
   epicsUInt32 m_pixelMapSize;
   bool m_dataAlloc;
@@ -301,11 +318,11 @@ class ADtED : public ADDriver {
   int ADtEDData2DAllocParam;
   int ADtEDDataTSAllocParam;
   
-  int ADtEDData1DCountParam;
-  int ADtEDData2DCountParam;
-  int ADtEDDataTSCountParam;
+  int ADtEDDataCountParam;
   int ADtEDDataTSTriggerParam;
   int ADtEDDataT1SelectParam;
+
+  
   
 
 };

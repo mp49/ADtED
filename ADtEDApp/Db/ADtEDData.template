@@ -107,6 +107,32 @@ record(int64in, "$(P)$(T)CountTotal_RBV") {
   info(archive, "Scan, 00:00:10, VAL")
 }
 
+# ///
+# /// Control data integration and NDArray production for $(D) data
+# ///
+record(bo, "$(P)$(T)Count") {
+  field(DESC, "Count Ctrl")
+  field(PINI, "YES")
+  field(DTYP,"asynInt32")
+  field(OUT, "@asyn($(T_PORT),$(T_ADDR),$(T_TIMEOUT=1))ADTED_COUNT")
+  field(VAL, "0")
+  field(ZNAM, "Disabled")
+  field(ONAM, "Enabled")
+  field(ASG, "BEAMLINE")
+  info(autosaveFields, "VAL")
+  info(archive, "Monitor, 00:00:01, VAL")
+}
+record(bi, "$(P)$(T)Count_RBV") {
+  field(DESC, "Count Ctrl")
+  field(DTYP, "asynInt32")
+  field(INP,  "@asyn($(T_PORT),$(T_ADDR),$(T_TIMEOUT=1))ADTED_COUNT")
+  field(ZNAM, "Disabled")
+  field(ONAM, "Enabled")
+  field(SCAN, "I/O Intr")
+  info(archive, "Monitor, 00:00:01, VAL")   
+}
+
+
 #####################################################################
 # These records provide support for setting the 2DROI, T1ROI and TSROI
 # size, binning and reverse parameters. These are set in the first ROI
@@ -370,6 +396,7 @@ record(longout, "$(P)$(T)SizeYDRVH") {
 # ///
 record(mbbo, "$(P)$(T)TPXDataType") {
   field(PINI, "YES")
+  field(DTYP, "Raw Soft Channel")
   field(ZRST, "UInt16")
   field(ZRVL, "3")
   field(ONST, "UInt32")

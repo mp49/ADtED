@@ -30,28 +30,4 @@ record(bi, "$(P)$(T)$(D)Alloc_RBV") {
   info(archive, "Monitor, 00:00:01, VAL")   
 }
 
-# ///
-# /// Control data integration and NDArray production for $(D) data
-# ///
-record(bo, "$(P)$(T)$(D)Count") {
-  field(DESC, "Count $(D) Ctrl")
-  field(PINI, "YES")
-  field(DTYP,"asynInt32")
-  field(OUT, "@asyn($(T_PORT),$(T_ADDR),$(T_TIMEOUT=1))ADTED_$(D)_COUNT")
-  field(VAL, "0")
-  field(ZNAM, "Disabled")
-  field(ONAM, "Enabled")
-  field(ASG, "BEAMLINE")
-  info(autosaveFields, "VAL")
-  info(archive, "Monitor, 00:00:01, VAL")
-}
-record(bi, "$(P)$(T)$(D)Count_RBV") {
-  field(DESC, "Count $(D) Ctrl")
-  field(DTYP, "asynInt32")
-  field(INP,  "@asyn($(T_PORT),$(T_ADDR),$(T_TIMEOUT=1))ADTED_$(D)_COUNT")
-  field(ZNAM, "Disabled")
-  field(ONAM, "Enabled")
-  field(SCAN, "I/O Intr")
-  info(archive, "Monitor, 00:00:01, VAL")   
-}
 

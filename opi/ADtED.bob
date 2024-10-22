@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!--Saved on 2024-10-21 15:50:21 by mkp-->
+<!--Saved on 2024-10-22 14:59:23 by mkp-->
 <display version="2.0.0">
   <name>$(BL) ADtED Details</name>
   <width>1800</width>
@@ -524,7 +524,7 @@
   </widget>
   <widget type="group" version="3.0.0">
     <name>ADtED Data Integration Control &amp; Plugin Control</name>
-    <x>885</x>
+    <x>905</x>
     <y>380</y>
     <width>735</width>
     <height>745</height>
@@ -532,19 +532,9 @@
       <font name="Default Bold" family="Liberation Sans" style="BOLD" size="14.0">
       </font>
     </font>
-    <widget type="label" version="2.0.0">
-      <name>Label_10</name>
-      <text>1D</text>
-      <x>17</x>
-      <y>42</y>
-      <width>110</width>
-      <height>30</height>
-      <horizontal_alignment>2</horizontal_alignment>
-      <vertical_alignment>1</vertical_alignment>
-    </widget>
     <widget type="combo" version="2.0.0">
       <name>Combo Box_3</name>
-      <pv_name>$(P)$(R)1DCount</pv_name>
+      <pv_name>$(P)$(R)Count</pv_name>
       <x>132</x>
       <y>42</y>
       <width>120</width>
@@ -562,48 +552,6 @@
       <height>30</height>
       <horizontal_alignment>1</horizontal_alignment>
       <vertical_alignment>1</vertical_alignment>
-    </widget>
-    <widget type="label" version="2.0.0">
-      <name>Label_25</name>
-      <text>2D</text>
-      <x>17</x>
-      <y>77</y>
-      <width>110</width>
-      <height>30</height>
-      <horizontal_alignment>2</horizontal_alignment>
-      <vertical_alignment>1</vertical_alignment>
-    </widget>
-    <widget type="combo" version="2.0.0">
-      <name>Combo Box_6</name>
-      <pv_name>$(P)$(R)2DCount</pv_name>
-      <x>132</x>
-      <y>77</y>
-      <width>120</width>
-      <background_color>
-        <color name="Write_Background" red="128" green="255" blue="255">
-        </color>
-      </background_color>
-    </widget>
-    <widget type="label" version="2.0.0">
-      <name>Label_46</name>
-      <text>Time Slices</text>
-      <x>17</x>
-      <y>112</y>
-      <width>110</width>
-      <height>30</height>
-      <horizontal_alignment>2</horizontal_alignment>
-      <vertical_alignment>1</vertical_alignment>
-    </widget>
-    <widget type="combo" version="2.0.0">
-      <name>Combo Box_9</name>
-      <pv_name>$(P)$(R)TSCount</pv_name>
-      <x>132</x>
-      <y>112</y>
-      <width>120</width>
-      <background_color>
-        <color name="Write_Background" red="128" green="255" blue="255">
-        </color>
-      </background_color>
     </widget>
     <widget type="label" version="2.0.0">
       <name>Label_47</name>
@@ -635,29 +583,9 @@
     </widget>
     <widget type="textupdate" version="2.0.0">
       <name>Text Update_42</name>
-      <pv_name>$(P)$(R)1DCount_RBV</pv_name>
+      <pv_name>$(P)$(R)Count_RBV</pv_name>
       <x>257</x>
       <y>42</y>
-      <width>120</width>
-      <height>30</height>
-      <horizontal_alignment>1</horizontal_alignment>
-      <vertical_alignment>1</vertical_alignment>
-    </widget>
-    <widget type="textupdate" version="2.0.0">
-      <name>Text Update_43</name>
-      <pv_name>$(P)$(R)2DCount_RBV</pv_name>
-      <x>257</x>
-      <y>77</y>
-      <width>120</width>
-      <height>30</height>
-      <horizontal_alignment>1</horizontal_alignment>
-      <vertical_alignment>1</vertical_alignment>
-    </widget>
-    <widget type="textupdate" version="2.0.0">
-      <name>Text Update_44</name>
-      <pv_name>$(P)$(R)TSCount_RBV</pv_name>
-      <x>257</x>
-      <y>112</y>
       <width>120</width>
       <height>30</height>
       <horizontal_alignment>1</horizontal_alignment>
@@ -743,7 +671,7 @@
       <name>Label_54</name>
       <text>Total Counts</text>
       <x>77</x>
-      <y>227</y>
+      <y>77</y>
       <width>175</width>
       <height>30</height>
       <horizontal_alignment>2</horizontal_alignment>
@@ -753,7 +681,7 @@
       <name>Text Update_50</name>
       <pv_name>$(P)$(R)CountTotal_RBV</pv_name>
       <x>257</x>
-      <y>227</y>
+      <y>77</y>
       <width>120</width>
       <height>30</height>
       <format>2</format>
@@ -765,7 +693,7 @@
       <name>Label_57</name>
       <text>Count Rate</text>
       <x>127</x>
-      <y>262</y>
+      <y>112</y>
       <width>125</width>
       <height>30</height>
       <horizontal_alignment>2</horizontal_alignment>
@@ -775,7 +703,7 @@
       <name>Text Update_51</name>
       <pv_name>$(P)$(R)CountRate_RBV</pv_name>
       <x>257</x>
-      <y>262</y>
+      <y>112</y>
       <width>120</width>
       <height>30</height>
       <horizontal_alignment>1</horizontal_alignment>
@@ -880,9 +808,9 @@
     <widget type="progressbar" version="2.0.0">
       <name>Progress Bar</name>
       <pv_name>$(P)$(R)TSProgressBar</pv_name>
-      <x>382</x>
-      <y>182</y>
-      <width>245</width>
+      <x>257</x>
+      <y>217</y>
+      <width>120</width>
       <height>30</height>
       <fill_color>
         <color red="0" green="200" blue="0">
@@ -1219,7 +1147,7 @@
     <x>445</x>
     <y>175</y>
     <width>440</width>
-    <height>825</height>
+    <height>885</height>
     <font>
       <font name="Default Bold" family="Liberation Sans" style="BOLD" size="14.0">
       </font>
@@ -1396,7 +1324,7 @@
       <name>Text Update_9</name>
       <pv_name>$(P)$(R)MaxSizeY_RBV</pv_name>
       <x>257</x>
-      <y>607</y>
+      <y>642</y>
       <width>120</width>
       <height>30</height>
       <horizontal_alignment>1</horizontal_alignment>
@@ -1406,7 +1334,7 @@
       <name>Text Update_10</name>
       <pv_name>$(P)$(R)MaxSizeX_RBV</pv_name>
       <x>257</x>
-      <y>572</y>
+      <y>607</y>
       <width>120</width>
       <height>30</height>
       <horizontal_alignment>1</horizontal_alignment>
@@ -1416,7 +1344,7 @@
       <name>Label_18</name>
       <text>Max Size 2D X</text>
       <x>127</x>
-      <y>572</y>
+      <y>607</y>
       <width>125</width>
       <height>30</height>
       <horizontal_alignment>2</horizontal_alignment>
@@ -1426,7 +1354,7 @@
       <name>Label_19</name>
       <text>Max Size 2D Y</text>
       <x>127</x>
-      <y>607</y>
+      <y>642</y>
       <width>125</width>
       <height>30</height>
       <horizontal_alignment>2</horizontal_alignment>
@@ -1499,7 +1427,7 @@
       </actions>
       <pv_name>$(P)$(R)AllocSpace</pv_name>
       <x>132</x>
-      <y>502</y>
+      <y>537</y>
       <width>120</width>
       <background_color>
         <color name="Write_Background" red="128" green="255" blue="255">
@@ -1512,7 +1440,7 @@
       <name>Text Update_33</name>
       <pv_name>$(P)$(R)AllocSpaceStatus_RBV</pv_name>
       <x>257</x>
-      <y>502</y>
+      <y>537</y>
       <width>120</width>
       <height>30</height>
       <horizontal_alignment>1</horizontal_alignment>
@@ -1550,7 +1478,7 @@
       <name>Label_44</name>
       <text>Max Size 1D</text>
       <x>127</x>
-      <y>537</y>
+      <y>572</y>
       <width>125</width>
       <height>30</height>
       <horizontal_alignment>2</horizontal_alignment>
@@ -1560,7 +1488,7 @@
       <name>Text Update_36</name>
       <pv_name>$(P)$(R)1DMaxSize_RBV</pv_name>
       <x>257</x>
-      <y>537</y>
+      <y>572</y>
       <width>120</width>
       <height>30</height>
       <horizontal_alignment>1</horizontal_alignment>
@@ -1570,7 +1498,7 @@
       <name>Text Update_37</name>
       <pv_name>$(P)$(R)TSMaxSize_RBV</pv_name>
       <x>257</x>
-      <y>642</y>
+      <y>677</y>
       <width>120</width>
       <height>30</height>
       <horizontal_alignment>1</horizontal_alignment>
@@ -1580,7 +1508,7 @@
       <name>Label_45</name>
       <text>Max Num Time Slices</text>
       <x>62</x>
-      <y>642</y>
+      <y>677</y>
       <width>190</width>
       <height>30</height>
       <horizontal_alignment>2</horizontal_alignment>
@@ -1739,7 +1667,7 @@
       <name>Label_58</name>
       <text>Array Size 2D</text>
       <x>127</x>
-      <y>712</y>
+      <y>747</y>
       <width>125</width>
       <height>30</height>
       <horizontal_alignment>2</horizontal_alignment>
@@ -1749,7 +1677,7 @@
       <name>Text Update_16</name>
       <pv_name>$(P)$(R)ArraySizeMB</pv_name>
       <x>257</x>
-      <y>712</y>
+      <y>747</y>
       <width>120</width>
       <height>30</height>
       <horizontal_alignment>1</horizontal_alignment>
@@ -1759,7 +1687,7 @@
       <name>Text Update_52</name>
       <pv_name>$(P)$(R)TSArraySizeMB</pv_name>
       <x>257</x>
-      <y>747</y>
+      <y>782</y>
       <width>120</width>
       <height>30</height>
       <horizontal_alignment>1</horizontal_alignment>
@@ -1769,7 +1697,7 @@
       <name>Label_59</name>
       <text>Array Size TS</text>
       <x>62</x>
-      <y>747</y>
+      <y>782</y>
       <width>190</width>
       <height>30</height>
       <horizontal_alignment>2</horizontal_alignment>
@@ -1779,7 +1707,7 @@
       <name>Label_62</name>
       <text>Array Size 1D</text>
       <x>62</x>
-      <y>677</y>
+      <y>712</y>
       <width>190</width>
       <height>30</height>
       <horizontal_alignment>2</horizontal_alignment>
@@ -1789,10 +1717,41 @@
       <name>Text Update_53</name>
       <pv_name>$(P)$(R)1DArraySizeMB</pv_name>
       <x>257</x>
-      <y>677</y>
+      <y>712</y>
       <width>120</width>
       <height>30</height>
       <horizontal_alignment>1</horizontal_alignment>
+      <vertical_alignment>1</vertical_alignment>
+    </widget>
+    <widget type="combo" version="2.0.0">
+      <name>Combo Box_12</name>
+      <pv_name>$(P)$(R)TPXDataType</pv_name>
+      <x>132</x>
+      <y>502</y>
+      <width>120</width>
+      <background_color>
+        <color name="Write_Background" red="128" green="255" blue="255">
+        </color>
+      </background_color>
+    </widget>
+    <widget type="textupdate" version="2.0.0">
+      <name>Text Update_64</name>
+      <pv_name>$(P)$(R)DataType_RBV</pv_name>
+      <x>257</x>
+      <y>502</y>
+      <width>120</width>
+      <height>30</height>
+      <horizontal_alignment>1</horizontal_alignment>
+      <vertical_alignment>1</vertical_alignment>
+    </widget>
+    <widget type="label" version="2.0.0">
+      <name>Label_77</name>
+      <text>Data Type</text>
+      <x>2</x>
+      <y>502</y>
+      <width>125</width>
+      <height>30</height>
+      <horizontal_alignment>2</horizontal_alignment>
       <vertical_alignment>1</vertical_alignment>
     </widget>
   </widget>
