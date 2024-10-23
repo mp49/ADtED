@@ -1,5 +1,54 @@
 /**
- * /brief areaDetector driver that is a PVAccess for tED.
+ * /brief areaDetector driver that is a PVAccess client for tED.
+ * 
+ * This driver can integrate neutron events into a time-of-flight (TOF)
+ * spectrum, a 2D image array and a user-defined series of 2D images that 
+ * are time-sliced using TOF. The 1D and 2D arrays are integrated 
+ * over time. Each time-sliced 2D image corresponds to a narrow TOF range
+ * that is usually defined in terms of microseconds. The series of 
+ * time-sliced images will have a start and end point defined in 
+ * microseconds that cover a total narrow range of the whole TOF spectrum.
+ * However there may be several thousand time-sliced images and these can 
+ * use serveral GB of memory and eventually a few GB of disk space.
+ * 
+ * The driver uses multiple Asyn addresses to output NDArray objects 
+ * for the different array types, corresponding to the following scheme:
+ * 
+ * e_asyn_addr::addr_1d = 0 (the 1D TOF spectrum)
+ * e_asyn_addr::addr_2d = 1 (the fully integrated 2D image)
+ * e_asyn_addr::addr_ts = 2 (the series of time-sliced 2D images)
+ * e_asyn_addr::addr_t1 = 3 (any single time-sliced image)
+ * e_asyn_addr::addr_ts_save = 4 (the series of time-sliced 2D images)
+ *
+ * e_asyn_addr::addr_1d/2d/t1 are periodically output during acquisition
+ * for the purpose of 1D and 2D visualization. The user can select which 
+ * single time-slice array is out for the addr_t1 address.
+ *
+ * e_asyn_addr::addr_ts is used to output the entire series of time-sliced 
+ * 2D images for the purpose of time-series data analysis. This can be 
+ * manually triggered during acquisition and is automatic at the end of 
+ * acqusition.
+ *
+ * e_asyn_addr::addr_ts_save is used to output the entire series of 
+ * time-sliced 2D images for the purpose of file saving. This is 
+ * automatic at the end of acquisition.
+ * 
+ * Seperate addresses are used for e_asyn_addr::addr_ts and
+ * e_asyn_addr::addr_ts_save to make it easy to setup the areaDetector
+ * plugins for time-series analysis and file saving, and to be able 
+ * to disable one or the other, and to be able to block on one or the 
+ * other plugin chain.
+ * 
+ * The driver can support UInt16 or UInt32 data types. 16-bit data will
+ * be prefered for higher performance (less memory to copy and write
+ * to disk, and less disk space used).
+ * 
+ * On a start acquisition all integrated data are reset to zero, and 
+ * memory allocation is performed if necessary.  
+ *
+ * When stopping acquisition the 'stop' callback is only performed 
+ * after the NDArray objects are produced. The plugin chains can then
+ * optionally block via their own blocking callback parameters.
  * 
  * /author Matt Pearson
  * /date Sept 2024
@@ -126,68 +175,68 @@ ADtED::ADtED(const char *portName, int maxSizeX, int maxSizeY, int maxSize1D, in
 
   // Add the params to the paramLib 
   // createParam adds the parameters to all parameter lists automatically (using maxAddr).
-  createParam(ADtEDResetParamString,              asynParamInt32,    &ADtEDResetParam);
-  createParam(ADtEDStartParamString,              asynParamInt32,    &ADtEDStartParam);
-  createParam(ADtEDStopParamString,               asynParamInt32,    &ADtEDStopParam);
-  createParam(ADtEDStopDelayParamString,          asynParamFloat64,  &ADtEDStopDelayParam);
-  createParam(ADtEDPauseParamString,              asynParamInt32,    &ADtEDPauseParam);
-  createParam(ADtEDEventDebugParamString,         asynParamInt32,    &ADtEDEventDebugParam);
-  createParam(ADtEDSeqCounterParamString,         asynParamInt32,    &ADtEDSeqCounterParam);
-  createParam(ADtEDSeqRateParamString,            asynParamFloat64,  &ADtEDSeqRateParam);
-  createParam(ADtEDPulseCounterParamString,       asynParamInt32,    &ADtEDPulseCounterParam);
-  createParam(ADtEDEventRateParamString,          asynParamInt32,    &ADtEDEventRateParam);
-  createParam(ADtEDCountRateParamString,          asynParamInt32,    &ADtEDCountRateParam);
-  createParam(ADtEDEventTotalParamString,         asynParamInt64,    &ADtEDEventTotalParam);
-  createParam(ADtEDCountTotalParamString,         asynParamInt64,    &ADtEDCountTotalParam);
-  createParam(ADtEDAcquireTimerParamString,       asynParamFloat64,  &ADtEDAcquireTimerParam);
-  createParam(ADtEDCountTimerParamString,         asynParamFloat64,  &ADtEDCountTimerParam);
+  createParam(ADtEDResetString,              asynParamInt32,    &ADtEDReset);
+  createParam(ADtEDStartString,              asynParamInt32,    &ADtEDStart);
+  createParam(ADtEDStopString,               asynParamInt32,    &ADtEDStop);
+  createParam(ADtEDStopDelayString,          asynParamFloat64,  &ADtEDStopDelay);
+  createParam(ADtEDPauseString,              asynParamInt32,    &ADtEDPause);
+  createParam(ADtEDEventDebugString,         asynParamInt32,    &ADtEDEventDebug);
+  createParam(ADtEDSeqCounterString,         asynParamInt32,    &ADtEDSeqCounter);
+  createParam(ADtEDSeqRateString,            asynParamFloat64,  &ADtEDSeqRate);
+  createParam(ADtEDPulseCounterString,       asynParamInt32,    &ADtEDPulseCounter);
+  createParam(ADtEDEventRateString,          asynParamInt32,    &ADtEDEventRate);
+  createParam(ADtEDCountRateString,          asynParamInt32,    &ADtEDCountRate);
+  createParam(ADtEDEventTotalString,         asynParamInt64,    &ADtEDEventTotal);
+  createParam(ADtEDCountTotalString,         asynParamInt64,    &ADtEDCountTotal);
+  createParam(ADtEDAcquireTimerString,       asynParamFloat64,  &ADtEDAcquireTimer);
+  createParam(ADtEDCountTimerString,         asynParamFloat64,  &ADtEDCountTimer);
   
-  createParam(ADtEDSeqIDParamString,              asynParamInt32,    &ADtEDSeqIDParam);
-  createParam(ADtEDSeqIDMissingParamString,       asynParamInt32,    &ADtEDSeqIDMissingParam);
-  createParam(ADtEDSeqIDNumMissingParamString,    asynParamInt32,    &ADtEDSeqIDNumMissingParam);
-  createParam(ADtEDBadTimeStampParamString,       asynParamInt32,    &ADtEDBadTimeStampParam);
-  createParam(ADtEDPChargeParamString,            asynParamFloat64,  &ADtEDPChargeParam);
-  createParam(ADtEDPChargeIntParamString,         asynParamFloat64,  &ADtEDPChargeIntParam);
-  createParam(ADtEDEventUpdatePeriodParamString,  asynParamFloat64,  &ADtEDEventUpdatePeriodParam);
-  createParam(ADtEDFrameUpdatePeriodParamString,  asynParamFloat64,  &ADtEDFrameUpdatePeriodParam);
-  createParam(ADtEDNumChannelsParamString,        asynParamInt32,    &ADtEDNumChannelsParam);
-  createParam(ADtEDPVNameParamString,             asynParamOctet,    &ADtEDPVNameParam);
-  createParam(ADtEDReqTypeParamString,            asynParamInt32,    &ADtEDReqTypeParam);
+  createParam(ADtEDSeqIDString,              asynParamInt32,    &ADtEDSeqID);
+  createParam(ADtEDSeqIDMissingString,       asynParamInt32,    &ADtEDSeqIDMissing);
+  createParam(ADtEDSeqIDNumMissingString,    asynParamInt32,    &ADtEDSeqIDNumMissing);
+  createParam(ADtEDBadTimeStampString,       asynParamInt32,    &ADtEDBadTimeStamp);
+  createParam(ADtEDPChargeString,            asynParamFloat64,  &ADtEDPCharge);
+  createParam(ADtEDPChargeIntString,         asynParamFloat64,  &ADtEDPChargeInt);
+  createParam(ADtEDEventUpdatePeriodString,  asynParamFloat64,  &ADtEDEventUpdatePeriod);
+  createParam(ADtEDFrameUpdatePeriodString,  asynParamFloat64,  &ADtEDFrameUpdatePeriod);
+  createParam(ADtEDNumChannelsString,        asynParamInt32,    &ADtEDNumChannels);
+  createParam(ADtEDPVNameString,             asynParamOctet,    &ADtEDPVName);
+  createParam(ADtEDReqTypeString,            asynParamInt32,    &ADtEDReqType);
 
-  createParam(ADtEDPixelIDStartParamString,   asynParamInt32,    &ADtEDPixelIDStartParam);
-  createParam(ADtEDPixelIDEndParamString,     asynParamInt32,    &ADtEDPixelIDEndParam);
-  createParam(ADtED1DSizeParamString,    asynParamInt32,    &ADtED1DSizeParam);
-  createParam(ADtED2DSizeParamString,    asynParamInt32,    &ADtED2DSizeParam);
-  createParam(ADtEDTSStartParamString,      asynParamFloat64,    &ADtEDTSStartParam);
-  createParam(ADtEDTSBinSizeParamString,      asynParamFloat64,    &ADtEDTSBinSizeParam);
-  createParam(ADtEDTSSizeParamString,      asynParamInt32,    &ADtEDTSSizeParam);
-  createParam(ADtED1DMaxSizeParamString,    asynParamInt32,    &ADtED1DMaxSizeParam);
-  createParam(ADtEDTSMaxSizeParamString,    asynParamInt32,    &ADtEDTSMaxSizeParam);
-  createParam(ADtED1DArraySizeParamString,    asynParamInt32,    &ADtED1DArraySizeParam);
-  createParam(ADtEDTSArraySizeParamString,    asynParamInt32,    &ADtEDTSArraySizeParam);
+  createParam(ADtEDPixelIDStartString,   asynParamInt32,    &ADtEDPixelIDStart);
+  createParam(ADtEDPixelIDEndString,     asynParamInt32,    &ADtEDPixelIDEnd);
+  createParam(ADtED1DSizeString,    asynParamInt32,    &ADtED1DSize);
+  createParam(ADtED2DSizeString,    asynParamInt32,    &ADtED2DSize);
+  createParam(ADtEDTSStartString,      asynParamFloat64,    &ADtEDTSStart);
+  createParam(ADtEDTSBinSizeString,      asynParamFloat64,    &ADtEDTSBinSize);
+  createParam(ADtEDTSSizeString,      asynParamInt32,    &ADtEDTSSize);
+  createParam(ADtED1DMaxSizeString,    asynParamInt32,    &ADtED1DMaxSize);
+  createParam(ADtEDTSMaxSizeString,    asynParamInt32,    &ADtEDTSMaxSize);
+  createParam(ADtED1DArraySizeString,    asynParamInt32,    &ADtED1DArraySize);
+  createParam(ADtEDTSArraySizeString,    asynParamInt32,    &ADtEDTSArraySize);
   
-  createParam(ADtED1DOffsetParamString,  asynParamFloat64,  &ADtED1DOffsetParam);
-  createParam(ADtED1DScaleParamString,   asynParamFloat64,  &ADtED1DScaleParam);
-  createParam(ADtEDTimeResParamString,   asynParamFloat64,  &ADtEDTimeResParam);
-  createParam(ADtEDCheckTimestampParamString,     asynParamInt32,    &ADtEDCheckTimestampParam);
-  createParam(ADtEDCheckTimeWinParamString,       asynParamFloat64,  &ADtEDCheckTimeWinParam);
+  createParam(ADtED1DOffsetString,  asynParamFloat64,  &ADtED1DOffset);
+  createParam(ADtED1DScaleString,   asynParamFloat64,  &ADtED1DScale);
+  createParam(ADtEDTimeResString,   asynParamFloat64,  &ADtEDTimeRes);
+  createParam(ADtEDCheckTimestampString,     asynParamInt32,    &ADtEDCheckTimestamp);
+  createParam(ADtEDCheckTimeWinString,       asynParamFloat64,  &ADtEDCheckTimeWin);
 
-  createParam(ADtED1DArrayResetParamString,     asynParamInt32,    &ADtED1DArrayResetParam);
-  createParam(ADtED2DArrayResetParamString,     asynParamInt32,    &ADtED2DArrayResetParam);
+  createParam(ADtED1DArrayResetString,     asynParamInt32,    &ADtED1DArrayReset);
+  createParam(ADtED2DArrayResetString,     asynParamInt32,    &ADtED2DArrayReset);
 
-  createParam(ADtEDPixelMapFileParamString,    asynParamOctet,    &ADtEDPixelMapFileParam);
-  createParam(ADtEDPixelMapPrintParamString,   asynParamInt32,    &ADtEDPixelMapPrintParam);
-  createParam(ADtEDPixelMapEnableParamString,  asynParamInt32,    &ADtEDPixelMapEnableParam);
+  createParam(ADtEDPixelMapFileString,    asynParamOctet,    &ADtEDPixelMapFile);
+  createParam(ADtEDPixelMapPrintString,   asynParamInt32,    &ADtEDPixelMapPrint);
+  createParam(ADtEDPixelMapEnableString,  asynParamInt32,    &ADtEDPixelMapEnable);
 
-  createParam(ADtEDAllocSpaceParamString,         asynParamInt32,    &ADtEDAllocSpaceParam);
-  createParam(ADtEDAllocSpaceStatusParamString,   asynParamInt32,    &ADtEDAllocSpaceStatusParam);
+  createParam(ADtEDAllocSpaceString,         asynParamInt32,    &ADtEDAllocSpace);
+  createParam(ADtEDAllocSpaceStatusString,   asynParamInt32,    &ADtEDAllocSpaceStatus);
 
-  createParam(ADtEDData1DAllocParamString,           asynParamInt32,  &ADtEDData1DAllocParam);
-  createParam(ADtEDData2DAllocParamString,           asynParamInt32,  &ADtEDData2DAllocParam);
-  createParam(ADtEDDataTSAllocParamString,           asynParamInt32,  &ADtEDDataTSAllocParam);
-  createParam(ADtEDDataCountParamString,           asynParamInt32,  &ADtEDDataCountParam);
-  createParam(ADtEDDataTSTriggerParamString,         asynParamInt32,  &ADtEDDataTSTriggerParam);
-  createParam(ADtEDDataT1SelectParamString,          asynParamInt32,  &ADtEDDataT1SelectParam);
+  createParam(ADtEDData1DAllocString,           asynParamInt32,  &ADtEDData1DAlloc);
+  createParam(ADtEDData2DAllocString,           asynParamInt32,  &ADtEDData2DAlloc);
+  createParam(ADtEDDataTSAllocString,           asynParamInt32,  &ADtEDDataTSAlloc);
+  createParam(ADtEDDataCountString,           asynParamInt32,  &ADtEDDataCount);
+  createParam(ADtEDDataTSTriggerString,         asynParamInt32,  &ADtEDDataTSTrigger);
+  createParam(ADtEDDataT1SelectString,          asynParamInt32,  &ADtEDDataT1Select);
   
   //Initialize non static, non const, data members
   m_acquiring = 0;
@@ -270,69 +319,69 @@ ADtED::ADtED(const char *portName, int maxSizeX, int maxSizeY, int maxSize1D, in
   // Initialise any paramLib parameters that need passing up to device support
   paramStatus = ((setIntegerParam(ADAcquire, 0) == asynSuccess) && paramStatus);
   paramStatus = ((setIntegerParam(ADStatus, ADStatusIdle) == asynSuccess) && paramStatus);
-  paramStatus = ((setIntegerParam(ADtED1DMaxSizeParam, m_maxSize1D) == asynSuccess) && paramStatus);
+  paramStatus = ((setIntegerParam(ADtED1DMaxSize, m_maxSize1D) == asynSuccess) && paramStatus);
   paramStatus = ((setIntegerParam(ADMaxSizeX, m_maxSizeX) == asynSuccess) && paramStatus);
   paramStatus = ((setIntegerParam(ADMaxSizeY, m_maxSizeY) == asynSuccess) && paramStatus);
-  paramStatus = ((setIntegerParam(ADtEDTSMaxSizeParam, m_maxSizeTS) == asynSuccess) && paramStatus);
+  paramStatus = ((setIntegerParam(ADtEDTSMaxSize, m_maxSizeTS) == asynSuccess) && paramStatus);
   
-  paramStatus = ((setIntegerParam(ADtEDResetParam, 0) == asynSuccess) && paramStatus);
-  paramStatus = ((setIntegerParam(ADtEDStartParam, 0) == asynSuccess) && paramStatus);
-  paramStatus = ((setIntegerParam(ADtEDStopParam, 0) == asynSuccess) && paramStatus);
-  paramStatus = ((setIntegerParam(ADtEDPauseParam, 0) == asynSuccess) && paramStatus);
-  paramStatus = ((setIntegerParam(ADtEDEventDebugParam, 0) == asynSuccess) && paramStatus);
-  paramStatus = ((setIntegerParam(ADtEDPulseCounterParam, 0) == asynSuccess) && paramStatus);
-  paramStatus = ((setIntegerParam(ADtEDEventRateParam, 0) == asynSuccess) && paramStatus);
-  paramStatus = ((setIntegerParam(ADtEDCountRateParam, 0) == asynSuccess) && paramStatus);
-  paramStatus = ((setInteger64Param(ADtEDEventTotalParam, 0) == asynSuccess) && paramStatus);
-  paramStatus = ((setInteger64Param(ADtEDCountTotalParam, 0) == asynSuccess) && paramStatus);
-  paramStatus = ((setDoubleParam(ADtEDPChargeParam, 0.0) == asynSuccess) && paramStatus);
-  paramStatus = ((setDoubleParam(ADtEDPChargeIntParam, 0.0) == asynSuccess) && paramStatus);
-  paramStatus = ((setIntegerParam(ADtEDNumChannelsParam, 0) == asynSuccess) && paramStatus);
-  paramStatus = ((setDoubleParam(ADtEDAcquireTimerParam, 0.0) == asynSuccess) && paramStatus);
-  paramStatus = ((setDoubleParam(ADtEDCountTimerParam, 0.0) == asynSuccess) && paramStatus);
+  paramStatus = ((setIntegerParam(ADtEDReset, 0) == asynSuccess) && paramStatus);
+  paramStatus = ((setIntegerParam(ADtEDStart, 0) == asynSuccess) && paramStatus);
+  paramStatus = ((setIntegerParam(ADtEDStop, 0) == asynSuccess) && paramStatus);
+  paramStatus = ((setIntegerParam(ADtEDPause, 0) == asynSuccess) && paramStatus);
+  paramStatus = ((setIntegerParam(ADtEDEventDebug, 0) == asynSuccess) && paramStatus);
+  paramStatus = ((setIntegerParam(ADtEDPulseCounter, 0) == asynSuccess) && paramStatus);
+  paramStatus = ((setIntegerParam(ADtEDEventRate, 0) == asynSuccess) && paramStatus);
+  paramStatus = ((setIntegerParam(ADtEDCountRate, 0) == asynSuccess) && paramStatus);
+  paramStatus = ((setInteger64Param(ADtEDEventTotal, 0) == asynSuccess) && paramStatus);
+  paramStatus = ((setInteger64Param(ADtEDCountTotal, 0) == asynSuccess) && paramStatus);
+  paramStatus = ((setDoubleParam(ADtEDPCharge, 0.0) == asynSuccess) && paramStatus);
+  paramStatus = ((setDoubleParam(ADtEDPChargeInt, 0.0) == asynSuccess) && paramStatus);
+  paramStatus = ((setIntegerParam(ADtEDNumChannels, 0) == asynSuccess) && paramStatus);
+  paramStatus = ((setDoubleParam(ADtEDAcquireTimer, 0.0) == asynSuccess) && paramStatus);
+  paramStatus = ((setDoubleParam(ADtEDCountTimer, 0.0) == asynSuccess) && paramStatus);
   
   // Channel params (0-based)
   for (int chan=0; chan<s_ADTED_MAX_CHANNELS; chan++) {
-    paramStatus = ((setIntegerParam(chan, ADtEDSeqCounterParam, 0) == asynSuccess) && paramStatus);
-    paramStatus = ((setDoubleParam(chan, ADtEDSeqRateParam, 0) == asynSuccess) && paramStatus);
-    paramStatus = ((setIntegerParam(chan, ADtEDSeqIDParam, 0) == asynSuccess) && paramStatus);
-    paramStatus = ((setStringParam(chan, ADtEDPVNameParam, " ") == asynSuccess) && paramStatus);
-    paramStatus = ((setIntegerParam(chan, ADtEDSeqIDMissingParam, 0) == asynSuccess) && paramStatus);
-    paramStatus = ((setIntegerParam(chan, ADtEDSeqIDNumMissingParam, 0) == asynSuccess) && paramStatus);
-    paramStatus = ((setIntegerParam(chan, ADtEDCheckTimestampParam, 0) == asynSuccess) && paramStatus);
-    paramStatus = ((setDoubleParam(chan, ADtEDCheckTimeWinParam, 0) == asynSuccess) && paramStatus);
-    paramStatus = ((setIntegerParam(chan, ADtEDBadTimeStampParam, 0) == asynSuccess) && paramStatus);
-    paramStatus = ((setIntegerParam(chan, ADtEDReqTypeParam, 0) == asynSuccess) && paramStatus);
+    paramStatus = ((setIntegerParam(chan, ADtEDSeqCounter, 0) == asynSuccess) && paramStatus);
+    paramStatus = ((setDoubleParam(chan, ADtEDSeqRate, 0) == asynSuccess) && paramStatus);
+    paramStatus = ((setIntegerParam(chan, ADtEDSeqID, 0) == asynSuccess) && paramStatus);
+    paramStatus = ((setStringParam(chan, ADtEDPVName, " ") == asynSuccess) && paramStatus);
+    paramStatus = ((setIntegerParam(chan, ADtEDSeqIDMissing, 0) == asynSuccess) && paramStatus);
+    paramStatus = ((setIntegerParam(chan, ADtEDSeqIDNumMissing, 0) == asynSuccess) && paramStatus);
+    paramStatus = ((setIntegerParam(chan, ADtEDCheckTimestamp, 0) == asynSuccess) && paramStatus);
+    paramStatus = ((setDoubleParam(chan, ADtEDCheckTimeWin, 0) == asynSuccess) && paramStatus);
+    paramStatus = ((setIntegerParam(chan, ADtEDBadTimeStamp, 0) == asynSuccess) && paramStatus);
+    paramStatus = ((setIntegerParam(chan, ADtEDReqType, 0) == asynSuccess) && paramStatus);
   }
  
-  paramStatus = ((setIntegerParam(ADtEDPixelIDStartParam, 0) == asynSuccess) && paramStatus);
-  paramStatus = ((setIntegerParam(ADtEDPixelIDEndParam, 0) == asynSuccess) && paramStatus);
-  paramStatus = ((setIntegerParam(ADtED1DSizeParam, 0) == asynSuccess) && paramStatus);
+  paramStatus = ((setIntegerParam(ADtEDPixelIDStart, 0) == asynSuccess) && paramStatus);
+  paramStatus = ((setIntegerParam(ADtEDPixelIDEnd, 0) == asynSuccess) && paramStatus);
+  paramStatus = ((setIntegerParam(ADtED1DSize, 0) == asynSuccess) && paramStatus);
   paramStatus = ((setIntegerParam(ADSizeX, 0) == asynSuccess) && paramStatus);
   paramStatus = ((setIntegerParam(ADSizeY, 0) == asynSuccess) && paramStatus);
   paramStatus = ((setIntegerParam(NDArraySize, 0) == asynSuccess) && paramStatus);
-  paramStatus = ((setIntegerParam(ADtED1DArraySizeParam, 0) == asynSuccess) && paramStatus);
-  paramStatus = ((setIntegerParam(ADtEDTSArraySizeParam, 0) == asynSuccess) && paramStatus);
-  paramStatus = ((setIntegerParam(ADtED2DSizeParam, 0) == asynSuccess) && paramStatus);
-  paramStatus = ((setDoubleParam(ADtEDTSStartParam, 0.0) == asynSuccess) && paramStatus);
-  paramStatus = ((setDoubleParam(ADtEDTSBinSizeParam, 0.0) == asynSuccess) && paramStatus);
-  paramStatus = ((setIntegerParam(ADtEDTSSizeParam, 0) == asynSuccess) && paramStatus);
-  paramStatus = ((setDoubleParam(ADtED1DOffsetParam, 0) == asynSuccess) && paramStatus);
-  paramStatus = ((setDoubleParam(ADtED1DScaleParam, 1) == asynSuccess) && paramStatus);
-  paramStatus = ((setDoubleParam(ADtEDTimeResParam, 0) == asynSuccess) && paramStatus);
+  paramStatus = ((setIntegerParam(ADtED1DArraySize, 0) == asynSuccess) && paramStatus);
+  paramStatus = ((setIntegerParam(ADtEDTSArraySize, 0) == asynSuccess) && paramStatus);
+  paramStatus = ((setIntegerParam(ADtED2DSize, 0) == asynSuccess) && paramStatus);
+  paramStatus = ((setDoubleParam(ADtEDTSStart, 0.0) == asynSuccess) && paramStatus);
+  paramStatus = ((setDoubleParam(ADtEDTSBinSize, 0.0) == asynSuccess) && paramStatus);
+  paramStatus = ((setIntegerParam(ADtEDTSSize, 0) == asynSuccess) && paramStatus);
+  paramStatus = ((setDoubleParam(ADtED1DOffset, 0) == asynSuccess) && paramStatus);
+  paramStatus = ((setDoubleParam(ADtED1DScale, 1) == asynSuccess) && paramStatus);
+  paramStatus = ((setDoubleParam(ADtEDTimeRes, 0) == asynSuccess) && paramStatus);
   
-  paramStatus = ((setStringParam(ADtEDPixelMapFileParam, " ") == asynSuccess) && paramStatus);
-  paramStatus = ((setIntegerParam(ADtEDPixelMapEnableParam, 0) == asynSuccess) && paramStatus);
+  paramStatus = ((setStringParam(ADtEDPixelMapFile, " ") == asynSuccess) && paramStatus);
+  paramStatus = ((setIntegerParam(ADtEDPixelMapEnable, 0) == asynSuccess) && paramStatus);
  
-  paramStatus = ((setIntegerParam(ADtEDData1DAllocParam, 0) == asynSuccess) && paramStatus);
-  paramStatus = ((setIntegerParam(ADtEDData2DAllocParam, 0) == asynSuccess) && paramStatus);
-  paramStatus = ((setIntegerParam(ADtEDDataTSAllocParam, 0) == asynSuccess) && paramStatus);
-  paramStatus = ((setIntegerParam(ADtEDDataCountParam, 0) == asynSuccess) && paramStatus);
-  paramStatus = ((setIntegerParam(ADtEDDataTSTriggerParam, 0) == asynSuccess) && paramStatus);
-  paramStatus = ((setIntegerParam(ADtEDDataT1SelectParam, 0) == asynSuccess) && paramStatus);
+  paramStatus = ((setIntegerParam(ADtEDData1DAlloc, 0) == asynSuccess) && paramStatus);
+  paramStatus = ((setIntegerParam(ADtEDData2DAlloc, 0) == asynSuccess) && paramStatus);
+  paramStatus = ((setIntegerParam(ADtEDDataTSAlloc, 0) == asynSuccess) && paramStatus);
+  paramStatus = ((setIntegerParam(ADtEDDataCount, 0) == asynSuccess) && paramStatus);
+  paramStatus = ((setIntegerParam(ADtEDDataTSTrigger, 0) == asynSuccess) && paramStatus);
+  paramStatus = ((setIntegerParam(ADtEDDataT1Select, 0) == asynSuccess) && paramStatus);
   
-  paramStatus = ((setIntegerParam(ADtEDAllocSpaceParam, 0) == asynSuccess) && paramStatus);
-  paramStatus = ((setIntegerParam(ADtEDAllocSpaceStatusParam, static_cast<epicsUInt32>(e_alloc_status::ok)) == asynSuccess) && paramStatus);
+  paramStatus = ((setIntegerParam(ADtEDAllocSpace, 0) == asynSuccess) && paramStatus);
+  paramStatus = ((setIntegerParam(ADtEDAllocSpaceStatus, static_cast<epicsUInt32>(e_alloc_status::ok)) == asynSuccess) && paramStatus);
   paramStatus = ((setStringParam (ADManufacturer, "SNS") == asynSuccess) && paramStatus);
   paramStatus = ((setStringParam (ADModel, "tED areaDetector") == asynSuccess) && paramStatus);
  
@@ -421,7 +470,7 @@ asynStatus ADtED::writeInt32(asynUser *pasynUser, epicsInt32 value)
 
   getIntegerParam(ADStatus, &adStatus);
   
-  if (function == ADtEDResetParam) {
+  if (function == ADtEDReset) {
     cout << "Reset Data." << endl;
     //On a reset need to set the m_lastUpdateSecs to the current time so that the next update
     //to the PVs is synchronous to the reset.
@@ -431,17 +480,17 @@ asynStatus ADtED::writeInt32(asynUser *pasynUser, epicsInt32 value)
     if (clearData() != asynSuccess) {
       asynPrint(this->pasynUserSelf, ASYN_TRACE_ERROR, "%s: ERROR: failed to run clearData on reset.\n", functionName.c_str());
     }
-  } else if (function == ADtEDPauseParam) {
+  } else if (function == ADtEDPause) {
     if (value) {
       printf("%s pause.\n", functionName.c_str());
     } else {
       int paused = 0;
-      getIntegerParam(ADtEDPauseParam, &paused);
+      getIntegerParam(ADtEDPause, &paused);
       if (paused) {
         printf("%s unpause.\n", functionName.c_str());
       }
     }
-  } else if (function == ADtEDStartParam) {
+  } else if (function == ADtEDStart) {
     if (value) {
       if ((adStatus == ADStatusIdle) || (adStatus == ADStatusError) || (adStatus == ADStatusAborted)) {
 	printf("%s start acqusition & clear data.\n", functionName.c_str());
@@ -449,8 +498,8 @@ asynStatus ADtED::writeInt32(asynUser *pasynUser, epicsInt32 value)
           asynPrint(this->pasynUserSelf, ASYN_TRACE_ERROR, "%s: ERROR: failed to run clearData on start.\n", functionName.c_str());
         }
 	asynPrint(this->pasynUserSelf, ASYN_TRACE_FLOW, "%s start reading events.\n", functionName.c_str());
-        setIntegerParam(ADtEDPauseParam, 0);
-	setIntegerParam(ADtEDDataTSTriggerParam, 0);
+        setIntegerParam(ADtEDPause, 0);
+	setIntegerParam(ADtEDDataTSTrigger, 0);
         epicsEventSignal(this->m_startEvent);
       } else {
         // If we have tried to Start while still acquiring, we need
@@ -461,12 +510,12 @@ asynStatus ADtED::writeInt32(asynUser *pasynUser, epicsInt32 value)
         return asynError;
       }
     } 
-  } else if (function == ADtEDStopParam) {
+  } else if (function == ADtEDStop) {
     if (value) {
       if (adStatus == ADStatusAcquire) {
         printf("%s stop acqusition.\n", functionName.c_str());
         asynPrint(this->pasynUserSelf, ASYN_TRACE_FLOW, "%s stop reading events.\n", functionName.c_str());
-        setIntegerParam(ADtEDPauseParam, 0);
+        setIntegerParam(ADtEDPause, 0);
         epicsEventSignal(this->m_stopEvent);
       } else {
         // If we have tried to Stop while not acquiring, or some other state, we need
@@ -477,7 +526,7 @@ asynStatus ADtED::writeInt32(asynUser *pasynUser, epicsInt32 value)
         return asynError;
       }
     }
-  } else if (function == ADtEDReqTypeParam) {
+  } else if (function == ADtEDReqType) {
     if (rejectDuringAcquire(function, adStatus) == asynSuccess) {
       if (value == 0) { 
         printf("%s setting monitor request type to Default for channel %d\n", functionName.c_str(), addr);
@@ -488,19 +537,19 @@ asynStatus ADtED::writeInt32(asynUser *pasynUser, epicsInt32 value)
     } else {
       return asynError;
     }
-  } else if (function == ADtEDPixelIDStartParam) {
+  } else if (function == ADtEDPixelIDStart) {
     if (rejectDuringAcquire(function, adStatus) == asynSuccess) {
       m_dataAlloc = true;
     } else {
       return asynError;
     }
-  } else if (function == ADtEDPixelIDEndParam) {
+  } else if (function == ADtEDPixelIDEnd) {
     if (rejectDuringAcquire(function, adStatus) == asynSuccess) {
       m_dataAlloc = true;
     } else {
       return asynError;
     }
-  } else if (function == ADtED1DSizeParam) {
+  } else if (function == ADtED1DSize) {
     if (rejectDuringAcquire(function, adStatus) == asynSuccess) {
       m_dataAlloc = true;
       value = std::max(1, std::min(value, static_cast<int32_t>(m_maxSize1D)));
@@ -527,16 +576,16 @@ asynStatus ADtED::writeInt32(asynUser *pasynUser, epicsInt32 value)
     } else {
       return asynError;
     } 
-  } else if (function == ADtEDTSSizeParam) {
+  } else if (function == ADtEDTSSize) {
     if (rejectDuringAcquire(function, adStatus) == asynSuccess) {
       m_dataAlloc = true;
       value = std::max(1, std::min(value, static_cast<int32_t>(m_maxSizeTS)));
     } else {
       return asynError;
     } 
-  } else if (function == ADtEDDataT1SelectParam) {
+  } else if (function == ADtEDDataT1Select) {
     int size_ts = 0;
-    getIntegerParam(ADtEDTSSizeParam, &size_ts);
+    getIntegerParam(ADtEDTSSize, &size_ts);
     value = std::max(0, std::min(value, static_cast<int32_t>(size_ts)));
 
     // If we are not acquiring data, permit the user to generate a single time
@@ -550,8 +599,8 @@ asynStatus ADtED::writeInt32(asynUser *pasynUser, epicsInt32 value)
       int arrayCounter = 0;
       int data_type = 0;
       epicsTimeStamp nowTime;
-      getIntegerParam(ADtEDDataCountParam, &count);
-      getIntegerParam(ADtEDDataTSAllocParam, &alloc_ts);
+      getIntegerParam(ADtEDDataCount, &count);
+      getIntegerParam(ADtEDDataTSAlloc, &alloc_ts);
       getIntegerParam(ADSizeX, &size_x);
       getIntegerParam(ADSizeY, &size_y);
       getIntegerParam(NDArrayCounter, &arrayCounter);
@@ -560,26 +609,26 @@ asynStatus ADtED::writeInt32(asynUser *pasynUser, epicsInt32 value)
       if (count && alloc_ts) {
 	int offset = size_x * size_y * value;
 	if ((data_type == NDUInt16) && (checkArrays(m_DataInt16_1D, m_DataInt16_2D, m_DataInt16_TS) == asynSuccess)) {
-	  generateNDArray(size_x, size_y, NDUInt16, m_DataInt16_TS, offset, arrayCounter, 3, nowTime);
-	} else if ((data_type == NDUInt32) && (checkArrays(m_DataInt16_1D, m_DataInt16_2D, m_DataInt16_TS) == asynSuccess)) {
-	  generateNDArray(size_x, size_y, NDUInt32, m_DataInt32_TS, offset, arrayCounter, 3, nowTime);
+	  generateNDArray(size_x, size_y, NDUInt16, m_DataInt16_TS, offset, arrayCounter, e_asyn_addr::addr_t1, nowTime);
+	} else if ((data_type == NDUInt32) && (checkArrays(m_DataInt32_1D, m_DataInt32_2D, m_DataInt32_TS) == asynSuccess)) {
+	  generateNDArray(size_x, size_y, NDUInt32, m_DataInt32_TS, offset, arrayCounter, e_asyn_addr::addr_t1, nowTime);
 	}
       }
     }
-  } else if ((function == ADtEDData1DAllocParam) ||
-	     (function == ADtEDData2DAllocParam) ||
-	     (function == ADtEDDataTSAllocParam) ||
+  } else if ((function == ADtEDData1DAlloc) ||
+	     (function == ADtEDData2DAlloc) ||
+	     (function == ADtEDDataTSAlloc) ||
 	     (function == NDDataType)) {
     if (rejectDuringAcquire(function, adStatus) == asynSuccess) {
       m_dataAlloc = true;
     } else {
       return asynError;
     }
-  } else if (function == ADtEDAllocSpaceParam) {
+  } else if (function == ADtEDAllocSpace) {
     if (rejectDuringAcquire(function, adStatus) == asynSuccess) {
       if (allocArray() != asynSuccess) {
         asynPrint(this->pasynUserSelf, ASYN_TRACE_ERROR, "%s: ERROR: failed to allocate array.\n", functionName.c_str());
-        setIntegerParam(ADtEDAllocSpaceStatusParam, static_cast<epicsUInt32>(e_alloc_status::failed));
+        setIntegerParam(ADtEDAllocSpaceStatus, static_cast<epicsUInt32>(e_alloc_status::failed));
         setStringParam(ADStatusMessage, "allocArray Error");
         setIntegerParam(ADStatus, ADStatusError);
         callParamCallbacks();
@@ -588,28 +637,28 @@ asynStatus ADtED::writeInt32(asynUser *pasynUser, epicsInt32 value)
     } else {
 	return asynError;
     }
-  } else if (function == ADtEDNumChannelsParam) {
+  } else if (function == ADtEDNumChannels) {
     if (rejectDuringAcquire(function, adStatus) == asynSuccess) {
       value = std::max(1, std::min(value, static_cast<int32_t>(s_ADTED_MAX_CHANNELS)));
     } else {
       return asynError;
     }
-  } else if (function == ADtEDPixelMapPrintParam) {
+  } else if (function == ADtEDPixelMapPrint) {
     //printPixelMap(addr);
-  } else if (function == ADtED1DArrayResetParam) {
+  } else if (function == ADtED1DArrayReset) {
     clear1DArray();
-  } else if (function == ADtED2DArrayResetParam) {
+  } else if (function == ADtED2DArrayReset) {
     clear2DArray();
-  } else if (function == ADtEDCheckTimestampParam) {
+  } else if (function == ADtEDCheckTimestamp) {
     if (value == 0) {
-      setIntegerParam(addr, ADtEDBadTimeStampParam, 0);
+      setIntegerParam(addr, ADtEDBadTimeStamp, 0);
     }
-  } else if (function == ADtEDDataTSTriggerParam) {
+  } else if (function == ADtEDDataTSTrigger) {
     printf("%s. time slices arrays output request.\n", functionName.c_str());
   }
 
   if (m_dataAlloc) {
-    setIntegerParam(ADtEDAllocSpaceStatusParam, static_cast<epicsUInt32>(e_alloc_status::required));
+    setIntegerParam(ADtEDAllocSpaceStatus, static_cast<epicsUInt32>(e_alloc_status::required));
     callParamCallbacks();
   }
 
@@ -640,7 +689,7 @@ asynStatus ADtED::writeInt32(asynUser *pasynUser, epicsInt32 value)
  */
 void ADtED::calculate2DSize(int sizeX, int sizeY)
 {
-  setIntegerParam(ADtED2DSizeParam, sizeX*sizeY);
+  setIntegerParam(ADtED2DSize, sizeX*sizeY);
 }
 
 /**
@@ -689,19 +738,19 @@ asynStatus ADtED::writeFloat64(asynUser *pasynUser, epicsFloat64 value)
 
   getIntegerParam(ADStatus, &adStatus);
   
-  if (function == ADtEDTimeResParam) {
+  if (function == ADtEDTimeRes) {
     if (rejectDuringAcquire(function, adStatus) == asynSuccess) {
       value = std::max(0.0, value);
     } else {
       return asynError;
     }
-  } else if (function == ADtEDTSStartParam) {
+  } else if (function == ADtEDTSStart) {
     if (rejectDuringAcquire(function, adStatus) == asynSuccess) {
       value = std::max(0.0, value);
     } else {
       return asynError;
     }
-  } else if (function == ADtEDTSBinSizeParam) {
+  } else if (function == ADtEDTSBinSize) {
     if (rejectDuringAcquire(function, adStatus) == asynSuccess) {
       value = std::max(0.0, value);
     } else {
@@ -752,7 +801,7 @@ asynStatus ADtED::writeOctet(asynUser *pasynUser, const char *value,
     return(status);
   }
     
-  if (function == ADtEDPixelMapFileParam) {
+  if (function == ADtEDPixelMapFile) {
     asynPrint(this->pasynUserSelf, ASYN_TRACE_FLOW, 
               "%s Set Pixel Map File: %s.\n", functionName.c_str(), value);
     
@@ -835,12 +884,12 @@ asynStatus ADtED::allocArray(void)
   int alloc_2d = 0;
   int alloc_ts = 0;
   int data_type = 0;
-  getIntegerParam(ADtED1DSizeParam, &size_1d);
-  getIntegerParam(ADtED2DSizeParam, &size_2d);
-  getIntegerParam(ADtEDTSSizeParam, &size_ts);
-  getIntegerParam(ADtEDData1DAllocParam, &alloc_1d);
-  getIntegerParam(ADtEDData2DAllocParam, &alloc_2d);
-  getIntegerParam(ADtEDDataTSAllocParam, &alloc_ts);
+  getIntegerParam(ADtED1DSize, &size_1d);
+  getIntegerParam(ADtED2DSize, &size_2d);
+  getIntegerParam(ADtEDTSSize, &size_ts);
+  getIntegerParam(ADtEDData1DAlloc, &alloc_1d);
+  getIntegerParam(ADtEDData2DAlloc, &alloc_2d);
+  getIntegerParam(ADtEDDataTSAlloc, &alloc_ts);
   getIntegerParam(NDDataType, &data_type);
   
   // enforce limits
@@ -859,22 +908,22 @@ asynStatus ADtED::allocArray(void)
   try {
     size_t array_size = 0;
     if (data_type == NDUInt16) {
-      array_size = resizeArray(m_DataInt16_1D, size_1d, ADtED1DArraySizeParam);
+      array_size = resizeArray(m_DataInt16_1D, size_1d, ADtED1DArraySize);
       printf("%s: 1D Array Size: %ld\n", functionName.c_str(), array_size);
       array_size = resizeArray(m_DataInt16_2D, size_2d, NDArraySize);
       printf("%s: 2D Array Size: %ld\n", functionName.c_str(), array_size);
-      array_size = resizeArray(m_DataInt16_TS, size_2d*size_ts, ADtEDTSArraySizeParam);
+      array_size = resizeArray(m_DataInt16_TS, size_2d*size_ts, ADtEDTSArraySize);
       printf("%s: TS Array Size: %ld\n", functionName.c_str(), array_size);
       resizeArray(m_DataInt32_1D, 0, 0);
       resizeArray(m_DataInt32_2D, 0, 0);
       resizeArray(m_DataInt32_TS, 0, 0);
       
     } else if (data_type == NDUInt32) {
-      array_size = resizeArray(m_DataInt32_1D, size_1d, ADtED1DArraySizeParam);
+      array_size = resizeArray(m_DataInt32_1D, size_1d, ADtED1DArraySize);
       printf("%s: 1D Array Size: %ld\n", functionName.c_str(), array_size);
       array_size = resizeArray(m_DataInt32_2D, size_2d, NDArraySize);
       printf("%s: 2D Array Size: %ld\n", functionName.c_str(), array_size);
-      array_size = resizeArray(m_DataInt32_TS, size_2d*size_ts, ADtEDTSArraySizeParam);
+      array_size = resizeArray(m_DataInt32_TS, size_2d*size_ts, ADtEDTSArraySize);
       printf("%s: TS Array Size: %ld\n", functionName.c_str(), array_size);
       resizeArray(m_DataInt16_1D, 0, 0);
       resizeArray(m_DataInt16_2D, 0, 0);
@@ -889,7 +938,7 @@ asynStatus ADtED::allocArray(void)
 
   if (status == asynSuccess) {
     m_dataAlloc = false;
-    setIntegerParam(ADtEDAllocSpaceStatusParam, static_cast<epicsUInt32>(e_alloc_status::ok));
+    setIntegerParam(ADtEDAllocSpaceStatus, static_cast<epicsUInt32>(e_alloc_status::ok));
   }
     
   return status;
@@ -923,12 +972,12 @@ asynStatus ADtED::checkArrays(const std::vector<T> &vec_1d, const std::vector<T>
   
   asynPrint(this->pasynUserSelf, ASYN_TRACE_FLOW, "%s", functionName.c_str());
 
-  getIntegerParam(ADtED1DSizeParam, &size_1d);
-  getIntegerParam(ADtED2DSizeParam, &size_2d);
-  getIntegerParam(ADtEDTSSizeParam, &size_ts);
-  getIntegerParam(ADtEDData1DAllocParam, &alloc_1d);
-  getIntegerParam(ADtEDData2DAllocParam, &alloc_2d);
-  getIntegerParam(ADtEDDataTSAllocParam, &alloc_ts);
+  getIntegerParam(ADtED1DSize, &size_1d);
+  getIntegerParam(ADtED2DSize, &size_2d);
+  getIntegerParam(ADtEDTSSize, &size_ts);
+  getIntegerParam(ADtEDData1DAlloc, &alloc_1d);
+  getIntegerParam(ADtEDData2DAlloc, &alloc_2d);
+  getIntegerParam(ADtEDDataTSAlloc, &alloc_ts);
 
   if (alloc_1d == 1) {
     if (vec_1d.size() != static_cast<epicsUInt32>(size_1d)) {
@@ -987,7 +1036,7 @@ asynStatus ADtED::checkPixelMap()
   asynPrint(this->pasynUserSelf, ASYN_TRACE_FLOW, "%s\n", functionName);
 
   int detSizeValue = 0;
-  getIntegerParam(ADtED2DSizeParam, &detSizeValue);
+  getIntegerParam(ADtED2DSize, &detSizeValue);
 
   if ((m_pixelMapSize > 0) && (p_pixelMap)) {
     for (epicsUInt32 index=0; index<m_pixelMapSize; ++index) {
@@ -1027,37 +1076,37 @@ void ADtED::updateEvents()
   epicsFloat64 countTime = 0.0;
   string functionName(s_className + "::" + __func__);
   
-  getIntegerParam(ADtEDNumChannelsParam, &numChan);
+  getIntegerParam(ADtEDNumChannels, &numChan);
   numChan = std::max(1, std::min(numChan, static_cast<int32_t>(s_ADTED_MAX_CHANNELS)));
 
   // Channel params
   for (int chan=0; chan<numChan; ++chan) {
-    getIntegerParam(chan, ADtEDSeqCounterParam, &lastSeqCounter);
+    getIntegerParam(chan, ADtEDSeqCounter, &lastSeqCounter);
     seqRate = (m_seqCounter[chan] - lastSeqCounter) / m_timeDiffSecs;
-    setIntegerParam(chan, ADtEDSeqCounterParam, m_seqCounter[chan]);
-    setDoubleParam(chan, ADtEDSeqRateParam, seqRate);
-    setIntegerParam(chan, ADtEDSeqIDParam, m_seqID[chan]);
+    setIntegerParam(chan, ADtEDSeqCounter, m_seqCounter[chan]);
+    setDoubleParam(chan, ADtEDSeqRate, seqRate);
+    setIntegerParam(chan, ADtEDSeqID, m_seqID[chan]);
     callParamCallbacks(chan);
   }
   
   //Other params
-  setIntegerParam(ADtEDPulseCounterParam, m_pulseCounter);
+  setIntegerParam(ADtEDPulseCounter, m_pulseCounter);
   eventRate = static_cast<epicsUInt32>(std::floor(m_eventsSinceLastUpdate/m_timeDiffSecs));
   countRate = static_cast<epicsUInt32>(std::floor(m_countsSinceLastUpdate/m_timeDiffSecs));
-  setIntegerParam(ADtEDEventRateParam, eventRate);
-  setIntegerParam(ADtEDCountRateParam, countRate);
-  setInteger64Param(ADtEDEventTotalParam, m_totalEvents);
-  setInteger64Param(ADtEDCountTotalParam, m_totalCounts);
+  setIntegerParam(ADtEDEventRate, eventRate);
+  setIntegerParam(ADtEDCountRate, countRate);
+  setInteger64Param(ADtEDEventTotal, m_totalEvents);
+  setInteger64Param(ADtEDCountTotal, m_totalCounts);
   m_eventsSinceLastUpdate = 0;
   m_countsSinceLastUpdate = 0;
 
-  setDoubleParam(ADtEDPChargeParam, m_pCharge);
-  setDoubleParam(ADtEDPChargeIntParam, m_pChargeInt);
+  setDoubleParam(ADtEDPCharge, m_pCharge);
+  setDoubleParam(ADtEDPChargeInt, m_pChargeInt);
   
   acquireTime = m_nowTimeSecs - m_startTimeSecs;
   countTime = acquireTime - m_pauseTimeSecs;
-  setDoubleParam(ADtEDAcquireTimerParam, acquireTime);
-  setDoubleParam(ADtEDCountTimerParam, countTime);
+  setDoubleParam(ADtEDAcquireTimer, acquireTime);
+  setDoubleParam(ADtEDCountTimer, countTime);
   callParamCallbacks();
 }
 
@@ -1101,12 +1150,12 @@ void ADtED::eventHandler(shared_ptr<epics::pvData::PVStructure> const &pv_struct
     return;
   }
 
-  getIntegerParam(ADtEDPauseParam, &paused);
-  getIntegerParam(ADtEDEventDebugParam, &eventDebug);
+  getIntegerParam(ADtEDPause, &paused);
+  getIntegerParam(ADtEDEventDebug, &eventDebug);
   
   // Determine the parameter update period
   lock();
-  getDoubleParam(ADtEDEventUpdatePeriodParam, &updatePeriod);
+  getDoubleParam(ADtEDEventUpdatePeriod, &updatePeriod);
   epicsTimeGetCurrent(&m_nowTime);
   m_nowTimeSecs = m_nowTime.secPastEpoch + (static_cast<epicsFloat64>(m_nowTime.nsec) / s_ADTED_NSEC_TO_SEC);
   if ((m_nowTimeSecs - m_lastUpdateSecs) < (updatePeriod / s_ADTED_MSEC_TO_SEC)) {
@@ -1138,16 +1187,16 @@ void ADtED::eventHandler(shared_ptr<epics::pvData::PVStructure> const &pv_struct
     // Optionally check timestamp window. We want to reject packets with a timestamp too far out (either in the past
     // or in the future). We do expect packets with some level of backwards timestamp due to packets being received out
     // of order from newer DSPs (eg, the previous frame, 16ms). 
-    getIntegerParam(channelID, ADtEDCheckTimestampParam, &checkTimestamp);
+    getIntegerParam(channelID, ADtEDCheckTimestamp, &checkTimestamp);
     if ((checkTimestamp > 0) & (m_seqCounter[channelID] > 1)) {
-      getDoubleParam(channelID, ADtEDCheckTimeWinParam, &checkTimeWin);
+      getDoubleParam(channelID, ADtEDCheckTimeWin, &checkTimeWin);
       if (checkTimeWin > 0) {
         // Get current wall clock time, and compare incoming timestamp to that.
         m_TimeStampLocal[channelID].getCurrent();
         double timeDiff =  epics::pvData::TimeStamp::diff(m_TimeStamp[channelID], m_TimeStampLocal[channelID]);
         if (fabs(timeDiff) > (checkTimeWin/s_ADTED_MSEC_TO_SEC)) {
           int badTimeStampState = 0;
-          getIntegerParam(channelID, ADtEDBadTimeStampParam, &badTimeStampState);
+          getIntegerParam(channelID, ADtEDBadTimeStamp, &badTimeStampState);
           if (!badTimeStampState) {
             asynPrint(this->pasynUserSelf, ASYN_TRACE_ERROR,
 		      "%s Initial bad timestamp detected on channel %d.\n", functionName.c_str(), channelID);
@@ -1164,15 +1213,15 @@ void ADtED::eventHandler(shared_ptr<epics::pvData::PVStructure> const &pv_struct
             asynPrint(this->pasynUserSelf, ASYN_TRACE_ERROR,
 		      "%s    time difference = %f.\n", functionName.c_str(), timeDiff);
           }
-          setIntegerParam(channelID, ADtEDBadTimeStampParam, 1);
+          setIntegerParam(channelID, ADtEDBadTimeStamp, 1);
           unlock();
           return;
         } else {
-          setIntegerParam(channelID, ADtEDBadTimeStampParam, 0);
+          setIntegerParam(channelID, ADtEDBadTimeStamp, 0);
         }
       }
     } else {
-      setIntegerParam(channelID, ADtEDBadTimeStampParam, 0);
+      setIntegerParam(channelID, ADtEDBadTimeStamp, 0);
     }
     // Only use channel ID 0 to integrate the proton charge (identified by the newPulse bool).
     if (channelID == 0) {
@@ -1188,9 +1237,9 @@ void ADtED::eventHandler(shared_ptr<epics::pvData::PVStructure> const &pv_struct
     // Detect missing packets
     if (static_cast<epicsInt32>(m_lastSeqID[channelID]) != -1) {
       if (m_seqID[channelID] != (m_lastSeqID[channelID]+1) % 0x7FFFFFFF) {
-        setIntegerParam(channelID, ADtEDSeqIDMissingParam, m_lastSeqID[channelID]+1);
-        getIntegerParam(channelID, ADtEDSeqIDNumMissingParam, &numMissingPackets);
-        setIntegerParam(channelID, ADtEDSeqIDNumMissingParam, numMissingPackets+(m_seqID[channelID]-m_lastSeqID[channelID]-1));
+        setIntegerParam(channelID, ADtEDSeqIDMissing, m_lastSeqID[channelID]+1);
+        getIntegerParam(channelID, ADtEDSeqIDNumMissing, &numMissingPackets);
+        setIntegerParam(channelID, ADtEDSeqIDNumMissing, numMissingPackets+(m_seqID[channelID]-m_lastSeqID[channelID]-1));
         if (eventUpdate) {
           asynPrint(this->pasynUserSelf, ASYN_TRACE_ERROR,
 		    "%s. missing seq ID numbers on channel %d.\n", functionName.c_str(), channelID);
@@ -1221,7 +1270,7 @@ void ADtED::eventHandler(shared_ptr<epics::pvData::PVStructure> const &pv_struct
   // Read the channel request type (see ADtED::setupChannelMonitor). If we are ignoring
   // pixel data then we just need to extract and integrate proton_charge. 
   int channelReqType = 0;
-  getIntegerParam(channelID, ADtEDReqTypeParam, &channelReqType);
+  getIntegerParam(channelID, ADtEDReqType, &channelReqType);
   
   epics::pvData::PVUIntArrayPtr pixelsPtr = pv_struct->getSubField<epics::pvData::PVUIntArray>(ADTED_PV_PIXELS);
   epics::pvData::PVUIntArrayPtr tofPtr = pv_struct->getSubField<epics::pvData::PVUIntArray>(ADTED_PV_TOF);
@@ -1232,7 +1281,7 @@ void ADtED::eventHandler(shared_ptr<epics::pvData::PVStructure> const &pv_struct
     
     epicsInt32 count = 0;
     epicsInt32 data_type = 0;
-    getIntegerParam(ADtEDDataCountParam, &count);
+    getIntegerParam(ADtEDDataCount, &count);
     getIntegerParam(NDDataType, &data_type);
     
     if ((channelReqType == 0) && count) {
@@ -1311,19 +1360,19 @@ void ADtED::integrateData(epics::pvData::uint32 pixelsLength,
   epicsFloat64 timeRes = 0;
   string functionName(s_className + "::" + __func__);
 
-  getIntegerParam(ADtEDPixelIDStartParam, &pixelStart);
-  getIntegerParam(ADtEDPixelIDEndParam, &pixelEnd);
-  getIntegerParam(ADtED2DSizeParam, &size_2d);
-  getDoubleParam(ADtEDTSStartParam, &ts_start);
-  getDoubleParam(ADtEDTSBinSizeParam, &ts_binsize);
-  getIntegerParam(ADtEDTSSizeParam, &ts_size);
-  getIntegerParam(ADtEDData1DAllocParam, &alloc_1d);
-  getIntegerParam(ADtEDData2DAllocParam, &alloc_2d);
-  getIntegerParam(ADtEDDataTSAllocParam, &alloc_ts);
-  getDoubleParam(ADtED1DOffsetParam, &offset_1d);
-  getDoubleParam(ADtED1DScaleParam, &scale_1d);
+  getIntegerParam(ADtEDPixelIDStart, &pixelStart);
+  getIntegerParam(ADtEDPixelIDEnd, &pixelEnd);
+  getIntegerParam(ADtED2DSize, &size_2d);
+  getDoubleParam(ADtEDTSStart, &ts_start);
+  getDoubleParam(ADtEDTSBinSize, &ts_binsize);
+  getIntegerParam(ADtEDTSSize, &ts_size);
+  getIntegerParam(ADtEDData1DAlloc, &alloc_1d);
+  getIntegerParam(ADtEDData2DAlloc, &alloc_2d);
+  getIntegerParam(ADtEDDataTSAlloc, &alloc_ts);
+  getDoubleParam(ADtED1DOffset, &offset_1d);
+  getDoubleParam(ADtED1DScale, &scale_1d);
   
-  getDoubleParam(ADtEDTimeResParam, &timeRes);
+  getDoubleParam(ADtEDTimeRes, &timeRes);
   ts_binsize = 1.0 / ts_binsize;
 
   // Sanity check arrays before adding data
@@ -1453,10 +1502,10 @@ asynStatus ADtED::clearData(void)
   bool status = true;
   string functionName(s_className + "::" + __func__);
 
-  status = ((setIntegerParam(ADtEDPulseCounterParam, 0) == asynSuccess) && status);
-  status = ((setDoubleParam(ADtEDPChargeParam, 0.0) == asynSuccess) && status);
-  status = ((setDoubleParam(ADtEDPChargeIntParam, 0.0) == asynSuccess) && status);
-  status = ((setDoubleParam(ADtEDAcquireTimerParam, 0.0) == asynSuccess) && status);
+  status = ((setIntegerParam(ADtEDPulseCounter, 0) == asynSuccess) && status);
+  status = ((setDoubleParam(ADtEDPCharge, 0.0) == asynSuccess) && status);
+  status = ((setDoubleParam(ADtEDPChargeInt, 0.0) == asynSuccess) && status);
+  status = ((setDoubleParam(ADtEDAcquireTimer, 0.0) == asynSuccess) && status);
 
   m_pChargeInt = 0.0;
   m_pulseCounter = 0;
@@ -1466,12 +1515,12 @@ asynStatus ADtED::clearData(void)
   status = (clearAllArrays() == asynSuccess) && status;
   
   for (int chan=0; chan<s_ADTED_MAX_CHANNELS; ++chan) {
-    status = ((setIntegerParam(chan, ADtEDSeqCounterParam, 0) == asynSuccess) && status);
-    status = ((setDoubleParam(chan, ADtEDSeqRateParam, 0.0) == asynSuccess) && status);
-    status = ((setIntegerParam(chan, ADtEDSeqIDParam, 0) == asynSuccess) && status);
-    status = ((setIntegerParam(chan, ADtEDSeqIDMissingParam, 0) == asynSuccess) && status);
-    status = ((setIntegerParam(chan, ADtEDSeqIDNumMissingParam, 0) == asynSuccess) && status);
-    status = ((setIntegerParam(chan, ADtEDBadTimeStampParam, 0) == asynSuccess) && status);
+    status = ((setIntegerParam(chan, ADtEDSeqCounter, 0) == asynSuccess) && status);
+    status = ((setDoubleParam(chan, ADtEDSeqRate, 0.0) == asynSuccess) && status);
+    status = ((setIntegerParam(chan, ADtEDSeqID, 0) == asynSuccess) && status);
+    status = ((setIntegerParam(chan, ADtEDSeqIDMissing, 0) == asynSuccess) && status);
+    status = ((setIntegerParam(chan, ADtEDSeqIDNumMissing, 0) == asynSuccess) && status);
+    status = ((setIntegerParam(chan, ADtEDBadTimeStamp, 0) == asynSuccess) && status);
     m_seqCounter[chan] = 0;
     m_seqID[chan] = 0;
     m_lastSeqID[chan] = -1;  
@@ -1483,8 +1532,8 @@ asynStatus ADtED::clearData(void)
 
   m_totalEvents = 0.0;
   m_totalCounts = 0.0;
-  setInteger64Param(ADtEDEventTotalParam, m_totalEvents);
-  setInteger64Param(ADtEDCountTotalParam, m_totalCounts);
+  setInteger64Param(ADtEDEventTotal, m_totalEvents);
+  setInteger64Param(ADtEDCountTotal, m_totalCounts);
   callParamCallbacks();
 
   if (!status) {
@@ -1541,7 +1590,7 @@ void ADtED::eventTask(void)
 
       // Get the number of required active PVAccess channels
       numChannels = 0;
-      getIntegerParam(ADtEDNumChannelsParam, &numChannels);
+      getIntegerParam(ADtEDNumChannels, &numChannels);
       numChannels = std::max(1, std::min(numChannels, static_cast<int32_t>(s_ADTED_MAX_CHANNELS)));
 
       cout << "num channels: " << numChannels << endl;
@@ -1573,7 +1622,7 @@ void ADtED::eventTask(void)
 
         // Read the channel PV names
         for (int chan=0; chan<numChannels; ++chan) {
-          getStringParam(chan, ADtEDPVNameParam, sizeof(pvName[chan]), pvName[chan]);
+          getStringParam(chan, ADtEDPVName, sizeof(pvName[chan]), pvName[chan]);
         }
 
         //Connect channel here      
@@ -1622,7 +1671,7 @@ void ADtED::eventTask(void)
 
     // Complete start callback
     callParamCallbacks();
-    setIntegerParam(ADtEDStartParam, 0);
+    setIntegerParam(ADtEDStart, 0);
     callParamCallbacks();
     unlock();
     
@@ -1650,12 +1699,12 @@ void ADtED::eventTask(void)
         epicsEventSignal(this->m_stopFrame);
 
 	// Zero the event rate params and channel packet rate
-	setIntegerParam(ADtEDEventRateParam, 0);
-	setIntegerParam(ADtEDCountRateParam, 0);
+	setIntegerParam(ADtEDEventRate, 0);
+	setIntegerParam(ADtEDCountRate, 0);
 	m_eventsSinceLastUpdate = 0;
 	m_countsSinceLastUpdate = 0;
 	for (int chan=0; chan<=numChannels; chan++) {
-	  setDoubleParam(chan, ADtEDSeqRateParam, 0.0);
+	  setDoubleParam(chan, ADtEDSeqRate, 0.0);
 	  callParamCallbacks(chan);
 	}
 	callParamCallbacks();
@@ -1680,7 +1729,7 @@ static void ADtEDEventTaskC(void *drvPvt)
  * Set up a PVAccess channel and a associated monitor.
  * This function may throw an exception.
  *
- * The monitor request type can be modified via a parameter (ADtEDReqTypeParam).
+ * The monitor request type can be modified via a parameter (ADtEDReqType).
  * 
  * @param pvName The PV name to use.
  * @param channel The PVAccess channel number, because we can support more than one channel monitor.
@@ -1695,7 +1744,7 @@ asynStatus ADtED::setupChannelMonitor(const char *pvName, int channel)
   asynPrint(this->pasynUserSelf, ASYN_TRACE_FLOW,
 	    "%s. pvName: %s, channel: %d", functionName.c_str(), pvName, channel);
   
-  getIntegerParam(channel, ADtEDReqTypeParam, &reqType);
+  getIntegerParam(channel, ADtEDReqType, &reqType);
   cout << functionName << ". pvName: " << pvName << "  channel: " << channel << "  req type: " << reqType << endl;
 
   if (channel >= s_ADTED_MAX_CHANNELS) {
@@ -1806,7 +1855,7 @@ void ADtED::frameTask(void)
     while (acquire) {
 
       // Read the update period and adjust timeout if needed
-      getDoubleParam(ADtEDFrameUpdatePeriodParam, &updatePeriod);
+      getDoubleParam(ADtEDFrameUpdatePeriod, &updatePeriod);
       timeout = updatePeriod / s_ADTED_MSEC_TO_SEC;
       
       // Wait for a stop event
@@ -1823,7 +1872,7 @@ void ADtED::frameTask(void)
 	  ++arrayCounter;
 
 	  epicsTimeGetCurrent(&nowTime);	  
-	  getIntegerParam(ADtEDDataCountParam, &count);
+	  getIntegerParam(ADtEDDataCount, &count);
 	  getIntegerParam(NDDataType, &data_type);
 	  
 	  if (count) {
@@ -1836,7 +1885,7 @@ void ADtED::frameTask(void)
 	    
 	  lock();
 	  setIntegerParam(NDArrayCounter, arrayCounter);          
-	  setIntegerParam(ADtEDDataTSTriggerParam, 0);
+	  setIntegerParam(ADtEDDataTSTrigger, 0);
 	  callParamCallbacks();
 	  unlock();
 	  
@@ -1853,7 +1902,7 @@ void ADtED::frameTask(void)
     getIntegerParam(ADStatus, &adStatus);
     if (adStatus != ADStatusError) { 
       epicsFloat64 stopDelay = 0;
-      getDoubleParam(ADtEDStopDelayParam, &stopDelay);
+      getDoubleParam(ADtEDStopDelay, &stopDelay);
       if (stopDelay > 0) {
 	setStringParam(ADStatusMessage, "Stop Delay");
 	callParamCallbacks();
@@ -1863,7 +1912,7 @@ void ADtED::frameTask(void)
       setIntegerParam(ADStatus, ADStatusIdle);
       callParamCallbacks();
     }
-    setIntegerParam(ADtEDStopParam, 0);
+    setIntegerParam(ADtEDStop, 0);
     callParamCallbacks();
     unlock();
     
@@ -1886,38 +1935,38 @@ void ADtED::generateNDArrays(NDDataType_t dataType, const std::vector<T> &vec_1d
   epicsInt32 size_y = 0;
   epicsInt32 size_2d = 0;
   
-  getIntegerParam(ADtEDData1DAllocParam, &alloc_1d);
-  getIntegerParam(ADtEDData2DAllocParam, &alloc_2d);
-  getIntegerParam(ADtEDDataTSAllocParam, &alloc_ts);
-  getIntegerParam(ADtEDDataTSTriggerParam, &trigger_ts);
-  getIntegerParam(ADtEDDataT1SelectParam, &select_t1);
+  getIntegerParam(ADtEDData1DAlloc, &alloc_1d);
+  getIntegerParam(ADtEDData2DAlloc, &alloc_2d);
+  getIntegerParam(ADtEDDataTSAlloc, &alloc_ts);
+  getIntegerParam(ADtEDDataTSTrigger, &trigger_ts);
+  getIntegerParam(ADtEDDataT1Select, &select_t1);
   getIntegerParam(ADSizeX, &size_x);
   getIntegerParam(ADSizeY, &size_y);
-  getIntegerParam(ADtED2DSizeParam, &size_2d);
+  getIntegerParam(ADtED2DSize, &size_2d);
 
   // 1D TOF data (addr 0)
   if (alloc_1d) {
-    generateNDArray(vec_1d.size(), 0, dataType, vec_1d, 0, arrayCounter, 0, nowTime);
+    generateNDArray(vec_1d.size(), 0, dataType, vec_1d, 0, arrayCounter, e_asyn_addr::addr_1d, nowTime);
   }
   // 2D image data (addr 1)
   if (alloc_2d) {
-    generateNDArray(size_x, size_y, dataType, vec_2d, 0, arrayCounter, 1, nowTime);
+    generateNDArray(size_x, size_y, dataType, vec_2d, 0, arrayCounter, e_asyn_addr::addr_2d, nowTime);
   }
   // Time sliced 2D image data (addr 2)
   if (alloc_ts && (trigger_ts || stopping)) {
     // Loop over the time slices
     int size_ts = 0;
-    getIntegerParam(ADtEDTSSizeParam, &size_ts);
+    getIntegerParam(ADtEDTSSize, &size_ts);
     for (int ts=0; ts<size_ts; ++ts) {
       int offset = ts * size_2d;
-      generateNDArray(size_x, size_y, dataType, vec_ts, offset, arrayCounter, 2, nowTime);
+      generateNDArray(size_x, size_y, dataType, vec_ts, offset, arrayCounter, e_asyn_addr::addr_ts, nowTime);
       //epicsThreadSleep(1); // TODO - this is to test slow output
     }
   }
   // Single time slice from the series of 2D image data (addr 3)
   if (alloc_ts) {
     int offset = size_2d * select_t1;
-    generateNDArray(size_x, size_y, dataType, vec_ts, offset, arrayCounter, 3, nowTime); 
+    generateNDArray(size_x, size_y, dataType, vec_ts, offset, arrayCounter, e_asyn_addr::addr_t1, nowTime); 
   }
   
 }
@@ -1937,7 +1986,7 @@ void ADtED::generateNDArrays(NDDataType_t dataType, const std::vector<T> &vec_1d
  */
 template <typename T>
 void ADtED::generateNDArray(size_t sizex, size_t sizey, NDDataType_t dataType, const std::vector<T> &arrayData,
-			     int offset, int arrayCounter, int addr, const epicsTimeStamp &nowTime)
+			     int offset, int arrayCounter, e_asyn_addr addr, const epicsTimeStamp &nowTime)
 {
   NDArray *pNDArray = NULL;
   string functionName(s_className + "::" + __func__);  
@@ -1962,7 +2011,7 @@ void ADtED::generateNDArray(size_t sizex, size_t sizey, NDDataType_t dataType, c
     updateNDArrayTimestamp(pNDArray, nowTime);
     memcpy(pNDArray->pData, arrayData.data()+offset, size * sizeof(T));
     unlock();
-    doCallbacksGenericPointer(pNDArray, NDArrayData, addr);
+    doCallbacksGenericPointer(pNDArray, NDArrayData, static_cast<int>(addr));
     pNDArray->release();
   }	 
 }
