@@ -410,39 +410,75 @@ ADtED::~ADtED()
 asynStatus ADtED::createFactory()
 {
   try {
-    printf("Starting ClientFactory::start()\n");
+    cout << "Starting ClientFactory::start()" << endl;
     epics::pvAccess::ClientFactory::start();
   } catch (std::exception &e)  {
-    fprintf(stderr, "ERROR: Exception for ClientFactory::start(). Exception: %s\n", e.what());
+    cerr << "ERROR: exception for ClientFactory::start(). " << e.what() << endl;
     return asynError;
   }
 
   epicsThreadSleep(1);
 
   return asynSuccess;
-
 }
 
 
-/** Report status of the driver.
-  * Prints details about the detector in us if details>0.
-  * It then calls the ADDriver::report() method.
-  * \param[in] fp File pointed passed by caller where the output is written to.
-  * \param[in] details Controls the level of detail in the report. */
+/** 
+ * Implementation of the standard report function.
+ * This prints the driver configuration.
+ * 
+ * \param[in] fp File pointer that defines where the output is written to.
+ * \param[in] details Controls the level of detail in the report. 
+ */
 void ADtED::report(FILE *fp, int details)
-{
- 
-  fprintf(fp, "ADtED::report.\n");
-
-  fprintf(fp, "ADtED port=%s\n", this->portName);
-  if (details > 0) { 
-    fprintf(fp, "ADtED driver details...\n");
-  }
-
-  fprintf(fp, "ADtED finished.\n");
+{ 
+  string functionName(s_className + "::" + __func__);
+  fprintf(fp, "%s. portName: %s\n", functionName.c_str(), this->portName);
   
-  //Call the base class method
-  asynNDArrayDriver::report(fp, details);
+  if (details > 0) { 
+    fprintf(fp, " Internal Data:\n");
+    fprintf(fp, "  m_maxSize1D: %d\n", m_maxSize1D);
+    fprintf(fp, "  m_maxSizeX: %d\n", m_maxSizeX);
+    fprintf(fp, "  m_maxSizeY: %d\n", m_maxSizeY);
+    fprintf(fp, "  m_maxSizeTS: %d\n", m_maxSizeTS);
+    fprintf(fp, "  m_acquiring: %d\n", m_acquiring);
+    fprintf(fp, "  m_pulseCounter: %d\n", m_pulseCounter);
+    fprintf(fp, "  m_pCharge: %g\n", m_pCharge);
+    fprintf(fp, "  m_pChargeInt: %g\n", m_pChargeInt);
+    fprintf(fp, "  m_nowTimeSecs: %g\n", m_nowTimeSecs);
+    fprintf(fp, "  m_startTimeSecs: %g\n", m_startTimeSecs);
+    fprintf(fp, "  m_lastUpdateSecs: %g\n", m_lastUpdateSecs);
+    fprintf(fp, "  m_lastTimeSecs: %g\n", m_lastTimeSecs);
+    fprintf(fp, "  m_pauseTimeSecs: %g\n", m_pauseTimeSecs);
+    fprintf(fp, "  m_timeDiffSecs: %g\n", m_timeDiffSecs);
+    fprintf(fp, "  m_dataAlloc: %d\n", m_dataAlloc);
+    fprintf(fp, "  m_eventsSinceLastUpdate: %d\n", m_eventsSinceLastUpdate);
+    fprintf(fp, "  m_countsSinceLastUpdate: %d\n", m_countsSinceLastUpdate);
+    fprintf(fp, "  m_totalEvents: %lld\n", m_totalEvents);
+    fprintf(fp, "  m_totalCounts: %lld\n", m_totalCounts);
+    fprintf(fp, "  m_DataInt32_1D.size(): %ld\n", m_DataInt32_1D.size());
+    fprintf(fp, "  m_DataInt32_2D.size(): %ld\n", m_DataInt32_2D.size());
+    fprintf(fp, "  m_DataInt32_TS.size(): %ld\n", m_DataInt32_TS.size());
+    fprintf(fp, "  m_DataInt16_1D.size(): %ld\n", m_DataInt16_1D.size());
+    fprintf(fp, "  m_DataInt16_2D.size(): %ld\n", m_DataInt16_2D.size());
+    fprintf(fp, "  m_DataInt16_TS.size(): %ld\n", m_DataInt16_TS.size());
+    fprintf(fp, "  m_pixelMappingEnabled: %d\n", m_pixelMappingEnabled);
+    if (m_pixelMappingEnabled > 0 && p_pixelMap) {
+      fprintf(fp, "  m_pixelMapSize: %d\n", m_pixelMapSize);
+      // print the first few pixel map entries
+      if (m_pixelMapSize > 10) {
+	fprintf(fp, "  print the first few pixel map entries: \n");
+	for (int i=0; i<10; i++) {
+	  fprintf(fp, "  p_pixelMap[%d]: %d\n", i, p_pixelMap[i]);
+	}
+      }
+    }
+  }
+  fprintf(fp, "%s report finished.\n", functionName.c_str());
+  
+  // Call the base class method
+  // This will print the parameter library, using addr=0
+  ADDriver::report(fp, details);
 
 }
 
