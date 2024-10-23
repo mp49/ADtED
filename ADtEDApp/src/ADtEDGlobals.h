@@ -4,6 +4,7 @@
 #define ADTED_MAX_CHANNELS 1 // must not be bigger than ADTED_MAX_ADDR
 #define ADTED_NSEC_TO_SEC 1E9
 #define ADTED_MSEC_TO_SEC 1E3
+#define ADTED_DEFAULT_UPDATE_PERIOD 100 //milliseconds
 
 //PVAccess related params. Used in ADnED.cpp.
 #define ADTED_PV_TIMEOUT 2.0

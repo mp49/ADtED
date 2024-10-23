@@ -44,7 +44,7 @@
 // These are the drvInfo strings that are used to identify the parameters.
 // They are used by asyn clients, including standard asyn device support.
 
-// These are the main start, stop, reset parameters
+// Main start, stop, reset parameters
 #define ADtEDResetString            "ADTED_RESET"
 #define ADtEDStartString            "ADTED_START"
 #define ADtEDStopString             "ADTED_STOP"
@@ -52,8 +52,7 @@
 #define ADtEDPauseString            "ADTED_PAUSE"
 #define ADtEDEventDebugString       "ADTED_EVENT_DEBUG"
 
-// These are status parameters, count totals, rates, status flags,
-// proton charge, timers etc.
+// Status parameters, totals, rates, status flags, timers, etc
 #define ADtEDSeqCounterString       "ADTED_SEQ_COUNTER"
 #define ADtEDSeqRateString          "ADTED_SEQ_RATE"
 #define ADtEDPulseCounterString     "ADTED_PULSE_COUNTER"
@@ -70,8 +69,7 @@
 #define ADtEDAcquireTimerString     "ADTED_ACQUIRE_TIMER"
 #define ADtEDCountTimerString       "ADTED_COUNT_TIMER"
 
-// These configuration parameters, setting the pixel ID range,
-// PVAccess channels, array sizes, bin sizes, time resolution, etc.
+// Configuration parameters
 #define ADtEDNumChannelsString      "ADTED_NUM_CHANNELS"
 #define ADtEDPVNameString           "ADTED_PV_NAME"
 #define ADtEDReqTypeString          "ADTED_REQ_TYPE"
@@ -97,8 +95,7 @@
 #define ADtEDPixelMapPrintString    "ADTED_DET_PIXEL_MAP_PRINT"
 #define ADtEDPixelMapEnableString   "ADTED_DET_PIXEL_MAP_ENABLE"
 
-// Parameters to control data integration, memory allocation
-// and NDArray callbacks.
+// Data integration, memory allocation and NDArray callbacks
 #define ADtEDData1DAllocString       "ADTED_1D_ALLOC"
 #define ADtEDData2DAllocString       "ADTED_2D_ALLOC"
 #define ADtEDDataTSAllocString       "ADTED_TS_ALLOC"
@@ -212,6 +209,7 @@ class ADtED : public ADDriver {
   static const epicsInt32 s_ADTED_MAX_CHANNELS;
   static const epicsUInt32 s_ADTED_NSEC_TO_SEC;
   static const epicsUInt32 s_ADTED_MSEC_TO_SEC;
+  static const epicsFloat64 s_ADTED_DEFAULT_UPDATE_PERIOD;
   static const std::string s_className;
 
   // Dynamic members
@@ -234,15 +232,11 @@ class ADtED : public ADDriver {
   epicsUInt32 *p_pixelMap;
   epicsUInt32 m_pixelMapSize;
   bool m_dataAlloc;
-  epicsUInt32 m_dataMaxSize;
-  epicsUInt32 m_bufferMaxSize;
-  epicsUInt32 m_detTofMax;
   int m_pixelMappingEnabled;
   epicsUInt32 m_eventsSinceLastUpdate;
   epicsUInt32 m_countsSinceLastUpdate;
   epicsUInt64 m_totalEvents;
   epicsUInt64 m_totalCounts;
-  epicsFloat64 m_timeResolution;
   epics::pvData::PVTimeStamp m_PVTimeStamp;
   epics::pvData::TimeStamp m_TimeStamp[ADTED_MAX_CHANNELS];
   epics::pvData::TimeStamp m_TimeStampLast[ADTED_MAX_CHANNELS];
@@ -277,12 +271,14 @@ class ADtED : public ADDriver {
   const epicsUInt32 m_maxSizeTS;
   
   // Values used for pasynUser->reason, and indexes into the parameter library.
+  // Main start, stop, reset parameters
   int ADtEDReset;
   int ADtEDStart;
   int ADtEDStop;
   int ADtEDStopDelay;
   int ADtEDPause;
   int ADtEDEventDebug;
+  // Status parameters, totals, rates, status flags, timers, etc
   int ADtEDSeqCounter;
   int ADtEDSeqRate;
   int ADtEDPulseCounter;
@@ -296,8 +292,9 @@ class ADtED : public ADDriver {
   int ADtEDBadTimeStamp;
   int ADtEDPCharge;
   int ADtEDPChargeInt;
-  int ADtEDEventUpdatePeriod;
-  int ADtEDFrameUpdatePeriod;
+  int ADtEDAcquireTimer;
+  int ADtEDCountTimer;
+  // Configuration parameters
   int ADtEDNumChannels;
   int ADtEDPVName;
   int ADtEDReqType;
@@ -305,41 +302,35 @@ class ADtED : public ADDriver {
   int ADtEDPixelIDEnd;
   int ADtED1DSize;
   int ADtED2DSize;
+  int ADtED1DArraySize;
+  int ADtEDTSArraySize;
   int ADtEDTSStart;
   int ADtEDTSBinSize;
   int ADtEDTSSize;
-  int ADtED1DArraySize;
-  int ADtEDTSArraySize;
   int ADtED1DMaxSize;
   int ADtEDTSMaxSize;
-  int ADtED1DArrayReset;
-  int ADtED2DArrayReset;
-  int ADtEDEnabled;
   int ADtED1DOffset;
   int ADtED1DScale;
   int ADtEDTimeRes;
-
+  int ADtEDCheckTimestamp;
+  int ADtEDCheckTimeWin;
+  // Pixel mapping parameters
   int ADtEDPixelMapFile;
   int ADtEDPixelMapPrint;
   int ADtEDPixelMapEnable;
-  int ADtED1DMax;
-  int ADtEDAllocSpace;
-  int ADtEDAllocSpaceStatus;
-  int ADtEDAcquireTimer;
-  int ADtEDCountTimer;
-  int ADtEDCheckTimestamp;
-  int ADtEDCheckTimeWin;
-
+  // Data integration, memory allocation and NDArray callbacks
   int ADtEDData1DAlloc;
   int ADtEDData2DAlloc;
   int ADtEDDataTSAlloc;
-  
+  int ADtEDAllocSpace;
+  int ADtEDAllocSpaceStatus;  
+  int ADtEDEventUpdatePeriod;
+  int ADtEDFrameUpdatePeriod;
   int ADtEDDataCount;
   int ADtEDDataTSTrigger;
-  int ADtEDDataT1Select;          
-
-  
-  
+  int ADtEDDataT1Select;            
+  int ADtED1DArrayReset;
+  int ADtED2DArrayReset;
 
 };
 

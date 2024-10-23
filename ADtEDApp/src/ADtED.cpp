@@ -57,7 +57,6 @@
 #include <iostream>
 #include <string>
 #include <stdexcept>
-#include "dirent.h"
 #include <sys/types.h>
 #include <syscall.h> 
 #include <stdexcept>
@@ -69,7 +68,6 @@
 #include <epicsExport.h>
 #include <epicsString.h>
 #include <iocsh.h>
-#include <drvSup.h>
 #include <registryFunction.h>
 
 // ADtED & PVAccess
@@ -77,7 +75,6 @@
 #include "tEDChannel.h"
 #include "ADtEDFile.h"
 #include <pv/pvData.h>
-//May need these for compiling with V7
 #if EPICS_PVA_MAJOR_VERSION >=6
   #include <pv/epicsException.h>
   #include <pv/createRequest.h>
@@ -93,7 +90,6 @@ using std::cerr;
 using std::endl;
 using std::string;
 
-//Note: we need this to compile with V7
 #if EPICS_PVA_MAJOR_VERSION >=6
 using epics::pvAccess::ChannelProviderRegistry;
 #endif
@@ -102,22 +98,22 @@ using std::tr1::shared_ptr;
 using tEDChannel::tEDChannelRequester;
 using tEDChannel::tEDMonitorRequester;
 
-//Definitions of static class data members
+// Definitions of static class data members
 const epicsInt32 ADtED::s_ADTED_MAX_STRING_SIZE = ADTED_MAX_STRING_SIZE;
 const epicsInt32 ADtED::s_ADTED_MAX_ADDR = ADTED_MAX_ADDR;
 const epicsInt32 ADtED::s_ADTED_MAX_CHANNELS = ADTED_MAX_CHANNELS;
 const epicsUInt32 ADtED::s_ADTED_NSEC_TO_SEC = ADTED_NSEC_TO_SEC;
 const epicsUInt32 ADtED::s_ADTED_MSEC_TO_SEC = ADTED_MSEC_TO_SEC;
-
+const epicsFloat64 ADtED::s_ADTED_DEFAULT_UPDATE_PERIOD = ADTED_DEFAULT_UPDATE_PERIOD;
 const string ADtED::s_className = "ADtED";
 
-//C Function prototypes to tie in with EPICS
+// C Function prototypes to tie in with EPICS
 static void ADtEDEventTaskC(void *drvPvt);
 static void ADtEDFrameTaskC(void *drvPvt);
 
 /**
- * Constructor. 
- * This must be called in the Epics IOC startup file.
+ * Constructor. This must be called in the EPICS IOC startup file.
+ *
  * \param portName The Asyn port name to use
  * \param maxSizeX The max size of the 2D array in the X direction
  * \param maxSizeY The max size of the 2D array in the Y direction
@@ -125,6 +121,7 @@ static void ADtEDFrameTaskC(void *drvPvt);
  * \param maxSizeTS The max number of 2D time slice bins
  * \param maxBuffers Used by asynPortDriver (set to -1 for unlimited)
  * \param maxMemory Used by asynPortDriver (set to -1 for unlimited)
+ *
  */
 ADtED::ADtED(const char *portName, int maxSizeX, int maxSizeY, int maxSize1D, int maxSizeTS,
 	     int maxBuffers, size_t maxMemory)
@@ -175,68 +172,66 @@ ADtED::ADtED(const char *portName, int maxSizeX, int maxSizeY, int maxSize1D, in
 
   // Add the params to the paramLib 
   // createParam adds the parameters to all parameter lists automatically (using maxAddr).
-  createParam(ADtEDResetString,              asynParamInt32,    &ADtEDReset);
-  createParam(ADtEDStartString,              asynParamInt32,    &ADtEDStart);
-  createParam(ADtEDStopString,               asynParamInt32,    &ADtEDStop);
-  createParam(ADtEDStopDelayString,          asynParamFloat64,  &ADtEDStopDelay);
-  createParam(ADtEDPauseString,              asynParamInt32,    &ADtEDPause);
-  createParam(ADtEDEventDebugString,         asynParamInt32,    &ADtEDEventDebug);
-  createParam(ADtEDSeqCounterString,         asynParamInt32,    &ADtEDSeqCounter);
-  createParam(ADtEDSeqRateString,            asynParamFloat64,  &ADtEDSeqRate);
-  createParam(ADtEDPulseCounterString,       asynParamInt32,    &ADtEDPulseCounter);
-  createParam(ADtEDEventRateString,          asynParamInt32,    &ADtEDEventRate);
-  createParam(ADtEDCountRateString,          asynParamInt32,    &ADtEDCountRate);
-  createParam(ADtEDEventTotalString,         asynParamInt64,    &ADtEDEventTotal);
-  createParam(ADtEDCountTotalString,         asynParamInt64,    &ADtEDCountTotal);
-  createParam(ADtEDAcquireTimerString,       asynParamFloat64,  &ADtEDAcquireTimer);
-  createParam(ADtEDCountTimerString,         asynParamFloat64,  &ADtEDCountTimer);
-  
-  createParam(ADtEDSeqIDString,              asynParamInt32,    &ADtEDSeqID);
-  createParam(ADtEDSeqIDMissingString,       asynParamInt32,    &ADtEDSeqIDMissing);
-  createParam(ADtEDSeqIDNumMissingString,    asynParamInt32,    &ADtEDSeqIDNumMissing);
-  createParam(ADtEDBadTimeStampString,       asynParamInt32,    &ADtEDBadTimeStamp);
-  createParam(ADtEDPChargeString,            asynParamFloat64,  &ADtEDPCharge);
-  createParam(ADtEDPChargeIntString,         asynParamFloat64,  &ADtEDPChargeInt);
-  createParam(ADtEDEventUpdatePeriodString,  asynParamFloat64,  &ADtEDEventUpdatePeriod);
-  createParam(ADtEDFrameUpdatePeriodString,  asynParamFloat64,  &ADtEDFrameUpdatePeriod);
-  createParam(ADtEDNumChannelsString,        asynParamInt32,    &ADtEDNumChannels);
-  createParam(ADtEDPVNameString,             asynParamOctet,    &ADtEDPVName);
-  createParam(ADtEDReqTypeString,            asynParamInt32,    &ADtEDReqType);
-
-  createParam(ADtEDPixelIDStartString,   asynParamInt32,    &ADtEDPixelIDStart);
-  createParam(ADtEDPixelIDEndString,     asynParamInt32,    &ADtEDPixelIDEnd);
-  createParam(ADtED1DSizeString,    asynParamInt32,    &ADtED1DSize);
-  createParam(ADtED2DSizeString,    asynParamInt32,    &ADtED2DSize);
-  createParam(ADtEDTSStartString,      asynParamFloat64,    &ADtEDTSStart);
-  createParam(ADtEDTSBinSizeString,      asynParamFloat64,    &ADtEDTSBinSize);
-  createParam(ADtEDTSSizeString,      asynParamInt32,    &ADtEDTSSize);
-  createParam(ADtED1DMaxSizeString,    asynParamInt32,    &ADtED1DMaxSize);
-  createParam(ADtEDTSMaxSizeString,    asynParamInt32,    &ADtEDTSMaxSize);
-  createParam(ADtED1DArraySizeString,    asynParamInt32,    &ADtED1DArraySize);
-  createParam(ADtEDTSArraySizeString,    asynParamInt32,    &ADtEDTSArraySize);
-  
-  createParam(ADtED1DOffsetString,  asynParamFloat64,  &ADtED1DOffset);
-  createParam(ADtED1DScaleString,   asynParamFloat64,  &ADtED1DScale);
-  createParam(ADtEDTimeResString,   asynParamFloat64,  &ADtEDTimeRes);
-  createParam(ADtEDCheckTimestampString,     asynParamInt32,    &ADtEDCheckTimestamp);
-  createParam(ADtEDCheckTimeWinString,       asynParamFloat64,  &ADtEDCheckTimeWin);
-
-  createParam(ADtED1DArrayResetString,     asynParamInt32,    &ADtED1DArrayReset);
-  createParam(ADtED2DArrayResetString,     asynParamInt32,    &ADtED2DArrayReset);
-
-  createParam(ADtEDPixelMapFileString,    asynParamOctet,    &ADtEDPixelMapFile);
-  createParam(ADtEDPixelMapPrintString,   asynParamInt32,    &ADtEDPixelMapPrint);
-  createParam(ADtEDPixelMapEnableString,  asynParamInt32,    &ADtEDPixelMapEnable);
-
-  createParam(ADtEDAllocSpaceString,         asynParamInt32,    &ADtEDAllocSpace);
-  createParam(ADtEDAllocSpaceStatusString,   asynParamInt32,    &ADtEDAllocSpaceStatus);
-
-  createParam(ADtEDData1DAllocString,           asynParamInt32,  &ADtEDData1DAlloc);
-  createParam(ADtEDData2DAllocString,           asynParamInt32,  &ADtEDData2DAlloc);
-  createParam(ADtEDDataTSAllocString,           asynParamInt32,  &ADtEDDataTSAlloc);
-  createParam(ADtEDDataCountString,           asynParamInt32,  &ADtEDDataCount);
-  createParam(ADtEDDataTSTriggerString,         asynParamInt32,  &ADtEDDataTSTrigger);
-  createParam(ADtEDDataT1SelectString,          asynParamInt32,  &ADtEDDataT1Select);
+  // Main start, stop, reset parameters
+  createParam(ADtEDResetString,             asynParamInt32,    &ADtEDReset);
+  createParam(ADtEDStartString,             asynParamInt32,    &ADtEDStart);
+  createParam(ADtEDStopString,              asynParamInt32,    &ADtEDStop);
+  createParam(ADtEDStopDelayString,         asynParamFloat64,  &ADtEDStopDelay);
+  createParam(ADtEDPauseString,             asynParamInt32,    &ADtEDPause);
+  createParam(ADtEDEventDebugString,        asynParamInt32,    &ADtEDEventDebug);
+  // Status parameters, totals, rates, status flags, timers, etc
+  createParam(ADtEDSeqCounterString,        asynParamInt32,    &ADtEDSeqCounter);
+  createParam(ADtEDSeqRateString,           asynParamFloat64,  &ADtEDSeqRate);
+  createParam(ADtEDPulseCounterString,      asynParamInt32,    &ADtEDPulseCounter);
+  createParam(ADtEDEventRateString,         asynParamInt32,    &ADtEDEventRate);
+  createParam(ADtEDCountRateString,         asynParamInt32,    &ADtEDCountRate);
+  createParam(ADtEDEventTotalString,        asynParamInt64,    &ADtEDEventTotal);
+  createParam(ADtEDCountTotalString,        asynParamInt64,    &ADtEDCountTotal);
+  createParam(ADtEDSeqIDString,             asynParamInt32,    &ADtEDSeqID);
+  createParam(ADtEDSeqIDMissingString,      asynParamInt32,    &ADtEDSeqIDMissing);
+  createParam(ADtEDSeqIDNumMissingString,   asynParamInt32,    &ADtEDSeqIDNumMissing);
+  createParam(ADtEDBadTimeStampString,      asynParamInt32,    &ADtEDBadTimeStamp);
+  createParam(ADtEDPChargeString,           asynParamFloat64,  &ADtEDPCharge);
+  createParam(ADtEDPChargeIntString,        asynParamFloat64,  &ADtEDPChargeInt);
+  createParam(ADtEDAcquireTimerString,      asynParamFloat64,  &ADtEDAcquireTimer);
+  createParam(ADtEDCountTimerString,        asynParamFloat64,  &ADtEDCountTimer);
+  // Configuration parameters
+  createParam(ADtEDNumChannelsString,       asynParamInt32,    &ADtEDNumChannels);
+  createParam(ADtEDPVNameString,            asynParamOctet,    &ADtEDPVName);
+  createParam(ADtEDReqTypeString,           asynParamInt32,    &ADtEDReqType);
+  createParam(ADtEDPixelIDStartString,      asynParamInt32,    &ADtEDPixelIDStart);
+  createParam(ADtEDPixelIDEndString,        asynParamInt32,    &ADtEDPixelIDEnd);
+  createParam(ADtED1DSizeString,            asynParamInt32,    &ADtED1DSize);
+  createParam(ADtED2DSizeString,            asynParamInt32,    &ADtED2DSize);
+  createParam(ADtED1DArraySizeString,       asynParamInt32,    &ADtED1DArraySize);
+  createParam(ADtEDTSArraySizeString,       asynParamInt32,    &ADtEDTSArraySize);
+  createParam(ADtEDTSStartString,           asynParamFloat64,  &ADtEDTSStart);
+  createParam(ADtEDTSBinSizeString,         asynParamFloat64,  &ADtEDTSBinSize);
+  createParam(ADtEDTSSizeString,            asynParamInt32,    &ADtEDTSSize);
+  createParam(ADtED1DMaxSizeString,         asynParamInt32,    &ADtED1DMaxSize);
+  createParam(ADtEDTSMaxSizeString,         asynParamInt32,    &ADtEDTSMaxSize);
+  createParam(ADtED1DOffsetString,          asynParamFloat64,  &ADtED1DOffset);
+  createParam(ADtED1DScaleString,           asynParamFloat64,  &ADtED1DScale);
+  createParam(ADtEDTimeResString,           asynParamFloat64,  &ADtEDTimeRes);
+  createParam(ADtEDCheckTimestampString,    asynParamInt32,    &ADtEDCheckTimestamp);
+  createParam(ADtEDCheckTimeWinString,      asynParamFloat64,  &ADtEDCheckTimeWin);
+  // Pixel mapping parameters
+  createParam(ADtEDPixelMapFileString,      asynParamOctet,    &ADtEDPixelMapFile);
+  createParam(ADtEDPixelMapPrintString,     asynParamInt32,    &ADtEDPixelMapPrint);
+  createParam(ADtEDPixelMapEnableString,    asynParamInt32,    &ADtEDPixelMapEnable);
+  // Data integration, memory allocation and NDArray callbacks
+  createParam(ADtEDData1DAllocString,       asynParamInt32,    &ADtEDData1DAlloc);
+  createParam(ADtEDData2DAllocString,       asynParamInt32,    &ADtEDData2DAlloc);
+  createParam(ADtEDDataTSAllocString,       asynParamInt32,    &ADtEDDataTSAlloc);
+  createParam(ADtEDAllocSpaceString,        asynParamInt32,    &ADtEDAllocSpace);
+  createParam(ADtEDAllocSpaceStatusString,  asynParamInt32,    &ADtEDAllocSpaceStatus);  
+  createParam(ADtEDEventUpdatePeriodString, asynParamFloat64,  &ADtEDEventUpdatePeriod);
+  createParam(ADtEDFrameUpdatePeriodString, asynParamFloat64,  &ADtEDFrameUpdatePeriod);
+  createParam(ADtEDDataCountString,         asynParamInt32,    &ADtEDDataCount);
+  createParam(ADtEDDataTSTriggerString,     asynParamInt32,    &ADtEDDataTSTrigger);
+  createParam(ADtEDDataT1SelectString,      asynParamInt32,    &ADtEDDataT1Select);  
+  createParam(ADtED1DArrayResetString,      asynParamInt32,    &ADtED1DArrayReset);
+  createParam(ADtED2DArrayResetString,      asynParamInt32,    &ADtED2DArrayReset);
   
   //Initialize non static, non const, data members
   m_acquiring = 0;
@@ -253,10 +248,9 @@ ADtED::ADtED(const char *portName, int maxSizeX, int maxSizeY, int maxSize1D, in
   m_lastUpdateSecs = 0.0;
   m_lastTimeSecs = 0.0;
   m_pauseTimeSecs = 0.0;
-  
+  m_timeDiffSecs = 0.0;
+
   m_dataAlloc = true;
-  m_dataMaxSize = 0;
-  m_bufferMaxSize = 0;
   for (int chan=0; chan<s_ADTED_MAX_CHANNELS; ++chan) {
     m_TimeStamp[chan].put(0,0);
     m_TimeStampLast[chan].put(0,0);
@@ -317,16 +311,21 @@ ADtED::ADtED(const char *portName, int maxSizeX, int maxSizeY, int maxSize1D, in
 
   bool paramStatus = true;
   // Initialise any paramLib parameters that need passing up to device support
+  // Base class params
   paramStatus = ((setIntegerParam(ADAcquire, 0) == asynSuccess) && paramStatus);
   paramStatus = ((setIntegerParam(ADStatus, ADStatusIdle) == asynSuccess) && paramStatus);
-  paramStatus = ((setIntegerParam(ADtED1DMaxSize, m_maxSize1D) == asynSuccess) && paramStatus);
   paramStatus = ((setIntegerParam(ADMaxSizeX, m_maxSizeX) == asynSuccess) && paramStatus);
   paramStatus = ((setIntegerParam(ADMaxSizeY, m_maxSizeY) == asynSuccess) && paramStatus);
-  paramStatus = ((setIntegerParam(ADtEDTSMaxSize, m_maxSizeTS) == asynSuccess) && paramStatus);
-  
+  paramStatus = ((setIntegerParam(ADSizeX, 0) == asynSuccess) && paramStatus);
+  paramStatus = ((setIntegerParam(ADSizeY, 0) == asynSuccess) && paramStatus);
+  paramStatus = ((setIntegerParam(NDArraySize, 0) == asynSuccess) && paramStatus);
+  paramStatus = ((setStringParam (ADManufacturer, "SNS") == asynSuccess) && paramStatus);
+  paramStatus = ((setStringParam (ADModel, "ADtED") == asynSuccess) && paramStatus);
+  // AdtED params
   paramStatus = ((setIntegerParam(ADtEDReset, 0) == asynSuccess) && paramStatus);
   paramStatus = ((setIntegerParam(ADtEDStart, 0) == asynSuccess) && paramStatus);
   paramStatus = ((setIntegerParam(ADtEDStop, 0) == asynSuccess) && paramStatus);
+  paramStatus = ((setDoubleParam(ADtEDStopDelay, 0.0) == asynSuccess) && paramStatus);
   paramStatus = ((setIntegerParam(ADtEDPause, 0) == asynSuccess) && paramStatus);
   paramStatus = ((setIntegerParam(ADtEDEventDebug, 0) == asynSuccess) && paramStatus);
   paramStatus = ((setIntegerParam(ADtEDPulseCounter, 0) == asynSuccess) && paramStatus);
@@ -339,7 +338,32 @@ ADtED::ADtED(const char *portName, int maxSizeX, int maxSizeY, int maxSize1D, in
   paramStatus = ((setIntegerParam(ADtEDNumChannels, 0) == asynSuccess) && paramStatus);
   paramStatus = ((setDoubleParam(ADtEDAcquireTimer, 0.0) == asynSuccess) && paramStatus);
   paramStatus = ((setDoubleParam(ADtEDCountTimer, 0.0) == asynSuccess) && paramStatus);
-  
+  paramStatus = ((setIntegerParam(ADtEDPixelIDStart, 0) == asynSuccess) && paramStatus);
+  paramStatus = ((setIntegerParam(ADtEDPixelIDEnd, 0) == asynSuccess) && paramStatus);
+  paramStatus = ((setIntegerParam(ADtED1DSize, 0) == asynSuccess) && paramStatus);
+  paramStatus = ((setIntegerParam(ADtED2DSize, 0) == asynSuccess) && paramStatus);
+  paramStatus = ((setIntegerParam(ADtED1DArraySize, 0) == asynSuccess) && paramStatus);
+  paramStatus = ((setIntegerParam(ADtEDTSArraySize, 0) == asynSuccess) && paramStatus);
+  paramStatus = ((setDoubleParam(ADtEDTSStart, 0.0) == asynSuccess) && paramStatus);
+  paramStatus = ((setDoubleParam(ADtEDTSBinSize, 0.0) == asynSuccess) && paramStatus);
+  paramStatus = ((setIntegerParam(ADtEDTSSize, 0) == asynSuccess) && paramStatus);
+  paramStatus = ((setIntegerParam(ADtED1DMaxSize, m_maxSize1D) == asynSuccess) && paramStatus);
+  paramStatus = ((setIntegerParam(ADtEDTSMaxSize, m_maxSizeTS) == asynSuccess) && paramStatus);
+  paramStatus = ((setDoubleParam(ADtED1DOffset, 0) == asynSuccess) && paramStatus);
+  paramStatus = ((setDoubleParam(ADtED1DScale, 1) == asynSuccess) && paramStatus);
+  paramStatus = ((setDoubleParam(ADtEDTimeRes, 0) == asynSuccess) && paramStatus);
+  paramStatus = ((setStringParam(ADtEDPixelMapFile, " ") == asynSuccess) && paramStatus);
+  paramStatus = ((setIntegerParam(ADtEDPixelMapEnable, 0) == asynSuccess) && paramStatus);
+  paramStatus = ((setIntegerParam(ADtEDData1DAlloc, 0) == asynSuccess) && paramStatus);
+  paramStatus = ((setIntegerParam(ADtEDData2DAlloc, 0) == asynSuccess) && paramStatus);
+  paramStatus = ((setIntegerParam(ADtEDDataTSAlloc, 0) == asynSuccess) && paramStatus);
+  paramStatus = ((setIntegerParam(ADtEDAllocSpace, 0) == asynSuccess) && paramStatus);
+  paramStatus = ((setIntegerParam(ADtEDAllocSpaceStatus, static_cast<epicsUInt32>(e_alloc_status::required)) == asynSuccess) && paramStatus);
+  paramStatus = ((setDoubleParam(ADtEDEventUpdatePeriod, s_ADTED_DEFAULT_UPDATE_PERIOD) == asynSuccess) && paramStatus);
+  paramStatus = ((setDoubleParam(ADtEDFrameUpdatePeriod, s_ADTED_DEFAULT_UPDATE_PERIOD) == asynSuccess) && paramStatus);
+  paramStatus = ((setIntegerParam(ADtEDDataCount, 0) == asynSuccess) && paramStatus);
+  paramStatus = ((setIntegerParam(ADtEDDataTSTrigger, 0) == asynSuccess) && paramStatus);
+  paramStatus = ((setIntegerParam(ADtEDDataT1Select, 0) == asynSuccess) && paramStatus);
   // Channel params (0-based)
   for (int chan=0; chan<s_ADTED_MAX_CHANNELS; chan++) {
     paramStatus = ((setIntegerParam(chan, ADtEDSeqCounter, 0) == asynSuccess) && paramStatus);
@@ -352,44 +376,19 @@ ADtED::ADtED(const char *portName, int maxSizeX, int maxSizeY, int maxSize1D, in
     paramStatus = ((setDoubleParam(chan, ADtEDCheckTimeWin, 0) == asynSuccess) && paramStatus);
     paramStatus = ((setIntegerParam(chan, ADtEDBadTimeStamp, 0) == asynSuccess) && paramStatus);
     paramStatus = ((setIntegerParam(chan, ADtEDReqType, 0) == asynSuccess) && paramStatus);
+    callParamCallbacks(chan);
   }
- 
-  paramStatus = ((setIntegerParam(ADtEDPixelIDStart, 0) == asynSuccess) && paramStatus);
-  paramStatus = ((setIntegerParam(ADtEDPixelIDEnd, 0) == asynSuccess) && paramStatus);
-  paramStatus = ((setIntegerParam(ADtED1DSize, 0) == asynSuccess) && paramStatus);
-  paramStatus = ((setIntegerParam(ADSizeX, 0) == asynSuccess) && paramStatus);
-  paramStatus = ((setIntegerParam(ADSizeY, 0) == asynSuccess) && paramStatus);
-  paramStatus = ((setIntegerParam(NDArraySize, 0) == asynSuccess) && paramStatus);
-  paramStatus = ((setIntegerParam(ADtED1DArraySize, 0) == asynSuccess) && paramStatus);
-  paramStatus = ((setIntegerParam(ADtEDTSArraySize, 0) == asynSuccess) && paramStatus);
-  paramStatus = ((setIntegerParam(ADtED2DSize, 0) == asynSuccess) && paramStatus);
-  paramStatus = ((setDoubleParam(ADtEDTSStart, 0.0) == asynSuccess) && paramStatus);
-  paramStatus = ((setDoubleParam(ADtEDTSBinSize, 0.0) == asynSuccess) && paramStatus);
-  paramStatus = ((setIntegerParam(ADtEDTSSize, 0) == asynSuccess) && paramStatus);
-  paramStatus = ((setDoubleParam(ADtED1DOffset, 0) == asynSuccess) && paramStatus);
-  paramStatus = ((setDoubleParam(ADtED1DScale, 1) == asynSuccess) && paramStatus);
-  paramStatus = ((setDoubleParam(ADtEDTimeRes, 0) == asynSuccess) && paramStatus);
-  
-  paramStatus = ((setStringParam(ADtEDPixelMapFile, " ") == asynSuccess) && paramStatus);
-  paramStatus = ((setIntegerParam(ADtEDPixelMapEnable, 0) == asynSuccess) && paramStatus);
- 
-  paramStatus = ((setIntegerParam(ADtEDData1DAlloc, 0) == asynSuccess) && paramStatus);
-  paramStatus = ((setIntegerParam(ADtEDData2DAlloc, 0) == asynSuccess) && paramStatus);
-  paramStatus = ((setIntegerParam(ADtEDDataTSAlloc, 0) == asynSuccess) && paramStatus);
-  paramStatus = ((setIntegerParam(ADtEDDataCount, 0) == asynSuccess) && paramStatus);
-  paramStatus = ((setIntegerParam(ADtEDDataTSTrigger, 0) == asynSuccess) && paramStatus);
-  paramStatus = ((setIntegerParam(ADtEDDataT1Select, 0) == asynSuccess) && paramStatus);
-  
-  paramStatus = ((setIntegerParam(ADtEDAllocSpace, 0) == asynSuccess) && paramStatus);
-  paramStatus = ((setIntegerParam(ADtEDAllocSpaceStatus, static_cast<epicsUInt32>(e_alloc_status::ok)) == asynSuccess) && paramStatus);
-  paramStatus = ((setStringParam (ADManufacturer, "SNS") == asynSuccess) && paramStatus);
-  paramStatus = ((setStringParam (ADModel, "tED areaDetector") == asynSuccess) && paramStatus);
- 
   callParamCallbacks();
 
   if (!paramStatus) {
     asynPrint(this->pasynUserSelf, ASYN_TRACE_ERROR,
 	      "%s. unable to initialize driver parameters.\n", functionName.c_str());
+  } else {
+    cout << "Successful Initialization" << endl;
+    cout << " Max 1D Array: " << m_maxSize1D << endl;
+    cout << " Max 2D X Array: " << m_maxSizeX << endl;
+    cout << " Max 2D Y Array: " << m_maxSizeY << endl;
+    cout << " Max TS Array: " << m_maxSizeTS << endl;
   }
 
   asynPrint(this->pasynUserSelf, ASYN_TRACE_FLOW, "%s end of constructor.\n", functionName.c_str());
