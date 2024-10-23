@@ -1702,7 +1702,10 @@ void ADtED::eventTask(void)
     if (error) {
       setIntegerParam(ADStatus, ADStatusError);    
       acquire = false;
-    } 
+    } else {
+      m_acquiring = 1;
+    }
+    
 
     // Complete start callback
     callParamCallbacks();
@@ -1947,6 +1950,7 @@ void ADtED::frameTask(void)
       setIntegerParam(ADStatus, ADStatusIdle);
       callParamCallbacks();
     }
+    m_acquiring = 0;
     setIntegerParam(ADtEDStop, 0);
     callParamCallbacks();
     unlock();
