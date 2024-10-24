@@ -406,6 +406,8 @@ ADtED::~ADtED()
 
 /**
  * Class function to create a PVAccess client factory
+ * 
+ * \return asynStatus
  */
 asynStatus ADtED::createFactory()
 {
@@ -484,6 +486,11 @@ void ADtED::report(FILE *fp, int details)
 
 /**
  * Reimplementing this function from ADDriver to deal with integer values.
+ * 
+ * \param pasynUser Pointer to the asynUser structure
+ * \param value The value to write
+ * 
+ * \return asynStatus
  */ 
 asynStatus ADtED::writeInt32(asynUser *pasynUser, epicsInt32 value)
 {
@@ -497,7 +504,7 @@ asynStatus ADtED::writeInt32(asynUser *pasynUser, epicsInt32 value)
   
   asynPrint(this->pasynUserSelf, ASYN_TRACE_FLOW, "%s entry.\n", functionName.c_str());
 
-  //Read address
+  // Read address
   status = getAddress(pasynUser, &addr); 
   if (status!=asynSuccess) {
     return(status);
@@ -506,9 +513,9 @@ asynStatus ADtED::writeInt32(asynUser *pasynUser, epicsInt32 value)
   getIntegerParam(ADStatus, &adStatus);
   
   if (function == ADtEDReset) {
-    cout << "Reset Data." << endl;
-    //On a reset need to set the m_lastUpdateSecs to the current time so that the next update
-    //to the PVs is synchronous to the reset.
+    printf("%s reset.\n", functionName.c_str());
+    // Set m_lastUpdateSecs to current time so that the next update
+    // to the PVs is synchronous to the reset.
     epicsTimeGetCurrent(&currentTime);
     currentTimeSecs = currentTime.secPastEpoch + (static_cast<epicsFloat64>(currentTime.nsec) / s_ADTED_NSEC_TO_SEC);
     m_lastUpdateSecs = currentTimeSecs;
@@ -538,8 +545,9 @@ asynStatus ADtED::writeInt32(asynUser *pasynUser, epicsInt32 value)
         epicsEventSignal(this->m_startEvent);
       } else {
         // If we have tried to Start while still acquiring, we need
-        // to clear the busy record anyway. Print an error so we know about it. This should be
-	// be prevented by correct use of the database logic. Cannot clear the busy record from this thread.
+        // to clear the busy record. Print an error so we know about it.
+	// This should be prevented by correct use of the database logic.
+	// Cannot clear the busy record from this thread.
         asynPrint(this->pasynUserSelf, ASYN_TRACE_ERROR, 
                   "%s: tried to Start from an invalid state (ADStatus=%d).\n", functionName.c_str(), adStatus);
         return asynError;
@@ -549,13 +557,13 @@ asynStatus ADtED::writeInt32(asynUser *pasynUser, epicsInt32 value)
     if (value) {
       if (adStatus == ADStatusAcquire) {
         printf("%s stop acqusition.\n", functionName.c_str());
-        asynPrint(this->pasynUserSelf, ASYN_TRACE_FLOW, "%s stop reading events.\n", functionName.c_str());
         setIntegerParam(ADtEDPause, 0);
         epicsEventSignal(this->m_stopEvent);
       } else {
-        // If we have tried to Stop while not acquiring, or some other state, we need
-        // to clear the busy record anyway. Print an error so we know about it. This should be
-	// be prevented by correct use of the database logic. Cannot clear the busy record from this thread.
+        // If we have tried to Stop while not acquiring, or some other state,
+	// we need to clear the busy record. Print an error so we know about it.
+	// This should be prevented by correct use of the database logic.
+	// Cannot clear the busy record from this thread.
         asynPrint(this->pasynUserSelf, ASYN_TRACE_ERROR, 
                   "%s: Tried to Stop from an invalid state (ADStatus=%d).\n", functionName.c_str(), adStatus);
         return asynError;
@@ -569,18 +577,6 @@ asynStatus ADtED::writeInt32(asynUser *pasynUser, epicsInt32 value)
 	printf("%s Setting monitor request type to No Data Events for channel %d\n", functionName.c_str(), addr);
       }
       m_newMonitor[addr] = true;
-    } else {
-      return asynError;
-    }
-  } else if (function == ADtEDPixelIDStart) {
-    if (rejectDuringAcquire(function, adStatus) == asynSuccess) {
-      m_dataAlloc = true;
-    } else {
-      return asynError;
-    }
-  } else if (function == ADtEDPixelIDEnd) {
-    if (rejectDuringAcquire(function, adStatus) == asynSuccess) {
-      m_dataAlloc = true;
     } else {
       return asynError;
     }
@@ -624,8 +620,8 @@ asynStatus ADtED::writeInt32(asynUser *pasynUser, epicsInt32 value)
     value = std::max(0, std::min(value, static_cast<int32_t>(size_ts)));
 
     // If we are not acquiring data, permit the user to generate a single time
-    // slice from the series of 2D image data (addr 3). This allows single time
-    // slice visualization after acquisition has stopped.
+    // slice from the series of 2D image data (addr e_asyn_addr::addr_t1).
+    // This allows single time slice visualization after acquisition has stopped.
     if (adStatus != ADStatusAcquire) {
       int count = 0;
       int alloc_ts = 0;
@@ -650,7 +646,9 @@ asynStatus ADtED::writeInt32(asynUser *pasynUser, epicsInt32 value)
 	}
       }
     }
-  } else if ((function == ADtEDData1DAlloc) ||
+  } else if ((function == ADtEDPixelIDStart) ||
+	     (function == ADtEDPixelIDEnd) ||
+	     (function == ADtEDData1DAlloc) ||
 	     (function == ADtEDData2DAlloc) ||
 	     (function == ADtEDDataTSAlloc) ||
 	     (function == NDDataType)) {
@@ -689,7 +687,7 @@ asynStatus ADtED::writeInt32(asynUser *pasynUser, epicsInt32 value)
       setIntegerParam(addr, ADtEDBadTimeStamp, 0);
     }
   } else if (function == ADtEDDataTSTrigger) {
-    printf("%s. time slices arrays output request.\n", functionName.c_str());
+    printf("%s. time slice arrays output request.\n", functionName.c_str());
   }
 
   if (m_dataAlloc) {
@@ -710,7 +708,7 @@ asynStatus ADtED::writeInt32(asynUser *pasynUser, epicsInt32 value)
     return(status);
   }
 
-  //Do callbacks so higher layers see any changes 
+  // Do callbacks so higher layers see any changes 
   callParamCallbacks(addr);
 
   return status;
@@ -729,11 +727,13 @@ void ADtED::calculate2DSize(int sizeX, int sizeY)
 
 /**
  * Reject setting a parameter (by returning asynError) if we are
- * acquiring data. This is useful when attempting to set parameters
+ * acquiring data. This is used when attempting to set parameters
  * that affect the array sizes.
  *
  * \param paramIndex The parameter index
  * \param acquireStatus The acquisition status
+ *
+ * \return asynStatus
  */
 asynStatus ADtED::rejectDuringAcquire(int paramIndex, int acquireStatus)
 {
@@ -748,10 +748,13 @@ asynStatus ADtED::rejectDuringAcquire(int paramIndex, int acquireStatus)
 }
 
 
-  
-
 /**
  * Reimplementing this function from ADDriver to deal with floating point values.
+ *
+ * \param pasynUser Pointer to the asynUser structure
+ * \param value The value to write
+ * 
+ * \return asynStatus
  */ 
 asynStatus ADtED::writeFloat64(asynUser *pasynUser, epicsFloat64 value)
 {
@@ -765,7 +768,7 @@ asynStatus ADtED::writeFloat64(asynUser *pasynUser, epicsFloat64 value)
 	    "%s asynUser->reason: %d, value: %f, addr: %d\n",
 	    functionName.c_str(), function, value, addr);
 
-  //Read address (ie. det number).
+  // Read address
   status = getAddress(pasynUser, &addr); 
   if (status!=asynSuccess) {
     return(status);
@@ -773,34 +776,21 @@ asynStatus ADtED::writeFloat64(asynUser *pasynUser, epicsFloat64 value)
 
   getIntegerParam(ADStatus, &adStatus);
   
-  if (function == ADtEDTimeRes) {
+  if ((function == ADtEDTimeRes) ||
+      (function == ADtEDTSStart) ||
+      (function == ADtEDTSBinSize)) {
     if (rejectDuringAcquire(function, adStatus) == asynSuccess) {
       value = std::max(0.0, value);
     } else {
       return asynError;
     }
-  } else if (function == ADtEDTSStart) {
-    if (rejectDuringAcquire(function, adStatus) == asynSuccess) {
-      value = std::max(0.0, value);
-    } else {
-      return asynError;
-    }
-  } else if (function == ADtEDTSBinSize) {
-    if (rejectDuringAcquire(function, adStatus) == asynSuccess) {
-      value = std::max(0.0, value);
-    } else {
-      return asynError;
-    }
-  }
+  } 
 
-  
   if (status != asynSuccess) {
     callParamCallbacks(addr);
     return asynError;
   }
 
-  //Set in param lib so the user sees a readback straight away. We might overwrite this in the 
-  //status task, depending on the parameter.
   status = (asynStatus) setDoubleParam(addr, function, value);
   if (status!=asynSuccess) {
     asynPrint(this->pasynUserSelf, ASYN_TRACE_ERROR, 
@@ -809,7 +799,7 @@ asynStatus ADtED::writeFloat64(asynUser *pasynUser, epicsFloat64 value)
     return(status);
   }
   
-  //Do callbacks so higher layers see any changes 
+  // Do callbacks so higher layers see any changes 
   callParamCallbacks(addr);
   
   return status;
@@ -819,6 +809,13 @@ asynStatus ADtED::writeFloat64(asynUser *pasynUser, epicsFloat64 value)
 
 /**
  * Reimplementing this function from asynNDArrayDriver to deal with strings.
+ *
+ * \param pasynUser Pointer to the asynUser structure
+ * \param value Pointer to the character array to write
+ * \param nChars The number of characters to write
+ * \param nActual (return value) Number of characters written
+ * 
+ * \return asynStatus
  */
 asynStatus ADtED::writeOctet(asynUser *pasynUser, const char *value, 
                                     size_t nChars, size_t *nActual)
@@ -830,7 +827,7 @@ asynStatus ADtED::writeOctet(asynUser *pasynUser, const char *value,
 
   asynPrint(this->pasynUserSelf, ASYN_TRACE_FLOW, "%s entry.\n", functionName.c_str());
    
-  //Read address (ie. det number).
+  // Read address
   status = getAddress(pasynUser, &addr); 
   if (status!=asynSuccess) {
     return(status);
@@ -890,7 +887,7 @@ asynStatus ADtED::writeOctet(asynUser *pasynUser, const char *value,
 }
 
 /**
- * Allocate local storage for event handler. This is only done when any of the detector
+ * Allocate storage for event handler. This is only done when any of the detector
  * sizes, time-slicing or TOF range has changed. The function allocates several arrays 
  * according to this scheme:
  *
@@ -898,6 +895,8 @@ asynStatus ADtED::writeOctet(asynUser *pasynUser, const char *value,
  * m_DataInt[16|32]_2D - Array for fully integrated 2D image (single 1D array large enough to hold the 2D image)
  * m_DataInt[16|32]_TS - Array for N 2D images according to the time-slice scheme (single 1D array large enough 
  *                       to hold the entire series of 2D images)
+ * 
+ * \return asynStatus
  */
 asynStatus ADtED::allocArray(void) 
 {
@@ -979,6 +978,15 @@ asynStatus ADtED::allocArray(void)
   return status;
 }
 
+/**
+ * Templated function to deal with resizing a vector.
+ * 
+ * \param vec A reference to the vector that will be resized
+ * \param size The desired vector size
+ * \param asynParam The Asyn parameter index to write the byte array size
+ * 
+ * \return The vector size after resizing 
+ */
 template <typename T> 
 size_t ADtED::resizeArray(std::vector<T> &vec, int size, int asynParam)
 {
@@ -991,7 +999,13 @@ size_t ADtED::resizeArray(std::vector<T> &vec, int size, int asynParam)
 }
 
 /**
- * Check the data arrays are correct sizes
+ * Templated function to check the data arrays are correct sizes.
+ * 
+ * \param vec_1d The 1D vector
+ * \param vec_2d The 2D vector
+ * \param vec_ts The TS (time slice) vector
+ * 
+ * \return asynStatus 
  */
 template <typename T>
 asynStatus ADtED::checkArrays(const std::vector<T> &vec_1d, const std::vector<T> &vec_2d, const std::vector<T> &vec_ts)
@@ -1050,25 +1064,22 @@ void ADtED::printPixelMap()
   }
 }
 
-
-
-
-
-
 /**
  * Check the newly loaded pixel map array. If any of the values are
  * outside the pre-defined range for that detector, then clear the array,
  * and return asynError.
  *
- * Modified on 1/23/19 to allow for a value of -1 to be able to reject
- * specific analysis pixel IDs using the mapping file logic (see the eventHandler).
+ * A value of -1 is permitted to be able to reject specific analysis 
+ * pixel IDs using the mapping file logic (see the eventHandler).
+ * 
+ * \return asynStatus
  */
 asynStatus ADtED::checkPixelMap()
 { 
   asynStatus status = asynSuccess;
-  const char* functionName = "ADtED::checkPixelMap";
+  string functionName(s_className + "::" + __func__);
 
-  asynPrint(this->pasynUserSelf, ASYN_TRACE_FLOW, "%s\n", functionName);
+  asynPrint(this->pasynUserSelf, ASYN_TRACE_FLOW, "%s\n", functionName.c_str());
 
   int detSizeValue = 0;
   getIntegerParam(ADtED2DSize, &detSizeValue);
@@ -1079,14 +1090,14 @@ asynStatus ADtED::checkPixelMap()
        && (p_pixelMap[index] != static_cast<epicsUInt32>(-1))) {
         asynPrint(this->pasynUserSelf, ASYN_TRACE_ERROR, 
                   "%s. Pixel ID %d in mapping array was out of allowed range. Must be less than %d.\n", 
-                  functionName, index, detSizeValue);
+                  functionName.c_str(), index, detSizeValue);
         memset(p_pixelMap, 0, m_pixelMapSize);
         m_pixelMapSize = 0;
         status = asynError;
       }
     }
   } else {
-    asynPrint(this->pasynUserSelf, ASYN_TRACE_ERROR, "%s No pixel mapping loaded.\n", functionName);
+    asynPrint(this->pasynUserSelf, ASYN_TRACE_ERROR, "%s No pixel mapping loaded.\n", functionName.c_str());
     status = asynError;
   }
 
@@ -1124,7 +1135,7 @@ void ADtED::updateEvents()
     callParamCallbacks(chan);
   }
   
-  //Other params
+  // Other params
   setIntegerParam(ADtEDPulseCounter, m_pulseCounter);
   eventRate = static_cast<epicsUInt32>(std::floor(m_eventsSinceLastUpdate/m_timeDiffSecs));
   countRate = static_cast<epicsUInt32>(std::floor(m_countsSinceLastUpdate/m_timeDiffSecs));
@@ -1190,22 +1201,8 @@ void ADtED::eventHandler(shared_ptr<epics::pvData::PVStructure> const &pv_struct
   
   // Determine the parameter update period
   lock();
-  getDoubleParam(ADtEDEventUpdatePeriod, &updatePeriod);
-  epicsTimeGetCurrent(&m_nowTime);
-  m_nowTimeSecs = m_nowTime.secPastEpoch + (static_cast<epicsFloat64>(m_nowTime.nsec) / s_ADTED_NSEC_TO_SEC);
-  if ((m_nowTimeSecs - m_lastUpdateSecs) < (updatePeriod / s_ADTED_MSEC_TO_SEC)) {
-    eventUpdate = false;
-  } else {
-    eventUpdate = true;
-    m_timeDiffSecs = m_nowTimeSecs - m_lastUpdateSecs;
-    m_lastUpdateSecs = m_nowTimeSecs;
-  }
-
-  if (paused) {
-    m_pauseTimeSecs += m_nowTimeSecs - m_lastTimeSecs;
-  }
-  m_lastTimeSecs = m_nowTimeSecs;
-
+  eventUpdate = updateTimestamps(paused);
+ 
   // Compare timeStamp to last timeStamp to detect a new pulse.
   ++m_seqCounter[channelID];  
   try {
@@ -1368,6 +1365,40 @@ void ADtED::eventHandler(shared_ptr<epics::pvData::PVStructure> const &pv_struct
     cout << endl;
   }
   
+}
+
+/**
+ * This function should be called from the eventHandler callback function.
+ * It updates the various internal timestamps and returns a flag to indicate
+ * if we should update the parameter library. The lock() needs to be active
+ * when calling this function.
+ * 
+ * \param paused This should be non-zero if we are in paused state
+ *
+ * \return bool A flag to indiate if the parameter library should be updated. 
+ */
+bool ADtED::updateTimestamps(int paused)
+{
+  bool eventUpdate = false;
+  epicsFloat64 updatePeriod = 0.0;
+  
+  getDoubleParam(ADtEDEventUpdatePeriod, &updatePeriod);
+  epicsTimeGetCurrent(&m_nowTime);
+  m_nowTimeSecs = m_nowTime.secPastEpoch + (static_cast<epicsFloat64>(m_nowTime.nsec) / s_ADTED_NSEC_TO_SEC);
+  if ((m_nowTimeSecs - m_lastUpdateSecs) < (updatePeriod / s_ADTED_MSEC_TO_SEC)) {
+    eventUpdate = false;
+  } else {
+    eventUpdate = true;
+    m_timeDiffSecs = m_nowTimeSecs - m_lastUpdateSecs;
+    m_lastUpdateSecs = m_nowTimeSecs;
+  }
+
+  if (paused) {
+    m_pauseTimeSecs += m_nowTimeSecs - m_lastTimeSecs;
+  }
+  m_lastTimeSecs = m_nowTimeSecs;
+
+  return eventUpdate;
 }
 
 template <typename T>

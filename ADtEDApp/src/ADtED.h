@@ -177,6 +177,7 @@ class ADtED : public ADDriver {
   asynStatus clearArrays(bool clear1D, bool clear2D, bool clearTS);
   asynStatus clearData(void);
   void updateEvents();
+  bool updateTimestamps(int paused);
 
   // Function templates
   template <typename T>
