@@ -178,6 +178,8 @@ class ADtED : public ADDriver {
   asynStatus clearData(void);
   void updateEvents();
   bool updateTimestamps(int paused);
+  asynStatus timestampHandler(std::tr1::shared_ptr<epics::pvData::PVStructure> const &pv_struct,
+			      epicsUInt32 channelID, bool eventUpdate, bool &newPulse);
 
   // Function templates
   template <typename T>
