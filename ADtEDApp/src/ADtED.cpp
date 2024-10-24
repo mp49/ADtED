@@ -1105,59 +1105,6 @@ asynStatus ADtED::checkPixelMap()
 }
 
 /**
- * Update the parameters (usually called from the event handler callbacks)
- * In the event handler function there is only one timer shared between channel 
- * callback threads. So any of them could reset the timer and be responsible for 
- * posting the param updates. This is why we post 
- * the updates for all the channels each time.
- */
-void ADtED::updateEvents()
-{
-  epicsInt32 lastSeqCounter = 0;
-  epicsInt32 numChan = 0;
-  epicsUInt32 eventRate = 0;
-  epicsUInt32 countRate = 0;
-  epicsFloat64 seqRate = 0.0;
-  epicsFloat64 acquireTime = 0.0;
-  epicsFloat64 countTime = 0.0;
-  string functionName(s_className + "::" + __func__);
-  
-  getIntegerParam(ADtEDNumChannels, &numChan);
-  numChan = std::max(1, std::min(numChan, static_cast<int32_t>(s_ADTED_MAX_CHANNELS)));
-
-  // Channel params
-  for (int chan=0; chan<numChan; ++chan) {
-    getIntegerParam(chan, ADtEDSeqCounter, &lastSeqCounter);
-    seqRate = (m_seqCounter[chan] - lastSeqCounter) / m_timeDiffSecs;
-    setIntegerParam(chan, ADtEDSeqCounter, m_seqCounter[chan]);
-    setDoubleParam(chan, ADtEDSeqRate, seqRate);
-    setIntegerParam(chan, ADtEDSeqID, m_seqID[chan]);
-    callParamCallbacks(chan);
-  }
-  
-  // Other params
-  setIntegerParam(ADtEDPulseCounter, m_pulseCounter);
-  eventRate = static_cast<epicsUInt32>(std::floor(m_eventsSinceLastUpdate/m_timeDiffSecs));
-  countRate = static_cast<epicsUInt32>(std::floor(m_countsSinceLastUpdate/m_timeDiffSecs));
-  setIntegerParam(ADtEDEventRate, eventRate);
-  setIntegerParam(ADtEDCountRate, countRate);
-  setInteger64Param(ADtEDEventTotal, m_totalEvents);
-  setInteger64Param(ADtEDCountTotal, m_totalCounts);
-  m_eventsSinceLastUpdate = 0;
-  m_countsSinceLastUpdate = 0;
-
-  setDoubleParam(ADtEDPCharge, m_pCharge);
-  setDoubleParam(ADtEDPChargeInt, m_pChargeInt);
-  
-  acquireTime = m_nowTimeSecs - m_startTimeSecs;
-  countTime = acquireTime - m_pauseTimeSecs;
-  setDoubleParam(ADtEDAcquireTimer, acquireTime);
-  setDoubleParam(ADtEDCountTimer, countTime);
-  callParamCallbacks();
-}
-
-
-/**
  * Event handler callback for monitor. This reads the events (pixel ID and TOF) and 
  * performs the array integration. It also handles timestamp checks, proton charge 
  * integration, event totals and pausing integration. It periodically updates parameters
@@ -1270,7 +1217,7 @@ void ADtED::eventHandler(shared_ptr<epics::pvData::PVStructure> const &pv_struct
 
   // Update parameters at slower rate.
   if (eventUpdate) {
-    updateEvents();
+    updateParameters();
   }
  
   unlock();
@@ -1286,7 +1233,7 @@ void ADtED::eventHandler(shared_ptr<epics::pvData::PVStructure> const &pv_struct
 /**
  * This function should be called from the eventHandler callback function.
  * It updates the various internal timestamps and returns a flag to indicate
- * if we should update the parameter library. The lock() needs to be active
+ * if we should update the parameter library. The mutex lock needs to be active
  * when calling this function.
  * 
  * \param paused This should be non-zero if we are in paused state
@@ -1321,7 +1268,8 @@ bool ADtED::updateTimestamps(int paused)
  * This function should be called from the eventHandler callback function.
  * It extracts the timestamp from the PVStructure, optionally checks the
  * validity of the timestamp, performs new pulse detection and detects missing 
- * packets by examining the packet ID.
+ * packets by examining the packet ID. The mutex lock needs to be active
+ * when calling this function.
  * 
  * \param pv_struct The PVStructure that contains the timestamp
  * \param channelID The channelID that identifes the channel callback
@@ -1429,6 +1377,13 @@ asynStatus ADtED::timestampHandler(shared_ptr<epics::pvData::PVStructure> const 
   return asynSuccess;
 }
 
+/**
+ * TODO
+ * The mutex lock needs to be active
+ * when calling this function.
+ *
+ */
+
 template <typename T>
 void ADtED::integrateData(epics::pvData::uint32 pixelsLength,
 	      const epics::pvData::shared_vector<const epics::pvData::uint32> &pixelsData,
@@ -1530,6 +1485,61 @@ void ADtED::integrateData(epics::pvData::uint32 pixelsLength,
     } // end of pixel ID range check
   } // end of main event loop      
 }
+
+/**
+ * This function should be called from the eventHandler callback function.
+ * It updates the parameter library.
+ * 
+ * Note: In the event handler function there is only one timer shared 
+ * between channel callback threads. So any of them could reset the 
+ * timer and be responsible for posting the parameter updates. This 
+ * is why we post the updates for all the channels each time.
+ */
+void ADtED::updateParameters()
+{
+  epicsInt32 lastSeqCounter = 0;
+  epicsInt32 numChan = 0;
+  epicsUInt32 eventRate = 0;
+  epicsUInt32 countRate = 0;
+  epicsFloat64 seqRate = 0.0;
+  epicsFloat64 acquireTime = 0.0;
+  epicsFloat64 countTime = 0.0;
+  string functionName(s_className + "::" + __func__);
+  
+  getIntegerParam(ADtEDNumChannels, &numChan);
+  numChan = std::max(1, std::min(numChan, static_cast<int32_t>(s_ADTED_MAX_CHANNELS)));
+
+  // Channel params
+  for (int chan=0; chan<numChan; ++chan) {
+    getIntegerParam(chan, ADtEDSeqCounter, &lastSeqCounter);
+    seqRate = (m_seqCounter[chan] - lastSeqCounter) / m_timeDiffSecs;
+    setIntegerParam(chan, ADtEDSeqCounter, m_seqCounter[chan]);
+    setDoubleParam(chan, ADtEDSeqRate, seqRate);
+    setIntegerParam(chan, ADtEDSeqID, m_seqID[chan]);
+    callParamCallbacks(chan);
+  }
+  
+  // Other params
+  setIntegerParam(ADtEDPulseCounter, m_pulseCounter);
+  eventRate = static_cast<epicsUInt32>(std::floor(m_eventsSinceLastUpdate/m_timeDiffSecs));
+  countRate = static_cast<epicsUInt32>(std::floor(m_countsSinceLastUpdate/m_timeDiffSecs));
+  setIntegerParam(ADtEDEventRate, eventRate);
+  setIntegerParam(ADtEDCountRate, countRate);
+  setInteger64Param(ADtEDEventTotal, m_totalEvents);
+  setInteger64Param(ADtEDCountTotal, m_totalCounts);
+  m_eventsSinceLastUpdate = 0;
+  m_countsSinceLastUpdate = 0;
+
+  setDoubleParam(ADtEDPCharge, m_pCharge);
+  setDoubleParam(ADtEDPChargeInt, m_pChargeInt);
+  
+  acquireTime = m_nowTimeSecs - m_startTimeSecs;
+  countTime = acquireTime - m_pauseTimeSecs;
+  setDoubleParam(ADtEDAcquireTimer, acquireTime);
+  setDoubleParam(ADtEDCountTimer, countTime);
+  callParamCallbacks();
+}
+
 
 /**
  * Clear arrays. This will set the existing elements to zero.
