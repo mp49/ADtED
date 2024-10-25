@@ -2032,11 +2032,23 @@ void ADtED::frameTask(void)
   asynPrint(this->pasynUserSelf, ASYN_TRACE_ERROR, "%s: ERROR: exiting ADtEDFrameTask main loop.\n", functionName.c_str());
 }
 
+/**
+ * This function should be called from the frameTask thread to output the NDArray objects.
+ * The mutex lock should not be held when calling this function. 
+ * 
+ * \param dataType The data type (16bit or 32bit) of the input vectors. We need this for the callback function.
+ * \param vec_1d The 1D array
+ * \param vec_2d The 2D array
+ * \param vec_ts The 2D time sliced array
+ * \param arrayCounter The counter index to use for the NDArray
+ * \param nowTime The time to use for the NDArray
+ * \param stopping A flag to indicate if we are stopping acquisition (this triggers time-sliced array output)
+ * \
+ */
 template <typename T>
 void ADtED::generateNDArrays(NDDataType_t dataType, const std::vector<T> &vec_1d, const std::vector<T> &vec_2d,
 			     const std::vector<T> &vec_ts, int arrayCounter, const epicsTimeStamp &nowTime, bool stopping)
 {
-
   epicsInt32 alloc_1d = 0;
   epicsInt32 alloc_2d = 0;
   epicsInt32 alloc_ts = 0;
@@ -2071,7 +2083,7 @@ void ADtED::generateNDArrays(NDDataType_t dataType, const std::vector<T> &vec_1d
     for (int ts=0; ts<size_ts; ++ts) {
       int offset = ts * size_2d;
       generateNDArray(size_x, size_y, dataType, vec_ts, offset, arrayCounter, e_asyn_addr::addr_ts, nowTime);
-      //epicsThreadSleep(1); // TODO - this is to test slow output
+      //epicsThreadSleep(1); // Uncomment this is to test slow output
     }
   }
   // Single time slice from the series of 2D image data (addr 3)
@@ -2152,10 +2164,6 @@ static void ADtEDFrameTaskC(void *drvPvt)
   pPvt->frameTask();
 }
 
-
-
-
-
 /*************************************************************************************/
 /** The following functions have C linkage, and can be called directly or from iocsh */
 
@@ -2195,8 +2203,6 @@ extern "C" {
     /*Instantiate factory.*/
     return ADtED::createFactory();
   }
-
-
    
   /* Code for iocsh registration */
   
