@@ -194,7 +194,7 @@ ADtED::ADtED(const char *portName, int maxSizeX, int maxSizeY, int maxSize1D, in
   createParam(ADtEDPChargeString,           asynParamFloat64,  &ADtEDPCharge);
   createParam(ADtEDPChargeIntString,        asynParamFloat64,  &ADtEDPChargeInt);
   createParam(ADtEDAcquireTimerString,      asynParamFloat64,  &ADtEDAcquireTimer);
-  createParam(ADtEDCountTimerString,        asynParamFloat64,  &ADtEDCountTimer);
+  createParam(ADtEDNotPausedTimerString,    asynParamFloat64,  &ADtEDNotPausedTimer);
   // Configuration parameters
   createParam(ADtEDNumChannelsString,       asynParamInt32,    &ADtEDNumChannels);
   createParam(ADtEDPVNameString,            asynParamOctet,    &ADtEDPVName);
@@ -338,7 +338,7 @@ ADtED::ADtED(const char *portName, int maxSizeX, int maxSizeY, int maxSize1D, in
   paramStatus = ((setDoubleParam(ADtEDPChargeInt, 0.0) == asynSuccess) && paramStatus);
   paramStatus = ((setIntegerParam(ADtEDNumChannels, 0) == asynSuccess) && paramStatus);
   paramStatus = ((setDoubleParam(ADtEDAcquireTimer, 0.0) == asynSuccess) && paramStatus);
-  paramStatus = ((setDoubleParam(ADtEDCountTimer, 0.0) == asynSuccess) && paramStatus);
+  paramStatus = ((setDoubleParam(ADtEDNotPausedTimer, 0.0) == asynSuccess) && paramStatus);
   paramStatus = ((setIntegerParam(ADtEDPixelIDStart, 0) == asynSuccess) && paramStatus);
   paramStatus = ((setIntegerParam(ADtEDPixelIDEnd, 0) == asynSuccess) && paramStatus);
   paramStatus = ((setIntegerParam(ADtED1DSize, 0) == asynSuccess) && paramStatus);
@@ -1512,7 +1512,7 @@ void ADtED::updateParameters()
   epicsUInt32 countRate = 0;
   epicsFloat64 seqRate = 0.0;
   epicsFloat64 acquireTime = 0.0;
-  epicsFloat64 countTime = 0.0;
+  epicsFloat64 notPausedTime = 0.0;
   string functionName(s_className + "::" + __func__);
   
   getIntegerParam(ADtEDNumChannels, &numChan);
@@ -1543,9 +1543,9 @@ void ADtED::updateParameters()
   setDoubleParam(ADtEDPChargeInt, m_pChargeInt);
   
   acquireTime = m_nowTimeSecs - m_startTimeSecs;
-  countTime = acquireTime - m_pauseTimeSecs;
+  notPausedTime = acquireTime - m_pauseTimeSecs;
   setDoubleParam(ADtEDAcquireTimer, acquireTime);
-  setDoubleParam(ADtEDCountTimer, countTime);
+  setDoubleParam(ADtEDNotPausedTimer, notPausedTime);
   callParamCallbacks();
 }
 

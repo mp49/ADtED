@@ -67,7 +67,7 @@
 #define ADtEDPChargeString          "ADTED_PCHARGE"
 #define ADtEDPChargeIntString       "ADTED_PCHARGE_INT"
 #define ADtEDAcquireTimerString     "ADTED_ACQUIRE_TIMER"
-#define ADtEDCountTimerString       "ADTED_COUNT_TIMER"
+#define ADtEDNotPausedTimerString   "ADTED_NOTPAUSED_TIMER"
 
 // Configuration parameters
 #define ADtEDNumChannelsString       "ADTED_NUM_CHANNELS"
@@ -297,7 +297,7 @@ class ADtED : public ADDriver {
   int ADtEDPCharge;
   int ADtEDPChargeInt;
   int ADtEDAcquireTimer;
-  int ADtEDCountTimer;
+  int ADtEDNotPausedTimer;
   // Configuration parameters
   int ADtEDNumChannels;
   int ADtEDPVName;

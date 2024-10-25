@@ -378,10 +378,10 @@ record(ai, "$(P)$(T)AcquireTimer_RBV") {
 # /// at the same rate as the other records controlled via 
 # /// $(P)$(T)EventUpdatePeriod)
 # ///
-record(ai, "$(P)$(T)CountTimer_RBV") {
+record(ai, "$(P)$(T)NotPausedTimer_RBV") {
   field(DESC, "Count Timer")
   field(DTYP, "asynFloat64")
-  field(INP,  "@asyn($(T_PORT),$(T_ADDR),$(T_TIMEOUT=1))ADTED_COUNT_TIMER")
+  field(INP,  "@asyn($(T_PORT),$(T_ADDR),$(T_TIMEOUT=1))ADTED_NOTPAUSED_TIMER")
   field(PREC, "1")
   field(SCAN, "I/O Intr")
   field(EGU, "s")	
