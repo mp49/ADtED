@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!--Saved on 2024-10-25 17:29:47 by mkp-->
+<!--Saved on 2024-10-25 18:15:36 by mkp-->
 <display version="2.0.0">
   <name>$(BL) ADtED T1 Plot</name>
   <width>1320</width>
@@ -67,7 +67,7 @@
       <y_pv>$(P)$(R)T1STAT:CursorY</y_pv>
       <rois>
         <roi>
-          <name>ROI 0</name>
+          <name>ROI 1</name>
           <color>
             <color name="Write_Background" red="128" green="255" blue="255">
             </color>
@@ -81,7 +81,7 @@
           <file></file>
         </roi>
         <roi>
-          <name>ROI 1</name>
+          <name>ROI 2</name>
           <color>
             <color name="Background" red="255" green="255" blue="255">
             </color>

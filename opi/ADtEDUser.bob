@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!--Saved on 2024-10-25 18:00:18 by mkp-->
+<!--Saved on 2024-10-25 18:16:13 by mkp-->
 <display version="2.0.0">
   <name>$(BL) ADtED User</name>
   <width>1800</width>
@@ -414,7 +414,7 @@
     <name>Fully Integrated Array Data</name>
     <x>330</x>
     <y>45</y>
-    <width>570</width>
+    <width>645</width>
     <height>580</height>
     <font>
       <font name="Default Bold" family="Liberation Sans" style="BOLD" size="14.0">
@@ -603,21 +603,10 @@
       <width>30</width>
       <tooltip>$(actions)</tooltip>
     </widget>
-  </widget>
-  <widget type="group" version="3.0.0">
-    <name>Scale</name>
-    <x>900</x>
-    <y>45</y>
-    <width>100</width>
-    <height>580</height>
-    <font>
-      <font name="Default Bold" family="Liberation Sans" style="BOLD" size="14.0">
-      </font>
-    </font>
     <widget type="scaledslider" version="2.0.0">
       <name>Scaled Slider</name>
       <pv_name>$(P)$(R)2DSlide</pv_name>
-      <x>2</x>
+      <x>547</x>
       <y>77</y>
       <width>50</width>
       <height>415</height>
@@ -641,7 +630,7 @@
       <name>Check Box</name>
       <pv_name>$(P)$(R)2DAutoScale</pv_name>
       <label>Auto</label>
-      <x>2</x>
+      <x>547</x>
       <y>7</y>
       <width>55</width>
       <height>30</height>
@@ -649,7 +638,7 @@
     <widget type="textentry" version="3.0.0">
       <name>Text Entry_24</name>
       <pv_name>$(P)$(R)2DSlideMax</pv_name>
-      <x>2</x>
+      <x>547</x>
       <y>37</y>
       <width>55</width>
       <height>30</height>
@@ -665,7 +654,7 @@
     <widget type="textentry" version="3.0.0">
       <name>Text Entry_25</name>
       <pv_name>$(P)$(R)2DSlideMin</pv_name>
-      <x>2</x>
+      <x>547</x>
       <y>502</y>
       <width>55</width>
       <height>30</height>
@@ -826,6 +815,286 @@
       <y>242</y>
       <width>30</width>
       <tooltip>$(actions)</tooltip>
+    </widget>
+  </widget>
+  <widget type="group" version="3.0.0">
+    <name>Single Time Slice Array Data</name>
+    <x>975</x>
+    <y>45</y>
+    <width>645</width>
+    <height>895</height>
+    <font>
+      <font name="Default Bold" family="Liberation Sans" style="BOLD" size="14.0">
+      </font>
+    </font>
+    <widget type="image" version="2.0.0">
+      <name>Image_1</name>
+      <pv_name>pva://$(P)$(R)T1PVA:Array</pv_name>
+      <x>7</x>
+      <y>7</y>
+      <width>520</width>
+      <height>480</height>
+      <rules>
+        <rule name="Min Rule" prop_id="minimum" out_exp="true">
+          <exp bool_exp="pv0">
+            <expression>pv0</expression>
+          </exp>
+          <pv_name>$(P)$(R)T1SlideMin</pv_name>
+        </rule>
+        <rule name="Max Rule" prop_id="maximum" out_exp="true">
+          <exp bool_exp="pv0">
+            <expression>pv0</expression>
+          </exp>
+          <pv_name>$(P)$(R)T1Slide</pv_name>
+        </rule>
+        <rule name="Auto Scale Rule" prop_id="autoscale" out_exp="false">
+          <exp bool_exp="pv0==0">
+            <value>false</value>
+          </exp>
+          <pv_name>$(P)$(R)T1AutoScale</pv_name>
+        </rule>
+        <rule name="Cursor Visible Rule" prop_id="cursor_crosshair" out_exp="false">
+          <exp bool_exp="pv0">
+            <value>true</value>
+          </exp>
+          <pv_name>$(P)$(R)T1STAT:CursorShow</pv_name>
+        </rule>
+        <rule name="ROI 1 Visible Rule" prop_id="rois[0].visible" out_exp="false">
+          <exp bool_exp="pv0==1">
+            <value>true</value>
+          </exp>
+          <pv_name>$(P)$(R)T1ROIS:1:Show</pv_name>
+        </rule>
+        <rule name="ROI 2 Visible Rule" prop_id="rois[1].visible" out_exp="false">
+          <exp bool_exp="pv0==1">
+            <value>false</value>
+          </exp>
+          <pv_name>$(P)$(R)T1ROIS:2:Show</pv_name>
+        </rule>
+      </rules>
+      <limits_from_pv>true</limits_from_pv>
+      <unsigned>true</unsigned>
+      <x_pv>$(P)$(R)T1STAT:CursorX</x_pv>
+      <y_pv>$(P)$(R)T1STAT:CursorY</y_pv>
+      <rois>
+        <roi>
+          <name>ROI 1</name>
+          <color>
+            <color name="Write_Background" red="128" green="255" blue="255">
+            </color>
+          </color>
+          <visible>false</visible>
+          <interactive>true</interactive>
+          <x_pv>$(P)$(R)T1ROIS:1:MinX</x_pv>
+          <y_pv>$(P)$(R)T1ROIS:1:MinY</y_pv>
+          <width_pv>$(P)$(R)T1ROIS:1:SizeX</width_pv>
+          <height_pv>$(P)$(R)T1ROIS:1:SizeY</height_pv>
+          <file></file>
+        </roi>
+        <roi>
+          <name>ROI 2</name>
+          <color>
+            <color name="Background" red="255" green="255" blue="255">
+            </color>
+          </color>
+          <visible>false</visible>
+          <interactive>true</interactive>
+          <x_pv>$(P)$(R)T1ROIS:2:MinX</x_pv>
+          <y_pv>$(P)$(R)T1ROIS:2:MinY</y_pv>
+          <width_pv>$(P)$(R)T1ROIS:2:SizeX</width_pv>
+          <height_pv>$(P)$(R)T1ROIS:2:SizeY</height_pv>
+          <file></file>
+        </roi>
+      </rois>
+    </widget>
+    <widget type="checkbox" version="2.0.0">
+      <name>Check Box_9</name>
+      <pv_name>$(P)$(R)T1AutoScale</pv_name>
+      <label>Auto</label>
+      <x>547</x>
+      <y>7</y>
+      <width>55</width>
+      <height>30</height>
+    </widget>
+    <widget type="textentry" version="3.0.0">
+      <name>Text Entry_28</name>
+      <pv_name>$(P)$(R)T1SlideMax</pv_name>
+      <x>547</x>
+      <y>37</y>
+      <width>55</width>
+      <height>30</height>
+      <rules>
+        <rule name="Enable Rule" prop_id="enabled" out_exp="false">
+          <exp bool_exp="pv0">
+            <value>false</value>
+          </exp>
+          <pv_name>$(P)$(R)T1AutoScale</pv_name>
+        </rule>
+      </rules>
+    </widget>
+    <widget type="scaledslider" version="2.0.0">
+      <name>Scaled Slider_1</name>
+      <pv_name>$(P)$(R)T1Slide</pv_name>
+      <x>547</x>
+      <y>77</y>
+      <width>50</width>
+      <height>415</height>
+      <horizontal>false</horizontal>
+      <show_minor_ticks>false</show_minor_ticks>
+      <show_hihi>false</show_hihi>
+      <show_high>false</show_high>
+      <show_low>false</show_low>
+      <show_lolo>false</show_lolo>
+      <rules>
+        <rule name="Enable Rule" prop_id="enabled" out_exp="false">
+          <exp bool_exp="pv0">
+            <value>false</value>
+          </exp>
+          <pv_name>$(P)$(R)T1AutoScale</pv_name>
+        </rule>
+      </rules>
+      <border_alarm_sensitive>false</border_alarm_sensitive>
+    </widget>
+    <widget type="textentry" version="3.0.0">
+      <name>Text Entry_29</name>
+      <pv_name>$(P)$(R)T1SlideMin</pv_name>
+      <x>547</x>
+      <y>502</y>
+      <width>55</width>
+      <height>30</height>
+      <rules>
+        <rule name="Enable Rule" prop_id="enabled" out_exp="false">
+          <exp bool_exp="pv0">
+            <value>false</value>
+          </exp>
+          <pv_name>$(P)$(R)T1AutoScale</pv_name>
+        </rule>
+      </rules>
+    </widget>
+    <widget type="action_button" version="3.0.0">
+      <name>Action Button_10</name>
+      <actions>
+        <action type="open_display">
+          <description>...</description>
+          <file>ADtEDPlotT1.bob</file>
+          <target>tab</target>
+        </action>
+      </actions>
+      <x>477</x>
+      <y>502</y>
+      <width>30</width>
+      <tooltip>$(actions)</tooltip>
+    </widget>
+    <widget type="scaledslider" version="2.0.0">
+      <name>Scaled Slider_2</name>
+      <pv_name>$(P)$(R)T1Select</pv_name>
+      <x>137</x>
+      <y>542</y>
+      <height>40</height>
+      <show_minor_ticks>false</show_minor_ticks>
+      <show_hihi>false</show_hihi>
+      <show_high>false</show_high>
+      <show_low>false</show_low>
+      <show_lolo>false</show_lolo>
+      <border_alarm_sensitive>false</border_alarm_sensitive>
+    </widget>
+    <widget type="label" version="2.0.0">
+      <name>Label_121</name>
+      <text>Select Time Slice</text>
+      <x>12</x>
+      <y>537</y>
+      <width>120</width>
+      <height>30</height>
+      <vertical_alignment>1</vertical_alignment>
+    </widget>
+    <widget type="label" version="2.0.0">
+      <name>Label_122</name>
+      <text>ROI 1</text>
+      <x>2</x>
+      <y>502</y>
+      <width>50</width>
+      <height>30</height>
+      <horizontal_alignment>2</horizontal_alignment>
+      <vertical_alignment>1</vertical_alignment>
+    </widget>
+    <widget type="textupdate" version="2.0.0">
+      <name>Text Update_99</name>
+      <pv_name>$(P)$(R)T1ROIS:1:Total_RBV</pv_name>
+      <x>57</x>
+      <y>502</y>
+      <width>65</width>
+      <height>30</height>
+      <format>2</format>
+      <precision>3</precision>
+      <vertical_alignment>1</vertical_alignment>
+    </widget>
+    <widget type="checkbox" version="2.0.0">
+      <name>Check Box_10</name>
+      <pv_name>$(P)$(R)T1ROIS:1:Show</pv_name>
+      <label></label>
+      <x>127</x>
+      <y>502</y>
+      <width>20</width>
+      <height>30</height>
+    </widget>
+    <widget type="label" version="2.0.0">
+      <name>Label_123</name>
+      <text>ROI 2</text>
+      <x>157</x>
+      <y>502</y>
+      <width>45</width>
+      <height>30</height>
+      <horizontal_alignment>2</horizontal_alignment>
+      <vertical_alignment>1</vertical_alignment>
+    </widget>
+    <widget type="textupdate" version="2.0.0">
+      <name>Text Update_100</name>
+      <pv_name>$(P)$(R)T1ROIS:2:Total_RBV</pv_name>
+      <x>207</x>
+      <y>502</y>
+      <width>65</width>
+      <height>30</height>
+      <format>2</format>
+      <precision>3</precision>
+      <vertical_alignment>1</vertical_alignment>
+    </widget>
+    <widget type="checkbox" version="2.0.0">
+      <name>Check Box_11</name>
+      <pv_name>$(P)$(R)T1ROIS:2:Show</pv_name>
+      <label></label>
+      <x>277</x>
+      <y>502</y>
+      <width>20</width>
+      <height>30</height>
+    </widget>
+    <widget type="label" version="2.0.0">
+      <name>Label_124</name>
+      <text>Cursor</text>
+      <x>312</x>
+      <y>502</y>
+      <width>50</width>
+      <height>30</height>
+      <horizontal_alignment>2</horizontal_alignment>
+      <vertical_alignment>1</vertical_alignment>
+    </widget>
+    <widget type="textupdate" version="2.0.0">
+      <name>Text Update_101</name>
+      <pv_name>$(P)$(R)T1STAT:CursorVal</pv_name>
+      <x>367</x>
+      <y>502</y>
+      <width>65</width>
+      <height>30</height>
+      <horizontal_alignment>1</horizontal_alignment>
+      <vertical_alignment>1</vertical_alignment>
+    </widget>
+    <widget type="checkbox" version="2.0.0">
+      <name>Check Box_12</name>
+      <pv_name>$(P)$(R)T1STAT:CursorShow</pv_name>
+      <label></label>
+      <x>437</x>
+      <y>502</y>
+      <width>20</width>
+      <height>30</height>
     </widget>
   </widget>
 </display>
