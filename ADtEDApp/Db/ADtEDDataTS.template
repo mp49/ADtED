@@ -42,6 +42,7 @@ substitute "NCHANS=$(TS_MAXSIZE)"
 include "NDROIStat.template"
 
 substitute "PREC=3"
+substitute "RTOP=$(T)TSROIS:"
 substitute "R=$(T)TSROIS:0:"
 substitute "ADDR=0"
 include "NDROIStatN.template"

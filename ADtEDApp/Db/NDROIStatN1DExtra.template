@@ -2,6 +2,7 @@
 # It should be loaded after NDROIStatN.template
 
 # Additional Macros
+# RTOP - The top part of the R macro used for the base records (not ROI specific)
 # SIZE1 - PV for the size of the plot in science units (eg 16.666 ms)
 # SIZE2 - PV for the size of the array (eg. 16666 bins)
 # SIZE3 - PV for the start of the plot in science units (eg. 2 ms, if we plot from 2 to 16)
@@ -78,10 +79,12 @@ record(stringout, "$(P)$(R)Name")
 record(longout, "$(P)$(R)MinX")
 {
   field(ASG, "ALWAYS")
+  field(FLNK, "$(P)$(RTOP)ProcessPlugin")
 }
 
 record(longout, "$(P)$(R)SizeX")
 {
   field(ASG, "ALWAYS")
+  field(FLNK, "$(P)$(RTOP)ProcessPlugin")
 }
 

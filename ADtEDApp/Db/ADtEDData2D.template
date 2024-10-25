@@ -40,6 +40,7 @@ substitute "NCHANS=1"
 include "NDROIStat.template"
 
 substitute "PREC=3"
+substitute "RTOP=$(T)2DROIS:"
 substitute "R=$(T)2DROIS:0:"
 substitute "ADDR=0"
 include "NDROIStatN.template"
