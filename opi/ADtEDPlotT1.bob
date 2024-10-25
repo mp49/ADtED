@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!--Saved on 2024-10-22 17:52:41 by mkp-->
+<!--Saved on 2024-10-25 16:45:17 by mkp-->
 <display version="2.0.0">
   <name>$(BL) ADtED T1 Plot</name>
   <width>1320</width>
@@ -571,6 +571,8 @@
       <y>37</y>
       <width>65</width>
       <height>30</height>
+      <format>2</format>
+      <precision>3</precision>
       <vertical_alignment>1</vertical_alignment>
     </widget>
     <widget type="combo" version="2.0.0">
@@ -645,6 +647,8 @@
       <y>72</y>
       <width>65</width>
       <height>30</height>
+      <format>2</format>
+      <precision>3</precision>
       <vertical_alignment>1</vertical_alignment>
     </widget>
     <widget type="action_button" version="3.0.0">
