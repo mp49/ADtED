@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!--Saved on 2024-10-25 16:46:31 by mkp-->
+<!--Saved on 2024-10-25 17:07:39 by mkp-->
 <display version="2.0.0">
   <name>$(BL) ADtED 2D ROI</name>
-  <width>1320</width>
+  <width>1400</width>
   <height>400</height>
   <grid_step_x>5</grid_step_x>
   <grid_step_y>5</grid_step_y>
@@ -24,7 +24,7 @@
     <name>ROIs</name>
     <x>5</x>
     <y>50</y>
-    <width>1300</width>
+    <width>1365</width>
     <height>305</height>
     <font>
       <font name="Default Bold" family="Liberation Sans" style="BOLD" size="14.0">
@@ -240,9 +240,9 @@
         </action>
       </actions>
       <pv_name>$(P)$(R)0:Reset</pv_name>
-      <x>1167</x>
+      <x>1242</x>
       <y>37</y>
-      <width>85</width>
+      <width>70</width>
       <background_color>
         <color name="Write_Background" red="128" green="255" blue="255">
         </color>
@@ -259,9 +259,9 @@
         </action>
       </actions>
       <pv_name>$(P)$(R)1:Reset</pv_name>
-      <x>1167</x>
+      <x>1242</x>
       <y>72</y>
-      <width>85</width>
+      <width>70</width>
       <background_color>
         <color name="Write_Background" red="128" green="255" blue="255">
         </color>
@@ -278,9 +278,9 @@
         </action>
       </actions>
       <pv_name>$(P)$(R)2:Reset</pv_name>
-      <x>1167</x>
+      <x>1242</x>
       <y>107</y>
-      <width>85</width>
+      <width>70</width>
       <background_color>
         <color name="Write_Background" red="128" green="255" blue="255">
         </color>
@@ -297,9 +297,9 @@
         </action>
       </actions>
       <pv_name>$(P)$(R)3:Reset</pv_name>
-      <x>1167</x>
+      <x>1242</x>
       <y>142</y>
-      <width>85</width>
+      <width>70</width>
       <background_color>
         <color name="Write_Background" red="128" green="255" blue="255">
         </color>
@@ -316,9 +316,9 @@
         </action>
       </actions>
       <pv_name>$(P)$(R)4:Reset</pv_name>
-      <x>1167</x>
+      <x>1242</x>
       <y>177</y>
-      <width>85</width>
+      <width>70</width>
       <background_color>
         <color name="Write_Background" red="128" green="255" blue="255">
         </color>
@@ -345,9 +345,9 @@
         </action>
       </actions>
       <pv_name>$(P)$(R)ResetAll</pv_name>
-      <x>1167</x>
+      <x>1242</x>
       <y>212</y>
-      <width>85</width>
+      <width>70</width>
       <background_color>
         <color name="Write_Background" red="128" green="255" blue="255">
         </color>
@@ -1035,6 +1035,71 @@
         </color>
       </background_color>
       <border_alarm_sensitive>false</border_alarm_sensitive>
+    </widget>
+    <widget type="label" version="2.0.0">
+      <name>Label_111</name>
+      <text>Rate</text>
+      <x>1167</x>
+      <y>12</y>
+      <width>70</width>
+      <height>25</height>
+      <horizontal_alignment>1</horizontal_alignment>
+      <vertical_alignment>1</vertical_alignment>
+    </widget>
+    <widget type="textupdate" version="2.0.0">
+      <name>Text Update_153</name>
+      <pv_name>$(P)$(R)1:Rate</pv_name>
+      <x>1167</x>
+      <y>72</y>
+      <width>70</width>
+      <height>30</height>
+      <format>2</format>
+      <precision>3</precision>
+      <vertical_alignment>1</vertical_alignment>
+    </widget>
+    <widget type="textupdate" version="2.0.0">
+      <name>Text Update_154</name>
+      <pv_name>$(P)$(R)2:Rate</pv_name>
+      <x>1167</x>
+      <y>107</y>
+      <width>70</width>
+      <height>30</height>
+      <format>2</format>
+      <precision>3</precision>
+      <vertical_alignment>1</vertical_alignment>
+    </widget>
+    <widget type="textupdate" version="2.0.0">
+      <name>Text Update_155</name>
+      <pv_name>$(P)$(R)3:Rate</pv_name>
+      <x>1167</x>
+      <y>142</y>
+      <width>70</width>
+      <height>30</height>
+      <format>2</format>
+      <precision>3</precision>
+      <vertical_alignment>1</vertical_alignment>
+    </widget>
+    <widget type="textupdate" version="2.0.0">
+      <name>Text Update_156</name>
+      <pv_name>$(P)$(R)0:Rate</pv_name>
+      <x>1167</x>
+      <y>37</y>
+      <width>70</width>
+      <height>30</height>
+      <format>2</format>
+      <precision>3</precision>
+      <vertical_alignment>1</vertical_alignment>
+    </widget>
+    <widget type="textupdate" version="2.0.0">
+      <name>Text Update_157</name>
+      <pv_name>$(P)$(R)4:Rate</pv_name>
+      <x>1167</x>
+      <y>177</y>
+      <width>70</width>
+      <height>30</height>
+      <format>2</format>
+      <precision>3</precision>
+      <vertical_alignment>1</vertical_alignment>
     </widget>
   </widget>
 </display>

@@ -62,3 +62,14 @@ record(longout, "$(P)$(R)SizeY")
   field(FLNK, "$(P)$(RTOP)ProcessPlugin")
 }
 
+record(calc, "$(P)$(R)Rate") {
+  field(INPA, "$(P)$(R)Rate.LB")
+  field(INPB, "$(P)$(R)Total_RBV")
+  field(INPC, "1.0")                              
+  field(INPD, "$(P)$(R)Rate.VAL")
+  field(INPE, "$(RATE_SMOOTH=0.0)")             
+  field(CALC, "(D*E)/C+MAX(0,B-A)*(1-E)/C")
+  field(PREC, "0")
+  field(EGU,  "c/s")
+  field(SCAN, "1 second")
+}

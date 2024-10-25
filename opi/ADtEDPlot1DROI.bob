@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!--Saved on 2024-10-25 16:47:20 by mkp-->
+<!--Saved on 2024-10-25 17:01:31 by mkp-->
 <display version="2.0.0">
   <name>$(BL) ADtED Timepix 1D ROI</name>
-  <width>1100</width>
+  <width>1200</width>
   <height>400</height>
   <grid_step_x>5</grid_step_x>
   <grid_step_y>5</grid_step_y>
@@ -24,7 +24,7 @@
     <name>ROIs</name>
     <x>5</x>
     <y>50</y>
-    <width>1045</width>
+    <width>1120</width>
     <height>305</height>
     <font>
       <font name="Default Bold" family="Liberation Sans" style="BOLD" size="14.0">
@@ -664,7 +664,7 @@
         </action>
       </actions>
       <pv_name>$(P)$(R)1DROIS:0:Reset</pv_name>
-      <x>917</x>
+      <x>992</x>
       <y>37</y>
       <width>70</width>
       <background_color>
@@ -683,7 +683,7 @@
         </action>
       </actions>
       <pv_name>$(P)$(R)1DROIS:1:Reset</pv_name>
-      <x>917</x>
+      <x>992</x>
       <y>72</y>
       <width>70</width>
       <background_color>
@@ -702,7 +702,7 @@
         </action>
       </actions>
       <pv_name>$(P)$(R)1DROIS:2:Reset</pv_name>
-      <x>917</x>
+      <x>992</x>
       <y>107</y>
       <width>70</width>
       <background_color>
@@ -721,7 +721,7 @@
         </action>
       </actions>
       <pv_name>$(P)$(R)1DROIS:3:Reset</pv_name>
-      <x>917</x>
+      <x>992</x>
       <y>142</y>
       <width>70</width>
       <background_color>
@@ -740,7 +740,7 @@
         </action>
       </actions>
       <pv_name>$(P)$(R)1DROIS:4:Reset</pv_name>
-      <x>917</x>
+      <x>992</x>
       <y>177</y>
       <width>70</width>
       <background_color>
@@ -787,7 +787,7 @@
         </action>
       </actions>
       <pv_name>$(P)$(R)1DROIS:ResetAll</pv_name>
-      <x>917</x>
+      <x>992</x>
       <y>212</y>
       <width>70</width>
       <background_color>
@@ -862,6 +862,71 @@
       <width>65</width>
       <height>25</height>
       <horizontal_alignment>1</horizontal_alignment>
+      <vertical_alignment>1</vertical_alignment>
+    </widget>
+    <widget type="textupdate" version="2.0.0">
+      <name>Text Update_120</name>
+      <pv_name>$(P)$(R)1DROIS:4:Rate</pv_name>
+      <x>917</x>
+      <y>177</y>
+      <width>70</width>
+      <height>30</height>
+      <format>2</format>
+      <precision>3</precision>
+      <vertical_alignment>1</vertical_alignment>
+    </widget>
+    <widget type="textupdate" version="2.0.0">
+      <name>Text Update_121</name>
+      <pv_name>$(P)$(R)1DROIS:0:Rate</pv_name>
+      <x>917</x>
+      <y>37</y>
+      <width>70</width>
+      <height>30</height>
+      <format>2</format>
+      <precision>3</precision>
+      <vertical_alignment>1</vertical_alignment>
+    </widget>
+    <widget type="label" version="2.0.0">
+      <name>Label_97</name>
+      <text>Rate</text>
+      <x>917</x>
+      <y>12</y>
+      <width>70</width>
+      <height>25</height>
+      <horizontal_alignment>1</horizontal_alignment>
+      <vertical_alignment>1</vertical_alignment>
+    </widget>
+    <widget type="textupdate" version="2.0.0">
+      <name>Text Update_122</name>
+      <pv_name>$(P)$(R)1DROIS:1:Rate</pv_name>
+      <x>917</x>
+      <y>72</y>
+      <width>70</width>
+      <height>30</height>
+      <format>2</format>
+      <precision>3</precision>
+      <vertical_alignment>1</vertical_alignment>
+    </widget>
+    <widget type="textupdate" version="2.0.0">
+      <name>Text Update_123</name>
+      <pv_name>$(P)$(R)1DROIS:2:Rate</pv_name>
+      <x>917</x>
+      <y>107</y>
+      <width>70</width>
+      <height>30</height>
+      <format>2</format>
+      <precision>3</precision>
+      <vertical_alignment>1</vertical_alignment>
+    </widget>
+    <widget type="textupdate" version="2.0.0">
+      <name>Text Update_124</name>
+      <pv_name>$(P)$(R)1DROIS:3:Rate</pv_name>
+      <x>917</x>
+      <y>142</y>
+      <width>70</width>
+      <height>30</height>
+      <format>2</format>
+      <precision>3</precision>
       <vertical_alignment>1</vertical_alignment>
     </widget>
   </widget>

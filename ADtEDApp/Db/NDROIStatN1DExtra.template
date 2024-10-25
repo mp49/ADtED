@@ -56,35 +56,41 @@ record(bo, "$(P)$(R)Show") {
   info(autosaveFields, "VAL")
 }
 
-record(ai, "$(P)$(R)MeanValue_RBV")
-{
+record(ai, "$(P)$(R)MeanValue_RBV") {
    field(PREC, "$(PREC)")
 }
 
-record(bo, "$(P)$(R)Use")
-{
+record(bo, "$(P)$(R)Use") {
   field(ASG, "ALWAYS")
 }
 
-record(bo, "$(P)$(R)Reset")
-{
+record(bo, "$(P)$(R)Reset") {
   field(ASG, "ALWAYS")
 }
 
-record(stringout, "$(P)$(R)Name")
-{
+record(stringout, "$(P)$(R)Name") {
   field(ASG, "ALWAYS")
 }
 
-record(longout, "$(P)$(R)MinX")
-{
+record(longout, "$(P)$(R)MinX") {
   field(ASG, "ALWAYS")
   field(FLNK, "$(P)$(RTOP)ProcessPlugin")
 }
 
-record(longout, "$(P)$(R)SizeX")
-{
+record(longout, "$(P)$(R)SizeX") {
   field(ASG, "ALWAYS")
   field(FLNK, "$(P)$(RTOP)ProcessPlugin")
+}
+
+record(calc, "$(P)$(R)Rate") {
+  field(INPA, "$(P)$(R)Rate.LB")
+  field(INPB, "$(P)$(R)Total_RBV")
+  field(INPC, "1.0")                              
+  field(INPD, "$(P)$(R)Rate.VAL")
+  field(INPE, "$(RATE_SMOOTH=0.0)")             
+  field(CALC, "(D*E)/C+MAX(0,B-A)*(1-E)/C")
+  field(PREC, "0")
+  field(EGU,  "c/s")
+  field(SCAN, "1 second")
 }
 
