@@ -70,25 +70,26 @@
 #define ADtEDCountTimerString       "ADTED_COUNT_TIMER"
 
 // Configuration parameters
-#define ADtEDNumChannelsString      "ADTED_NUM_CHANNELS"
-#define ADtEDPVNameString           "ADTED_PV_NAME"
-#define ADtEDReqTypeString          "ADTED_REQ_TYPE"
-#define ADtEDPixelIDStartString     "ADTED_PIXEL_ID_START"
-#define ADtEDPixelIDEndString       "ADTED_PIXEL_ID_END"
-#define ADtED1DSizeString           "ADTED_1D_SIZE"
-#define ADtED2DSizeString           "ADTED_2D_SIZE"
-#define ADtED1DArraySizeString      "ADTED_1D_ARRAY_SIZE"
-#define ADtEDTSArraySizeString      "ADTED_TS_ARRAY_SIZE"
-#define ADtEDTSStartString          "ADTED_TS_START"
-#define ADtEDTSBinSizeString        "ADTED_TS_BINSIZE"
-#define ADtEDTSSizeString           "ADTED_TS_SIZE"
-#define ADtED1DMaxSizeString        "ADTED_1D_MAXSIZE"
-#define ADtEDTSMaxSizeString        "ADTED_TS_MAXSIZE"
-#define ADtED1DOffsetString         "ADTED_1D_OFFSET"
-#define ADtED1DScaleString          "ADTED_1D_SCALE"
-#define ADtEDTimeResString          "ADTED_TIME_RES"
-#define ADtEDCheckTimestampString   "ADTED_CHECK_TIMESTAMP"
-#define ADtEDCheckTimeWinString     "ADTED_CHECK_TIMEWIN"
+#define ADtEDNumChannelsString       "ADTED_NUM_CHANNELS"
+#define ADtEDPVNameString            "ADTED_PV_NAME"
+#define ADtEDReqTypeString           "ADTED_REQ_TYPE"
+#define ADtEDPixelIDStartString      "ADTED_PIXEL_ID_START"
+#define ADtEDPixelIDEndString        "ADTED_PIXEL_ID_END"
+#define ADtED1DSizeString            "ADTED_1D_SIZE"
+#define ADtED2DSizeString            "ADTED_2D_SIZE"
+#define ADtED1DArraySizeString       "ADTED_1D_ARRAY_SIZE"
+#define ADtEDTSArraySizeString       "ADTED_TS_ARRAY_SIZE"
+#define ADtEDTSStartString           "ADTED_TS_START"
+#define ADtEDTSBinSizeString         "ADTED_TS_BINSIZE"
+#define ADtEDTSSizeString            "ADTED_TS_SIZE"
+#define ADtED1DMaxSizeString         "ADTED_1D_MAXSIZE"
+#define ADtEDTSMaxSizeString         "ADTED_TS_MAXSIZE"
+#define ADtED1DOffsetString          "ADTED_1D_OFFSET"
+#define ADtED1DScaleString           "ADTED_1D_SCALE"
+#define ADtED1DSOCtrlString          "ADTED_1D_SOCTRL"
+#define ADtEDTimeResString           "ADTED_TIME_RES"
+#define ADtEDCheckTimestampString    "ADTED_CHECK_TIMESTAMP"
+#define ADtEDCheckTimeWinString      "ADTED_CHECK_TIMEWIN"
 
 // Pixel mapping parameters
 #define ADtEDPixelMapFileString     "ADTED_PIXEL_MAP_FILE"
@@ -314,6 +315,7 @@ class ADtED : public ADDriver {
   int ADtEDTSMaxSize;
   int ADtED1DOffset;
   int ADtED1DScale;
+  int ADtED1DSOCtrl;
   int ADtEDTimeRes;
   int ADtEDCheckTimestamp;
   int ADtEDCheckTimeWin;

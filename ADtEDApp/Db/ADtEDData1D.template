@@ -181,6 +181,31 @@ record(ai, "$(P)$(T)1DOffset_RBV") {
   field(PREC, "6")
   field(SCAN, "I/O Intr")
 }
+# ///
+# /// Enable or disable the above scaling and offset.
+# ///
+record(bo, "$(P)$(T)1DSOCtrl") {
+  field(DESC, "Control 1D Scale/Offset")
+  field(PINI, "YES")
+  field(DTYP,"asynInt32")
+  field(OUT, "@asyn($(T_PORT),$(T_ADDR),$(T_TIMEOUT=1))ADTED_1D_SOCTRL")
+  field(VAL, "0")
+  field(ZNAM, "Disabled")
+  field(ONAM, "Enabled")
+  field(ASG, "BEAMLINE")
+  info(autosaveFields, "VAL")
+  info(archive, "Monitor, 00:00:01, VAL")
+}
+record(bi, "$(P)$(T)1DSOCtrl_RBV") {
+  field(DESC, "Control 1D Scale/Offset")
+  field(DTYP, "asynInt32")
+  field(INP,  "@asyn($(T_PORT),$(T_ADDR),$(T_TIMEOUT=1))ADTED_1D_SOCTRL")
+  field(ZNAM, "Disabled")
+  field(ONAM, "Enabled")
+  field(SCAN, "I/O Intr")
+  info(archive, "Monitor, 00:00:01, VAL")   
+}
+
 
 # ///
 # /// Reset the 1D data array (write a 0 or 1 to this record)

@@ -212,6 +212,7 @@ ADtED::ADtED(const char *portName, int maxSizeX, int maxSizeY, int maxSize1D, in
   createParam(ADtEDTSMaxSizeString,         asynParamInt32,    &ADtEDTSMaxSize);
   createParam(ADtED1DOffsetString,          asynParamFloat64,  &ADtED1DOffset);
   createParam(ADtED1DScaleString,           asynParamFloat64,  &ADtED1DScale);
+  createParam(ADtED1DSOCtrlString,          asynParamInt32  ,  &ADtED1DSOCtrl);
   createParam(ADtEDTimeResString,           asynParamFloat64,  &ADtEDTimeRes);
   createParam(ADtEDCheckTimestampString,    asynParamInt32,    &ADtEDCheckTimestamp);
   createParam(ADtEDCheckTimeWinString,      asynParamFloat64,  &ADtEDCheckTimeWin);
@@ -351,6 +352,7 @@ ADtED::ADtED(const char *portName, int maxSizeX, int maxSizeY, int maxSize1D, in
   paramStatus = ((setIntegerParam(ADtEDTSMaxSize, m_maxSizeTS) == asynSuccess) && paramStatus);
   paramStatus = ((setDoubleParam(ADtED1DOffset, 0) == asynSuccess) && paramStatus);
   paramStatus = ((setDoubleParam(ADtED1DScale, 1) == asynSuccess) && paramStatus);
+  paramStatus = ((setIntegerParam(ADtED1DSOCtrl, 0) == asynSuccess) && paramStatus);
   paramStatus = ((setDoubleParam(ADtEDTimeRes, 0) == asynSuccess) && paramStatus);
   paramStatus = ((setStringParam(ADtEDPixelMapFile, " ") == asynSuccess) && paramStatus);
   paramStatus = ((setIntegerParam(ADtEDPixelMapEnable, 0) == asynSuccess) && paramStatus);
@@ -1191,6 +1193,7 @@ void ADtED::eventHandler(shared_ptr<epics::pvData::PVStructure> const &pv_struct
 	if (eventUpdate) {
 	  asynPrint(this->pasynUserSelf, ASYN_TRACE_ERROR, "%s. pixelsLength != tofLength.\n", functionName.c_str());
 	}
+	unlock();
 	return;
       }
    
@@ -1378,12 +1381,18 @@ asynStatus ADtED::timestampHandler(shared_ptr<epics::pvData::PVStructure> const 
 }
 
 /**
- * TODO
- * The mutex lock needs to be active
- * when calling this function.
- *
+ * This function should be called from the eventHandler callback function.
+ * It loops over the events in the input epics::pvData::shared_vector 
+ * and performs integration into the input std::vectors of type T. 
+ * The mutex lock needs to be active when calling this function.
+ * 
+ * \param pixelsLength The length of pixelsData and tofData (which should match)
+ * \param pixelsData The vector of pixelID values.
+ * \param tofData The vector of TOF values.
+ * \param vecv_1d The vector to use to integrate 1D data
+ * \param vecv_2d The vector to use to integrate 2D data
+ * \param vecv_ts The vector to use to integrate 2D time slice data
  */
-
 template <typename T>
 void ADtED::integrateData(epics::pvData::uint32 pixelsLength,
 	      const epics::pvData::shared_vector<const epics::pvData::uint32> &pixelsData,
@@ -1394,14 +1403,14 @@ void ADtED::integrateData(epics::pvData::uint32 pixelsLength,
   epicsInt32 pixelEnd = 0;
   epicsInt32 size_2d = 0;
   epicsInt32 ts_size = 0;
-  epicsUInt32 tofInt = 0;
-  epicsUInt32 ts_offset = 0;
-  epicsUInt32 mappedPixelIndex = 0;
   epicsInt32 alloc_1d = 0;
   epicsInt32 alloc_2d = 0;
   epicsInt32 alloc_ts = 0;
+  epicsInt32 soctrl_1d = 0;
+  epicsUInt32 tofInt = 0;
+  epicsUInt32 ts_offset = 0;
+  epicsUInt32 mappedPixelIndex = 0;
   epicsFloat64 tof = 0.0;
-  epicsFloat64 tof_us = 0.0;
   epicsFloat64 offset_1d = 0.0;
   epicsFloat64 scale_1d = 0.0;
   epicsFloat64 ts_start = 0;
@@ -1420,7 +1429,7 @@ void ADtED::integrateData(epics::pvData::uint32 pixelsLength,
   getIntegerParam(ADtEDDataTSAlloc, &alloc_ts);
   getDoubleParam(ADtED1DOffset, &offset_1d);
   getDoubleParam(ADtED1DScale, &scale_1d);
-  
+  getIntegerParam(ADtED1DSOCtrl, &soctrl_1d);
   getDoubleParam(ADtEDTimeRes, &timeRes);
   ts_binsize = 1.0 / ts_binsize;
 
@@ -1453,32 +1462,32 @@ void ADtED::integrateData(epics::pvData::uint32 pixelsLength,
 	++m_countsSinceLastUpdate;
 	
 	// Get TOF and convert to microseconds
-	tof = static_cast<epicsFloat64>(tofData[i]);
-	tof_us = tof*timeRes;
+	tof = static_cast<epicsFloat64>(tofData[i])*timeRes;
 	
 	// 1D TOF data
 	if (alloc_1d == 1) {
-	  tofInt = static_cast<epicsUInt32>(std::floor((tof_us*scale_1d)+offset_1d));
+	  if (soctrl_1d == 1) {
+	    tofInt = static_cast<epicsUInt32>(std::floor((tof*scale_1d)+offset_1d));
+	  } else {
+	    tofInt = static_cast<epicsUInt32>(std::floor(tof));
+	  }
 	  if (tofInt < vec_1d.size()) {
 	    vec_1d[tofInt]++;
 	  }
 	}
 	
 	if (mappedPixelIndex < static_cast<epicsUInt32>(size_2d)) {
-	  
 	  // 2D pixel data
 	  if (alloc_2d == 1) {
 	    vec_2d[mappedPixelIndex]++;
 	  }
-	  
 	  // 2D pixel time-series data
 	  if (alloc_ts == 1) {
-	    ts_offset = static_cast<epicsUInt32>(std::floor((tof_us * ts_binsize) - ts_start));
+	    ts_offset = static_cast<epicsUInt32>(std::floor((tof * ts_binsize) - ts_start));
 	    if (ts_offset < static_cast<epicsUInt32>(ts_size)) {
 	      vec_ts[(ts_offset*size_2d)+mappedPixelIndex]++;
 	    }
-	  }
-	  
+	  } 
 	}
 	
       } // end of mappedPixelIndex >= 0
@@ -1656,11 +1665,11 @@ asynStatus ADtED::clearData(void)
  */
 void ADtED::eventTask(void)
 {
-  epicsEventWaitStatus eventStatus;
-  epicsFloat64 timeout = 0.001;
-  bool acquire = 0;
+  bool acquire = false;
   bool error = true;
-  int numChannels = 0;
+  epicsInt32 numChannels = 0;
+  epicsFloat64 timeout = 0.001;
+  epicsEventWaitStatus eventStatus;
   char pvName[s_ADTED_MAX_CHANNELS][s_ADTED_MAX_STRING_SIZE] = {{0}};
   string functionName(s_className + "::" + __func__);
  
@@ -1670,7 +1679,7 @@ void ADtED::eventTask(void)
 
   while (1) {
 
-    //Wait for a stop event, with a short timeout, to catch any that were done after last one.
+    // Wait for a stop event, with a short timeout, to catch any that were done after last one.
     eventStatus = epicsEventWaitWithTimeout(m_stopEvent, timeout);          
     if (eventStatus == epicsEventWaitOK) {
       asynPrint(this->pasynUserSelf, ASYN_TRACE_FLOW, "%s got stop event before start event.\n", functionName.c_str());
@@ -1678,9 +1687,6 @@ void ADtED::eventTask(void)
 
     lock();
     setIntegerParam(ADAcquire, 0);
-    //    if (!error) {
-    //setStringParam(ADStatusMessage, "Idle");
-    //}
     callParamCallbacks();
     unlock();
 
@@ -1696,13 +1702,12 @@ void ADtED::eventTask(void)
       numChannels = 0;
       getIntegerParam(ADtEDNumChannels, &numChannels);
       numChannels = std::max(1, std::min(numChannels, static_cast<int32_t>(s_ADTED_MAX_CHANNELS)));
-
-      cout << "num channels: " << numChannels << endl;
       
       // Automatically allocate arrays
       if (allocArray() != asynSuccess) {
         setStringParam(ADStatusMessage, "allocArray Error");
-        asynPrint(this->pasynUserSelf, ASYN_TRACE_ERROR, "%s: ERROR: failed to allocate arrays.\n", functionName.c_str());
+        asynPrint(this->pasynUserSelf, ASYN_TRACE_ERROR,
+		  "%s: ERROR: failed to allocate arrays.\n", functionName.c_str());
         acquire = false;
         error = true;
       } else {
@@ -1714,8 +1719,8 @@ void ADtED::eventTask(void)
         m_startTimeSecs = m_startTime.secPastEpoch + (static_cast<epicsFloat64>(m_startTime.nsec) / s_ADTED_NSEC_TO_SEC);
 	m_pauseTimeSecs = 0.0;
 
-	// On a start need to set the m_lastUpdateSecs to the current time so that the next update
-        // to the PVs is synchronous to the start.
+	// Set m_lastUpdateSecs to current time so that the next update
+	// to the PVs is synchronous to the reset.
         m_lastUpdateSecs = m_startTimeSecs;
       
         setIntegerParam(ADStatus, ADStatusAcquire);
@@ -1824,7 +1829,7 @@ void ADtED::eventTask(void)
 }
 
 
-//Global C utility functions to tie in with EPICS
+// Global C utility functions to tie in with EPICS
 static void ADtEDEventTaskC(void *drvPvt)
 {
   ADtED *pPvt = (ADtED *)drvPvt;
@@ -1863,7 +1868,7 @@ asynStatus ADtED::setupChannelMonitor(const char *pvName, int channel)
   }
 
   if (!p_ChannelProvider) {
-    //NOTE: we do this to compile with V7
+    // NOTE: we do this to compile with V7
     #if EPICS_PVA_MAJOR_VERSION >= 6
       p_ChannelProvider = ChannelProviderRegistry::clients()->getProvider(ADTED_PV_PROVIDER);
     #else
@@ -1924,7 +1929,7 @@ void ADtED::frameTask(void)
   epicsInt32 arrayCounter = 0;
   epicsInt32 arrayCallbacks = 0;
   epicsInt32 count = 0;
-  int data_type = 0;
+  epicsInt32 data_type = 0;
   epicsFloat64 timeout = 0.001;
   epicsFloat64 updatePeriod = 0.0;
   epicsTimeStamp nowTime;
@@ -1936,7 +1941,7 @@ void ADtED::frameTask(void)
 
   while (1) {
 
-    //Wait for a stop event, with a short timeout, to catch any that were done during last read.
+    // Wait for a stop event, with a short timeout, to catch any that were done during last read.
     eventStatus = epicsEventWaitWithTimeout(m_stopFrame, 0.01);          
     if (eventStatus == epicsEventWaitOK) {
       asynPrint(this->pasynUserSelf, ASYN_TRACE_FLOW,
@@ -1946,8 +1951,6 @@ void ADtED::frameTask(void)
     
     callParamCallbacks();
 
-    
-    
     eventStatus = epicsEventWait(m_startFrame);          
     if (eventStatus == epicsEventWaitOK) {
       asynPrint(this->pasynUserSelf, ASYN_TRACE_FLOW, "%s start frame event.\n", functionName.c_str());
