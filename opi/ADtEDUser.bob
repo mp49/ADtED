@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!--Saved on 2024-10-25 18:16:13 by mkp-->
+<!--Saved on 2024-10-28 10:37:33 by mkp-->
 <display version="2.0.0">
   <name>$(BL) ADtED User</name>
   <width>1800</width>
@@ -9,7 +9,7 @@
   <widget type="label" version="2.0.0">
     <name>Label</name>
     <text>ADtED Timepix User Display - $(P)$(R)</text>
-    <x>270</x>
+    <x>385</x>
     <y>5</y>
     <width>735</width>
     <height>30</height>
@@ -24,7 +24,7 @@
     <x>5</x>
     <y>45</y>
     <width>325</width>
-    <height>580</height>
+    <height>620</height>
     <font>
       <font name="Default Bold" family="Liberation Sans" style="BOLD" size="14.0">
       </font>
@@ -343,11 +343,25 @@
       <horizontal_alignment>2</horizontal_alignment>
       <vertical_alignment>1</vertical_alignment>
     </widget>
+    <widget type="action_button" version="3.0.0">
+      <name>Action Button_4</name>
+      <actions>
+        <action type="open_display">
+          <description>Detailed Screen</description>
+          <file>ADtED.bob</file>
+          <target>replace</target>
+        </action>
+      </actions>
+      <x>152</x>
+      <y>537</y>
+      <width>120</width>
+      <tooltip>$(actions)</tooltip>
+    </widget>
   </widget>
   <widget type="group" version="3.0.0">
     <name>Overall Alarm</name>
     <x>5</x>
-    <y>625</y>
+    <y>665</y>
     <width>325</width>
     <height>130</height>
     <font>
@@ -396,26 +410,12 @@
       </background_color>
     </widget>
   </widget>
-  <widget type="action_button" version="3.0.0">
-    <name>Action Button_4</name>
-    <actions>
-      <action type="open_display">
-        <description>Configuration Display</description>
-        <file>ADtED.bob</file>
-        <target>replace</target>
-      </action>
-    </actions>
-    <x>25</x>
-    <y>5</y>
-    <width>165</width>
-    <tooltip>$(actions)</tooltip>
-  </widget>
   <widget type="group" version="3.0.0">
     <name>Fully Integrated Array Data</name>
     <x>330</x>
     <y>45</y>
     <width>645</width>
-    <height>580</height>
+    <height>620</height>
     <font>
       <font name="Default Bold" family="Liberation Sans" style="BOLD" size="14.0">
       </font>
@@ -503,9 +503,9 @@
     <widget type="textupdate" version="2.0.0">
       <name>Text Update_95</name>
       <pv_name>$(P)$(R)2DROIS:1:Total_RBV</pv_name>
-      <x>57</x>
+      <x>87</x>
       <y>502</y>
-      <width>65</width>
+      <width>80</width>
       <height>30</height>
       <format>2</format>
       <precision>3</precision>
@@ -515,7 +515,7 @@
       <name>Check Box_6</name>
       <pv_name>$(P)$(R)2DROIS:1:Show</pv_name>
       <label></label>
-      <x>127</x>
+      <x>172</x>
       <y>502</y>
       <width>20</width>
       <height>30</height>
@@ -523,7 +523,7 @@
     <widget type="label" version="2.0.0">
       <name>Label_114</name>
       <text>ROI 1</text>
-      <x>2</x>
+      <x>32</x>
       <y>502</y>
       <width>50</width>
       <height>30</height>
@@ -533,9 +533,9 @@
     <widget type="textupdate" version="2.0.0">
       <name>Text Update_96</name>
       <pv_name>$(P)$(R)2DROIS:2:Total_RBV</pv_name>
-      <x>207</x>
+      <x>262</x>
       <y>502</y>
-      <width>65</width>
+      <width>80</width>
       <height>30</height>
       <format>2</format>
       <precision>3</precision>
@@ -545,7 +545,7 @@
       <name>Check Box_7</name>
       <pv_name>$(P)$(R)2DROIS:2:Show</pv_name>
       <label></label>
-      <x>277</x>
+      <x>347</x>
       <y>502</y>
       <width>20</width>
       <height>30</height>
@@ -553,7 +553,7 @@
     <widget type="label" version="2.0.0">
       <name>Label_115</name>
       <text>ROI 2</text>
-      <x>157</x>
+      <x>212</x>
       <y>502</y>
       <width>45</width>
       <height>30</height>
@@ -563,7 +563,7 @@
     <widget type="label" version="2.0.0">
       <name>Label_117</name>
       <text>Cursor</text>
-      <x>312</x>
+      <x>377</x>
       <y>502</y>
       <width>50</width>
       <height>30</height>
@@ -573,7 +573,7 @@
     <widget type="textupdate" version="2.0.0">
       <name>Text Update_97</name>
       <pv_name>$(P)$(R)2DSTAT:CursorVal</pv_name>
-      <x>367</x>
+      <x>432</x>
       <y>502</y>
       <width>65</width>
       <height>30</height>
@@ -584,7 +584,7 @@
       <name>Check Box_8</name>
       <pv_name>$(P)$(R)2DSTAT:CursorShow</pv_name>
       <label></label>
-      <x>437</x>
+      <x>502</x>
       <y>502</y>
       <width>20</width>
       <height>30</height>
@@ -598,8 +598,8 @@
           <target>tab</target>
         </action>
       </actions>
-      <x>477</x>
-      <y>502</y>
+      <x>572</x>
+      <y>547</y>
       <width>30</width>
       <tooltip>$(actions)</tooltip>
     </widget>
@@ -667,12 +667,54 @@
         </rule>
       </rules>
     </widget>
+    <widget type="textupdate" version="2.0.0">
+      <name>Text Update_168</name>
+      <pv_name>$(P)$(R)2DROIS:2:Rate</pv_name>
+      <x>262</x>
+      <y>537</y>
+      <width>80</width>
+      <height>30</height>
+      <format>2</format>
+      <precision>3</precision>
+      <vertical_alignment>1</vertical_alignment>
+    </widget>
+    <widget type="label" version="2.0.0">
+      <name>Label_133</name>
+      <text>Rate</text>
+      <x>212</x>
+      <y>537</y>
+      <width>45</width>
+      <height>30</height>
+      <horizontal_alignment>2</horizontal_alignment>
+      <vertical_alignment>1</vertical_alignment>
+    </widget>
+    <widget type="label" version="2.0.0">
+      <name>Label_134</name>
+      <text>Rate</text>
+      <x>37</x>
+      <y>537</y>
+      <width>45</width>
+      <height>30</height>
+      <horizontal_alignment>2</horizontal_alignment>
+      <vertical_alignment>1</vertical_alignment>
+    </widget>
+    <widget type="textupdate" version="2.0.0">
+      <name>Text Update_169</name>
+      <pv_name>$(P)$(R)2DROIS:2:Rate</pv_name>
+      <x>87</x>
+      <y>537</y>
+      <width>80</width>
+      <height>30</height>
+      <format>2</format>
+      <precision>3</precision>
+      <vertical_alignment>1</vertical_alignment>
+    </widget>
   </widget>
   <widget type="group" version="3.0.0">
     <name>Time of Flight Spectrum</name>
     <x>330</x>
-    <y>625</y>
-    <width>570</width>
+    <y>665</y>
+    <width>645</width>
     <height>315</height>
     <font>
       <font name="Default Bold" family="Liberation Sans" style="BOLD" size="14.0">
@@ -682,7 +724,7 @@
       <name>X/Y Plot</name>
       <x>7</x>
       <y>12</y>
-      <width>480</width>
+      <width>580</width>
       <height>215</height>
       <x_axis>
         <title>Time of Flight (ms)</title>
@@ -750,7 +792,7 @@
       <pv_name>$(P)$(R)1DROIS:1:Total_RBV</pv_name>
       <x>307</x>
       <y>242</y>
-      <width>65</width>
+      <width>80</width>
       <height>30</height>
       <format>2</format>
       <precision>3</precision>
@@ -811,10 +853,31 @@
           <target>tab</target>
         </action>
       </actions>
-      <x>477</x>
+      <x>572</x>
       <y>242</y>
       <width>30</width>
       <tooltip>$(actions)</tooltip>
+    </widget>
+    <widget type="label" version="2.0.0">
+      <name>Label_135</name>
+      <text>Rate</text>
+      <x>392</x>
+      <y>242</y>
+      <width>40</width>
+      <height>30</height>
+      <horizontal_alignment>2</horizontal_alignment>
+      <vertical_alignment>1</vertical_alignment>
+    </widget>
+    <widget type="textupdate" version="2.0.0">
+      <name>Text Update_170</name>
+      <pv_name>$(P)$(R)1DROIS:1:Rate</pv_name>
+      <x>437</x>
+      <y>242</y>
+      <width>80</width>
+      <height>30</height>
+      <format>2</format>
+      <precision>3</precision>
+      <vertical_alignment>1</vertical_alignment>
     </widget>
   </widget>
   <widget type="group" version="3.0.0">
@@ -822,7 +885,7 @@
     <x>975</x>
     <y>45</y>
     <width>645</width>
-    <height>895</height>
+    <height>620</height>
     <font>
       <font name="Default Bold" family="Liberation Sans" style="BOLD" size="14.0">
       </font>
@@ -980,16 +1043,17 @@
           <target>tab</target>
         </action>
       </actions>
-      <x>477</x>
-      <y>502</y>
+      <x>572</x>
+      <y>547</y>
       <width>30</width>
       <tooltip>$(actions)</tooltip>
     </widget>
     <widget type="scaledslider" version="2.0.0">
       <name>Scaled Slider_2</name>
       <pv_name>$(P)$(R)T1Select</pv_name>
-      <x>137</x>
+      <x>87</x>
       <y>542</y>
+      <width>435</width>
       <height>40</height>
       <show_minor_ticks>false</show_minor_ticks>
       <show_hihi>false</show_hihi>
@@ -1000,17 +1064,18 @@
     </widget>
     <widget type="label" version="2.0.0">
       <name>Label_121</name>
-      <text>Select Time Slice</text>
-      <x>12</x>
+      <text>Time Slice</text>
+      <x>7</x>
       <y>537</y>
-      <width>120</width>
+      <width>75</width>
       <height>30</height>
+      <horizontal_alignment>2</horizontal_alignment>
       <vertical_alignment>1</vertical_alignment>
     </widget>
     <widget type="label" version="2.0.0">
       <name>Label_122</name>
       <text>ROI 1</text>
-      <x>2</x>
+      <x>32</x>
       <y>502</y>
       <width>50</width>
       <height>30</height>
@@ -1020,9 +1085,9 @@
     <widget type="textupdate" version="2.0.0">
       <name>Text Update_99</name>
       <pv_name>$(P)$(R)T1ROIS:1:Total_RBV</pv_name>
-      <x>57</x>
+      <x>87</x>
       <y>502</y>
-      <width>65</width>
+      <width>80</width>
       <height>30</height>
       <format>2</format>
       <precision>3</precision>
@@ -1032,7 +1097,7 @@
       <name>Check Box_10</name>
       <pv_name>$(P)$(R)T1ROIS:1:Show</pv_name>
       <label></label>
-      <x>127</x>
+      <x>172</x>
       <y>502</y>
       <width>20</width>
       <height>30</height>
@@ -1040,7 +1105,7 @@
     <widget type="label" version="2.0.0">
       <name>Label_123</name>
       <text>ROI 2</text>
-      <x>157</x>
+      <x>212</x>
       <y>502</y>
       <width>45</width>
       <height>30</height>
@@ -1050,9 +1115,9 @@
     <widget type="textupdate" version="2.0.0">
       <name>Text Update_100</name>
       <pv_name>$(P)$(R)T1ROIS:2:Total_RBV</pv_name>
-      <x>207</x>
+      <x>262</x>
       <y>502</y>
-      <width>65</width>
+      <width>80</width>
       <height>30</height>
       <format>2</format>
       <precision>3</precision>
@@ -1062,7 +1127,7 @@
       <name>Check Box_11</name>
       <pv_name>$(P)$(R)T1ROIS:2:Show</pv_name>
       <label></label>
-      <x>277</x>
+      <x>347</x>
       <y>502</y>
       <width>20</width>
       <height>30</height>
@@ -1070,7 +1135,7 @@
     <widget type="label" version="2.0.0">
       <name>Label_124</name>
       <text>Cursor</text>
-      <x>312</x>
+      <x>377</x>
       <y>502</y>
       <width>50</width>
       <height>30</height>
@@ -1080,7 +1145,7 @@
     <widget type="textupdate" version="2.0.0">
       <name>Text Update_101</name>
       <pv_name>$(P)$(R)T1STAT:CursorVal</pv_name>
-      <x>367</x>
+      <x>432</x>
       <y>502</y>
       <width>65</width>
       <height>30</height>
@@ -1091,10 +1156,193 @@
       <name>Check Box_12</name>
       <pv_name>$(P)$(R)T1STAT:CursorShow</pv_name>
       <label></label>
-      <x>437</x>
+      <x>502</x>
       <y>502</y>
       <width>20</width>
       <height>30</height>
+    </widget>
+  </widget>
+  <widget type="group" version="3.0.0">
+    <name>Time Slice Total Counts (ROI1)</name>
+    <x>975</x>
+    <y>665</y>
+    <width>645</width>
+    <height>315</height>
+    <font>
+      <font name="Default Bold" family="Liberation Sans" style="BOLD" size="14.0">
+      </font>
+    </font>
+    <widget type="xyplot" version="3.0.0">
+      <name>X/Y Plot_1</name>
+      <x>2</x>
+      <y>12</y>
+      <width>580</width>
+      <height>215</height>
+      <x_axis>
+        <title>Time Slice Index</title>
+        <autoscale>true</autoscale>
+        <log_scale>false</log_scale>
+        <minimum>0.0</minimum>
+        <maximum>100.0</maximum>
+        <show_grid>false</show_grid>
+        <title_font>
+          <font name="Default Bold" family="Liberation Sans" style="BOLD" size="14.0">
+          </font>
+        </title_font>
+        <scale_font>
+          <font name="Default" family="Liberation Sans" style="REGULAR" size="14.0">
+          </font>
+        </scale_font>
+        <visible>true</visible>
+      </x_axis>
+      <y_axes>
+        <y_axis>
+          <title>Total Counts</title>
+          <autoscale>true</autoscale>
+          <log_scale>false</log_scale>
+          <minimum>0.0</minimum>
+          <maximum>100.0</maximum>
+          <show_grid>false</show_grid>
+          <title_font>
+            <font name="Default Bold" family="Liberation Sans" style="BOLD" size="14.0">
+            </font>
+          </title_font>
+          <scale_font>
+            <font name="Default" family="Liberation Sans" style="REGULAR" size="14.0">
+            </font>
+          </scale_font>
+          <on_right>false</on_right>
+          <visible>true</visible>
+          <color>
+            <color name="Text" red="0" green="0" blue="0">
+            </color>
+          </color>
+        </y_axis>
+      </y_axes>
+      <traces>
+        <trace>
+          <name>$(traces[0].y_pv)</name>
+          <x_pv></x_pv>
+          <y_pv>$(P)$(R)TSROIS:1:TSTotal</y_pv>
+          <err_pv></err_pv>
+          <axis>0</axis>
+          <trace_type>1</trace_type>
+          <color>
+            <color red="0" green="0" blue="255">
+            </color>
+          </color>
+          <line_width>1</line_width>
+          <line_style>0</line_style>
+          <point_type>0</point_type>
+          <point_size>10</point_size>
+          <visible>true</visible>
+        </trace>
+      </traces>
+    </widget>
+    <widget type="action_button" version="3.0.0">
+      <name>Action Button_11</name>
+      <actions>
+        <action type="open_display">
+          <description>...</description>
+          <file>ADtEDPlotTS.bob</file>
+          <target>tab</target>
+        </action>
+      </actions>
+      <x>572</x>
+      <y>242</y>
+      <width>30</width>
+      <tooltip>$(actions)</tooltip>
+    </widget>
+    <widget type="action_button" version="3.0.0">
+      <name>Action Button_12</name>
+      <actions>
+        <action type="write_pv">
+          <description>Generate</description>
+          <pv_name>$(pv_name)</pv_name>
+          <value>0</value>
+        </action>
+      </actions>
+      <pv_name>$(P)$(R)TSGo</pv_name>
+      <x>27</x>
+      <y>242</y>
+      <width>95</width>
+      <background_color>
+        <color name="Write_Background" red="128" green="255" blue="255">
+        </color>
+      </background_color>
+      <rules>
+        <rule name="Enable Rule" prop_id="enabled" out_exp="false">
+          <exp bool_exp="pv0==1">
+            <value>false</value>
+          </exp>
+          <pv_name>$(P)$(R)TSROIS:TSAcquiring</pv_name>
+        </rule>
+      </rules>
+      <tooltip>$(actions)</tooltip>
+    </widget>
+    <widget type="textupdate" version="2.0.0">
+      <name>Text Update_167</name>
+      <pv_name>$(P)$(R)TSROIS:TSAcquiring</pv_name>
+      <x>132</x>
+      <y>242</y>
+      <width>60</width>
+      <height>30</height>
+      <horizontal_alignment>1</horizontal_alignment>
+      <vertical_alignment>1</vertical_alignment>
+    </widget>
+    <widget type="progressbar" version="2.0.0">
+      <name>Progress Bar</name>
+      <pv_name>$(P)$(R)TSProgressBar</pv_name>
+      <x>342</x>
+      <y>242</y>
+      <width>215</width>
+      <height>30</height>
+      <fill_color>
+        <color red="0" green="200" blue="0">
+        </color>
+      </fill_color>
+      <rules>
+        <rule name="Color Rule" prop_id="fill_color" out_exp="false">
+          <exp bool_exp="pv0&lt;pv1">
+            <value>
+              <color name="Button_Background" red="210" green="210" blue="210">
+              </color>
+            </value>
+          </exp>
+          <pv_name>$(P)$(R)TSProgressBar</pv_name>
+          <pv_name>$(P)$(R)TSProgressBar.HOPR</pv_name>
+        </rule>
+      </rules>
+    </widget>
+    <widget type="textupdate" version="2.0.0">
+      <name>Text Update_165</name>
+      <pv_name>$(P)$(R)TSROIS:TSCurrentPoint</pv_name>
+      <x>202</x>
+      <y>242</y>
+      <width>60</width>
+      <height>30</height>
+      <horizontal_alignment>1</horizontal_alignment>
+      <vertical_alignment>1</vertical_alignment>
+    </widget>
+    <widget type="textupdate" version="2.0.0">
+      <name>Text Update_166</name>
+      <pv_name>$(P)$(R)TSROIS:TSNumPoints</pv_name>
+      <x>272</x>
+      <y>242</y>
+      <width>60</width>
+      <height>30</height>
+      <horizontal_alignment>1</horizontal_alignment>
+      <vertical_alignment>1</vertical_alignment>
+    </widget>
+    <widget type="label" version="2.0.0">
+      <name>Label_127</name>
+      <text>/</text>
+      <x>262</x>
+      <y>242</y>
+      <width>10</width>
+      <height>30</height>
+      <horizontal_alignment>1</horizontal_alignment>
+      <vertical_alignment>1</vertical_alignment>
     </widget>
   </widget>
 </display>

@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!--Saved on 2024-10-25 17:36:30 by mkp-->
+<!--Saved on 2024-10-28 10:22:14 by mkp-->
 <display version="2.0.0">
   <name>$(BL) ADtED TS Plot</name>
   <width>1280</width>
@@ -23,7 +23,7 @@
       <width>740</width>
       <height>240</height>
       <x_axis>
-        <title>Time Series Index</title>
+        <title>Time Slice Index</title>
         <autoscale>true</autoscale>
         <log_scale>false</log_scale>
         <minimum>0.0</minimum>
@@ -573,7 +573,7 @@
       <width>740</width>
       <height>240</height>
       <x_axis>
-        <title>Time Series Index</title>
+        <title>Time Slice Index</title>
         <autoscale>true</autoscale>
         <log_scale>false</log_scale>
         <minimum>0.0</minimum>
