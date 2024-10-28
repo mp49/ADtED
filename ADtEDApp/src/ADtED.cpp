@@ -2034,7 +2034,7 @@ void ADtED::frameTask(void)
 
 /**
  * This function should be called from the frameTask thread to output the NDArray objects.
- * The mutex lock should not be held when calling this function. 
+ * The mutex lock does not have to be held when calling this function. 
  * 
  * \param dataType The data type (16bit or 32bit) of the input vectors. We need this for the callback function.
  * \param vec_1d The 1D array
