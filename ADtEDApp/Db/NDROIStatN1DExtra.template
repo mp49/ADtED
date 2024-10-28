@@ -60,6 +60,10 @@ record(ai, "$(P)$(R)MeanValue_RBV") {
    field(PREC, "$(PREC)")
 }
 
+record(ai, "$(P)$(R)Total_RBV") {
+   field(EGU, "cts")
+}
+
 record(bo, "$(P)$(R)Use") {
   field(ASG, "ALWAYS")
 }
