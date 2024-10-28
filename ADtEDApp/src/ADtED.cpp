@@ -500,6 +500,13 @@ asynStatus ADtED::writeInt32(asynUser *pasynUser, epicsInt32 value)
   int function = pasynUser->reason;
   int addr = 0;
   int adStatus = 0;
+  int count = 0;
+  int alloc_ts = 0;
+  int size_x = 0;
+  int size_y = 0;
+  int size_2d = 0;
+  int arrayCounter = 0;
+  int data_type = 0;
   epicsTimeStamp currentTime;
   double currentTimeSecs = 0.0;
   string functionName(s_className + "::" + __func__);
@@ -515,7 +522,7 @@ asynStatus ADtED::writeInt32(asynUser *pasynUser, epicsInt32 value)
   getIntegerParam(ADStatus, &adStatus);
   
   if (function == ADtEDReset) {
-    printf("%s reset.\n", functionName.c_str());
+    printf("%s. Reset.\n", functionName.c_str());
     // Set m_lastUpdateSecs to current time so that the next update
     // to the PVs is synchronous to the reset.
     epicsTimeGetCurrent(&currentTime);
@@ -526,18 +533,18 @@ asynStatus ADtED::writeInt32(asynUser *pasynUser, epicsInt32 value)
     }
   } else if (function == ADtEDPause) {
     if (value) {
-      printf("%s pause.\n", functionName.c_str());
+      printf("%s. Pause.\n", functionName.c_str());
     } else {
       int paused = 0;
       getIntegerParam(ADtEDPause, &paused);
       if (paused) {
-        printf("%s unpause.\n", functionName.c_str());
+        printf("%s. Unpause.\n", functionName.c_str());
       }
     }
   } else if (function == ADtEDStart) {
     if (value) {
       if ((adStatus == ADStatusIdle) || (adStatus == ADStatusError) || (adStatus == ADStatusAborted)) {
-	printf("%s start acqusition & clear data.\n", functionName.c_str());
+	printf("%s. Start acqusition & clear data.\n", functionName.c_str());
         if (clearData() != asynSuccess) {
           asynPrint(this->pasynUserSelf, ASYN_TRACE_ERROR, "%s: ERROR: failed to run clearData on start.\n", functionName.c_str());
         }
@@ -558,7 +565,7 @@ asynStatus ADtED::writeInt32(asynUser *pasynUser, epicsInt32 value)
   } else if (function == ADtEDStop) {
     if (value) {
       if (adStatus == ADStatusAcquire) {
-        printf("%s stop acqusition.\n", functionName.c_str());
+        printf("%s. Stop acqusition.\n", functionName.c_str());
         setIntegerParam(ADtEDPause, 0);
         epicsEventSignal(this->m_stopEvent);
       } else {
@@ -574,9 +581,9 @@ asynStatus ADtED::writeInt32(asynUser *pasynUser, epicsInt32 value)
   } else if (function == ADtEDReqType) {
     if (rejectDuringAcquire(function, adStatus) == asynSuccess) {
       if (value == 0) { 
-        printf("%s setting monitor request type to Default for channel %d\n", functionName.c_str(), addr);
+        printf("%s. Setting monitor request type to Default for channel %d\n", functionName.c_str(), addr);
       } else {
-	printf("%s Setting monitor request type to No Data Events for channel %d\n", functionName.c_str(), addr);
+	printf("%s. Setting monitor request type to No Data Events for channel %d\n", functionName.c_str(), addr);
       }
       m_newMonitor[addr] = true;
     } else {
@@ -620,31 +627,20 @@ asynStatus ADtED::writeInt32(asynUser *pasynUser, epicsInt32 value)
     int size_ts = 0;
     getIntegerParam(ADtEDTSSize, &size_ts);
     value = std::max(0, std::min(value, static_cast<int32_t>(size_ts)));
-
-    // If we are not acquiring data, permit the user to generate a single time
-    // slice from the series of 2D image data (addr e_asyn_addr::addr_t1).
-    // This allows single time slice visualization after acquisition has stopped.
     if (adStatus != ADStatusAcquire) {
-      int count = 0;
-      int alloc_ts = 0;
-      int size_x = 0;
-      int size_y = 0;
-      int arrayCounter = 0;
-      int data_type = 0;
-      epicsTimeStamp nowTime;
       getIntegerParam(ADtEDDataCount, &count);
       getIntegerParam(ADtEDDataTSAlloc, &alloc_ts);
       getIntegerParam(ADSizeX, &size_x);
       getIntegerParam(ADSizeY, &size_y);
       getIntegerParam(NDArrayCounter, &arrayCounter);
       getIntegerParam(NDDataType, &data_type);
-      epicsTimeGetCurrent(&nowTime);
+      epicsTimeGetCurrent(&currentTime);
       if (count && alloc_ts) {
 	int offset = size_x * size_y * value;
 	if ((data_type == NDUInt16) && (checkArrays(m_DataInt16_1D, m_DataInt16_2D, m_DataInt16_TS) == asynSuccess)) {
-	  generateNDArray(size_x, size_y, NDUInt16, m_DataInt16_TS, offset, arrayCounter, e_asyn_addr::addr_t1, nowTime);
+	  generateNDArray(size_x, size_y, NDUInt16, m_DataInt16_TS, offset, arrayCounter, e_asyn_addr::addr_t1, currentTime);
 	} else if ((data_type == NDUInt32) && (checkArrays(m_DataInt32_1D, m_DataInt32_2D, m_DataInt32_TS) == asynSuccess)) {
-	  generateNDArray(size_x, size_y, NDUInt32, m_DataInt32_TS, offset, arrayCounter, e_asyn_addr::addr_t1, nowTime);
+	  generateNDArray(size_x, size_y, NDUInt32, m_DataInt32_TS, offset, arrayCounter, e_asyn_addr::addr_t1, currentTime);
 	}
       }
     }
@@ -689,9 +685,36 @@ asynStatus ADtED::writeInt32(asynUser *pasynUser, epicsInt32 value)
       setIntegerParam(addr, ADtEDBadTimeStamp, 0);
     }
   } else if (function == ADtEDDataTSTrigger) {
-    printf("%s. time slice arrays output request.\n", functionName.c_str());
+    if (adStatus == ADStatusAcquire) {
+      printf("%s. Time slice arrays output while acquiring. Output on next frame update.\n", functionName.c_str());
+    } else {
+      getIntegerParam(ADtEDDataCount, &count);
+      getIntegerParam(ADtEDDataTSAlloc, &alloc_ts);
+      getIntegerParam(ADSizeX, &size_x);
+      getIntegerParam(ADSizeY, &size_y);
+      getIntegerParam(ADtED2DSize, &size_2d);
+      getIntegerParam(NDArrayCounter, &arrayCounter);
+      getIntegerParam(NDDataType, &data_type);
+      epicsTimeGetCurrent(&currentTime);
+      if (count && alloc_ts) {
+	string msg("Time slice arrays output while not acquiring");
+	printf("%s. %s. Starting...\n", functionName.c_str(), msg.c_str());
+	// Loop over the time slices
+	int size_ts = 0;
+	getIntegerParam(ADtEDTSSize, &size_ts);
+	for (int ts=0; ts<size_ts; ++ts) {
+	  int offset = ts * size_2d;
+	  if ((data_type == NDUInt16) && (checkArrays(m_DataInt16_1D, m_DataInt16_2D, m_DataInt16_TS) == asynSuccess)) {
+	    generateNDArray(size_x, size_y, NDUInt16, m_DataInt16_TS, offset, arrayCounter, e_asyn_addr::addr_ts, currentTime);
+	  } else if ((data_type == NDUInt32) && (checkArrays(m_DataInt32_1D, m_DataInt32_2D, m_DataInt32_TS) == asynSuccess)) {
+	    generateNDArray(size_x, size_y, NDUInt32, m_DataInt32_TS, offset, arrayCounter, e_asyn_addr::addr_ts, currentTime);
+	  }
+	}
+	printf("%s. %s. Done.\n", functionName.c_str(), msg.c_str());
+      }
+    }
   }
-
+  
   if (m_dataAlloc) {
     setIntegerParam(ADtEDAllocSpaceStatus, static_cast<epicsUInt32>(e_alloc_status::required));
     callParamCallbacks();
@@ -2057,6 +2080,7 @@ void ADtED::generateNDArrays(NDDataType_t dataType, const std::vector<T> &vec_1d
   epicsInt32 size_x = 0;
   epicsInt32 size_y = 0;
   epicsInt32 size_2d = 0;
+  string functionName(s_className + "::" + __func__);  
   
   getIntegerParam(ADtEDData1DAlloc, &alloc_1d);
   getIntegerParam(ADtEDData2DAlloc, &alloc_2d);
@@ -2077,6 +2101,7 @@ void ADtED::generateNDArrays(NDDataType_t dataType, const std::vector<T> &vec_1d
   }
   // Time sliced 2D image data (addr 2)
   if (alloc_ts && (trigger_ts || stopping)) {
+    printf("%s. Time slice arrays output starting...\n", functionName.c_str());
     // Loop over the time slices
     int size_ts = 0;
     getIntegerParam(ADtEDTSSize, &size_ts);
@@ -2085,6 +2110,7 @@ void ADtED::generateNDArrays(NDDataType_t dataType, const std::vector<T> &vec_1d
       generateNDArray(size_x, size_y, dataType, vec_ts, offset, arrayCounter, e_asyn_addr::addr_ts, nowTime);
       //epicsThreadSleep(1); // Uncomment this is to test slow output
     }
+    printf("%s. Time slice arrays output done.\n", functionName.c_str());
   }
   // Single time slice from the series of 2D image data (addr 3)
   if (alloc_ts) {
