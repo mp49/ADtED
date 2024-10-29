@@ -16,7 +16,11 @@ example_registerRecordDeviceDriver pdbbase
 
 ADtEDCreateFactory(0)
 
-epicsEnvSet PORT "T1"
+epicsEnvSet PORT T1
+epicsEnvSet MAXSIZEX 1024
+epicsEnvSet MAXSIZEY 1024
+epicsEnvSet MAXSIZETOF 166666
+epicsEnvSet MAXSIZETS 4096
 < $(ADTED)/st.cmd.config
 
 #asynSetTraceIOMask("$(PORT)",0,0xFF)
