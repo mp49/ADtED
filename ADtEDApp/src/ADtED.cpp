@@ -626,7 +626,7 @@ asynStatus ADtED::writeInt32(asynUser *pasynUser, epicsInt32 value)
   } else if (function == ADtEDDataT1Select) {
     int size_ts = 0;
     getIntegerParam(ADtEDTSSize, &size_ts);
-    value = std::max(0, std::min(value, static_cast<int32_t>(size_ts)));
+    value = std::max(0, std::min(value, static_cast<int32_t>(size_ts-1)));
     if (adStatus != ADStatusAcquire) {
       getIntegerParam(ADtEDDataCount, &count);
       getIntegerParam(ADtEDDataTSAlloc, &alloc_ts);
@@ -709,6 +709,7 @@ asynStatus ADtED::writeInt32(asynUser *pasynUser, epicsInt32 value)
 	  } else if ((data_type == NDUInt32) && (checkArrays(m_DataInt32_1D, m_DataInt32_2D, m_DataInt32_TS) == asynSuccess)) {
 	    generateNDArray(size_x, size_y, NDUInt32, m_DataInt32_TS, offset, arrayCounter, e_asyn_addr::addr_ts, currentTime);
 	  }
+	  //epicsThreadSleep(1);
 	}
 	printf("%s. %s. Done.\n", functionName.c_str(), msg.c_str());
       }

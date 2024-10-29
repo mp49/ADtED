@@ -419,9 +419,16 @@ record(longin, "$(P)$(T)T1Select_RBV") {
 record(dfanout, "$(P)$(T)TSSyncSize") {
   field(OMSL, "closed_loop")
   field(DOL, "$(P)$(T)TSSize_RBV CP MS")
-  field(OUTA, "$(P)$(T)T1Select.DRVH PP")
-  field(OUTB, "$(P)$(T)TSROIS:TSNumPoints PP")
-  field(OUTC, "$(P)$(T)TSProgressBar.HOPR PP")
+  field(OUTA, "$(P)$(T)TSROIS:TSNumPoints PP")
+  field(OUTB, "$(P)$(T)TSProgressBar.HOPR PP")
+  field(FLNK, "$(P)$(T)TSSyncSize2")
+}
+record(calcout, "$(P)$(T)TSSyncSize2") {
+  field(INPA, "$(P)$(T)TSSize_RBV")
+  field(CALC, "A>0?(A-1):0")
+  field(DOPT, "Use CALC")
+  field(OOPT, "Every Time")
+  field(OUT, "$(P)$(T)T1Select.DRVH PP")
 }
 
 # ///
