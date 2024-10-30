@@ -1440,6 +1440,8 @@ void ADtED::integrateData(epics::pvData::uint32 pixelsLength,
   epicsFloat64 ts_start = 0;
   epicsFloat64 ts_binsize = 0;
   epicsFloat64 timeRes = 0;
+  epicsFloat64 ts_scale = 0.0;
+  epicsFloat64 ts_startoffset = 0.0;
   string functionName(s_className + "::" + __func__);
 
   getIntegerParam(ADtEDPixelIDStart, &pixelStart);
@@ -1455,7 +1457,9 @@ void ADtED::integrateData(epics::pvData::uint32 pixelsLength,
   getDoubleParam(ADtED1DScale, &scale_1d);
   getIntegerParam(ADtED1DSOCtrl, &soctrl_1d);
   getDoubleParam(ADtEDTimeRes, &timeRes);
-  ts_binsize = 1.0 / ts_binsize;
+  ts_startoffset = ts_start / ts_binsize;
+  ts_scale = 1.0 / ts_binsize;
+  
 
   // Sanity check arrays before adding data
   if (checkArrays(vec_1d, vec_2d, vec_ts) != asynSuccess) {
@@ -1507,7 +1511,7 @@ void ADtED::integrateData(epics::pvData::uint32 pixelsLength,
 	  }
 	  // 2D pixel time-series data
 	  if (alloc_ts == 1) {
-	    ts_offset = static_cast<epicsUInt32>(std::floor((tof * ts_binsize) - ts_start));
+	    ts_offset = static_cast<epicsUInt32>(std::floor((tof * ts_scale) - ts_startoffset));
 	    if (ts_offset < static_cast<epicsUInt32>(ts_size)) {
 	      vec_ts[(ts_offset*size_2d)+mappedPixelIndex]++;
 	    }
