@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!--Saved on 2024-10-28 10:37:33 by mkp-->
+<!--Saved on 2024-10-30 10:20:01 by mkp-->
 <display version="2.0.0">
   <name>$(BL) ADtED User</name>
   <width>1800</width>
@@ -700,7 +700,7 @@
     </widget>
     <widget type="textupdate" version="2.0.0">
       <name>Text Update_169</name>
-      <pv_name>$(P)$(R)2DROIS:2:Rate</pv_name>
+      <pv_name>$(P)$(R)2DROIS:1:Rate</pv_name>
       <x>87</x>
       <y>537</y>
       <width>80</width>
