@@ -532,14 +532,20 @@ asynStatus ADtED::writeInt32(asynUser *pasynUser, epicsInt32 value)
       asynPrint(this->pasynUserSelf, ASYN_TRACE_ERROR, "%s: ERROR: failed to run clearData on reset.\n", functionName.c_str());
     }
   } else if (function == ADtEDPause) {
-    if (value) {
-      printf("%s. Pause.\n", functionName.c_str());
-    } else {
-      int paused = 0;
-      getIntegerParam(ADtEDPause, &paused);
-      if (paused) {
+    int paused = 0;
+    getIntegerParam(ADtEDPause, &paused);
+    if ((value > 0) && !paused) {
+        printf("%s. Pause.\n", functionName.c_str());
+    } else if ((value == 0) && paused) {
         printf("%s. Unpause.\n", functionName.c_str());
-      }
+    }
+  } else if (function == ADtEDDataCount) {
+    int counting = 0;
+    getIntegerParam(ADtEDDataCount, &counting);
+    if ((value > 0) && !counting) {
+      printf("%s. Enable counting.\n", functionName.c_str());
+    }  else if ((value == 0) && counting) {
+      printf("%s. Disable counting.\n", functionName.c_str());
     }
   } else if (function == ADtEDStart) {
     if (value) {
@@ -675,8 +681,10 @@ asynStatus ADtED::writeInt32(asynUser *pasynUser, epicsInt32 value)
   } else if (function == ADtEDPixelMapPrint) {
     //printPixelMap(addr);
   } else if (function == ADtED1DArrayReset) {
+    printf("%s. Reset 1D Array.\n", functionName.c_str());
     clear1DArray();
   } else if (function == ADtED2DArrayReset) {
+    printf("%s. Reset 2D Array.\n", functionName.c_str());
     clear2DArray();
   } else if (function == ADtEDCheckTimestamp) {
     if (value == 0) {
