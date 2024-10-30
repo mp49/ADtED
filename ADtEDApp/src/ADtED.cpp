@@ -204,7 +204,7 @@ ADtED::ADtED(const char *portName, int maxSizeX, int maxSizeY, int maxSize1D, in
   createParam(ADtED1DSizeString,            asynParamInt32,    &ADtED1DSize);
   createParam(ADtED2DSizeString,            asynParamInt32,    &ADtED2DSize);
   createParam(ADtED1DArraySizeString,       asynParamInt32,    &ADtED1DArraySize);
-  createParam(ADtEDTSArraySizeString,       asynParamInt32,    &ADtEDTSArraySize);
+  createParam(ADtEDTSArraySizeString,       asynParamInt64,    &ADtEDTSArraySize);
   createParam(ADtEDTSStartString,           asynParamFloat64,  &ADtEDTSStart);
   createParam(ADtEDTSBinSizeString,         asynParamFloat64,  &ADtEDTSBinSize);
   createParam(ADtEDTSSizeString,            asynParamInt32,    &ADtEDTSSize);
@@ -344,7 +344,7 @@ ADtED::ADtED(const char *portName, int maxSizeX, int maxSizeY, int maxSize1D, in
   paramStatus = ((setIntegerParam(ADtED1DSize, 0) == asynSuccess) && paramStatus);
   paramStatus = ((setIntegerParam(ADtED2DSize, 0) == asynSuccess) && paramStatus);
   paramStatus = ((setIntegerParam(ADtED1DArraySize, 0) == asynSuccess) && paramStatus);
-  paramStatus = ((setIntegerParam(ADtEDTSArraySize, 0) == asynSuccess) && paramStatus);
+  paramStatus = ((setInteger64Param(ADtEDTSArraySize, 0) == asynSuccess) && paramStatus);
   paramStatus = ((setDoubleParam(ADtEDTSStart, 0.0) == asynSuccess) && paramStatus);
   paramStatus = ((setDoubleParam(ADtEDTSBinSize, 0.0) == asynSuccess) && paramStatus);
   paramStatus = ((setIntegerParam(ADtEDTSSize, 0) == asynSuccess) && paramStatus);
@@ -658,8 +658,6 @@ asynStatus ADtED::writeInt32(asynUser *pasynUser, epicsInt32 value)
   } else if (function == ADtEDAllocSpace) {
     if (rejectDuringAcquire(function, adStatus) == asynSuccess) {
       if (allocArray() != asynSuccess) {
-        asynPrint(this->pasynUserSelf, ASYN_TRACE_ERROR, "%s: ERROR: failed to allocate array.\n", functionName.c_str());
-        setIntegerParam(ADtEDAllocSpaceStatus, static_cast<epicsUInt32>(e_alloc_status::failed));
         setStringParam(ADStatusMessage, "allocArray Error");
         setIntegerParam(ADStatus, ADStatusError);
         callParamCallbacks();
@@ -999,6 +997,8 @@ asynStatus ADtED::allocArray(void)
   if (status == asynSuccess) {
     m_dataAlloc = false;
     setIntegerParam(ADtEDAllocSpaceStatus, static_cast<epicsUInt32>(e_alloc_status::ok));
+  } else {
+    setIntegerParam(ADtEDAllocSpaceStatus, static_cast<epicsUInt32>(e_alloc_status::failed));
   }
     
   return status;
@@ -1009,19 +1009,32 @@ asynStatus ADtED::allocArray(void)
  * 
  * \param vec A reference to the vector that will be resized
  * \param size The desired vector size
- * \param asynParam The Asyn parameter index to write the byte array size
+ * \param asynParam The Asyn parameter index to write the byte array size 
+ *                  (assume integer parameter)
  * 
  * \return The vector size after resizing 
  */
 template <typename T> 
 size_t ADtED::resizeArray(std::vector<T> &vec, int size, int asynParam)
 {
-   vec.resize(size, 0);
-   vec.shrink_to_fit();
-   if (asynParam > 0) {
-     setIntegerParam(asynParam, vec.size()*sizeof(T));
-   }
-   return vec.size();
+  string functionName(s_className + "::" + __func__);
+  
+  vec.resize(size, 0);
+  vec.shrink_to_fit();
+  if (asynParam > 0) {
+    asynParamType type = asynParamNotDefined;
+    getParamType(asynParam, &type);
+    if (type == asynParamInt32) {
+      setIntegerParam(asynParam, vec.size()*sizeof(T));
+    } else if (type == asynParamInt64) {
+      setInteger64Param(asynParam, vec.size()*sizeof(T));
+    } else {
+       asynPrint(this->pasynUserSelf, ASYN_TRACE_ERROR,
+	      "%s. Unsupported parameter data type for array size.\n",
+	      functionName.c_str());
+    }
+  }
+  return vec.size();
 }
 
 /**
@@ -1734,8 +1747,6 @@ void ADtED::eventTask(void)
       // Automatically allocate arrays
       if (allocArray() != asynSuccess) {
         setStringParam(ADStatusMessage, "allocArray Error");
-        asynPrint(this->pasynUserSelf, ASYN_TRACE_ERROR,
-		  "%s: ERROR: failed to allocate arrays.\n", functionName.c_str());
         acquire = false;
         error = true;
       } else {

@@ -329,7 +329,6 @@ record(calcout, "$(P)$(T)TSBinSizeSyncLo") {
   field(DOPT, "Use CALC")
   field(OOPT, "Every Time")
   field(OUT, "$(P)$(T)TSBinSize.DRVL PP")
-  field(FLNK, "$(P)$(T)TSSyncSizeHi")
 }
 record(calcout, "$(P)$(T)TSBinSizeSyncHi") {
   field(INPA, "$(P)$(T)1DSize_RBV CP MS")
@@ -374,8 +373,8 @@ record(longin, "$(P)$(T)TSMaxSize_RBV") {
 # ///
 # /// The size of the time series in bytes
 # ///
-record(longin, "$(P)$(T)TSArraySize_RBV") {
-  field(DTYP, "asynInt32")
+record(int64in, "$(P)$(T)TSArraySize_RBV") {
+  field(DTYP, "asynInt64")
   field(INP,  "@asyn($(T_PORT),$(T_ADDR),$(T_TIMEOUT=1))ADTED_TS_ARRAY_SIZE")
   field(SCAN, "I/O Intr")
   field(EGU, "Bytes")
