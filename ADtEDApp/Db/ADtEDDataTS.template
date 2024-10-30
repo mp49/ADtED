@@ -319,6 +319,27 @@ record(ai, "$(P)$(T)TSBinSize_RBV") {
 }
 
 # ///
+# /// Sync the $(P)$(T)TSBinSize DRVL/H to the time
+# /// resolution $(P)$(T)TimeRes_RBV and number of
+# /// TOF bins.
+# ///
+record(calcout, "$(P)$(T)TSBinSizeSyncLo") {
+  field(INPA, "$(P)$(T)TimeRes_RBV CP MS")
+  field(CALC, "A")
+  field(DOPT, "Use CALC")
+  field(OOPT, "Every Time")
+  field(OUT, "$(P)$(T)TSBinSize.DRVL PP")
+  field(FLNK, "$(P)$(T)TSSyncSizeHi")
+}
+record(calcout, "$(P)$(T)TSBinSizeSyncHi") {
+  field(INPA, "$(P)$(T)1DSize_RBV CP MS")
+  field(CALC, "A")
+  field(DOPT, "Use CALC")
+  field(OOPT, "Every Time")
+  field(OUT, "$(P)$(T)TSBinSize.DRVH PP")
+}
+
+# ///
 # /// Set the number of time series bins
 # ///
 record(longout, "$(P)$(T)TSSize") {
