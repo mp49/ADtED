@@ -463,8 +463,6 @@ void ADtED::report(FILE *fp, int details)
     fprintf(fp, "  m_DataInt32_1D.size(): %ld\n", m_DataInt32_1D.size());
     fprintf(fp, "  m_DataInt32_2D.size(): %ld\n", m_DataInt32_2D.size());
     fprintf(fp, "  m_DataInt32_TS.size(): %ld\n", m_DataInt32_TS.size());
-    fprintf(fp, "  m_DataInt16_1D.size(): %ld\n", m_DataInt16_1D.size());
-    fprintf(fp, "  m_DataInt16_2D.size(): %ld\n", m_DataInt16_2D.size());
     fprintf(fp, "  m_DataInt16_TS.size(): %ld\n", m_DataInt16_TS.size());
     fprintf(fp, "  m_pixelMappingEnabled: %d\n", m_pixelMappingEnabled);
     if (m_pixelMappingEnabled > 0 && p_pixelMap) {
@@ -643,7 +641,7 @@ asynStatus ADtED::writeInt32(asynUser *pasynUser, epicsInt32 value)
       epicsTimeGetCurrent(&currentTime);
       if (count && alloc_ts) {
 	int offset = size_x * size_y * value;
-	if ((data_type == NDUInt16) && (checkArrays(m_DataInt16_1D, m_DataInt16_2D, m_DataInt16_TS) == asynSuccess)) {
+	if ((data_type == NDUInt16) && (checkArrays(m_DataInt32_1D, m_DataInt32_2D, m_DataInt16_TS) == asynSuccess)) {
 	  generateNDArray(size_x, size_y, NDUInt16, m_DataInt16_TS, offset, arrayCounter, e_asyn_addr::addr_t1, currentTime);
 	} else if ((data_type == NDUInt32) && (checkArrays(m_DataInt32_1D, m_DataInt32_2D, m_DataInt32_TS) == asynSuccess)) {
 	  generateNDArray(size_x, size_y, NDUInt32, m_DataInt32_TS, offset, arrayCounter, e_asyn_addr::addr_t1, currentTime);
@@ -710,7 +708,7 @@ asynStatus ADtED::writeInt32(asynUser *pasynUser, epicsInt32 value)
 	getIntegerParam(ADtEDTSSize, &size_ts);
 	for (int ts=0; ts<size_ts; ++ts) {
 	  int offset = ts * size_2d;
-	  if ((data_type == NDUInt16) && (checkArrays(m_DataInt16_1D, m_DataInt16_2D, m_DataInt16_TS) == asynSuccess)) {
+	  if ((data_type == NDUInt16) && (checkArrays(m_DataInt32_1D, m_DataInt32_2D, m_DataInt16_TS) == asynSuccess)) {
 	    generateNDArray(size_x, size_y, NDUInt16, m_DataInt16_TS, offset, arrayCounter, e_asyn_addr::addr_ts, currentTime);
 	  } else if ((data_type == NDUInt32) && (checkArrays(m_DataInt32_1D, m_DataInt32_2D, m_DataInt32_TS) == asynSuccess)) {
 	    generateNDArray(size_x, size_y, NDUInt32, m_DataInt32_TS, offset, arrayCounter, e_asyn_addr::addr_ts, currentTime);
@@ -973,26 +971,17 @@ asynStatus ADtED::allocArray(void)
   printf("%s: allocating data memory...\n", functionName.c_str());
   try {
     size_t array_size = 0;
+    array_size = resizeArray(m_DataInt32_1D, size_1d, ADtED1DArraySize);
+    printf("%s: 1D Array Size: %ld\n", functionName.c_str(), array_size);
+    array_size = resizeArray(m_DataInt32_2D, size_2d, NDArraySize);
+    printf("%s: 2D Array Size: %ld\n", functionName.c_str(), array_size);
     if (data_type == NDUInt16) {
-      array_size = resizeArray(m_DataInt16_1D, size_1d, ADtED1DArraySize);
-      printf("%s: 1D Array Size: %ld\n", functionName.c_str(), array_size);
-      array_size = resizeArray(m_DataInt16_2D, size_2d, NDArraySize);
-      printf("%s: 2D Array Size: %ld\n", functionName.c_str(), array_size);
       array_size = resizeArray(m_DataInt16_TS, size_2d*size_ts, ADtEDTSArraySize);
       printf("%s: TS Array Size: %ld\n", functionName.c_str(), array_size);
-      resizeArray(m_DataInt32_1D, 0, 0);
-      resizeArray(m_DataInt32_2D, 0, 0);
       resizeArray(m_DataInt32_TS, 0, 0);
-      
     } else if (data_type == NDUInt32) {
-      array_size = resizeArray(m_DataInt32_1D, size_1d, ADtED1DArraySize);
-      printf("%s: 1D Array Size: %ld\n", functionName.c_str(), array_size);
-      array_size = resizeArray(m_DataInt32_2D, size_2d, NDArraySize);
-      printf("%s: 2D Array Size: %ld\n", functionName.c_str(), array_size);
       array_size = resizeArray(m_DataInt32_TS, size_2d*size_ts, ADtEDTSArraySize);
       printf("%s: TS Array Size: %ld\n", functionName.c_str(), array_size);
-      resizeArray(m_DataInt16_1D, 0, 0);
-      resizeArray(m_DataInt16_2D, 0, 0);
       resizeArray(m_DataInt16_TS, 0, 0);
     }
   } catch (std::exception &e) {
@@ -1048,14 +1037,14 @@ size_t ADtED::resizeArray(std::vector<T> &vec, int size, int asynParam)
 /**
  * Templated function to check the data arrays are correct sizes.
  * 
- * \param vec_1d The 1D vector
- * \param vec_2d The 2D vector
- * \param vec_ts The TS (time slice) vector
+ * \param vec_1d The 1D vector (data type T)
+ * \param vec_2d The 2D vector (data type T)
+ * \param vec_ts The TS (time slice) vector (data type E)
  * 
  * \return asynStatus 
  */
-template <typename T>
-asynStatus ADtED::checkArrays(const std::vector<T> &vec_1d, const std::vector<T> &vec_2d, const std::vector<T> &vec_ts)
+template <typename T, typename E>
+asynStatus ADtED::checkArrays(const std::vector<T> &vec_1d, const std::vector<T> &vec_2d, const std::vector<E> &vec_ts)
 {
   int size_1d = 0;
   int size_2d = 0;
@@ -1247,7 +1236,7 @@ void ADtED::eventHandler(shared_ptr<epics::pvData::PVStructure> const &pv_struct
       m_totalEvents += pixelsLength;
 
       if (data_type == NDUInt16) {
-	integrateData(pixelsLength, pixelsData, tofData, m_DataInt16_1D, m_DataInt16_2D, m_DataInt16_TS);
+	integrateData(pixelsLength, pixelsData, tofData, m_DataInt32_1D, m_DataInt32_2D, m_DataInt16_TS);
       } else if (data_type == NDUInt32) {
 	integrateData(pixelsLength, pixelsData, tofData, m_DataInt32_1D, m_DataInt32_2D, m_DataInt32_TS);
       }
@@ -1434,15 +1423,15 @@ asynStatus ADtED::timestampHandler(shared_ptr<epics::pvData::PVStructure> const 
  * \param pixelsLength The length of pixelsData and tofData (which should match)
  * \param pixelsData The vector of pixelID values.
  * \param tofData The vector of TOF values.
- * \param vecv_1d The vector to use to integrate 1D data
- * \param vecv_2d The vector to use to integrate 2D data
- * \param vecv_ts The vector to use to integrate 2D time slice data
+ * \param vecv_1d The vector to use to integrate 1D data (date type T)
+ * \param vecv_2d The vector to use to integrate 2D data (date type T)
+ * \param vecv_ts The vector to use to integrate 2D time slice data (date type E)
  */
-template <typename T>
+template <typename T, typename E>
 void ADtED::integrateData(epics::pvData::uint32 pixelsLength,
 	      const epics::pvData::shared_vector<const epics::pvData::uint32> &pixelsData,
 	      const epics::pvData::shared_vector<const epics::pvData::uint32> &tofData,
-	      std::vector<T> &vec_1d, std::vector<T> &vec_2d, std::vector<T> &vec_ts)
+	      std::vector<T> &vec_1d, std::vector<T> &vec_2d, std::vector<E> &vec_ts)
 {
   epicsInt32 pixelStart = 0;
   epicsInt32 pixelEnd = 0;
@@ -1613,12 +1602,10 @@ asynStatus ADtED::clearArrays(bool clear1D, bool clear2D, bool clearTS)
   string functionName(s_className + "::" + __func__);
 
   try {
-    if (clear1D) std::fill(m_DataInt16_1D.begin(), m_DataInt16_1D.end(), 0);
-    if (clear2D) std::fill(m_DataInt16_2D.begin(), m_DataInt16_2D.end(), 0);
-    if (clearTS) std::fill(m_DataInt16_TS.begin(), m_DataInt16_TS.end(), 0);
     if (clear1D) std::fill(m_DataInt32_1D.begin(), m_DataInt32_1D.end(), 0);
     if (clear2D) std::fill(m_DataInt32_2D.begin(), m_DataInt32_2D.end(), 0);
     if (clearTS) std::fill(m_DataInt32_TS.begin(), m_DataInt32_TS.end(), 0);
+    if (clearTS) std::fill(m_DataInt16_TS.begin(), m_DataInt16_TS.end(), 0);
   } catch (std::exception &e) {
     asynPrint(this->pasynUserSelf, ASYN_TRACE_ERROR, 
 	      "%s: ERROR: exception caught zeroing arrays. %s\n", 
@@ -2034,7 +2021,7 @@ void ADtED::frameTask(void)
 	  
 	  if (count) {
 	     if (data_type == NDUInt16) {
-	       generateNDArrays(NDUInt16, m_DataInt16_1D, m_DataInt16_2D, m_DataInt16_TS, arrayCounter, nowTime, stopping);
+	       generateNDArrays(NDUInt16, m_DataInt32_1D, m_DataInt32_2D, m_DataInt16_TS, arrayCounter, nowTime, stopping);
 	     } else if (data_type == NDUInt32) {
 	       generateNDArrays(NDUInt32, m_DataInt32_1D, m_DataInt32_2D, m_DataInt32_TS, arrayCounter, nowTime, stopping);
 	     }
@@ -2083,18 +2070,18 @@ void ADtED::frameTask(void)
  * This function should be called from the frameTask thread to output the NDArray objects.
  * The mutex lock does not have to be held when calling this function. 
  * 
- * \param dataType The data type (16bit or 32bit) of the input vectors. We need this for the callback function.
- * \param vec_1d The 1D array
- * \param vec_2d The 2D array
- * \param vec_ts The 2D time sliced array
+ * \param dataType The data type (16bit or 32bit) of the time series vector. We need this for the callback function.
+ * \param vec_1d The 1D array (data type T)
+ * \param vec_2d The 2D array (data type T)
+ * \param vec_ts The 2D time sliced array (data type E)
  * \param arrayCounter The counter index to use for the NDArray
  * \param nowTime The time to use for the NDArray
  * \param stopping A flag to indicate if we are stopping acquisition (this triggers time-sliced array output)
  * \
  */
-template <typename T>
+template <typename T, typename E>
 void ADtED::generateNDArrays(NDDataType_t dataType, const std::vector<T> &vec_1d, const std::vector<T> &vec_2d,
-			     const std::vector<T> &vec_ts, int arrayCounter, const epicsTimeStamp &nowTime, bool stopping)
+			     const std::vector<E> &vec_ts, int arrayCounter, const epicsTimeStamp &nowTime, bool stopping)
 {
   epicsInt32 alloc_1d = 0;
   epicsInt32 alloc_2d = 0;
@@ -2117,11 +2104,11 @@ void ADtED::generateNDArrays(NDDataType_t dataType, const std::vector<T> &vec_1d
 
   // 1D TOF data (addr 0)
   if (alloc_1d) {
-    generateNDArray(vec_1d.size(), 0, dataType, vec_1d, 0, arrayCounter, e_asyn_addr::addr_1d, nowTime);
+    generateNDArray(vec_1d.size(), 0, NDUInt32, vec_1d, 0, arrayCounter, e_asyn_addr::addr_1d, nowTime);
   }
   // 2D image data (addr 1)
   if (alloc_2d) {
-    generateNDArray(size_x, size_y, dataType, vec_2d, 0, arrayCounter, e_asyn_addr::addr_2d, nowTime);
+    generateNDArray(size_x, size_y, NDUInt32, vec_2d, 0, arrayCounter, e_asyn_addr::addr_2d, nowTime);
   }
   // Time sliced 2D image data (addr 2)
   if (alloc_ts && (trigger_ts || stopping)) {

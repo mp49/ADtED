@@ -183,17 +183,17 @@ class ADtED : public ADDriver {
 			      epicsUInt32 channelID, bool eventUpdate, bool &newPulse);
 
   // Function templates
-  template <typename T>
+  template <typename T, typename E>
   asynStatus checkArrays(const std::vector<T> &vec_1d,
 			 const std::vector<T> &vec_2d,
-			 const std::vector<T> &vec_ts);
+			 const std::vector<E> &vec_ts);
 
   template <typename T>
   size_t resizeArray(std::vector<T> &vec, int size, int asynParam);
 
-  template <typename T>
+  template <typename T, typename E>
   void generateNDArrays(NDDataType_t dataType, const std::vector<T> &vec_1d, const std::vector<T> &vec_2d,
-			const std::vector<T> &vec_ts, int arrayCounter,
+			const std::vector<E> &vec_ts, int arrayCounter,
 			const epicsTimeStamp &nowTime, bool stopping);
 
   template <typename T>
@@ -201,11 +201,11 @@ class ADtED : public ADDriver {
 		       const std::vector<T> &arrayData, int offset,
 		       int arrayCounter, e_asyn_addr addr, const epicsTimeStamp &nowTime);
 
-  template <typename T>
+  template <typename T, typename E>
   void integrateData(epics::pvData::uint32 pixelsLength,
 		     const epics::pvData::shared_vector<const epics::pvData::uint32> &pixelsData,
 		     const epics::pvData::shared_vector<const epics::pvData::uint32> &tofData,
-		     std::vector<T> &vec_1d, std::vector<T> &vec_2d, std::vector<T> &vec_ts);
+		     std::vector<T> &vec_1d, std::vector<T> &vec_2d, std::vector<E> &vec_ts);
   
   // Static data members
   static const epicsInt32 s_ADTED_MAX_STRING_SIZE;
@@ -254,12 +254,12 @@ class ADtED : public ADDriver {
   // How best to deal with vectors of different types without resorting to
   // casting from void pointers or additional layers of indirection? For now
   // just define vectors to deal with the two expected cases (UInt16 and UInt32).
-  // The space is only reserved for the data type that we want to use.
+  // This only applies to the time series data and the other arrays are
+  // kept at UInt32. For the time series arrays the space is only reserved
+  // for the data type that we want to use.
   std::vector<epicsUInt32> m_DataInt32_1D;
   std::vector<epicsUInt32> m_DataInt32_2D;
   std::vector<epicsUInt32> m_DataInt32_TS;
-  std::vector<epicsUInt16> m_DataInt16_1D;
-  std::vector<epicsUInt16> m_DataInt16_2D;
   std::vector<epicsUInt16> m_DataInt16_TS;
   
   // Thread signaling
