@@ -258,7 +258,6 @@ ADtED::ADtED(const char *portName, int maxSizeX, int maxSizeY, int maxSize1D, in
     m_TimeStampLocal[chan].put(0,0);
   }
 
-  m_pixelMappingCtrl = 0;
   m_eventsSinceLastUpdate = 0;
   m_countsSinceLastUpdate = 0;
   m_totalEvents = 0;
@@ -462,15 +461,12 @@ void ADtED::report(FILE *fp, int details)
     fprintf(fp, "  m_DataInt32_2D.size(): %ld\n", m_DataInt32_2D.size());
     fprintf(fp, "  m_DataInt32_TS.size(): %ld\n", m_DataInt32_TS.size());
     fprintf(fp, "  m_DataInt16_TS.size(): %ld\n", m_DataInt16_TS.size());
-    fprintf(fp, "  m_pixelMappingCtrl: %d\n", m_pixelMappingCtrl);
-    if (m_pixelMappingCtrl > 0) {
-      fprintf(fp, "  m_pixelMap.size(): %ld\n", m_pixelMap.size());
-      // print the first few pixel map entries
-      if (m_pixelMap.size() > 10) {
-	fprintf(fp, "  print the first few pixel map entries: \n");
-	for (int i=0; i<10; i++) {
-	  fprintf(fp, "  m_pixelMap[%d]: %d\n", i, m_pixelMap[i]);
-	}
+    fprintf(fp, "  m_pixelMap.size(): %ld\n", m_pixelMap.size());
+    // print the first few pixel map entries
+    if (m_pixelMap.size() > 10) {
+      fprintf(fp, "  print the first few pixel map entries: \n");
+      for (int i=0; i<10; i++) {
+        fprintf(fp, "  m_pixelMap[%d]: %d\n", i, m_pixelMap[i]);
       }
     }
   }
@@ -1431,6 +1427,7 @@ void ADtED::integrateData(epics::pvData::uint32 pixelsLength,
   epicsInt32 alloc_2d = 0;
   epicsInt32 alloc_ts = 0;
   epicsInt32 soctrl_1d = 0;
+  epicsInt32 pixelMapCtrl = 0;
   epicsUInt32 tofInt = 0;
   epicsUInt32 ts_offset = 0;
   epicsUInt32 mappedPixelIndex = 0;
@@ -1456,6 +1453,7 @@ void ADtED::integrateData(epics::pvData::uint32 pixelsLength,
   getDoubleParam(ADtED1DOffset, &offset_1d);
   getDoubleParam(ADtED1DScale, &scale_1d);
   getIntegerParam(ADtED1DSOCtrl, &soctrl_1d);
+  getIntegerParam(ADtEDPixelMapCtrl, &pixelMapCtrl);
   getDoubleParam(ADtEDTimeRes, &timeRes);
   ts_startoffset = ts_start / ts_binsize;
   ts_scale = 1.0 / ts_binsize;
@@ -1480,7 +1478,7 @@ void ADtED::integrateData(epics::pvData::uint32 pixelsLength,
       // Offset pixel ID here so this detector pixel ID range starts at 0
       mappedPixelIndex = pixelsData[i] - pixelStart;
       // Perform pixel ID mapping if enabled. This will convert logical ID to display ID.
-      if ((m_pixelMappingCtrl > 0) && (mappedPixelIndex < pixelMapSize)) {
+      if ((pixelMapCtrl > 0) && (mappedPixelIndex < pixelMapSize)) {
 	  mappedPixelIndex = m_pixelMap[mappedPixelIndex];
       }
       

@@ -234,7 +234,6 @@ class ADtED : public ADDriver {
   double m_pauseTimeSecs;
   double m_timeDiffSecs;
   std::vector<epicsInt32> m_pixelMap;
-  int m_pixelMappingCtrl;
   bool m_dataAlloc;
   epicsUInt32 m_eventsSinceLastUpdate;
   epicsUInt32 m_countsSinceLastUpdate;

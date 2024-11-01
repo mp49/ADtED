@@ -134,7 +134,11 @@ void ADtEDFile::readDataIntoArray(std::vector<T> &vec)
       break;
     }
     // Reject any white space or comments
-    if (line.find_first_of(reject) != std::string::npos) {
+    size_t pos = 0;
+    pos = line.find_first_of(reject);
+    cout << "pos: " << pos << endl;
+    cout << "npos: " << std::string::npos << endl;
+    if (line.find_first_of(reject) == std::string::npos) {
       //epicsUInt32 value = std::strtoul(line, nullptr, s_ADTEDFILE_STRTOL_BASE);
       std::stringstream ss(line);
       T value;
