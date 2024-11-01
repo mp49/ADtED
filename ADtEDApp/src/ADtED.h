@@ -93,8 +93,8 @@
 
 // Pixel mapping parameters
 #define ADtEDPixelMapFileString     "ADTED_PIXEL_MAP_FILE"
-#define ADtEDPixelMapPrintString    "ADTED_DET_PIXEL_MAP_PRINT"
-#define ADtEDPixelMapEnableString   "ADTED_DET_PIXEL_MAP_ENABLE"
+#define ADtEDPixelMapPrintString    "ADTED_PIXEL_MAP_PRINT"
+#define ADtEDPixelMapCtrlString   "ADTED_PIXEL_MAP_CTRL"
 
 // Data integration, memory allocation and NDArray callbacks
 #define ADtEDData1DAllocString       "ADTED_1D_ALLOC"
@@ -233,10 +233,9 @@ class ADtED : public ADDriver {
   double m_lastTimeSecs;
   double m_pauseTimeSecs;
   double m_timeDiffSecs;
-  epicsUInt32 *p_pixelMap;
-  epicsUInt32 m_pixelMapSize;
+  std::vector<epicsInt32> m_pixelMap;
+  int m_pixelMappingCtrl;
   bool m_dataAlloc;
-  int m_pixelMappingEnabled;
   epicsUInt32 m_eventsSinceLastUpdate;
   epicsUInt32 m_countsSinceLastUpdate;
   epicsUInt64 m_totalEvents;
@@ -322,7 +321,7 @@ class ADtED : public ADDriver {
   // Pixel mapping parameters
   int ADtEDPixelMapFile;
   int ADtEDPixelMapPrint;
-  int ADtEDPixelMapEnable;
+  int ADtEDPixelMapCtrl;
   // Data integration, memory allocation and NDArray callbacks
   int ADtEDData1DAlloc;
   int ADtEDData2DAlloc;

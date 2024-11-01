@@ -219,7 +219,7 @@ ADtED::ADtED(const char *portName, int maxSizeX, int maxSizeY, int maxSize1D, in
   // Pixel mapping parameters
   createParam(ADtEDPixelMapFileString,      asynParamOctet,    &ADtEDPixelMapFile);
   createParam(ADtEDPixelMapPrintString,     asynParamInt32,    &ADtEDPixelMapPrint);
-  createParam(ADtEDPixelMapEnableString,    asynParamInt32,    &ADtEDPixelMapEnable);
+  createParam(ADtEDPixelMapCtrlString,      asynParamInt32,    &ADtEDPixelMapCtrl);
   // Data integration, memory allocation and NDArray callbacks
   createParam(ADtEDData1DAllocString,       asynParamInt32,    &ADtEDData1DAlloc);
   createParam(ADtEDData2DAllocString,       asynParamInt32,    &ADtEDData2DAlloc);
@@ -258,9 +258,7 @@ ADtED::ADtED(const char *portName, int maxSizeX, int maxSizeY, int maxSize1D, in
     m_TimeStampLocal[chan].put(0,0);
   }
 
-  p_pixelMap = NULL;
-  m_pixelMapSize = 0;
-  m_pixelMappingEnabled = 0;
+  m_pixelMappingCtrl = 0;
   m_eventsSinceLastUpdate = 0;
   m_countsSinceLastUpdate = 0;
   m_totalEvents = 0;
@@ -355,7 +353,7 @@ ADtED::ADtED(const char *portName, int maxSizeX, int maxSizeY, int maxSize1D, in
   paramStatus = ((setIntegerParam(ADtED1DSOCtrl, 0) == asynSuccess) && paramStatus);
   paramStatus = ((setDoubleParam(ADtEDTimeRes, 0) == asynSuccess) && paramStatus);
   paramStatus = ((setStringParam(ADtEDPixelMapFile, " ") == asynSuccess) && paramStatus);
-  paramStatus = ((setIntegerParam(ADtEDPixelMapEnable, 0) == asynSuccess) && paramStatus);
+  paramStatus = ((setIntegerParam(ADtEDPixelMapCtrl, 0) == asynSuccess) && paramStatus);
   paramStatus = ((setIntegerParam(ADtEDData1DAlloc, 0) == asynSuccess) && paramStatus);
   paramStatus = ((setIntegerParam(ADtEDData2DAlloc, 0) == asynSuccess) && paramStatus);
   paramStatus = ((setIntegerParam(ADtEDDataTSAlloc, 0) == asynSuccess) && paramStatus);
@@ -464,14 +462,15 @@ void ADtED::report(FILE *fp, int details)
     fprintf(fp, "  m_DataInt32_2D.size(): %ld\n", m_DataInt32_2D.size());
     fprintf(fp, "  m_DataInt32_TS.size(): %ld\n", m_DataInt32_TS.size());
     fprintf(fp, "  m_DataInt16_TS.size(): %ld\n", m_DataInt16_TS.size());
-    fprintf(fp, "  m_pixelMappingEnabled: %d\n", m_pixelMappingEnabled);
-    if (m_pixelMappingEnabled > 0 && p_pixelMap) {
-      fprintf(fp, "  m_pixelMapSize: %d\n", m_pixelMapSize);
+    fprintf(fp, "  m_pixelMappingCtrl: %d\n", m_pixelMappingCtrl);
+    fprintf(fp, "  m_pixelMapValid: %d\n", m_pixelMapValid);
+    if (m_pixelMappingCtrl > 0) {
+      fprintf(fp, "  m_pixelMap.size(): %ld\n", m_pixelMap.size());
       // print the first few pixel map entries
-      if (m_pixelMapSize > 10) {
+      if (m_pixelMap.size() > 10) {
 	fprintf(fp, "  print the first few pixel map entries: \n");
 	for (int i=0; i<10; i++) {
-	  fprintf(fp, "  p_pixelMap[%d]: %d\n", i, p_pixelMap[i]);
+	  fprintf(fp, "  m_pixelMap[%d]: %d\n", i, m_pixelMap[i]);
 	}
       }
     }
@@ -536,7 +535,7 @@ asynStatus ADtED::writeInt32(asynUser *pasynUser, epicsInt32 value)
         printf("%s. Pause.\n", functionName.c_str());
     } else if ((value == 0) && paused) {
         printf("%s. Unpause.\n", functionName.c_str());
-    }
+4    }
   } else if (function == ADtEDDataCount) {
     int counting = 0;
     getIntegerParam(ADtEDDataCount, &counting);
@@ -677,7 +676,7 @@ asynStatus ADtED::writeInt32(asynUser *pasynUser, epicsInt32 value)
       return asynError;
     }
   } else if (function == ADtEDPixelMapPrint) {
-    //printPixelMap(addr);
+    printPixelMap();
   } else if (function == ADtED1DArrayReset) {
     printf("%s. Reset 1D Array.\n", functionName.c_str());
     clear1DArray();
@@ -864,36 +863,31 @@ asynStatus ADtED::writeOctet(asynUser *pasynUser, const char *value,
   }
     
   if (function == ADtEDPixelMapFile) {
+    string filename(value);
     asynPrint(this->pasynUserSelf, ASYN_TRACE_FLOW, 
-              "%s Set Pixel Map File: %s.\n", functionName.c_str(), value);
-    
-    if (p_pixelMap) {
-      free(p_pixelMap);
-      p_pixelMap = NULL;
-      m_pixelMapSize = 0;
-    }
-    
+              "%s. Pixel map file: %s.\n", functionName.c_str(), filename.c_str());
+    /*   
     try {
-      ADtEDFile file = ADtEDFile(value);
+      ADtEDFile file = ADtEDFile(filename);
       if (file.getSize() != 0) {
-        m_pixelMapSize = file.getSize();
-        if (p_pixelMap == NULL) {
-          p_pixelMap = static_cast<epicsUInt32 *>(calloc(m_pixelMapSize, sizeof(epicsUInt32)));
-        }
-        file.readDataIntoIntArray(&p_pixelMap);
+        resizeArray(m_pixelMap, 0, 0);
         
-	if ((status = checkPixelMap()) == asynError) {
-	  free(p_pixelMap);
-	  p_pixelMap = NULL;
-	}
+        file.readDataIntoArray(m_pixelMap);
         
+        if (m_pixelMap.size() != file.getSize()) {
+          asynPrint(this->pasynUserSelf, ASYN_TRACE_ERROR,
+                    "%s. Pixel map size mismatch. m_pixelMap.size(): %d, file.getSize(): %d\n.",
+                    m_pixelMap.size(), file.getSize());
+          status = asynError;
+        } 
+	status = checkPixelMap();
       }
     } catch (std::exception &e) {
       asynPrint(this->pasynUserSelf, ASYN_TRACE_ERROR, 
-                "%s error parsing pixel mapping file. addr: %d. %s\n", functionName.c_str(), addr, e.what());
-      free(p_pixelMap);
-      p_pixelMap = NULL;
-    }
+                "%s. Error parsing pixel mapping file. %s\n",
+                functionName.c_str(), e.what());
+      status = asynError;
+      }*/
   } 
   
   if (status != asynSuccess) {
@@ -908,7 +902,7 @@ asynStatus ADtED::writeOctet(asynUser *pasynUser, const char *value,
   
   if (status) {
     asynPrint(this->pasynUserSelf, ASYN_TRACE_ERROR, 
-              "%s Error Setting Parameter. asynUser->reason: %d\n", 
+              "%s. Error setting parameter. asynUser->reason: %d\n", 
               functionName.c_str(), function);
   }
   
@@ -1089,14 +1083,16 @@ asynStatus ADtED::checkArrays(const std::vector<T> &vec_1d, const std::vector<T>
  */
 void ADtED::printPixelMap()
 { 
-  printf("ADtED::printPixelMap.\n");
-  if ((m_pixelMapSize > 0) && (p_pixelMap)) {
-    printf("m_pixelMapSize: %d\n", m_pixelMapSize);
-    for (epicsUInt32 index=0; index<m_pixelMapSize; ++index) {
-      printf("p_pixelMap[%d]: %d\n", index, (p_pixelMap)[index]);
+  string functionName(s_className + "::" + __func__);
+  cout << functionName << endl;
+  cout << "m_pixelMapValid: " << m_pixelMapValid << endl;
+  if (m_pixelMap.size() > 0) {
+    cout << "m_pixelMap.size(): " << m_pixelMap.size() << endl;
+    for (epicsUInt32 i=0; i<m_pixelMap.size(); ++i) {
+      cout << "m_pixelMap[" << i << "]: " << m_pixelMap[i] << endl;
     }
   } else {
-    printf("No pixel mapping loaded.\n");
+    cout << "No pixel mapping loaded." << endl;
   }
 }
 
@@ -1117,23 +1113,21 @@ asynStatus ADtED::checkPixelMap()
 
   asynPrint(this->pasynUserSelf, ASYN_TRACE_FLOW, "%s\n", functionName.c_str());
 
-  int detSizeValue = 0;
-  getIntegerParam(ADtED2DSize, &detSizeValue);
+  epicsInt32 size_2d = 0;
+  getIntegerParam(ADtED2DSize, &size_2d);
 
-  if ((m_pixelMapSize > 0) && (p_pixelMap)) {
-    for (epicsUInt32 index=0; index<m_pixelMapSize; ++index) {
-      if ((p_pixelMap[index] > static_cast<epicsUInt32>(detSizeValue)) 
-       && (p_pixelMap[index] != static_cast<epicsUInt32>(-1))) {
+  if (m_pixelMap.size() > 0) {
+    for (epicsUInt32 i=0; i<m_pixelMap.size(); ++i) {
+      if ((m_pixelMap[i] > size_2d) && (m_pixelMap[i] != -1)) {
         asynPrint(this->pasynUserSelf, ASYN_TRACE_ERROR, 
                   "%s. Pixel ID %d in mapping array was out of allowed range. Must be less than %d.\n", 
-                  functionName.c_str(), index, detSizeValue);
-        memset(p_pixelMap, 0, m_pixelMapSize);
-        m_pixelMapSize = 0;
+                  functionName.c_str(), i, size_2d);
+        resizeArray(m_pixelMap, 0, 0);
         status = asynError;
       }
     }
   } else {
-    asynPrint(this->pasynUserSelf, ASYN_TRACE_ERROR, "%s No pixel mapping loaded.\n", functionName.c_str());
+    asynPrint(this->pasynUserSelf, ASYN_TRACE_ERROR, "%s. No pixel mapping loaded.\n", functionName.c_str());
     status = asynError;
   }
 
@@ -1476,6 +1470,9 @@ void ADtED::integrateData(epics::pvData::uint32 pixelsLength,
     asynPrint(this->pasynUserSelf, ASYN_TRACE_ERROR, "%s. invalid data arrays.\n", functionName.c_str());
     return;
   }
+
+  epicsUInt32 vec_size_1d = vec_1d.size();
+  epicsUInt32 pixelMapSize = m_pixelMap.size();
   
   // Main loop for reading events
   for (size_t i=0; i<pixelsLength; ++i) {
@@ -1487,10 +1484,8 @@ void ADtED::integrateData(epics::pvData::uint32 pixelsLength,
       // Offset pixel ID here so this detector pixel ID range starts at 0
       mappedPixelIndex = pixelsData[i] - pixelStart;
       // Perform pixel ID mapping if enabled. This will convert logical ID to display ID.
-      if (m_pixelMappingEnabled) {
-	if ((size_2d > 0) && (p_pixelMap)) {
-	  mappedPixelIndex = p_pixelMap[mappedPixelIndex];
-	}
+      if ((m_pixelMappingCtrl > 0) && (mappedPixelIndex < pixelMapSize)) {
+	  mappedPixelIndex = m_pixelMap[mappedPixelIndex];
       }
       
       // Ignore any pixel ID that was mapped out of range
@@ -1509,7 +1504,7 @@ void ADtED::integrateData(epics::pvData::uint32 pixelsLength,
 	  } else {
 	    tofInt = static_cast<epicsUInt32>(std::floor(tof));
 	  }
-	  if (tofInt < vec_1d.size()) {
+	  if (tofInt < vec_size_1d) {
 	    vec_1d[tofInt]++;
 	  }
 	}

@@ -10,9 +10,12 @@
  *
  */
 
-
 #ifndef ADTEDFILE_H
 #define ADTEDFILE_H
+
+#include <vector>
+#include <string>
+#include <fstream>
 
 #include "epicsTypes.h"
 
@@ -21,20 +24,19 @@
 class ADtEDFile {
 
  public:
-  ADtEDFile(const char *fileName);
+  ADtEDFile(const std::string &fileName);
   virtual ~ADtEDFile();
   
   void closeFile(void);
   epicsUInt32 getSize(void);
-  void readDataIntoIntArray(epicsUInt32 **pArray);
-  void readDataIntoDoubleArray(epicsFloat64 **pArray);
+  template <typename T> void readDataIntoArray(std::vector<T> &vec);
   
  private:
 
   //Private dynamic
-  epicsUInt32 m_Size;
-  FILE *p_FILE;
-  char m_fileName[ADTEDFILE_MAX_STRING];
+  epicsUInt32 m_size;
+  std::ifstream m_file;
+  std::string m_fileName;
 
   //Private static const
   static const epicsUInt32 s_ADTEDFILE_MAX_STRING;

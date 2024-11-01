@@ -11,12 +11,11 @@
  * the first pixel ID in a detector pixel number range).
  *
  * The class provides functions to open, close and read 
- * the file (converting to either ints or floats). The 
- * array that is populated is expected to be managed by the 
- * calling code.
+ * the file (converting to the specified type). The array (vector) 
+ * that is populated is expected to be managed by the calling code.
  * 
- * Much of this was copied from the old ADnED. 
- * Various updates were applied.
+ * Much of this was copied from the old ADnED. Various updates 
+ * were applied.
  * 
  * TODO: this class could be improved by the use of templated 
  *       functions and the streams and stringstream libraries.
@@ -25,17 +24,20 @@
  * \date Sept 2024
  */
 
-#include "stdio.h"
-#include "stdlib.h"
-#include "string.h"
-#include "errno.h"
+#include <iostream>
+#include <vector>
+#include <string>
+#include <cstdio>
 #include <stdexcept>
-#include "unistd.h"
+#include <cstring>
+//#include "unistd.h"
 
 #include "ADtEDFile.h"
 
 using std::runtime_error;
 using std::string;
+using std::cout;
+using std::endl;
 
 const epicsUInt32 ADtEDFile::s_ADTEDFILE_MAX_STRING = ADTEDFILE_MAX_STRING;
 const epicsUInt32 ADtEDFile::s_ADTEDFILE_MAX_LINES = 1000000;
@@ -46,38 +48,36 @@ const string ADtEDFile::s_className = "ADtEDFile";
  * Constructor. This will open the file and try to read
  * the length from the first line. If any error is encountered
  * then a std::runtime_error exception is thrown.
+ * 
+ * \param fileName The file to read.
  */
-ADtEDFile::ADtEDFile(const char *fileName) 
+ADtEDFile::ADtEDFile(const string &fileName) 
 {
   string functionName(s_className + "::" + __func__);
 
-  m_Size = 0;
-  p_FILE = NULL;
-  strncpy(m_fileName, fileName, s_ADTEDFILE_MAX_STRING-1);
+  m_size = 0;
+  m_fileName = fileName;
 
-  if (strlen(fileName) != 0) {
+  if (m_fileName.length() > 0) {
 
-    printf("%s. Opening File: %s\n", functionName.c_str(), m_fileName);
-    
-    if ((p_FILE = fopen(m_fileName, "r")) == NULL) {
-      perror(functionName.c_str());
+    cout << functionName << ". Opening file " << m_fileName << endl;
+    m_file.open(m_fileName, std::ios::in);
+    if (!m_file.is_open()) {
+      std::perror(functionName.c_str());
       throw runtime_error("File could not be opened.");
     }
-    
-    char line[s_ADTEDFILE_MAX_STRING] = {0};
-    char *end = NULL;
-    
-    //Get size of array (1st line in file)
-    fgets(line, s_ADTEDFILE_MAX_STRING-1, p_FILE);
-    long int size = strtol(line, &end, s_ADTEDFILE_STRTOL_BASE);
-    m_Size = static_cast<epicsUInt32>(size);
-    if ((errno != ERANGE) && (end != line)) {
-      printf("%s. expected number of lines: %d.\n", functionName.c_str(), m_Size);
+
+    // Read the first line, which should be the length.
+    string line;
+    std::getline(m_file, line);
+
+    m_size = std::strtoul(line.c_str(), nullptr, s_ADTEDFILE_STRTOL_BASE);
+    if (errno != ERANGE) {
+      cout << functionName << ". Expected number of lines: " << m_size << endl;
     } else {
-      fprintf(stderr, "%s. ERROR: failed to get array size. line: %s\n", functionName.c_str(), line);
-      throw runtime_error("Failed to read size");
+      fprintf(stderr, "%s. Failed to get array size. line: %s\n", functionName.c_str(), line.c_str());
+      throw runtime_error("Failed to read size.");
     }
-    
   }
   
 }
@@ -88,129 +88,71 @@ ADtEDFile::ADtEDFile(const char *fileName)
 ADtEDFile::~ADtEDFile()
 {
   string functionName(s_className + "::" + __func__);
-  
-  if (p_FILE != NULL) {
-    if (fclose(p_FILE)) {
-      perror(functionName.c_str());
-    } else {
-      p_FILE = NULL;
-    }
+  if (m_file.is_open()) {
+    // File will be closed when we go out of scope
+    cout << functionName << ". Closing " << m_fileName << endl;
   }
-  
 }
 
 /**
  * Return the size of the file read from the first line.
- * @return size
+ *
+ * \return size
  */
 epicsUInt32 ADtEDFile::getSize()
 {
-  return m_Size;
+  return m_size;
 }
 
 /**
- * Read the rest of file line by line. Convert each
- * number to an int, and populate array. It is expected that
- * the array has already been allocated with at least
- * a number of elements (returned by the ADtEDFile::getSize()
- * function).
- * @param Pointer to array of epicsUInt32.
+ * Read the file line by line. Convert each number to the specfied type, 
+ * and populate an array. It is expected that the array is empty and this 
+ * will append elements.
+ *
+ * \param vec Vector of type T. Values will be appended to this.
  */
-void ADtEDFile::readDataIntoIntArray(epicsUInt32 **pArray)
+template <typename T>
+void ADtEDFile::readDataIntoArray(std::vector<T> &vec)
 {
-  const char *whitespace = "# \n\t";
-  char line[s_ADTEDFILE_MAX_STRING] = {0};
-  char *end = NULL;
+  const string reject("# \n\t");
+  string line;
   epicsUInt32 index = 0;
 
   string functionName(s_className + "::" + __func__);
   
-  if (p_FILE == NULL) {
-    throw runtime_error("p_FILE is NULL.");
+  if (m_file.is_open() && m_size > 0) {
+    
+  } else {
+    throw runtime_error("No valid file.");
   }
-
-  if (*pArray == NULL) {
-    throw runtime_error("Array pointer is NULL.");
-  }
-
-  while (fgets(line, s_ADTEDFILE_MAX_STRING-1, p_FILE)) {
-    if (index >= m_Size) {
+  
+  while (std::getline(m_file, line)) {
+    cout << "string " << line << endl;
+    if (index >= m_size) {
       fprintf(stderr, "%s. More lines than expected. Stopping.\n", functionName.c_str());
       break;
     }
-    //Remove newline
-    line[strlen(line)-1]='\0';
-    //reject any whitespace
-    if (strpbrk(line, whitespace) == NULL) {
-      long int new_index = strtol(line, &end, s_ADTEDFILE_STRTOL_BASE);
-      //Populate array
-      if ((errno != ERANGE) && (end != line)) {
-        (*pArray)[index] = static_cast<epicsUInt32>(new_index);
+    // Reject any white space or comments
+    if (line.find_first_of(reject) != std::string::npos) {
+      //epicsUInt32 value = std::strtoul(line, nullptr, s_ADTEDFILE_STRTOL_BASE);
+      std::stringstream ss(line);
+      T value;
+      ss >> value;
+      cout << "value " << value << endl;
+      // Populate array
+      if (errno != ERANGE) {
+        vec.push_back(value);
         ++index;
       } else {
-        fprintf(stderr, "%s: Stopping due to bad reading in line: %s.\n", functionName.c_str(), line);
+        fprintf(stderr, "%s. Stopping due to bad reading in line: %s.\n", functionName.c_str(), line);
         throw runtime_error("Could not convert line to int.");
       }
     } else {
       fprintf(stderr, "%s: Stopping due to whitespace in line: %s.\n", functionName.c_str(), line);
       throw runtime_error("Whitespace in file not allowed.");
     }
-    memset(line, 0, sizeof(line));
   }
-  printf("%s. Read %d data lines.\n", functionName.c_str(), index);
   
-}
-
-/**
- * Read the rest of file line by line. Convert each
- * number to an double, and populate array. It is expected that
- * the array has already been allocated with at least
- * a number of elements (returned by the ADtEDFile::getSize()
- * function).
- * @param Pointer to array of epicsFloat64.
- */
-void ADtEDFile::readDataIntoDoubleArray(epicsFloat64 **pArray)
-{
-  const char *whitespace = "# \n\t";
-  char line[s_ADTEDFILE_MAX_STRING] = {0};
-  char *end = NULL;
-  epicsUInt32 index = 0;
-
-  string functionName(s_className + "::" + __func__);
-  
-  if (p_FILE == NULL) {
-    throw runtime_error("p_FILE is NULL.");
-  }
-
-  if (*pArray == NULL) {
-    throw runtime_error("Array pointer is NULL.");
-  }
-
-  while (fgets(line, s_ADTEDFILE_MAX_STRING-1, p_FILE)) {
-    if (index >= m_Size) {
-      fprintf(stderr, "%s. More lines than expected. Stopping.\n", functionName.c_str());
-      break;
-    }
-    //Remove newline
-    line[strlen(line)-1]='\0';
-    //reject any whitespace
-    if (strpbrk(line, whitespace) == NULL) {
-      double factor = strtod(line, &end);
-      //Populate array
-      if ((errno != ERANGE) && (end != line)) {
-        (*pArray)[index] = static_cast<epicsFloat64>(factor);
-        ++index;
-      } else {
-        fprintf(stderr, "%s: Stopping due to bad reading in line: %s.\n", functionName.c_str(), line);
-        throw runtime_error("Could not convert line to double.");
-      }
-    } else {
-      fprintf(stderr, "%s: Stopping due to whitespace in line: %s.\n", functionName.c_str(), line);
-      throw runtime_error("Whitespace in file not allowed.");
-    }
-    memset(line, 0, sizeof(line));
-  }
-  printf("%s. Read %d data lines.\n", functionName.c_str(), index);
-
+  cout << functionName << ". Read " << index << " lines. Array size: " << vec.size() << endl;
 }
 

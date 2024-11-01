@@ -2,7 +2,8 @@
 #
 # areaDetector tED client template file. This is the 
 # template that should be instantiated in the ADnED.template 
-# file to provide data array control and counting control.
+# file to provide configuration,  data array control and
+# counting control.
 #
 # Matt Pearson
 # Sept 24
@@ -389,7 +390,8 @@ record(longout, "$(P)$(T)SizeYDRVH") {
 
 ######################################################################
 # The following provides a restricted choice for $(P)$(T)DataType
-# In practice we just need UInt16 and UInt32.
+# In practice we just need UInt16 and UInt32. This only applies to
+# the time series data.
 
 # ///
 # /// Set the data type
@@ -407,6 +409,59 @@ record(mbbo, "$(P)$(T)TPXDataType") {
 }
 
 ######################################################################
+# Pixel mapping file & control
+
+# ///
+# /// Pixel map filename
+# /// The array of numbers in the file is used to map the pixel
+# /// ID to a new location in the 2D arrays. 
+# ///
+record(waveform, "$(P)$(T)PixelMapFile") {
+  field(PINI, "YES")
+  field(DTYP, "asynOctetWrite")
+  field(INP,  "@asyn($(T_PORT),$(T_ADDR),$(T_TIMEOUT))ADTED_PIXEL_MAP_FILE")
+  field(FTVL, "CHAR")
+  field(NELM, "1024")
+  info(autosaveFields, "VAL")
+  field(ASG, "EXPERT")
+}
+record(waveform, "$(P)$(T)PixelMapFile_RBV") {
+  field(DTYP, "asynOctetRead")
+  field(INP,  "@asyn($(T_PORT),$(T_ADDR),$(T_TIMEOUT))ADTED_PIXEL_MAP_FILE")
+  field(FTVL, "CHAR")
+  field(NELM, "1024")
+  field(SCAN, "I/O Intr")
+}
+
+# ///
+# /// Print pixel map array to IOC shell
+# ///
+record(bo, "$(P)$(T)PixelMapPrint") {
+  field(DTYP, "asynInt32")
+  field(OUT,  "@asyn($(T_PORT),$(T_ADDR),$(T_TIMEOUT))ADTED_PIXEL_MAP_PRINT")
+}
+
+# ///
+# /// Enable/disable pixel mapping
+# ///
+record(bo, "$(P)$(T)PixelMapCtrl") {
+  field(PINI, "YES")
+  field(DTYP, "asynInt32")
+  field(OUT,  "@asyn($(T_PORT),$(T_ADDR),$(T_TIMEOUT))ADTED_PIXEL_MAP_CTRL")
+  field(ZNAM, "Disable")
+  field(ONAM, "Enable")
+  info(autosaveFields, "VAL")
+}
+record(bi, "$(P)$(T)PixelMapCtrl_RBV") {
+  field(DTYP, "asynInt32")
+  field(INP,  "@asyn($(T_PORT),$(T_ADDR),$(T_TIMEOUT))ADNED_PIXEL_MAP_CTRL")
+  field(ZNAM, "Disabled")
+  field(ONAM, "Enabled")
+  field(SCAN, "I/O Intr")
+}
+
+######################################################################
+
 
 
 
