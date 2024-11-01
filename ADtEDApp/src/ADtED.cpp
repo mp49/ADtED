@@ -463,7 +463,6 @@ void ADtED::report(FILE *fp, int details)
     fprintf(fp, "  m_DataInt32_TS.size(): %ld\n", m_DataInt32_TS.size());
     fprintf(fp, "  m_DataInt16_TS.size(): %ld\n", m_DataInt16_TS.size());
     fprintf(fp, "  m_pixelMappingCtrl: %d\n", m_pixelMappingCtrl);
-    fprintf(fp, "  m_pixelMapValid: %d\n", m_pixelMapValid);
     if (m_pixelMappingCtrl > 0) {
       fprintf(fp, "  m_pixelMap.size(): %ld\n", m_pixelMap.size());
       // print the first few pixel map entries
@@ -535,7 +534,7 @@ asynStatus ADtED::writeInt32(asynUser *pasynUser, epicsInt32 value)
         printf("%s. Pause.\n", functionName.c_str());
     } else if ((value == 0) && paused) {
         printf("%s. Unpause.\n", functionName.c_str());
-4    }
+    }
   } else if (function == ADtEDDataCount) {
     int counting = 0;
     getIntegerParam(ADtEDDataCount, &counting);
@@ -863,31 +862,29 @@ asynStatus ADtED::writeOctet(asynUser *pasynUser, const char *value,
   }
     
   if (function == ADtEDPixelMapFile) {
-    string filename(value);
+    const string filename(value);
     asynPrint(this->pasynUserSelf, ASYN_TRACE_FLOW, 
               "%s. Pixel map file: %s.\n", functionName.c_str(), filename.c_str());
-    /*   
+       
     try {
-      ADtEDFile file = ADtEDFile(filename);
+      ADtEDFile file(filename);
       if (file.getSize() != 0) {
-        resizeArray(m_pixelMap, 0, 0);
-        
+        resizeArray(m_pixelMap, 0, 0);  
         file.readDataIntoArray(m_pixelMap);
-        
         if (m_pixelMap.size() != file.getSize()) {
           asynPrint(this->pasynUserSelf, ASYN_TRACE_ERROR,
-                    "%s. Pixel map size mismatch. m_pixelMap.size(): %d, file.getSize(): %d\n.",
-                    m_pixelMap.size(), file.getSize());
+                    "%s. Pixel map size mismatch. m_pixelMap.size(): %ld, file.getSize(): %d\n.",
+                    functionName.c_str(), m_pixelMap.size(), file.getSize());
           status = asynError;
         } 
 	status = checkPixelMap();
-      }
+        }
     } catch (std::exception &e) {
       asynPrint(this->pasynUserSelf, ASYN_TRACE_ERROR, 
                 "%s. Error parsing pixel mapping file. %s\n",
                 functionName.c_str(), e.what());
       status = asynError;
-      }*/
+      }
   } 
   
   if (status != asynSuccess) {
@@ -1085,7 +1082,6 @@ void ADtED::printPixelMap()
 { 
   string functionName(s_className + "::" + __func__);
   cout << functionName << endl;
-  cout << "m_pixelMapValid: " << m_pixelMapValid << endl;
   if (m_pixelMap.size() > 0) {
     cout << "m_pixelMap.size(): " << m_pixelMap.size() << endl;
     for (epicsUInt32 i=0; i<m_pixelMap.size(); ++i) {

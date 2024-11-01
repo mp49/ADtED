@@ -419,7 +419,7 @@ record(mbbo, "$(P)$(T)TPXDataType") {
 record(waveform, "$(P)$(T)PixelMapFile") {
   field(PINI, "YES")
   field(DTYP, "asynOctetWrite")
-  field(INP,  "@asyn($(T_PORT),$(T_ADDR),$(T_TIMEOUT))ADTED_PIXEL_MAP_FILE")
+  field(INP,  "@asyn($(T_PORT),$(T_ADDR),$(T_TIMEOUT=1))ADTED_PIXEL_MAP_FILE")
   field(FTVL, "CHAR")
   field(NELM, "1024")
   info(autosaveFields, "VAL")
@@ -427,7 +427,7 @@ record(waveform, "$(P)$(T)PixelMapFile") {
 }
 record(waveform, "$(P)$(T)PixelMapFile_RBV") {
   field(DTYP, "asynOctetRead")
-  field(INP,  "@asyn($(T_PORT),$(T_ADDR),$(T_TIMEOUT))ADTED_PIXEL_MAP_FILE")
+  field(INP,  "@asyn($(T_PORT),$(T_ADDR),$(T_TIMEOUT=1))ADTED_PIXEL_MAP_FILE")
   field(FTVL, "CHAR")
   field(NELM, "1024")
   field(SCAN, "I/O Intr")
@@ -438,7 +438,7 @@ record(waveform, "$(P)$(T)PixelMapFile_RBV") {
 # ///
 record(bo, "$(P)$(T)PixelMapPrint") {
   field(DTYP, "asynInt32")
-  field(OUT,  "@asyn($(T_PORT),$(T_ADDR),$(T_TIMEOUT))ADTED_PIXEL_MAP_PRINT")
+  field(OUT,  "@asyn($(T_PORT),$(T_ADDR),$(T_TIMEOUT=1))ADTED_PIXEL_MAP_PRINT")
 }
 
 # ///
@@ -447,14 +447,14 @@ record(bo, "$(P)$(T)PixelMapPrint") {
 record(bo, "$(P)$(T)PixelMapCtrl") {
   field(PINI, "YES")
   field(DTYP, "asynInt32")
-  field(OUT,  "@asyn($(T_PORT),$(T_ADDR),$(T_TIMEOUT))ADTED_PIXEL_MAP_CTRL")
+  field(OUT,  "@asyn($(T_PORT),$(T_ADDR),$(T_TIMEOUT=1))ADTED_PIXEL_MAP_CTRL")
   field(ZNAM, "Disable")
   field(ONAM, "Enable")
   info(autosaveFields, "VAL")
 }
 record(bi, "$(P)$(T)PixelMapCtrl_RBV") {
   field(DTYP, "asynInt32")
-  field(INP,  "@asyn($(T_PORT),$(T_ADDR),$(T_TIMEOUT))ADNED_PIXEL_MAP_CTRL")
+  field(INP,  "@asyn($(T_PORT),$(T_ADDR),$(T_TIMEOUT=1))ADTED_PIXEL_MAP_CTRL")
   field(ZNAM, "Disabled")
   field(ONAM, "Enabled")
   field(SCAN, "I/O Intr")

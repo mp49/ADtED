@@ -25,11 +25,12 @@
  */
 
 #include <iostream>
+#include <sstream>
 #include <vector>
 #include <string>
-#include <cstdio>
+//#include <cstdio>
 #include <stdexcept>
-#include <cstring>
+//#include <cstring>
 //#include "unistd.h"
 
 #include "ADtEDFile.h"
@@ -51,7 +52,7 @@ const string ADtEDFile::s_className = "ADtEDFile";
  * 
  * \param fileName The file to read.
  */
-ADtEDFile::ADtEDFile(const string &fileName) 
+ADtEDFile::ADtEDFile(const string &fileName)
 {
   string functionName(s_className + "::" + __func__);
 
@@ -144,15 +145,17 @@ void ADtEDFile::readDataIntoArray(std::vector<T> &vec)
         vec.push_back(value);
         ++index;
       } else {
-        fprintf(stderr, "%s. Stopping due to bad reading in line: %s.\n", functionName.c_str(), line);
+        fprintf(stderr, "%s. Stopping due to bad reading in line: %s.\n", functionName.c_str(), line.c_str());
         throw runtime_error("Could not convert line to int.");
       }
     } else {
-      fprintf(stderr, "%s: Stopping due to whitespace in line: %s.\n", functionName.c_str(), line);
+      fprintf(stderr, "%s: Stopping due to whitespace in line: %s.\n", functionName.c_str(), line.c_str());
       throw runtime_error("Whitespace in file not allowed.");
     }
   }
   
   cout << functionName << ". Read " << index << " lines. Array size: " << vec.size() << endl;
 }
+
+template void ADtEDFile::readDataIntoArray(std::vector<epicsInt32> &vec);
 

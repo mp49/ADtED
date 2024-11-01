@@ -26,6 +26,10 @@ class ADtEDFile {
  public:
   ADtEDFile(const std::string &fileName);
   virtual ~ADtEDFile();
+
+  // Delete the copy constructor (to match std::ifstream)
+  ADtEDFile& operator=(const std::string &fileName) = delete;
+  ADtEDFile(const ADtEDFile&) = delete;
   
   void closeFile(void);
   epicsUInt32 getSize(void);
