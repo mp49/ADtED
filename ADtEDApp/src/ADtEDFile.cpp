@@ -158,4 +158,6 @@ void ADtEDFile::readDataIntoArray(std::vector<T> &vec)
 }
 
 template void ADtEDFile::readDataIntoArray(std::vector<epicsInt32> &vec);
+template void ADtEDFile::readDataIntoArray(std::vector<epicsFloat64> &vec);
+
 
