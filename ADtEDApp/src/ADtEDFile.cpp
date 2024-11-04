@@ -8,17 +8,13 @@
  * of lines in the file. Each line will have a CR
  * and no spaces. Each line corresponds to a pixel 
  * number (with the 2nd line in the file representing
- * the first pixel ID in a detector pixel number range).
+ * the first pixel ID in a detector pixel number 
+ * range).
  *
- * The class provides functions to open, close and read 
- * the file (converting to the specified type). The array (vector) 
- * that is populated is expected to be managed by the calling code.
- * 
- * Much of this was copied from the old ADnED. Various updates 
- * were applied.
- * 
- * TODO: this class could be improved by the use of templated 
- *       functions and the streams and stringstream libraries.
+ * The class provides functions to open, close and 
+ * read the file (converting to the specified type). 
+ * The array (vector) that is populated will be 
+ * managed by the calling code.
  *
  * \author Matt Pearson
  * \date Sept 2024
@@ -28,10 +24,7 @@
 #include <sstream>
 #include <vector>
 #include <string>
-//#include <cstdio>
 #include <stdexcept>
-//#include <cstring>
-//#include "unistd.h"
 
 #include "ADtEDFile.h"
 
@@ -40,8 +33,7 @@ using std::string;
 using std::cout;
 using std::endl;
 
-const epicsUInt32 ADtEDFile::s_ADTEDFILE_MAX_STRING = ADTEDFILE_MAX_STRING;
-const epicsUInt32 ADtEDFile::s_ADTEDFILE_MAX_LINES = 1000000;
+const epicsUInt32 ADtEDFile::s_ADTEDFILE_MAX_LINES = 67108864; //2^26 = 67M
 const epicsUInt32 ADtEDFile::s_ADTEDFILE_STRTOL_BASE = 10;
 const string ADtEDFile::s_className = "ADtEDFile";
 
@@ -72,7 +64,7 @@ ADtEDFile::ADtEDFile(const string &fileName)
     string line;
     std::getline(m_file, line);
     m_size = std::strtoul(line.c_str(), nullptr, s_ADTEDFILE_STRTOL_BASE);
-    if ((errno != ERANGE) && (m_size > 0)) {
+    if ((errno != ERANGE) && (m_size > 0) && (m_size <= s_ADTEDFILE_MAX_LINES)) {
       cout << functionName << ". Expected number of lines: " << m_size << endl;
     } else {
       fprintf(stderr, "%s. Failed to get array size. line: %s\n", functionName.c_str(), line.c_str());
@@ -124,6 +116,12 @@ void ADtEDFile::readDataIntoArray(std::vector<T> &vec)
     while (std::getline(m_file, line)) {
       if (index >= m_size) {
         fprintf(stderr, "%s. More lines than expected. Stopping.\n", functionName.c_str());
+        break;
+      }
+      if (index >= s_ADTEDFILE_MAX_LINES) {
+        // This check is just a safeguard against attempting to load
+        // silly file sizes and potentially crashing a machine. 
+        fprintf(stderr, "%s. Exceeded maximum number of lines. Stopping.\n", functionName.c_str());
         break;
       }
       // Reject any white space or comments

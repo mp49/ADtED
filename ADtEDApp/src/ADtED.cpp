@@ -869,8 +869,8 @@ asynStatus ADtED::writeOctet(asynUser *pasynUser, const char *value,
         file.readDataIntoArray(m_pixelMap);
         if (m_pixelMap.size() != file.getSize()) {
           asynPrint(this->pasynUserSelf, ASYN_TRACE_ERROR,
-                    "%s. Pixel map size mismatch. m_pixelMap.size(): %ld, file.getSize(): %d\n.",
-                    functionName.c_str(), m_pixelMap.size(), file.getSize());
+                    "%s. Pixel map size mismatch. file.getSize(): %d, m_pixelMap.size(): %ld\n.",
+                    functionName.c_str(), file.getSize(), m_pixelMap.size());
           status = asynError;
         } else { 
           status = checkPixelMap();

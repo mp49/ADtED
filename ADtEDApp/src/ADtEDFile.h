@@ -1,7 +1,5 @@
 /**
- * \brief File handling routines for ADtED
- *
- * Very similar to ADnED software.
+ * \brief File handling routines for ADtED.
  *
  * More detailed documentation can be found in the source file.
  *
@@ -18,8 +16,6 @@
 #include <fstream>
 
 #include "epicsTypes.h"
-
-#define ADTEDFILE_MAX_STRING 256
 
 class ADtEDFile {
 
@@ -43,7 +39,6 @@ class ADtEDFile {
   std::string m_fileName;
 
   //Private static const
-  static const epicsUInt32 s_ADTEDFILE_MAX_STRING;
   static const epicsUInt32 s_ADTEDFILE_MAX_LINES;
   static const epicsUInt32 s_ADTEDFILE_STRTOL_BASE;
   static const std::string s_className;
