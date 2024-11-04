@@ -71,9 +71,8 @@ ADtEDFile::ADtEDFile(const string &fileName)
     // Read the first line, which should be the length.
     string line;
     std::getline(m_file, line);
-
     m_size = std::strtoul(line.c_str(), nullptr, s_ADTEDFILE_STRTOL_BASE);
-    if (errno != ERANGE) {
+    if ((errno != ERANGE) && (m_size > 0)) {
       cout << functionName << ". Expected number of lines: " << m_size << endl;
     } else {
       fprintf(stderr, "%s. Failed to get array size. line: %s\n", functionName.c_str(), line.c_str());
@@ -122,45 +121,39 @@ void ADtEDFile::readDataIntoArray(std::vector<T> &vec)
   string functionName(s_className + "::" + __func__);
   
   if (m_file.is_open() && m_size > 0) {
-    
+    while (std::getline(m_file, line)) {
+      if (index >= m_size) {
+        fprintf(stderr, "%s. More lines than expected. Stopping.\n", functionName.c_str());
+        break;
+      }
+      // Reject any white space or comments
+      if ((line.find_first_of(reject) == std::string::npos) && (line.size() > 0)) {
+        std::stringstream ss(line);
+        T value;
+        ss >> value;
+        // Populate array
+        if (!ss.bad() && !ss.fail()) {
+          vec.push_back(value);
+          ++index;
+        } else {
+          fprintf(stderr, "%s. Stopping due to coversion error in line %d: %s.\n",
+                  functionName.c_str(), index+1, line.c_str());
+          throw runtime_error("Could not convert line.");
+        }
+      } else {
+        fprintf(stderr, "%s: Stopping due to rejected character in line %d: %s.\n",
+                functionName.c_str(), index+1, line.c_str());
+        throw runtime_error("Whitespace in file not allowed.");
+      }
+    }
   } else {
     throw runtime_error("No valid file.");
-  }
-  
-  while (std::getline(m_file, line)) {
-    cout << "string " << line << endl;
-    if (index >= m_size) {
-      fprintf(stderr, "%s. More lines than expected. Stopping.\n", functionName.c_str());
-      break;
-    }
-    // Reject any white space or comments
-    size_t pos = 0;
-    pos = line.find_first_of(reject);
-    cout << "pos: " << pos << endl;
-    cout << "npos: " << std::string::npos << endl;
-    if (line.find_first_of(reject) == std::string::npos) {
-      //epicsUInt32 value = std::strtoul(line, nullptr, s_ADTEDFILE_STRTOL_BASE);
-      std::stringstream ss(line);
-      T value;
-      ss >> value;
-      cout << "value " << value << endl;
-      // Populate array
-      if (errno != ERANGE) {
-        vec.push_back(value);
-        ++index;
-      } else {
-        fprintf(stderr, "%s. Stopping due to bad reading in line: %s.\n", functionName.c_str(), line.c_str());
-        throw runtime_error("Could not convert line to int.");
-      }
-    } else {
-      fprintf(stderr, "%s: Stopping due to whitespace in line: %s.\n", functionName.c_str(), line.c_str());
-      throw runtime_error("Whitespace in file not allowed.");
-    }
   }
   
   cout << functionName << ". Read " << index << " lines. Array size: " << vec.size() << endl;
 }
 
+// This will typically be used with Int32 and Float64 data types.
 template void ADtEDFile::readDataIntoArray(std::vector<epicsInt32> &vec);
 template void ADtEDFile::readDataIntoArray(std::vector<epicsFloat64> &vec);
 

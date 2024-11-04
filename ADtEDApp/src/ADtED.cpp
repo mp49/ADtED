@@ -872,9 +872,10 @@ asynStatus ADtED::writeOctet(asynUser *pasynUser, const char *value,
                     "%s. Pixel map size mismatch. m_pixelMap.size(): %ld, file.getSize(): %d\n.",
                     functionName.c_str(), m_pixelMap.size(), file.getSize());
           status = asynError;
-        } 
-	status = checkPixelMap();
+        } else { 
+          status = checkPixelMap();
         }
+      }
     } catch (std::exception &e) {
       asynPrint(this->pasynUserSelf, ASYN_TRACE_ERROR, 
                 "%s. Error parsing pixel mapping file. %s\n",
