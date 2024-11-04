@@ -18,7 +18,8 @@
  * e_asyn_addr::addr_2d = 1 (the fully integrated 2D image)
  * e_asyn_addr::addr_ts = 2 (the series of time-sliced 2D images)
  * e_asyn_addr::addr_t1 = 3 (any single time-sliced image)
- * e_asyn_addr::addr_ts_save = 4 (the series of time-sliced 2D images)
+ * e_asyn_addr::addr_2d_save = 4 (save the fully integrated 2D image)
+ * e_asyn_addr::addr_ts_save = 5 (save the series of time-sliced 2D images)
  *
  * e_asyn_addr::addr_1d/2d/t1 are periodically output during acquisition
  * for the purpose of 1D and 2D visualization. The user can select which 
@@ -29,9 +30,13 @@
  * manually triggered during acquisition and is automatic at the end of 
  * acqusition.
  *
+ * e_asyn_addr::addr_2d_save is used to output the fully integrated 
+ * 2D image for the purpose of file saving. This is optionally automatic 
+ * at the end of acquisition.
+ *
  * e_asyn_addr::addr_ts_save is used to output the entire series of 
  * time-sliced 2D images for the purpose of file saving. This is 
- * automatic at the end of acquisition.
+ * optionally automatic at the end of acquisition.
  * 
  * Seperate addresses are used for e_asyn_addr::addr_ts and
  * e_asyn_addr::addr_ts_save to make it easy to setup the areaDetector
@@ -39,9 +44,10 @@
  * to disable one or the other, and to be able to block on one or the 
  * other plugin chain.
  * 
- * The driver can support UInt16 or UInt32 data types. 16-bit data will
- * be prefered for higher performance (less memory to copy and write
- * to disk, and less disk space used).
+ * The driver can support UInt16 or UInt32 data types for the time 
+ * series 2D image data. 16-bit data will be prefered for higher 
+ * performance (less memory to copy and write to disk, and less 
+ * disk space used).
  * 
  * On a start acquisition all integrated data are reset to zero, and 
  * memory allocation is performed if necessary.  
@@ -233,6 +239,8 @@ ADtED::ADtED(const char *portName, int maxSizeX, int maxSizeY, int maxSize1D, in
   createParam(ADtEDDataT1SelectString,      asynParamInt32,    &ADtEDDataT1Select);  
   createParam(ADtED1DArrayResetString,      asynParamInt32,    &ADtED1DArrayReset);
   createParam(ADtED2DArrayResetString,      asynParamInt32,    &ADtED2DArrayReset);
+  createParam(ADtEDData2DSaveString,        asynParamInt32,    &ADtEDData2DSave);
+  createParam(ADtEDDataTSSaveString,        asynParamInt32,    &ADtEDDataTSSave);
   
   //Initialize non static, non const, data members
   m_acquiring = 0;
@@ -363,6 +371,8 @@ ADtED::ADtED(const char *portName, int maxSizeX, int maxSizeY, int maxSize1D, in
   paramStatus = ((setIntegerParam(ADtEDDataCount, 0) == asynSuccess) && paramStatus);
   paramStatus = ((setIntegerParam(ADtEDDataTSTrigger, 0) == asynSuccess) && paramStatus);
   paramStatus = ((setIntegerParam(ADtEDDataT1Select, 0) == asynSuccess) && paramStatus);
+  paramStatus = ((setIntegerParam(ADtEDData2DSave, 0) == asynSuccess) && paramStatus);
+  paramStatus = ((setIntegerParam(ADtEDDataTSSave, 0) == asynSuccess) && paramStatus);
   // Channel params (0-based)
   for (int chan=0; chan<s_ADTED_MAX_CHANNELS; chan++) {
     paramStatus = ((setIntegerParam(chan, ADtEDSeqCounter, 0) == asynSuccess) && paramStatus);

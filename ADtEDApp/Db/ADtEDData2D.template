@@ -222,3 +222,44 @@ record(longout, "$(P)$(T)2DSlideMax") {
 }
 
 #####################################################################
+# File saving & plugins (listens to NDArray address 4 on port $(T_PORT))
+# These plugins deal with saving the fully integrated 2D image.
+
+substitute "R=$(T)2DSROI:"
+substitute "PORT=$(T_PORT).2DSROI"
+substitute "ADDR=0"
+substitute "NDARRAY_PORT=$(T_PORT)"
+substitute "NDARRAY_ADDR=4"
+substitute "ENABLED=1"
+include "NDROI.template"
+
+substitute "R=$(T)2DTIFF:"
+substitute "PORT=$(T_PORT).2DTIFF"
+substitute "ADDR=0"
+substitute "NDARRAY_PORT=$(T_PORT).2DSROI"
+substitute "NDARRAY_ADDR=0"
+substitute "ENABLED=1"
+include "NDFileTIFF.template"
+
+# ///
+# /// Enable/disable fully integrated 2D file saving when we stop acquisition.
+# ///
+record(bo, "$(P)$(T)2DSave") {
+  field(PINI, "YES")
+  field(DTYP, "asynInt32")
+  field(OUT,  "@asyn($(T_PORT),$(T_ADDR),$(T_TIMEOUT=1))ADTED_2D_SAVE")
+  field(ZNAM, "Disable")
+  field(ONAM, "Enable")
+  info(autosaveFields, "VAL")
+}
+record(bi, "$(P)$(T)2DSave_RBV") {
+  field(DTYP, "asynInt32")
+  field(INP,  "@asyn($(T_PORT),$(T_ADDR),$(T_TIMEOUT=1))ADTED_2D_SAVE")
+  field(ZNAM, "Disabled")
+  field(ONAM, "Enabled")
+  field(SCAN, "I/O Intr")
+}
+
+#####################################################################
+
+

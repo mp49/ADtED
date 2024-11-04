@@ -570,3 +570,42 @@ record(longout, "$(P)$(T)T1SlideMax") {
 
 
 #####################################################################
+# File saving & plugins (listens to NDArray address 5 on port $(T_PORT))
+# These plugins deal with saving the series of time sliced 2D images.
+
+substitute "R=$(T)TSSROI:"
+substitute "PORT=$(T_PORT).TSSROI"
+substitute "ADDR=0"
+substitute "NDARRAY_PORT=$(T_PORT)"
+substitute "NDARRAY_ADDR=5"
+substitute "ENABLED=1"
+include "NDROI.template"
+
+substitute "R=$(T)TSTIFF:"
+substitute "PORT=$(T_PORT).TSTIFF"
+substitute "ADDR=0"
+substitute "NDARRAY_PORT=$(T_PORT).TSSROI"
+substitute "NDARRAY_ADDR=0"
+substitute "ENABLED=1"
+include "NDFileTIFF.template"
+
+# ///
+# /// Enable/disable time sliced 2D file saving when we stop acquisition.
+# ///
+record(bo, "$(P)$(T)TSSave") {
+  field(PINI, "YES")
+  field(DTYP, "asynInt32")
+  field(OUT,  "@asyn($(T_PORT),$(T_ADDR),$(T_TIMEOUT=1))ADTED_TS_SAVE")
+  field(ZNAM, "Disable")
+  field(ONAM, "Enable")
+  info(autosaveFields, "VAL")
+}
+record(bi, "$(P)$(T)TSSave_RBV") {
+  field(DTYP, "asynInt32")
+  field(INP,  "@asyn($(T_PORT),$(T_ADDR),$(T_TIMEOUT=1))ADTED_TS_SAVE")
+  field(ZNAM, "Disabled")
+  field(ONAM, "Enabled")
+  field(SCAN, "I/O Intr")
+}
+
+#####################################################################

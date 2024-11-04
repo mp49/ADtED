@@ -109,6 +109,8 @@
 #define ADtEDDataT1SelectString      "ADTED_T1_SELECT"
 #define ADtED1DArrayResetString      "ADTED_1D_RESET"
 #define ADtED2DArrayResetString      "ADTED_2D_RESET"
+#define ADtEDData2DSaveString        "ADTED_2D_SAVE"
+#define ADtEDDataTSSaveString        "ADTED_TS_SAVE"
 
 extern "C" {
   asynStatus ADtEDConfig(const char *portName, int maxSizeX, int maxSizeY, int maxSizeTOF, int maxSizeTS,
@@ -159,6 +161,7 @@ class ADtED : public ADDriver {
     addr_2d,
     addr_ts,
     addr_t1,
+    addr_2d_save,
     addr_ts_save
   };
   
@@ -334,6 +337,8 @@ class ADtED : public ADDriver {
   int ADtEDDataT1Select;            
   int ADtED1DArrayReset;
   int ADtED2DArrayReset;
+  int ADtEDData2DSave;
+  int ADtEDDataTSSave;
 
 };
 

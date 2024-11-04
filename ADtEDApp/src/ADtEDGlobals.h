@@ -1,6 +1,6 @@
 
 #define ADTED_MAX_STRING_SIZE 256
-#define ADTED_MAX_ADDR 4
+#define ADTED_MAX_ADDR 6
 #define ADTED_MAX_CHANNELS 1 // must not be bigger than ADTED_MAX_ADDR
 #define ADTED_NSEC_TO_SEC 1E9
 #define ADTED_MSEC_TO_SEC 1E3
