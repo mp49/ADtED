@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!--Saved on 2024-11-05 10:21:23 by mkp-->
+<!--Saved on 2024-11-05 14:59:26 by mkp-->
 <display version="2.0.0">
   <name>$(BL) ADtED Details</name>
   <width>2200</width>
@@ -609,43 +609,15 @@
     </widget>
   </widget>
   <widget type="group" version="3.0.0">
-    <name>ADtED Data Plot Screens &amp; Plugin Control</name>
-    <x>885</x>
+    <name>Data Plot Screens &amp; Expert Plugin Control</name>
+    <x>445</x>
     <y>45</y>
-    <width>435</width>
-    <height>375</height>
+    <width>440</width>
+    <height>205</height>
     <font>
       <font name="Default Bold" family="Liberation Sans" style="BOLD" size="14.0">
       </font>
     </font>
-    <widget type="label" version="2.0.0">
-      <name>Label_47</name>
-      <text>Select Time Slice</text>
-      <x>7</x>
-      <y>157</y>
-      <width>120</width>
-      <height>30</height>
-      <horizontal_alignment>2</horizontal_alignment>
-      <vertical_alignment>1</vertical_alignment>
-    </widget>
-    <widget type="textentry" version="3.0.0">
-      <name>Text Entry_13</name>
-      <pv_name>$(P)$(R)T1Select</pv_name>
-      <x>132</x>
-      <y>157</y>
-      <width>120</width>
-      <height>30</height>
-    </widget>
-    <widget type="textupdate" version="2.0.0">
-      <name>Text Update_38</name>
-      <pv_name>$(P)$(R)T1Select_RBV</pv_name>
-      <x>257</x>
-      <y>157</y>
-      <width>120</width>
-      <height>30</height>
-      <horizontal_alignment>1</horizontal_alignment>
-      <vertical_alignment>1</vertical_alignment>
-    </widget>
     <widget type="action_button" version="3.0.0">
       <name>Action Button_5</name>
       <actions>
@@ -655,9 +627,9 @@
           <target>tab</target>
         </action>
       </actions>
-      <x>132</x>
+      <x>167</x>
       <y>12</y>
-      <width>120</width>
+      <width>85</width>
       <tooltip>$(actions)</tooltip>
     </widget>
     <widget type="action_button" version="3.0.0">
@@ -683,9 +655,9 @@
           <target>tab</target>
         </action>
       </actions>
-      <x>132</x>
+      <x>167</x>
       <y>47</y>
-      <width>120</width>
+      <width>85</width>
       <tooltip>$(actions)</tooltip>
     </widget>
     <widget type="action_button" version="3.0.0">
@@ -711,9 +683,9 @@
           <target>tab</target>
         </action>
       </actions>
-      <x>132</x>
+      <x>167</x>
       <y>117</y>
-      <width>120</width>
+      <width>85</width>
       <tooltip>$(actions)</tooltip>
     </widget>
     <widget type="action_button" version="3.0.0">
@@ -739,9 +711,9 @@
           <target>tab</target>
         </action>
       </actions>
-      <x>132</x>
+      <x>167</x>
       <y>82</y>
-      <width>120</width>
+      <width>85</width>
       <tooltip>$(actions)</tooltip>
     </widget>
     <widget type="action_button" version="3.0.0">
@@ -758,115 +730,53 @@
       <width>120</width>
       <tooltip>$(actions)</tooltip>
     </widget>
-    <widget type="textupdate" version="2.0.0">
-      <name>Text Update_54</name>
-      <pv_name>$(P)$(R)TSROIS:TSNumPoints</pv_name>
-      <x>322</x>
-      <y>232</y>
-      <width>55</width>
-      <height>30</height>
-      <horizontal_alignment>1</horizontal_alignment>
-      <vertical_alignment>1</vertical_alignment>
-    </widget>
-    <widget type="textupdate" version="2.0.0">
-      <name>Text Update_55</name>
-      <pv_name>$(P)$(R)TSROIS:TSCurrentPoint</pv_name>
-      <x>257</x>
-      <y>232</y>
-      <width>55</width>
-      <height>30</height>
-      <horizontal_alignment>1</horizontal_alignment>
-      <vertical_alignment>1</vertical_alignment>
-    </widget>
     <widget type="label" version="2.0.0">
-      <name>Label_60</name>
-      <text>Time Slice Series</text>
-      <x>12</x>
-      <y>232</y>
-      <width>115</width>
+      <name>Label_79</name>
+      <text>Time of Flight Array</text>
+      <x>2</x>
+      <y>12</y>
+      <width>160</width>
       <height>30</height>
       <horizontal_alignment>2</horizontal_alignment>
       <vertical_alignment>1</vertical_alignment>
     </widget>
     <widget type="label" version="2.0.0">
-      <name>Label_61</name>
-      <text>/</text>
-      <x>312</x>
-      <y>232</y>
-      <width>10</width>
+      <name>Label_80</name>
+      <text>Fully Integrated Array</text>
+      <x>2</x>
+      <y>47</y>
+      <width>160</width>
       <height>30</height>
-      <horizontal_alignment>1</horizontal_alignment>
+      <horizontal_alignment>2</horizontal_alignment>
       <vertical_alignment>1</vertical_alignment>
     </widget>
-    <widget type="progressbar" version="2.0.0">
-      <name>Progress Bar</name>
-      <pv_name>$(P)$(R)TSProgressBar</pv_name>
-      <x>132</x>
-      <y>267</y>
-      <width>245</width>
+    <widget type="label" version="2.0.0">
+      <name>Label_81</name>
+      <text>Time Slice Series Array</text>
+      <x>2</x>
+      <y>82</y>
+      <width>160</width>
       <height>30</height>
-      <fill_color>
-        <color red="0" green="200" blue="0">
-        </color>
-      </fill_color>
-      <rules>
-        <rule name="Color Rule" prop_id="fill_color" out_exp="false">
-          <exp bool_exp="pv0&lt;pv1">
-            <value>
-              <color name="Button_Background" red="210" green="210" blue="210">
-              </color>
-            </value>
-          </exp>
-          <pv_name>$(P)$(R)TSProgressBar</pv_name>
-          <pv_name>$(P)$(R)TSProgressBar.HOPR</pv_name>
-        </rule>
-      </rules>
+      <horizontal_alignment>2</horizontal_alignment>
+      <vertical_alignment>1</vertical_alignment>
     </widget>
-    <widget type="action_button" version="3.0.0">
-      <name>Action Button_14</name>
-      <actions>
-        <action type="write_pv">
-          <description>Generate Time Slice Series</description>
-          <pv_name>$(pv_name)</pv_name>
-          <value>0</value>
-        </action>
-      </actions>
-      <pv_name>$(P)$(R)TSGo</pv_name>
-      <x>132</x>
-      <y>197</y>
-      <width>245</width>
-      <background_color>
-        <color name="Write_Background" red="128" green="255" blue="255">
-        </color>
-      </background_color>
-      <rules>
-        <rule name="Enable Rule" prop_id="enabled" out_exp="false">
-          <exp bool_exp="pv0==1">
-            <value>false</value>
-          </exp>
-          <pv_name>$(P)$(R)TSROIS:TSAcquiring</pv_name>
-        </rule>
-      </rules>
-      <tooltip>$(actions)</tooltip>
-      <border_alarm_sensitive>false</border_alarm_sensitive>
-    </widget>
-    <widget type="textupdate" version="2.0.0">
-      <name>Text Update_167</name>
-      <pv_name>$(P)$(R)TSROIS:TSAcquiring</pv_name>
-      <x>132</x>
-      <y>232</y>
-      <width>120</width>
+    <widget type="label" version="2.0.0">
+      <name>Label_82</name>
+      <text>Single Time Slice Array</text>
+      <x>2</x>
+      <y>117</y>
+      <width>160</width>
       <height>30</height>
-      <horizontal_alignment>1</horizontal_alignment>
+      <horizontal_alignment>2</horizontal_alignment>
       <vertical_alignment>1</vertical_alignment>
     </widget>
   </widget>
   <widget type="group" version="3.0.0">
     <name>Configuration &amp; Array Sizes</name>
     <x>445</x>
-    <y>45</y>
+    <y>250</y>
     <width>440</width>
-    <height>915</height>
+    <height>920</height>
     <font>
       <font name="Default Bold" family="Liberation Sans" style="BOLD" size="14.0">
       </font>
@@ -1507,10 +1417,10 @@
   </widget>
   <widget type="group" version="3.0.0">
     <name>Array Update Control &amp; Load Statistics</name>
-    <x>1320</x>
+    <x>885</x>
     <y>45</y>
-    <width>440</width>
-    <height>375</height>
+    <width>435</width>
+    <height>340</height>
     <font>
       <font name="Default Bold" family="Liberation Sans" style="BOLD" size="14.0">
       </font>
@@ -1752,9 +1662,9 @@
   <widget type="group" version="3.0.0">
     <name>ADtED Data 2D Size, Binning &amp; Orientation</name>
     <x>885</x>
-    <y>420</y>
+    <y>385</y>
     <width>435</width>
-    <height>540</height>
+    <height>560</height>
     <font>
       <font name="Default Bold" family="Liberation Sans" style="BOLD" size="14.0">
       </font>
@@ -2064,9 +1974,9 @@
   </widget>
   <widget type="group" version="3.0.0">
     <name>Pixel Mapping (Logical ID to Display ID)</name>
-    <x>445</x>
-    <y>960</y>
-    <width>875</width>
+    <x>1320</x>
+    <y>735</y>
+    <width>700</width>
     <height>210</height>
     <font>
       <font name="Default Bold" family="Liberation Sans" style="BOLD" size="14.0">
@@ -2098,7 +2008,7 @@
       <pv_name>$(P)$(R)PixelMapFile</pv_name>
       <x>132</x>
       <y>47</y>
-      <width>565</width>
+      <width>515</width>
       <height>30</height>
       <format>6</format>
     </widget>
@@ -2107,7 +2017,7 @@
       <pv_name>$(P)$(R)PixelMapFile_RBV</pv_name>
       <x>132</x>
       <y>82</y>
-      <width>565</width>
+      <width>515</width>
       <height>30</height>
       <format>6</format>
       <vertical_alignment>1</vertical_alignment>
@@ -2135,7 +2045,7 @@
     <widget type="label" version="2.0.0">
       <name>Label_134</name>
       <text>Print on IOC shell</text>
-      <x>447</x>
+      <x>452</x>
       <y>12</y>
       <width>125</width>
       <height>30</height>
@@ -2152,9 +2062,9 @@
         </action>
       </actions>
       <pv_name>$(P)$(R)PixelMapPrint</pv_name>
-      <x>577</x>
+      <x>582</x>
       <y>12</y>
-      <width>120</width>
+      <width>65</width>
       <background_color>
         <color name="Write_Background" red="128" green="255" blue="255">
         </color>
@@ -2166,8 +2076,8 @@
   <widget type="group" version="3.0.0">
     <name>Fully Integrated 2D File Saving</name>
     <x>1320</x>
-    <y>420</y>
-    <width>750</width>
+    <y>490</y>
+    <width>700</width>
     <height>245</height>
     <font>
       <font name="Default Bold" family="Liberation Sans" style="BOLD" size="14.0">
@@ -2267,16 +2177,15 @@
     </widget>
     <widget type="textentry" version="3.0.0">
       <name>Text Entry_34</name>
-      <pv_name>$(P)$(R)2DTIFF:FileName</pv_name>
+      <pv_name>$(P)$(R)2DTIFF:FileNumber</pv_name>
       <x>582</x>
       <y>87</y>
       <width>65</width>
       <height>30</height>
-      <format>6</format>
     </widget>
     <widget type="label" version="2.0.0">
       <name>Label_57</name>
-      <text>File Number</text>
+      <text>Next File Number</text>
       <x>457</x>
       <y>87</y>
       <width>120</width>
@@ -2325,7 +2234,6 @@
       <width>515</width>
       <height>30</height>
       <format>6</format>
-      <horizontal_alignment>1</horizontal_alignment>
       <vertical_alignment>1</vertical_alignment>
       <border_alarm_sensitive>false</border_alarm_sensitive>
     </widget>
@@ -2343,8 +2251,8 @@
   <widget type="group" version="3.0.0">
     <name>Time Sliced 2D File Saving</name>
     <x>1320</x>
-    <y>665</y>
-    <width>750</width>
+    <y>215</y>
+    <width>700</width>
     <height>275</height>
     <font>
       <font name="Default Bold" family="Liberation Sans" style="BOLD" size="14.0">
@@ -2444,16 +2352,15 @@
     </widget>
     <widget type="textentry" version="3.0.0">
       <name>Text Entry_37</name>
-      <pv_name>$(P)$(R)TSTIFF:FileName</pv_name>
+      <pv_name>$(P)$(R)TSTIFF:FileNumber</pv_name>
       <x>582</x>
       <y>87</y>
       <width>65</width>
       <height>30</height>
-      <format>6</format>
     </widget>
     <widget type="label" version="2.0.0">
       <name>Label_71</name>
-      <text>File Number</text>
+      <text>Next File Number</text>
       <x>457</x>
       <y>87</y>
       <width>120</width>
@@ -2502,7 +2409,6 @@
       <width>515</width>
       <height>30</height>
       <format>6</format>
-      <horizontal_alignment>1</horizontal_alignment>
       <vertical_alignment>1</vertical_alignment>
       <border_alarm_sensitive>false</border_alarm_sensitive>
     </widget>
@@ -2514,6 +2420,147 @@
       <width>110</width>
       <height>30</height>
       <horizontal_alignment>2</horizontal_alignment>
+      <vertical_alignment>1</vertical_alignment>
+    </widget>
+  </widget>
+  <widget type="group" version="3.0.0">
+    <name>Time Slice 2D Visualization Selection &amp; Time Slice Processing Status</name>
+    <x>1320</x>
+    <y>45</y>
+    <width>700</width>
+    <height>170</height>
+    <font>
+      <font name="Default Bold" family="Liberation Sans" style="BOLD" size="14.0">
+      </font>
+    </font>
+    <widget type="label" version="2.0.0">
+      <name>Label_74</name>
+      <text>Select Time Slice</text>
+      <x>7</x>
+      <y>12</y>
+      <width>120</width>
+      <height>30</height>
+      <horizontal_alignment>2</horizontal_alignment>
+      <vertical_alignment>1</vertical_alignment>
+    </widget>
+    <widget type="textentry" version="3.0.0">
+      <name>Text Entry_38</name>
+      <pv_name>$(P)$(R)T1Select</pv_name>
+      <x>132</x>
+      <y>12</y>
+      <width>120</width>
+      <height>30</height>
+    </widget>
+    <widget type="textupdate" version="2.0.0">
+      <name>Text Update_194</name>
+      <pv_name>$(P)$(R)T1Select_RBV</pv_name>
+      <x>257</x>
+      <y>12</y>
+      <width>120</width>
+      <height>30</height>
+      <horizontal_alignment>1</horizontal_alignment>
+      <vertical_alignment>1</vertical_alignment>
+    </widget>
+    <widget type="textupdate" version="2.0.0">
+      <name>Text Update_195</name>
+      <pv_name>$(P)$(R)TSROIS:TSNumPoints</pv_name>
+      <x>572</x>
+      <y>52</y>
+      <width>55</width>
+      <height>30</height>
+      <horizontal_alignment>1</horizontal_alignment>
+      <vertical_alignment>1</vertical_alignment>
+    </widget>
+    <widget type="textupdate" version="2.0.0">
+      <name>Text Update_196</name>
+      <pv_name>$(P)$(R)TSROIS:TSCurrentPoint</pv_name>
+      <x>507</x>
+      <y>52</y>
+      <width>55</width>
+      <height>30</height>
+      <horizontal_alignment>1</horizontal_alignment>
+      <vertical_alignment>1</vertical_alignment>
+    </widget>
+    <widget type="label" version="2.0.0">
+      <name>Label_75</name>
+      <text>Time Slice Series</text>
+      <x>12</x>
+      <y>52</y>
+      <width>115</width>
+      <height>30</height>
+      <horizontal_alignment>2</horizontal_alignment>
+      <vertical_alignment>1</vertical_alignment>
+    </widget>
+    <widget type="label" version="2.0.0">
+      <name>Label_76</name>
+      <text>/</text>
+      <x>562</x>
+      <y>52</y>
+      <width>10</width>
+      <height>30</height>
+      <horizontal_alignment>1</horizontal_alignment>
+      <vertical_alignment>1</vertical_alignment>
+    </widget>
+    <widget type="progressbar" version="2.0.0">
+      <name>Progress Bar_1</name>
+      <pv_name>$(P)$(R)TSProgressBar</pv_name>
+      <x>132</x>
+      <y>87</y>
+      <width>495</width>
+      <height>30</height>
+      <fill_color>
+        <color red="0" green="200" blue="0">
+        </color>
+      </fill_color>
+      <rules>
+        <rule name="Color Rule" prop_id="fill_color" out_exp="false">
+          <exp bool_exp="pv0&lt;pv1">
+            <value>
+              <color name="Button_Background" red="210" green="210" blue="210">
+              </color>
+            </value>
+          </exp>
+          <pv_name>$(P)$(R)TSProgressBar</pv_name>
+          <pv_name>$(P)$(R)TSProgressBar.HOPR</pv_name>
+        </rule>
+      </rules>
+    </widget>
+    <widget type="action_button" version="3.0.0">
+      <name>Action Button_25</name>
+      <actions>
+        <action type="write_pv">
+          <description>Generate Time Slice Series</description>
+          <pv_name>$(pv_name)</pv_name>
+          <value>0</value>
+        </action>
+      </actions>
+      <pv_name>$(P)$(R)TSGo</pv_name>
+      <x>132</x>
+      <y>52</y>
+      <width>245</width>
+      <background_color>
+        <color name="Write_Background" red="128" green="255" blue="255">
+        </color>
+      </background_color>
+      <rules>
+        <rule name="Enable Rule" prop_id="enabled" out_exp="false">
+          <exp bool_exp="pv0==1">
+            <value>false</value>
+          </exp>
+          <pv_name>$(P)$(R)TSROIS:TSAcquiring</pv_name>
+        </rule>
+      </rules>
+      <tooltip>$(actions)</tooltip>
+      <border_alarm_sensitive>false</border_alarm_sensitive>
+    </widget>
+    <widget type="textupdate" version="2.0.0">
+      <name>Text Update_197</name>
+      <pv_name>$(P)$(R)TSROIS:TSAcquiring</pv_name>
+      <x>382</x>
+      <y>52</y>
+      <width>120</width>
+      <height>30</height>
+      <horizontal_alignment>1</horizontal_alignment>
       <vertical_alignment>1</vertical_alignment>
     </widget>
   </widget>

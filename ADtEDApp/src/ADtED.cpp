@@ -2106,7 +2106,7 @@ void ADtED::generateNDArrays(NDDataType_t dataType, const std::vector<T> &vec_1d
   getIntegerParam(ADtED2DSize, &size_2d);
   getIntegerParam(ADtEDTSSize, &size_ts);
   getIntegerParam(ADtEDData2DSave, &save_2d);
-  getIntegerParam(ADtEDData2DSave, &save_2d);
+  getIntegerParam(ADtEDDataTSSave, &save_ts);
   
   
   // 1D TOF data (addr e_asyn_addr::addr_1d)
@@ -2119,13 +2119,13 @@ void ADtED::generateNDArrays(NDDataType_t dataType, const std::vector<T> &vec_1d
   }
   // Time sliced 2D image data (addr e_asyn_addr::addr_ts)
   if (alloc_ts && (trigger_ts || stopping)) {
-    printf("%s. Time slice arrays output starting...\n", functionName.c_str());
+    printf("%s. Processing time sliced 2D arrays...\n", functionName.c_str());
     for (int ts=0; ts<size_ts; ++ts) {
       int offset = ts * size_2d;
       generateNDArray(size_x, size_y, dataType, vec_ts, offset, arrayCounter, e_asyn_addr::addr_ts, nowTime);
       //epicsThreadSleep(1); // Uncomment this is to test slow output
     }
-    printf("%s. Time slice arrays output complete.\n", functionName.c_str());
+    printf("%s. Processed time sliced 2D arrays.\n", functionName.c_str());
   }
   // Single time slice from the series of 2D image data (addr e_asyn_addr::addr_t1)
   if (alloc_ts) {
@@ -2134,19 +2134,20 @@ void ADtED::generateNDArrays(NDDataType_t dataType, const std::vector<T> &vec_1d
   }
   // Save fully integrated 2D image data (addr e_asyn_addr::addr_2d_save)
   if (alloc_2d && stopping && save_2d) {
+    printf("%s. Saving fully integrated 2D array...\n", functionName.c_str());
     generateNDArray(size_x, size_y, NDUInt32, vec_2d, 0, arrayCounter, e_asyn_addr::addr_2d_save, nowTime);
     printf("%s. Saved fully integrated 2D array.\n", functionName.c_str());
   }
   // Save time sliced 2D image data (addr e_asyn_addr::addr_ts_addr)
-  /*if (alloc_ts && stopping && save_ts) {
-    printf("%s. Saving time slice arrays...\n", functionName.c_str());
+  if (alloc_ts && stopping && save_ts) {
+    printf("%s. Saving time sliced 2D arrays...\n", functionName.c_str());
     for (int ts=0; ts<size_ts; ++ts) {
       int offset = ts * size_2d;
       generateNDArray(size_x, size_y, dataType, vec_ts, offset, arrayCounter, e_asyn_addr::addr_ts_save, nowTime);
       //epicsThreadSleep(1); // Uncomment this is to test slow output
     }
-    printf("%s. Saved time slice arrays.\n", functionName.c_str());
-    }*/
+    printf("%s. Saved time sliced 2D arrays.\n", functionName.c_str());
+  }
   
   
 }
