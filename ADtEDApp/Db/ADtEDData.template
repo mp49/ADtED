@@ -138,7 +138,8 @@ record(bi, "$(P)$(T)Count_RBV") {
 # These records provide support for setting the 2DROI, T1ROI and TSROI
 # size, binning and reverse parameters. These are set in the first ROI
 # plugin in each plugin chain. Some of these records redefine some
-# from ADBase.
+# from ADBase. We also set the file saving ROI plugin parameters,
+# which are 2DSROI and TSSROI.
 
 # ///
 # /// Control the divisor scale
@@ -159,6 +160,8 @@ record(dfanout, "$(P)$(T)EnableScaleFan") {
   field(OUTA, "$(P)$(T)2DROI:EnableScale PP")
   field(OUTB, "$(P)$(T)T1ROI:EnableScale PP")
   field(OUTC, "$(P)$(T)TSROI:EnableScale PP")
+  field(OUTD, "$(P)$(T)2DSROI:EnableScale PP")
+  field(OUTE, "$(P)$(T)TSSROI:EnableScale PP")        
 }
 
 # ///
@@ -178,6 +181,8 @@ record(dfanout, "$(P)$(T)ScaleFan") {
   field(OUTA, "$(P)$(T)2DROI:Scale PP")
   field(OUTB, "$(P)$(T)T1ROI:Scale PP")
   field(OUTC, "$(P)$(T)TSROI:Scale PP")
+  field(OUTD, "$(P)$(T)2DSROI:Scale PP")
+  field(OUTE, "$(P)$(T)TSSROI:Scale PP")
 }
 
 # ///
@@ -200,6 +205,8 @@ record(dfanout, "$(P)$(T)BinXFan") {
   field(OUTA, "$(P)$(T)2DROI:BinX PP")
   field(OUTB, "$(P)$(T)T1ROI:BinX PP")
   field(OUTC, "$(P)$(T)TSROI:BinX PP")
+  field(OUTD, "$(P)$(T)2DSROI:BinX PP")
+  field(OUTE, "$(P)$(T)TSSROI:BinX PP")
 }
 record(longout, "$(P)$(T)BinXDRVH") {
   field(OMSL, "closed_loop")
@@ -227,6 +234,8 @@ record(dfanout, "$(P)$(T)BinYFan") {
   field(OUTA, "$(P)$(T)2DROI:BinY PP")
   field(OUTB, "$(P)$(T)T1ROI:BinY PP")
   field(OUTC, "$(P)$(T)TSROI:BinY PP")
+  field(OUTD, "$(P)$(T)2DSROI:BinY PP")
+  field(OUTE, "$(P)$(T)TSSROI:BinY PP")
 }
 record(longout, "$(P)$(T)BinYDRVH") {
   field(OMSL, "closed_loop")
@@ -255,6 +264,8 @@ record(dfanout, "$(P)$(T)ReverseXFan") {
   field(OUTA, "$(P)$(T)2DROI:ReverseX PP")
   field(OUTB, "$(P)$(T)T1ROI:ReverseX PP")
   field(OUTC, "$(P)$(T)TSROI:ReverseX PP")
+  field(OUTD, "$(P)$(T)2DSROI:ReverseX PP")
+  field(OUTE, "$(P)$(T)TSSROI:ReverseX PP")
 }
 
 # ///
@@ -278,6 +289,8 @@ record(dfanout, "$(P)$(T)ReverseYFan") {
   field(OUTA, "$(P)$(T)2DROI:ReverseY PP")
   field(OUTB, "$(P)$(T)T1ROI:ReverseY PP")
   field(OUTC, "$(P)$(T)TSROI:ReverseY PP")
+  field(OUTD, "$(P)$(T)2DSROI:ReverseY PP")
+  field(OUTE, "$(P)$(T)TSSROI:ReverseY PP")
 }
 
 # ///
@@ -300,6 +313,8 @@ record(dfanout, "$(P)$(T)MinXFan") {
   field(OUTA, "$(P)$(T)2DROI:MinX PP")
   field(OUTB, "$(P)$(T)T1ROI:MinX PP")
   field(OUTC, "$(P)$(T)TSROI:MinX PP")
+  field(OUTD, "$(P)$(T)2DSROI:MinX PP")
+  field(OUTE, "$(P)$(T)TSSROI:MinX PP")
 }
 record(longout, "$(P)$(T)MinXDRVH") {
   field(OMSL, "closed_loop")
@@ -327,6 +342,8 @@ record(dfanout, "$(P)$(T)MinYFan") {
   field(OUTA, "$(P)$(T)2DROI:MinY PP")
   field(OUTB, "$(P)$(T)T1ROI:MinY PP")
   field(OUTC, "$(P)$(T)TSROI:MinY PP")
+  field(OUTD, "$(P)$(T)2DSROI:MinY PP")
+  field(OUTE, "$(P)$(T)TSSROI:MinY PP")
 }
 record(longout, "$(P)$(T)MinYDRVH") {
   field(OMSL, "closed_loop")
@@ -354,6 +371,8 @@ record(dfanout, "$(P)$(T)SizeXFan") {
   field(OUTA, "$(P)$(T)2DROI:SizeX PP")
   field(OUTB, "$(P)$(T)T1ROI:SizeX PP")
   field(OUTC, "$(P)$(T)TSROI:SizeX PP")
+  field(OUTD, "$(P)$(T)2DSROI:SizeX PP")
+  field(OUTE, "$(P)$(T)TSSROI:SizeX PP")
 }
 record(longout, "$(P)$(T)SizeXDRVH") {
   field(OMSL, "closed_loop")
@@ -381,6 +400,8 @@ record(dfanout, "$(P)$(T)SizeYFan") {
   field(OUTA, "$(P)$(T)2DROI:SizeY PP")
   field(OUTB, "$(P)$(T)T1ROI:SizeY PP")
   field(OUTC, "$(P)$(T)TSROI:SizeY PP")
+  field(OUTD, "$(P)$(T)2DSROI:SizeY PP")
+  field(OUTE, "$(P)$(T)TSSROI:SizeY PP")
 }
 record(longout, "$(P)$(T)SizeYDRVH") {
   field(OMSL, "closed_loop")
