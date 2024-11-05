@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!--Saved on 2024-11-05 16:37:16 by mkp-->
+<!--Saved on 2024-11-05 17:26:00 by mkp-->
 <display version="2.0.0">
   <name>$(BL) ADtED Details</name>
   <width>2200</width>
@@ -2422,6 +2422,60 @@
       <horizontal_alignment>2</horizontal_alignment>
       <vertical_alignment>1</vertical_alignment>
     </widget>
+    <widget type="progressbar" version="2.0.0">
+      <name>Progress Bar_2</name>
+      <pv_name>$(P)$(R)TSSaveBar</pv_name>
+      <x>132</x>
+      <y>192</y>
+      <width>390</width>
+      <height>30</height>
+      <fill_color>
+        <color red="0" green="200" blue="0">
+        </color>
+      </fill_color>
+      <rules>
+        <rule name="Color Rule" prop_id="fill_color" out_exp="false">
+          <exp bool_exp="pv0&lt;pv1">
+            <value>
+              <color name="Button_Background" red="210" green="210" blue="210">
+              </color>
+            </value>
+          </exp>
+          <pv_name>$(P)$(R)TSSaveBar</pv_name>
+          <pv_name>$(P)$(R)TSSaveBar.HOPR</pv_name>
+        </rule>
+      </rules>
+    </widget>
+    <widget type="textupdate" version="2.0.0">
+      <name>Text Update_198</name>
+      <pv_name>$(P)$(R)TSSize_RBV</pv_name>
+      <x>592</x>
+      <y>192</y>
+      <width>55</width>
+      <height>30</height>
+      <horizontal_alignment>1</horizontal_alignment>
+      <vertical_alignment>1</vertical_alignment>
+    </widget>
+    <widget type="textupdate" version="2.0.0">
+      <name>Text Update_199</name>
+      <pv_name>$(P)$(R)TSTIFF:ArrayCounter_RBV</pv_name>
+      <x>527</x>
+      <y>192</y>
+      <width>55</width>
+      <height>30</height>
+      <horizontal_alignment>1</horizontal_alignment>
+      <vertical_alignment>1</vertical_alignment>
+    </widget>
+    <widget type="label" version="2.0.0">
+      <name>Label_83</name>
+      <text>/</text>
+      <x>582</x>
+      <y>192</y>
+      <width>10</width>
+      <height>30</height>
+      <horizontal_alignment>1</horizontal_alignment>
+      <vertical_alignment>1</vertical_alignment>
+    </widget>
   </widget>
   <widget type="group" version="3.0.0">
     <name>Time Slice 2D Visualization Selection &amp; Time Slice Processing Status</name>
@@ -2464,8 +2518,8 @@
     <widget type="textupdate" version="2.0.0">
       <name>Text Update_195</name>
       <pv_name>$(P)$(R)TSROIS:TSNumPoints</pv_name>
-      <x>572</x>
-      <y>52</y>
+      <x>592</x>
+      <y>87</y>
       <width>55</width>
       <height>30</height>
       <horizontal_alignment>1</horizontal_alignment>
@@ -2474,8 +2528,8 @@
     <widget type="textupdate" version="2.0.0">
       <name>Text Update_196</name>
       <pv_name>$(P)$(R)TSROIS:TSCurrentPoint</pv_name>
-      <x>507</x>
-      <y>52</y>
+      <x>527</x>
+      <y>87</y>
       <width>55</width>
       <height>30</height>
       <horizontal_alignment>1</horizontal_alignment>
@@ -2494,8 +2548,8 @@
     <widget type="label" version="2.0.0">
       <name>Label_76</name>
       <text>/</text>
-      <x>562</x>
-      <y>52</y>
+      <x>582</x>
+      <y>87</y>
       <width>10</width>
       <height>30</height>
       <horizontal_alignment>1</horizontal_alignment>
@@ -2506,7 +2560,7 @@
       <pv_name>$(P)$(R)TSProgressBar</pv_name>
       <x>132</x>
       <y>87</y>
-      <width>495</width>
+      <width>390</width>
       <height>30</height>
       <fill_color>
         <color red="0" green="200" blue="0">
@@ -2558,7 +2612,7 @@
       <pv_name>$(P)$(R)TSROIS:TSAcquiring</pv_name>
       <x>382</x>
       <y>52</y>
-      <width>120</width>
+      <width>140</width>
       <height>30</height>
       <horizontal_alignment>1</horizontal_alignment>
       <vertical_alignment>1</vertical_alignment>

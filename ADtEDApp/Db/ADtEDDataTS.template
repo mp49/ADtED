@@ -81,6 +81,7 @@ include "NDROIStatN.template"
 record(dfanout, "$(P)$(T)ResetTSPlugins") {
   field(VAL, "1")
   field(OUTA, "$(P)$(T)TSROIS:ResetAll PP")
+  field(FLNK, "$(P)$(T)ResetTSSPlugins")
 }
 
 #####################################################################
@@ -441,6 +442,7 @@ record(dfanout, "$(P)$(T)TSSyncSize") {
   field(DOL, "$(P)$(T)TSSize_RBV CP MS")
   field(OUTA, "$(P)$(T)TSROIS:TSNumPoints PP")
   field(OUTB, "$(P)$(T)TSProgressBar.HOPR PP")
+  field(OUTC, "$(P)$(T)TSSaveBar.HOPR PP")
   field(FLNK, "$(P)$(T)TSSyncSize2")
 }
 record(calcout, "$(P)$(T)TSSyncSize2") {
@@ -606,6 +608,24 @@ record(bi, "$(P)$(T)TSSave_RBV") {
   field(ZNAM, "Disabled")
   field(ONAM, "Enabled")
   field(SCAN, "I/O Intr")
+}
+
+# ///
+# /// This is triggered as part of the overall Start
+# /// via the $(P)$(T)ResetTSPlugins record.
+# ///
+record(dfanout, "$(P)$(T)ResetTSSPlugins") {
+  field(VAL, "0")
+  field(OUTA, "$(P)$(T)TSTIFF:ArrayCounter PP")
+}
+
+# ///
+# /// File saving progress
+# /// HOPR is set via $(P)$(T)TSSyncSize
+# ///
+record(longin, "$(P)$(T)TSSaveBar") {
+  field(INP, "$(P)$(T)TSTIFF:ArrayCounter_RBV CP MS")
+  field(LOPR, "0")
 }
 
 #####################################################################
