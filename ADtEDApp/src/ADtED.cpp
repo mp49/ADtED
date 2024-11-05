@@ -2070,13 +2070,15 @@ void ADtED::frameTask(void)
  * This function should be called from the frameTask thread to output the NDArray objects.
  * The mutex lock does not have to be held when calling this function. 
  * 
- * \param dataType The data type (16bit or 32bit) of the time series vector. We need this for the callback function.
+ * \param dataType The data type (16bit or 32bit) of the time series vector 
+ *                 (needed for NDArray callback function). 
  * \param vec_1d The 1D array (data type T)
  * \param vec_2d The 2D array (data type T)
  * \param vec_ts The 2D time sliced array (data type E)
  * \param arrayCounter The counter index to use for the NDArray
  * \param nowTime The time to use for the NDArray
- * \param stopping A flag to indicate if we are stopping acquisition (this triggers time-sliced array output)
+ * \param stopping A flag to indicate if we are stopping acquisition 
+ *                 (this triggers time-sliced array output & file saving)
  * \
  */
 template <typename T, typename E>
@@ -2108,47 +2110,37 @@ void ADtED::generateNDArrays(NDDataType_t dataType, const std::vector<T> &vec_1d
   getIntegerParam(ADtEDData2DSave, &save_2d);
   getIntegerParam(ADtEDDataTSSave, &save_ts);
   
-  
-  // 1D TOF data (addr e_asyn_addr::addr_1d)
   if (alloc_1d) {
     generateNDArray(vec_1d.size(), 0, NDUInt32, vec_1d, 0, arrayCounter, e_asyn_addr::addr_1d, nowTime);
   }
-  // Fully integrated 2D image data (addr e_asyn_addr::addr_2d)
   if (alloc_2d) {
     generateNDArray(size_x, size_y, NDUInt32, vec_2d, 0, arrayCounter, e_asyn_addr::addr_2d, nowTime);
   }
-  // Time sliced 2D image data (addr e_asyn_addr::addr_ts)
   if (alloc_ts && (trigger_ts || stopping)) {
-    printf("%s. Processing time sliced 2D arrays...\n", functionName.c_str());
+    cout << functionName << ". Generating time sliced 2D arrays..." << endl;
     for (int ts=0; ts<size_ts; ++ts) {
       int offset = ts * size_2d;
       generateNDArray(size_x, size_y, dataType, vec_ts, offset, arrayCounter, e_asyn_addr::addr_ts, nowTime);
-      //epicsThreadSleep(1); // Uncomment this is to test slow output
     }
-    printf("%s. Processed time sliced 2D arrays.\n", functionName.c_str());
+    cout << functionName << ". Finished generating time sliced 2D arrays." << endl;
   }
-  // Single time slice from the series of 2D image data (addr e_asyn_addr::addr_t1)
   if (alloc_ts) {
     int offset = size_2d * select_t1;
     generateNDArray(size_x, size_y, dataType, vec_ts, offset, arrayCounter, e_asyn_addr::addr_t1, nowTime); 
   }
-  // Save fully integrated 2D image data (addr e_asyn_addr::addr_2d_save)
   if (alloc_2d && stopping && save_2d) {
-    printf("%s. Saving fully integrated 2D array...\n", functionName.c_str());
+    cout << functionName << ". Saving fully integrated 2D array..." << endl;
     generateNDArray(size_x, size_y, NDUInt32, vec_2d, 0, arrayCounter, e_asyn_addr::addr_2d_save, nowTime);
-    printf("%s. Saved fully integrated 2D array.\n", functionName.c_str());
+    cout << functionName << ". Saved fully integrated 2D array." << endl;
   }
-  // Save time sliced 2D image data (addr e_asyn_addr::addr_ts_addr)
   if (alloc_ts && stopping && save_ts) {
-    printf("%s. Saving time sliced 2D arrays...\n", functionName.c_str());
+    cout << functionName << ". Saving time sliced 2D arrays..." << endl;
     for (int ts=0; ts<size_ts; ++ts) {
       int offset = ts * size_2d;
       generateNDArray(size_x, size_y, dataType, vec_ts, offset, arrayCounter, e_asyn_addr::addr_ts_save, nowTime);
-      //epicsThreadSleep(1); // Uncomment this is to test slow output
     }
-    printf("%s. Saved time sliced 2D arrays.\n", functionName.c_str());
+    cout << functionName << ". Saved time sliced 2D arrays." << endl;
   }
-  
   
 }
 
