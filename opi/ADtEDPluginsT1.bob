@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!--Saved on 2024-10-10 14:15:17 by mkp-->
+<!--Saved on 2024-11-05 11:00:02 by mkp-->
 <display version="2.0.0">
   <name>$(BL) ADtED T1 Plugins</name>
   <width>1800</width>
@@ -114,7 +114,7 @@
       <name>Label_34</name>
       <text>Queue Size</text>
       <x>62</x>
-      <y>402</y>
+      <y>437</y>
       <width>135</width>
       <height>30</height>
       <horizontal_alignment>2</horizontal_alignment>
@@ -124,7 +124,7 @@
       <name>Label_37</name>
       <text>Queue Free</text>
       <x>62</x>
-      <y>437</y>
+      <y>472</y>
       <width>135</width>
       <height>30</height>
       <horizontal_alignment>2</horizontal_alignment>
@@ -134,7 +134,7 @@
       <name>Text Update_32</name>
       <pv_name>$(P)$(R)T1COD:QueueFree</pv_name>
       <x>202</x>
-      <y>437</y>
+      <y>472</y>
       <width>80</width>
       <height>30</height>
       <vertical_alignment>1</vertical_alignment>
@@ -143,7 +143,7 @@
       <name>Label_38</name>
       <text>Queue Use</text>
       <x>62</x>
-      <y>472</y>
+      <y>507</y>
       <width>135</width>
       <height>30</height>
       <horizontal_alignment>2</horizontal_alignment>
@@ -153,7 +153,7 @@
       <name>Text Update_33</name>
       <pv_name>$(P)$(R)T1COD:QueueUse</pv_name>
       <x>202</x>
-      <y>472</y>
+      <y>507</y>
       <width>80</width>
       <height>30</height>
       <vertical_alignment>1</vertical_alignment>
@@ -162,7 +162,7 @@
       <name>Text Update_59</name>
       <pv_name>$(P)$(R)T1COD:QueueSize_RBV</pv_name>
       <x>202</x>
-      <y>402</y>
+      <y>437</y>
       <width>80</width>
       <height>30</height>
       <vertical_alignment>1</vertical_alignment>
@@ -171,7 +171,7 @@
       <name>Label_70</name>
       <text>Array Rate</text>
       <x>62</x>
-      <y>542</y>
+      <y>577</y>
       <width>135</width>
       <height>30</height>
       <horizontal_alignment>2</horizontal_alignment>
@@ -181,7 +181,7 @@
       <name>Text Update_60</name>
       <pv_name>$(P)$(R)T1COD:ArrayRate_RBV</pv_name>
       <x>202</x>
-      <y>542</y>
+      <y>577</y>
       <width>80</width>
       <height>30</height>
       <vertical_alignment>1</vertical_alignment>
@@ -190,7 +190,7 @@
       <name>Label_71</name>
       <text>Execution Time</text>
       <x>62</x>
-      <y>507</y>
+      <y>542</y>
       <width>135</width>
       <height>30</height>
       <horizontal_alignment>2</horizontal_alignment>
@@ -200,7 +200,7 @@
       <name>Text Update_61</name>
       <pv_name>$(P)$(R)T1COD:ExecutionTime_RBV</pv_name>
       <x>202</x>
-      <y>507</y>
+      <y>542</y>
       <width>80</width>
       <height>30</height>
       <vertical_alignment>1</vertical_alignment>
@@ -351,7 +351,7 @@
       <name>Label_80</name>
       <text>Codec Status</text>
       <x>62</x>
-      <y>332</y>
+      <y>367</y>
       <width>135</width>
       <height>30</height>
       <horizontal_alignment>2</horizontal_alignment>
@@ -361,7 +361,7 @@
       <name>Text Update_70</name>
       <pv_name>$(P)$(R)T1COD:CodecStatus</pv_name>
       <x>202</x>
-      <y>332</y>
+      <y>367</y>
       <width>80</width>
       <height>30</height>
       <vertical_alignment>1</vertical_alignment>
@@ -370,7 +370,7 @@
       <name>Label_77</name>
       <text>Compression Factor</text>
       <x>62</x>
-      <y>367</y>
+      <y>402</y>
       <width>135</width>
       <height>30</height>
       <horizontal_alignment>2</horizontal_alignment>
@@ -380,7 +380,7 @@
       <name>Text Update_67</name>
       <pv_name>$(P)$(R)T1COD:CompFactor_RBV</pv_name>
       <x>202</x>
-      <y>367</y>
+      <y>402</y>
       <width>80</width>
       <height>30</height>
       <show_units>false</show_units>
@@ -399,9 +399,28 @@
         </action>
       </actions>
       <x>202</x>
-      <y>577</y>
+      <y>612</y>
       <width>80</width>
       <tooltip>$(actions)</tooltip>
+    </widget>
+    <widget type="label" version="2.0.0">
+      <name>Label_79</name>
+      <text>Blocking Callbacks</text>
+      <x>57</x>
+      <y>332</y>
+      <width>140</width>
+      <height>30</height>
+      <horizontal_alignment>2</horizontal_alignment>
+      <vertical_alignment>1</vertical_alignment>
+    </widget>
+    <widget type="textupdate" version="2.0.0">
+      <name>Text Update_112</name>
+      <pv_name>$(P)$(R)T1COD:BlockingCallbacks_RBV</pv_name>
+      <x>202</x>
+      <y>332</y>
+      <width>80</width>
+      <height>30</height>
+      <vertical_alignment>1</vertical_alignment>
     </widget>
   </widget>
   <widget type="group" version="3.0.0">
@@ -482,7 +501,7 @@
       <name>Label_72</name>
       <text>Queue Size</text>
       <x>82</x>
-      <y>262</y>
+      <y>297</y>
       <width>115</width>
       <height>30</height>
       <horizontal_alignment>2</horizontal_alignment>
@@ -492,7 +511,7 @@
       <name>Label_73</name>
       <text>Queue Free</text>
       <x>82</x>
-      <y>297</y>
+      <y>332</y>
       <width>115</width>
       <height>30</height>
       <horizontal_alignment>2</horizontal_alignment>
@@ -502,7 +521,7 @@
       <name>Text Update_62</name>
       <pv_name>$(P)$(R)T1PVA:QueueFree</pv_name>
       <x>202</x>
-      <y>297</y>
+      <y>332</y>
       <width>80</width>
       <height>30</height>
       <vertical_alignment>1</vertical_alignment>
@@ -511,7 +530,7 @@
       <name>Label_74</name>
       <text>Queue Use</text>
       <x>82</x>
-      <y>332</y>
+      <y>367</y>
       <width>115</width>
       <height>30</height>
       <horizontal_alignment>2</horizontal_alignment>
@@ -521,7 +540,7 @@
       <name>Text Update_63</name>
       <pv_name>$(P)$(R)T1PVA:QueueUse</pv_name>
       <x>202</x>
-      <y>332</y>
+      <y>367</y>
       <width>80</width>
       <height>30</height>
       <vertical_alignment>1</vertical_alignment>
@@ -530,7 +549,7 @@
       <name>Text Update_64</name>
       <pv_name>$(P)$(R)T1PVA:QueueSize_RBV</pv_name>
       <x>202</x>
-      <y>262</y>
+      <y>297</y>
       <width>80</width>
       <height>30</height>
       <vertical_alignment>1</vertical_alignment>
@@ -539,7 +558,7 @@
       <name>Label_75</name>
       <text>Array Rate</text>
       <x>82</x>
-      <y>402</y>
+      <y>437</y>
       <width>115</width>
       <height>30</height>
       <horizontal_alignment>2</horizontal_alignment>
@@ -549,7 +568,7 @@
       <name>Text Update_65</name>
       <pv_name>$(P)$(R)T1PVA:ArrayRate_RBV</pv_name>
       <x>202</x>
-      <y>402</y>
+      <y>437</y>
       <width>80</width>
       <height>30</height>
       <vertical_alignment>1</vertical_alignment>
@@ -558,7 +577,7 @@
       <name>Label_76</name>
       <text>Execution Time</text>
       <x>82</x>
-      <y>367</y>
+      <y>402</y>
       <width>115</width>
       <height>30</height>
       <horizontal_alignment>2</horizontal_alignment>
@@ -568,7 +587,7 @@
       <name>Text Update_66</name>
       <pv_name>$(P)$(R)T1PVA:ExecutionTime_RBV</pv_name>
       <x>202</x>
-      <y>367</y>
+      <y>402</y>
       <width>80</width>
       <height>30</height>
       <vertical_alignment>1</vertical_alignment>
@@ -586,7 +605,7 @@
         </action>
       </actions>
       <x>202</x>
-      <y>437</y>
+      <y>472</y>
       <width>80</width>
       <tooltip>$(actions)</tooltip>
     </widget>
@@ -702,10 +721,29 @@
       <vertical_alignment>1</vertical_alignment>
       <border_alarm_sensitive>false</border_alarm_sensitive>
     </widget>
+    <widget type="label" version="2.0.0">
+      <name>Label_81</name>
+      <text>Blocking Callbacks</text>
+      <x>57</x>
+      <y>262</y>
+      <width>140</width>
+      <height>30</height>
+      <horizontal_alignment>2</horizontal_alignment>
+      <vertical_alignment>1</vertical_alignment>
+    </widget>
+    <widget type="textupdate" version="2.0.0">
+      <name>Text Update_113</name>
+      <pv_name>$(P)$(R)T1PVA:BlockingCallbacks_RBV</pv_name>
+      <x>202</x>
+      <y>262</y>
+      <width>80</width>
+      <height>30</height>
+      <vertical_alignment>1</vertical_alignment>
+    </widget>
   </widget>
   <widget type="label" version="2.0.0">
     <name>Label</name>
-    <text>ADtED Timepix Fully Integrated 2D Expert Plugin Control - $(P)$(R)</text>
+    <text>ADtED Timepix Single Time Slice 2D Expert Plugin Control - $(P)$(R)</text>
     <x>5</x>
     <y>5</y>
     <width>1000</width>
@@ -795,7 +833,7 @@
       <name>Text Update_73</name>
       <pv_name>$(P)$(R)T1ROI:QueueSize_RBV</pv_name>
       <x>202</x>
-      <y>262</y>
+      <y>297</y>
       <width>80</width>
       <height>30</height>
       <vertical_alignment>1</vertical_alignment>
@@ -804,7 +842,7 @@
       <name>Text Update_74</name>
       <pv_name>$(P)$(R)T1ROI:QueueFree</pv_name>
       <x>202</x>
-      <y>297</y>
+      <y>332</y>
       <width>80</width>
       <height>30</height>
       <vertical_alignment>1</vertical_alignment>
@@ -813,7 +851,7 @@
       <name>Text Update_75</name>
       <pv_name>$(P)$(R)T1ROI:QueueUse</pv_name>
       <x>202</x>
-      <y>332</y>
+      <y>367</y>
       <width>80</width>
       <height>30</height>
       <vertical_alignment>1</vertical_alignment>
@@ -822,7 +860,7 @@
       <name>Text Update_76</name>
       <pv_name>$(P)$(R)T1ROI:ExecutionTime_RBV</pv_name>
       <x>202</x>
-      <y>367</y>
+      <y>402</y>
       <width>80</width>
       <height>30</height>
       <vertical_alignment>1</vertical_alignment>
@@ -831,7 +869,7 @@
       <name>Text Update_77</name>
       <pv_name>$(P)$(R)T1ROI:ArrayRate_RBV</pv_name>
       <x>202</x>
-      <y>402</y>
+      <y>437</y>
       <width>80</width>
       <height>30</height>
       <vertical_alignment>1</vertical_alignment>
@@ -840,7 +878,7 @@
       <name>Label_50</name>
       <text>Queue Size</text>
       <x>92</x>
-      <y>262</y>
+      <y>297</y>
       <width>105</width>
       <height>30</height>
       <horizontal_alignment>2</horizontal_alignment>
@@ -850,7 +888,7 @@
       <name>Label_51</name>
       <text>Queue Free</text>
       <x>92</x>
-      <y>297</y>
+      <y>332</y>
       <width>105</width>
       <height>30</height>
       <horizontal_alignment>2</horizontal_alignment>
@@ -860,7 +898,7 @@
       <name>Label_52</name>
       <text>Queue Use</text>
       <x>92</x>
-      <y>332</y>
+      <y>367</y>
       <width>105</width>
       <height>30</height>
       <horizontal_alignment>2</horizontal_alignment>
@@ -870,7 +908,7 @@
       <name>Label_83</name>
       <text>Execution Time</text>
       <x>92</x>
-      <y>367</y>
+      <y>402</y>
       <width>105</width>
       <height>30</height>
       <horizontal_alignment>2</horizontal_alignment>
@@ -880,7 +918,7 @@
       <name>Label_84</name>
       <text>Array Rate</text>
       <x>92</x>
-      <y>402</y>
+      <y>437</y>
       <width>105</width>
       <height>30</height>
       <horizontal_alignment>2</horizontal_alignment>
@@ -899,7 +937,7 @@
         </action>
       </actions>
       <x>202</x>
-      <y>437</y>
+      <y>472</y>
       <width>80</width>
       <tooltip>$(actions)</tooltip>
     </widget>
@@ -1015,6 +1053,25 @@
       <vertical_alignment>1</vertical_alignment>
       <border_alarm_sensitive>false</border_alarm_sensitive>
     </widget>
+    <widget type="label" version="2.0.0">
+      <name>Label_68</name>
+      <text>Blocking Callbacks</text>
+      <x>57</x>
+      <y>262</y>
+      <width>140</width>
+      <height>30</height>
+      <horizontal_alignment>2</horizontal_alignment>
+      <vertical_alignment>1</vertical_alignment>
+    </widget>
+    <widget type="textupdate" version="2.0.0">
+      <name>Text Update_109</name>
+      <pv_name>$(P)$(R)T1ROI:BlockingCallbacks_RBV</pv_name>
+      <x>202</x>
+      <y>262</y>
+      <width>80</width>
+      <height>30</height>
+      <vertical_alignment>1</vertical_alignment>
+    </widget>
   </widget>
   <widget type="group" version="3.0.0">
     <name>ROIStats Plugin Control &amp; Information</name>
@@ -1094,7 +1151,7 @@
       <name>Text Update_78</name>
       <pv_name>$(P)$(R)T1ROIS:QueueSize_RBV</pv_name>
       <x>202</x>
-      <y>262</y>
+      <y>297</y>
       <width>80</width>
       <height>30</height>
       <vertical_alignment>1</vertical_alignment>
@@ -1103,7 +1160,7 @@
       <name>Text Update_79</name>
       <pv_name>$(P)$(R)T1ROIS:QueueFree</pv_name>
       <x>202</x>
-      <y>297</y>
+      <y>332</y>
       <width>80</width>
       <height>30</height>
       <vertical_alignment>1</vertical_alignment>
@@ -1112,7 +1169,7 @@
       <name>Text Update_80</name>
       <pv_name>$(P)$(R)T1ROIS:QueueUse</pv_name>
       <x>202</x>
-      <y>332</y>
+      <y>367</y>
       <width>80</width>
       <height>30</height>
       <vertical_alignment>1</vertical_alignment>
@@ -1121,7 +1178,7 @@
       <name>Text Update_81</name>
       <pv_name>$(P)$(R)T1ROIS:ExecutionTime_RBV</pv_name>
       <x>202</x>
-      <y>367</y>
+      <y>402</y>
       <width>80</width>
       <height>30</height>
       <vertical_alignment>1</vertical_alignment>
@@ -1130,7 +1187,7 @@
       <name>Text Update_82</name>
       <pv_name>$(P)$(R)T1ROIS:ArrayRate_RBV</pv_name>
       <x>202</x>
-      <y>402</y>
+      <y>437</y>
       <width>80</width>
       <height>30</height>
       <vertical_alignment>1</vertical_alignment>
@@ -1139,7 +1196,7 @@
       <name>Label_60</name>
       <text>Queue Size</text>
       <x>92</x>
-      <y>262</y>
+      <y>297</y>
       <width>105</width>
       <height>30</height>
       <horizontal_alignment>2</horizontal_alignment>
@@ -1149,7 +1206,7 @@
       <name>Label_61</name>
       <text>Queue Free</text>
       <x>92</x>
-      <y>297</y>
+      <y>332</y>
       <width>105</width>
       <height>30</height>
       <horizontal_alignment>2</horizontal_alignment>
@@ -1159,7 +1216,7 @@
       <name>Label_62</name>
       <text>Queue Use</text>
       <x>92</x>
-      <y>332</y>
+      <y>367</y>
       <width>105</width>
       <height>30</height>
       <horizontal_alignment>2</horizontal_alignment>
@@ -1169,7 +1226,7 @@
       <name>Label_85</name>
       <text>Execution Time</text>
       <x>92</x>
-      <y>367</y>
+      <y>402</y>
       <width>105</width>
       <height>30</height>
       <horizontal_alignment>2</horizontal_alignment>
@@ -1179,7 +1236,7 @@
       <name>Label_86</name>
       <text>Array Rate</text>
       <x>92</x>
-      <y>402</y>
+      <y>437</y>
       <width>105</width>
       <height>30</height>
       <horizontal_alignment>2</horizontal_alignment>
@@ -1198,7 +1255,7 @@
         </action>
       </actions>
       <x>202</x>
-      <y>437</y>
+      <y>472</y>
       <width>80</width>
       <tooltip>$(actions)</tooltip>
     </widget>
@@ -1314,6 +1371,25 @@
       <vertical_alignment>1</vertical_alignment>
       <border_alarm_sensitive>false</border_alarm_sensitive>
     </widget>
+    <widget type="label" version="2.0.0">
+      <name>Label_69</name>
+      <text>Blocking Callbacks</text>
+      <x>57</x>
+      <y>262</y>
+      <width>140</width>
+      <height>30</height>
+      <horizontal_alignment>2</horizontal_alignment>
+      <vertical_alignment>1</vertical_alignment>
+    </widget>
+    <widget type="textupdate" version="2.0.0">
+      <name>Text Update_110</name>
+      <pv_name>$(P)$(R)T1ROIS:BlockingCallbacks_RBV</pv_name>
+      <x>202</x>
+      <y>262</y>
+      <width>80</width>
+      <height>30</height>
+      <vertical_alignment>1</vertical_alignment>
+    </widget>
   </widget>
   <widget type="group" version="3.0.0">
     <name>Stats Plugin Control &amp; Information</name>
@@ -1393,7 +1469,7 @@
       <name>Text Update_99</name>
       <pv_name>$(P)$(R)T1STAT:QueueSize_RBV</pv_name>
       <x>202</x>
-      <y>262</y>
+      <y>297</y>
       <width>80</width>
       <height>30</height>
       <vertical_alignment>1</vertical_alignment>
@@ -1402,7 +1478,7 @@
       <name>Text Update_100</name>
       <pv_name>$(P)$(R)T1STAT:QueueFree</pv_name>
       <x>202</x>
-      <y>297</y>
+      <y>332</y>
       <width>80</width>
       <height>30</height>
       <vertical_alignment>1</vertical_alignment>
@@ -1411,7 +1487,7 @@
       <name>Text Update_101</name>
       <pv_name>$(P)$(R)T1STAT:QueueUse</pv_name>
       <x>202</x>
-      <y>332</y>
+      <y>367</y>
       <width>80</width>
       <height>30</height>
       <vertical_alignment>1</vertical_alignment>
@@ -1420,7 +1496,7 @@
       <name>Text Update_102</name>
       <pv_name>$(P)$(R)T1STAT:ExecutionTime_RBV</pv_name>
       <x>202</x>
-      <y>367</y>
+      <y>402</y>
       <width>80</width>
       <height>30</height>
       <vertical_alignment>1</vertical_alignment>
@@ -1429,7 +1505,7 @@
       <name>Text Update_103</name>
       <pv_name>$(P)$(R)T1STAT:ArrayRate_RBV</pv_name>
       <x>202</x>
-      <y>402</y>
+      <y>437</y>
       <width>80</width>
       <height>30</height>
       <vertical_alignment>1</vertical_alignment>
@@ -1438,7 +1514,7 @@
       <name>Label_65</name>
       <text>Queue Size</text>
       <x>92</x>
-      <y>262</y>
+      <y>297</y>
       <width>105</width>
       <height>30</height>
       <horizontal_alignment>2</horizontal_alignment>
@@ -1448,7 +1524,7 @@
       <name>Label_66</name>
       <text>Queue Free</text>
       <x>92</x>
-      <y>297</y>
+      <y>332</y>
       <width>105</width>
       <height>30</height>
       <horizontal_alignment>2</horizontal_alignment>
@@ -1458,7 +1534,7 @@
       <name>Label_67</name>
       <text>Queue Use</text>
       <x>92</x>
-      <y>332</y>
+      <y>367</y>
       <width>105</width>
       <height>30</height>
       <horizontal_alignment>2</horizontal_alignment>
@@ -1468,7 +1544,7 @@
       <name>Label_103</name>
       <text>Execution Time</text>
       <x>92</x>
-      <y>367</y>
+      <y>402</y>
       <width>105</width>
       <height>30</height>
       <horizontal_alignment>2</horizontal_alignment>
@@ -1478,7 +1554,7 @@
       <name>Label_104</name>
       <text>Array Rate</text>
       <x>92</x>
-      <y>402</y>
+      <y>437</y>
       <width>105</width>
       <height>30</height>
       <horizontal_alignment>2</horizontal_alignment>
@@ -1497,7 +1573,7 @@
         </action>
       </actions>
       <x>202</x>
-      <y>437</y>
+      <y>472</y>
       <width>80</width>
       <tooltip>$(actions)</tooltip>
     </widget>
@@ -1612,6 +1688,25 @@
       <horizontal_alignment>1</horizontal_alignment>
       <vertical_alignment>1</vertical_alignment>
       <border_alarm_sensitive>false</border_alarm_sensitive>
+    </widget>
+    <widget type="label" version="2.0.0">
+      <name>Label_78</name>
+      <text>Blocking Callbacks</text>
+      <x>57</x>
+      <y>262</y>
+      <width>140</width>
+      <height>30</height>
+      <horizontal_alignment>2</horizontal_alignment>
+      <vertical_alignment>1</vertical_alignment>
+    </widget>
+    <widget type="textupdate" version="2.0.0">
+      <name>Text Update_111</name>
+      <pv_name>$(P)$(R)T1STAT:BlockingCallbacks_RBV</pv_name>
+      <x>202</x>
+      <y>262</y>
+      <width>80</width>
+      <height>30</height>
+      <vertical_alignment>1</vertical_alignment>
     </widget>
   </widget>
 </display>

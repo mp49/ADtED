@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!--Saved on 2024-10-15 14:42:32 by mkp-->
+<!--Saved on 2024-11-05 11:30:37 by mkp-->
 <display version="2.0.0">
   <name>$(BL) ADtED TS Plugins</name>
-  <width>1200</width>
-  <height>800</height>
+  <width>1000</width>
+  <height>1200</height>
   <grid_step_x>5</grid_step_x>
   <grid_step_y>5</grid_step_y>
   <widget type="label" version="2.0.0">
@@ -11,7 +11,7 @@
     <text>ADtED Timepix Time Series Expert Plugin Control - $(P)$(R)</text>
     <x>5</x>
     <y>5</y>
-    <width>1000</width>
+    <width>855</width>
     <height>30</height>
     <font>
       <font name="Header 1" family="Liberation Sans" style="BOLD" size="22.0">
@@ -25,7 +25,7 @@
     <x>5</x>
     <y>45</y>
     <width>340</width>
-    <height>700</height>
+    <height>555</height>
     <font>
       <font name="Default Bold" family="Liberation Sans" style="BOLD" size="14.0">
       </font>
@@ -98,7 +98,7 @@
       <name>Text Update_73</name>
       <pv_name>$(P)$(R)TSROI:QueueSize_RBV</pv_name>
       <x>202</x>
-      <y>262</y>
+      <y>297</y>
       <width>80</width>
       <height>30</height>
       <vertical_alignment>1</vertical_alignment>
@@ -107,7 +107,7 @@
       <name>Text Update_74</name>
       <pv_name>$(P)$(R)TSROI:QueueFree</pv_name>
       <x>202</x>
-      <y>297</y>
+      <y>332</y>
       <width>80</width>
       <height>30</height>
       <vertical_alignment>1</vertical_alignment>
@@ -116,7 +116,7 @@
       <name>Text Update_75</name>
       <pv_name>$(P)$(R)TSROI:QueueUse</pv_name>
       <x>202</x>
-      <y>332</y>
+      <y>367</y>
       <width>80</width>
       <height>30</height>
       <vertical_alignment>1</vertical_alignment>
@@ -125,7 +125,7 @@
       <name>Text Update_76</name>
       <pv_name>$(P)$(R)TSROI:ExecutionTime_RBV</pv_name>
       <x>202</x>
-      <y>367</y>
+      <y>402</y>
       <width>80</width>
       <height>30</height>
       <vertical_alignment>1</vertical_alignment>
@@ -134,7 +134,7 @@
       <name>Text Update_77</name>
       <pv_name>$(P)$(R)TSROI:ArrayRate_RBV</pv_name>
       <x>202</x>
-      <y>402</y>
+      <y>437</y>
       <width>80</width>
       <height>30</height>
       <vertical_alignment>1</vertical_alignment>
@@ -143,7 +143,7 @@
       <name>Label_50</name>
       <text>Queue Size</text>
       <x>92</x>
-      <y>262</y>
+      <y>297</y>
       <width>105</width>
       <height>30</height>
       <horizontal_alignment>2</horizontal_alignment>
@@ -153,7 +153,7 @@
       <name>Label_51</name>
       <text>Queue Free</text>
       <x>92</x>
-      <y>297</y>
+      <y>332</y>
       <width>105</width>
       <height>30</height>
       <horizontal_alignment>2</horizontal_alignment>
@@ -163,7 +163,7 @@
       <name>Label_52</name>
       <text>Queue Use</text>
       <x>92</x>
-      <y>332</y>
+      <y>367</y>
       <width>105</width>
       <height>30</height>
       <horizontal_alignment>2</horizontal_alignment>
@@ -173,7 +173,7 @@
       <name>Label_83</name>
       <text>Execution Time</text>
       <x>92</x>
-      <y>367</y>
+      <y>402</y>
       <width>105</width>
       <height>30</height>
       <horizontal_alignment>2</horizontal_alignment>
@@ -183,7 +183,7 @@
       <name>Label_84</name>
       <text>Array Rate</text>
       <x>92</x>
-      <y>402</y>
+      <y>437</y>
       <width>105</width>
       <height>30</height>
       <horizontal_alignment>2</horizontal_alignment>
@@ -202,7 +202,7 @@
         </action>
       </actions>
       <x>202</x>
-      <y>437</y>
+      <y>472</y>
       <width>80</width>
       <tooltip>$(actions)</tooltip>
     </widget>
@@ -318,13 +318,32 @@
       <vertical_alignment>1</vertical_alignment>
       <border_alarm_sensitive>false</border_alarm_sensitive>
     </widget>
+    <widget type="label" version="2.0.0">
+      <name>Label_56</name>
+      <text>Blocking Callbacks</text>
+      <x>57</x>
+      <y>262</y>
+      <width>140</width>
+      <height>30</height>
+      <horizontal_alignment>2</horizontal_alignment>
+      <vertical_alignment>1</vertical_alignment>
+    </widget>
+    <widget type="textupdate" version="2.0.0">
+      <name>Text Update_87</name>
+      <pv_name>$(P)$(R)TSROI:BlockingCallbacks_RBV</pv_name>
+      <x>202</x>
+      <y>262</y>
+      <width>80</width>
+      <height>30</height>
+      <vertical_alignment>1</vertical_alignment>
+    </widget>
   </widget>
   <widget type="group" version="3.0.0">
     <name>ROIStats Plugin Control &amp; Information</name>
     <x>345</x>
     <y>45</y>
     <width>340</width>
-    <height>700</height>
+    <height>555</height>
     <font>
       <font name="Default Bold" family="Liberation Sans" style="BOLD" size="14.0">
       </font>
@@ -397,7 +416,7 @@
       <name>Text Update_78</name>
       <pv_name>$(P)$(R)TSROIS:QueueSize_RBV</pv_name>
       <x>202</x>
-      <y>262</y>
+      <y>297</y>
       <width>80</width>
       <height>30</height>
       <vertical_alignment>1</vertical_alignment>
@@ -406,7 +425,7 @@
       <name>Text Update_79</name>
       <pv_name>$(P)$(R)TSROIS:QueueFree</pv_name>
       <x>202</x>
-      <y>297</y>
+      <y>332</y>
       <width>80</width>
       <height>30</height>
       <vertical_alignment>1</vertical_alignment>
@@ -415,7 +434,7 @@
       <name>Text Update_80</name>
       <pv_name>$(P)$(R)TSROIS:QueueUse</pv_name>
       <x>202</x>
-      <y>332</y>
+      <y>367</y>
       <width>80</width>
       <height>30</height>
       <vertical_alignment>1</vertical_alignment>
@@ -424,7 +443,7 @@
       <name>Text Update_81</name>
       <pv_name>$(P)$(R)TSROIS:ExecutionTime_RBV</pv_name>
       <x>202</x>
-      <y>367</y>
+      <y>402</y>
       <width>80</width>
       <height>30</height>
       <vertical_alignment>1</vertical_alignment>
@@ -433,7 +452,7 @@
       <name>Text Update_82</name>
       <pv_name>$(P)$(R)TSROIS:ArrayRate_RBV</pv_name>
       <x>202</x>
-      <y>402</y>
+      <y>437</y>
       <width>80</width>
       <height>30</height>
       <vertical_alignment>1</vertical_alignment>
@@ -442,7 +461,7 @@
       <name>Label_60</name>
       <text>Queue Size</text>
       <x>92</x>
-      <y>262</y>
+      <y>297</y>
       <width>105</width>
       <height>30</height>
       <horizontal_alignment>2</horizontal_alignment>
@@ -452,7 +471,7 @@
       <name>Label_61</name>
       <text>Queue Free</text>
       <x>92</x>
-      <y>297</y>
+      <y>332</y>
       <width>105</width>
       <height>30</height>
       <horizontal_alignment>2</horizontal_alignment>
@@ -462,7 +481,7 @@
       <name>Label_62</name>
       <text>Queue Use</text>
       <x>92</x>
-      <y>332</y>
+      <y>367</y>
       <width>105</width>
       <height>30</height>
       <horizontal_alignment>2</horizontal_alignment>
@@ -472,7 +491,7 @@
       <name>Label_85</name>
       <text>Execution Time</text>
       <x>92</x>
-      <y>367</y>
+      <y>402</y>
       <width>105</width>
       <height>30</height>
       <horizontal_alignment>2</horizontal_alignment>
@@ -482,7 +501,7 @@
       <name>Label_86</name>
       <text>Array Rate</text>
       <x>92</x>
-      <y>402</y>
+      <y>437</y>
       <width>105</width>
       <height>30</height>
       <horizontal_alignment>2</horizontal_alignment>
@@ -501,7 +520,7 @@
         </action>
       </actions>
       <x>202</x>
-      <y>437</y>
+      <y>472</y>
       <width>80</width>
       <tooltip>$(actions)</tooltip>
     </widget>
@@ -616,6 +635,661 @@
       <horizontal_alignment>1</horizontal_alignment>
       <vertical_alignment>1</vertical_alignment>
       <border_alarm_sensitive>false</border_alarm_sensitive>
+    </widget>
+    <widget type="label" version="2.0.0">
+      <name>Label_63</name>
+      <text>Blocking Callbacks</text>
+      <x>57</x>
+      <y>262</y>
+      <width>140</width>
+      <height>30</height>
+      <horizontal_alignment>2</horizontal_alignment>
+      <vertical_alignment>1</vertical_alignment>
+    </widget>
+    <widget type="textupdate" version="2.0.0">
+      <name>Text Update_88</name>
+      <pv_name>$(P)$(R)TSROIS:BlockingCallbacks_RBV</pv_name>
+      <x>202</x>
+      <y>262</y>
+      <width>80</width>
+      <height>30</height>
+      <vertical_alignment>1</vertical_alignment>
+    </widget>
+  </widget>
+  <widget type="group" version="3.0.0">
+    <name>File Save ROI Plugin Control &amp; Information</name>
+    <x>5</x>
+    <y>600</y>
+    <width>340</width>
+    <height>555</height>
+    <font>
+      <font name="Default Bold" family="Liberation Sans" style="BOLD" size="14.0">
+      </font>
+    </font>
+    <widget type="label" version="2.0.0">
+      <name>Label_64</name>
+      <text>Control</text>
+      <x>7</x>
+      <y>157</y>
+      <width>105</width>
+      <height>30</height>
+      <horizontal_alignment>2</horizontal_alignment>
+      <vertical_alignment>1</vertical_alignment>
+    </widget>
+    <widget type="combo" version="2.0.0">
+      <name>Combo Box_19</name>
+      <pv_name>$(P)$(R)TSSROI:EnableCallbacks</pv_name>
+      <x>117</x>
+      <y>157</y>
+      <width>80</width>
+      <background_color>
+        <color name="Write_Background" red="128" green="255" blue="255">
+        </color>
+      </background_color>
+      <border_alarm_sensitive>false</border_alarm_sensitive>
+    </widget>
+    <widget type="textupdate" version="2.0.0">
+      <name>Text Update_89</name>
+      <pv_name>$(P)$(R)TSSROI:EnableCallbacks_RBV</pv_name>
+      <x>202</x>
+      <y>157</y>
+      <width>80</width>
+      <height>30</height>
+      <vertical_alignment>1</vertical_alignment>
+      <border_alarm_sensitive>false</border_alarm_sensitive>
+    </widget>
+    <widget type="label" version="2.0.0">
+      <name>Label_68</name>
+      <text>Output</text>
+      <x>7</x>
+      <y>192</y>
+      <width>105</width>
+      <height>30</height>
+      <horizontal_alignment>2</horizontal_alignment>
+      <vertical_alignment>1</vertical_alignment>
+    </widget>
+    <widget type="combo" version="2.0.0">
+      <name>Combo Box_20</name>
+      <pv_name>$(P)$(R)TSSROI:ArrayCallbacks</pv_name>
+      <x>117</x>
+      <y>192</y>
+      <width>80</width>
+      <background_color>
+        <color name="Write_Background" red="128" green="255" blue="255">
+        </color>
+      </background_color>
+      <border_alarm_sensitive>false</border_alarm_sensitive>
+    </widget>
+    <widget type="textupdate" version="2.0.0">
+      <name>Text Update_90</name>
+      <pv_name>$(P)$(R)TSSROI:ArrayCallbacks_RBV</pv_name>
+      <x>202</x>
+      <y>192</y>
+      <width>80</width>
+      <height>30</height>
+      <vertical_alignment>1</vertical_alignment>
+      <border_alarm_sensitive>false</border_alarm_sensitive>
+    </widget>
+    <widget type="textupdate" version="2.0.0">
+      <name>Text Update_109</name>
+      <pv_name>$(P)$(R)TSSROI:QueueSize_RBV</pv_name>
+      <x>202</x>
+      <y>297</y>
+      <width>80</width>
+      <height>30</height>
+      <vertical_alignment>1</vertical_alignment>
+    </widget>
+    <widget type="textupdate" version="2.0.0">
+      <name>Text Update_110</name>
+      <pv_name>$(P)$(R)TSSROI:QueueFree</pv_name>
+      <x>202</x>
+      <y>332</y>
+      <width>80</width>
+      <height>30</height>
+      <vertical_alignment>1</vertical_alignment>
+    </widget>
+    <widget type="textupdate" version="2.0.0">
+      <name>Text Update_111</name>
+      <pv_name>$(P)$(R)TSSROI:QueueUse</pv_name>
+      <x>202</x>
+      <y>367</y>
+      <width>80</width>
+      <height>30</height>
+      <vertical_alignment>1</vertical_alignment>
+    </widget>
+    <widget type="textupdate" version="2.0.0">
+      <name>Text Update_112</name>
+      <pv_name>$(P)$(R)TSSROI:ExecutionTime_RBV</pv_name>
+      <x>202</x>
+      <y>402</y>
+      <width>80</width>
+      <height>30</height>
+      <vertical_alignment>1</vertical_alignment>
+    </widget>
+    <widget type="textupdate" version="2.0.0">
+      <name>Text Update_113</name>
+      <pv_name>$(P)$(R)TSSROI:ArrayRate_RBV</pv_name>
+      <x>202</x>
+      <y>437</y>
+      <width>80</width>
+      <height>30</height>
+      <vertical_alignment>1</vertical_alignment>
+    </widget>
+    <widget type="label" version="2.0.0">
+      <name>Label_69</name>
+      <text>Queue Size</text>
+      <x>92</x>
+      <y>297</y>
+      <width>105</width>
+      <height>30</height>
+      <horizontal_alignment>2</horizontal_alignment>
+      <vertical_alignment>1</vertical_alignment>
+    </widget>
+    <widget type="label" version="2.0.0">
+      <name>Label_78</name>
+      <text>Queue Free</text>
+      <x>92</x>
+      <y>332</y>
+      <width>105</width>
+      <height>30</height>
+      <horizontal_alignment>2</horizontal_alignment>
+      <vertical_alignment>1</vertical_alignment>
+    </widget>
+    <widget type="label" version="2.0.0">
+      <name>Label_79</name>
+      <text>Queue Use</text>
+      <x>92</x>
+      <y>367</y>
+      <width>105</width>
+      <height>30</height>
+      <horizontal_alignment>2</horizontal_alignment>
+      <vertical_alignment>1</vertical_alignment>
+    </widget>
+    <widget type="label" version="2.0.0">
+      <name>Label_110</name>
+      <text>Execution Time</text>
+      <x>92</x>
+      <y>402</y>
+      <width>105</width>
+      <height>30</height>
+      <horizontal_alignment>2</horizontal_alignment>
+      <vertical_alignment>1</vertical_alignment>
+    </widget>
+    <widget type="label" version="2.0.0">
+      <name>Label_111</name>
+      <text>Array Rate</text>
+      <x>92</x>
+      <y>437</y>
+      <width>105</width>
+      <height>30</height>
+      <horizontal_alignment>2</horizontal_alignment>
+      <vertical_alignment>1</vertical_alignment>
+    </widget>
+    <widget type="action_button" version="3.0.0">
+      <name>Action Button_5</name>
+      <actions>
+        <action type="open_display">
+          <description>Details</description>
+          <file>../../adcore/ADApp/op/bob/autoconvert/NDROI.bob</file>
+          <macros>
+            <R>$(R)TSSROI:</R>
+          </macros>
+          <target>tab</target>
+        </action>
+      </actions>
+      <x>202</x>
+      <y>472</y>
+      <width>80</width>
+      <tooltip>$(actions)</tooltip>
+    </widget>
+    <widget type="textentry" version="3.0.0">
+      <name>Text Entry_5</name>
+      <pv_name>$(P)$(R)TSSROI:MinCallbackTime</pv_name>
+      <x>117</x>
+      <y>227</y>
+      <width>80</width>
+      <height>30</height>
+    </widget>
+    <widget type="textupdate" version="2.0.0">
+      <name>Text Update_114</name>
+      <pv_name>$(P)$(R)TSSROI:MinCallbackTime_RBV</pv_name>
+      <x>202</x>
+      <y>227</y>
+      <width>80</width>
+      <height>30</height>
+      <vertical_alignment>1</vertical_alignment>
+      <border_alarm_sensitive>false</border_alarm_sensitive>
+    </widget>
+    <widget type="label" version="2.0.0">
+      <name>Label_112</name>
+      <text>Callback Time</text>
+      <x>7</x>
+      <y>227</y>
+      <width>105</width>
+      <height>30</height>
+      <horizontal_alignment>2</horizontal_alignment>
+      <vertical_alignment>1</vertical_alignment>
+    </widget>
+    <widget type="textupdate" version="2.0.0">
+      <name>Text Update_115</name>
+      <pv_name>$(P)$(R)TSSROI:PluginType_RBV</pv_name>
+      <x>117</x>
+      <y>17</y>
+      <width>165</width>
+      <height>30</height>
+      <horizontal_alignment>1</horizontal_alignment>
+      <vertical_alignment>1</vertical_alignment>
+      <border_alarm_sensitive>false</border_alarm_sensitive>
+    </widget>
+    <widget type="textupdate" version="2.0.0">
+      <name>Text Update_116</name>
+      <pv_name>$(P)$(R)TSSROI:PortName_RBV</pv_name>
+      <x>117</x>
+      <y>52</y>
+      <width>165</width>
+      <height>30</height>
+      <horizontal_alignment>1</horizontal_alignment>
+      <vertical_alignment>1</vertical_alignment>
+      <border_alarm_sensitive>false</border_alarm_sensitive>
+    </widget>
+    <widget type="label" version="2.0.0">
+      <name>Label_113</name>
+      <text>Type</text>
+      <x>7</x>
+      <y>17</y>
+      <width>105</width>
+      <height>30</height>
+      <horizontal_alignment>2</horizontal_alignment>
+      <vertical_alignment>1</vertical_alignment>
+    </widget>
+    <widget type="label" version="2.0.0">
+      <name>Label_114</name>
+      <text>Port Name</text>
+      <x>7</x>
+      <y>52</y>
+      <width>105</width>
+      <height>30</height>
+      <horizontal_alignment>2</horizontal_alignment>
+      <vertical_alignment>1</vertical_alignment>
+    </widget>
+    <widget type="textupdate" version="2.0.0">
+      <name>Text Update_117</name>
+      <pv_name>$(P)$(R)TSSROI:NDArrayPort_RBV</pv_name>
+      <x>117</x>
+      <y>87</y>
+      <width>165</width>
+      <height>30</height>
+      <horizontal_alignment>1</horizontal_alignment>
+      <vertical_alignment>1</vertical_alignment>
+      <border_alarm_sensitive>false</border_alarm_sensitive>
+    </widget>
+    <widget type="label" version="2.0.0">
+      <name>Label_115</name>
+      <text>NDArray Port</text>
+      <x>7</x>
+      <y>87</y>
+      <width>105</width>
+      <height>30</height>
+      <horizontal_alignment>2</horizontal_alignment>
+      <vertical_alignment>1</vertical_alignment>
+    </widget>
+    <widget type="label" version="2.0.0">
+      <name>Label_116</name>
+      <text>NDArray Addr</text>
+      <x>7</x>
+      <y>122</y>
+      <width>105</width>
+      <height>30</height>
+      <horizontal_alignment>2</horizontal_alignment>
+      <vertical_alignment>1</vertical_alignment>
+    </widget>
+    <widget type="textupdate" version="2.0.0">
+      <name>Text Update_118</name>
+      <pv_name>$(P)$(R)TSSROI:NDArrayAddress_RBV</pv_name>
+      <x>117</x>
+      <y>122</y>
+      <width>165</width>
+      <height>30</height>
+      <horizontal_alignment>1</horizontal_alignment>
+      <vertical_alignment>1</vertical_alignment>
+      <border_alarm_sensitive>false</border_alarm_sensitive>
+    </widget>
+    <widget type="label" version="2.0.0">
+      <name>Label_130</name>
+      <text>Blocking Callbacks</text>
+      <x>57</x>
+      <y>262</y>
+      <width>140</width>
+      <height>30</height>
+      <horizontal_alignment>2</horizontal_alignment>
+      <vertical_alignment>1</vertical_alignment>
+    </widget>
+    <widget type="textupdate" version="2.0.0">
+      <name>Text Update_132</name>
+      <pv_name>$(P)$(R)TSSROI:BlockingCallbacks_RBV</pv_name>
+      <x>202</x>
+      <y>262</y>
+      <width>80</width>
+      <height>30</height>
+      <vertical_alignment>1</vertical_alignment>
+    </widget>
+  </widget>
+  <widget type="group" version="3.0.0">
+    <name>File Save TIFF Plugin Control &amp; Information</name>
+    <x>345</x>
+    <y>600</y>
+    <width>340</width>
+    <height>555</height>
+    <font>
+      <font name="Default Bold" family="Liberation Sans" style="BOLD" size="14.0">
+      </font>
+    </font>
+    <widget type="label" version="2.0.0">
+      <name>Label_131</name>
+      <text>Control</text>
+      <x>7</x>
+      <y>157</y>
+      <width>105</width>
+      <height>30</height>
+      <horizontal_alignment>2</horizontal_alignment>
+      <vertical_alignment>1</vertical_alignment>
+    </widget>
+    <widget type="combo" version="2.0.0">
+      <name>Combo Box_21</name>
+      <pv_name>$(P)$(R)TSTIFF:EnableCallbacks</pv_name>
+      <x>117</x>
+      <y>157</y>
+      <width>80</width>
+      <background_color>
+        <color name="Write_Background" red="128" green="255" blue="255">
+        </color>
+      </background_color>
+      <border_alarm_sensitive>false</border_alarm_sensitive>
+    </widget>
+    <widget type="textupdate" version="2.0.0">
+      <name>Text Update_133</name>
+      <pv_name>$(P)$(R)TSTIFF:EnableCallbacks_RBV</pv_name>
+      <x>202</x>
+      <y>157</y>
+      <width>80</width>
+      <height>30</height>
+      <vertical_alignment>1</vertical_alignment>
+      <border_alarm_sensitive>false</border_alarm_sensitive>
+    </widget>
+    <widget type="label" version="2.0.0">
+      <name>Label_132</name>
+      <text>Output</text>
+      <x>7</x>
+      <y>192</y>
+      <width>105</width>
+      <height>30</height>
+      <horizontal_alignment>2</horizontal_alignment>
+      <vertical_alignment>1</vertical_alignment>
+    </widget>
+    <widget type="combo" version="2.0.0">
+      <name>Combo Box_22</name>
+      <pv_name>$(P)$(R)TSTIFF:ArrayCallbacks</pv_name>
+      <x>117</x>
+      <y>192</y>
+      <width>80</width>
+      <background_color>
+        <color name="Write_Background" red="128" green="255" blue="255">
+        </color>
+      </background_color>
+      <border_alarm_sensitive>false</border_alarm_sensitive>
+    </widget>
+    <widget type="textupdate" version="2.0.0">
+      <name>Text Update_134</name>
+      <pv_name>$(P)$(R)TSTIFF:ArrayCallbacks_RBV</pv_name>
+      <x>202</x>
+      <y>192</y>
+      <width>80</width>
+      <height>30</height>
+      <vertical_alignment>1</vertical_alignment>
+      <border_alarm_sensitive>false</border_alarm_sensitive>
+    </widget>
+    <widget type="textupdate" version="2.0.0">
+      <name>Text Update_135</name>
+      <pv_name>$(P)$(R)TSTIFF:QueueSize_RBV</pv_name>
+      <x>202</x>
+      <y>297</y>
+      <width>80</width>
+      <height>30</height>
+      <vertical_alignment>1</vertical_alignment>
+    </widget>
+    <widget type="textupdate" version="2.0.0">
+      <name>Text Update_136</name>
+      <pv_name>$(P)$(R)TSTIFF:QueueFree</pv_name>
+      <x>202</x>
+      <y>332</y>
+      <width>80</width>
+      <height>30</height>
+      <vertical_alignment>1</vertical_alignment>
+    </widget>
+    <widget type="textupdate" version="2.0.0">
+      <name>Text Update_137</name>
+      <pv_name>$(P)$(R)TSTIFF:QueueUse</pv_name>
+      <x>202</x>
+      <y>367</y>
+      <width>80</width>
+      <height>30</height>
+      <vertical_alignment>1</vertical_alignment>
+    </widget>
+    <widget type="textupdate" version="2.0.0">
+      <name>Text Update_138</name>
+      <pv_name>$(P)$(R)TSTIFF:ExecutionTime_RBV</pv_name>
+      <x>202</x>
+      <y>402</y>
+      <width>80</width>
+      <height>30</height>
+      <vertical_alignment>1</vertical_alignment>
+    </widget>
+    <widget type="textupdate" version="2.0.0">
+      <name>Text Update_139</name>
+      <pv_name>$(P)$(R)TSTIFF:ArrayRate_RBV</pv_name>
+      <x>202</x>
+      <y>437</y>
+      <width>80</width>
+      <height>30</height>
+      <vertical_alignment>1</vertical_alignment>
+    </widget>
+    <widget type="label" version="2.0.0">
+      <name>Label_133</name>
+      <text>Queue Size</text>
+      <x>92</x>
+      <y>297</y>
+      <width>105</width>
+      <height>30</height>
+      <horizontal_alignment>2</horizontal_alignment>
+      <vertical_alignment>1</vertical_alignment>
+    </widget>
+    <widget type="label" version="2.0.0">
+      <name>Label_134</name>
+      <text>Queue Free</text>
+      <x>92</x>
+      <y>332</y>
+      <width>105</width>
+      <height>30</height>
+      <horizontal_alignment>2</horizontal_alignment>
+      <vertical_alignment>1</vertical_alignment>
+    </widget>
+    <widget type="label" version="2.0.0">
+      <name>Label_135</name>
+      <text>Queue Use</text>
+      <x>92</x>
+      <y>367</y>
+      <width>105</width>
+      <height>30</height>
+      <horizontal_alignment>2</horizontal_alignment>
+      <vertical_alignment>1</vertical_alignment>
+    </widget>
+    <widget type="label" version="2.0.0">
+      <name>Label_136</name>
+      <text>Execution Time</text>
+      <x>92</x>
+      <y>402</y>
+      <width>105</width>
+      <height>30</height>
+      <horizontal_alignment>2</horizontal_alignment>
+      <vertical_alignment>1</vertical_alignment>
+    </widget>
+    <widget type="label" version="2.0.0">
+      <name>Label_137</name>
+      <text>Array Rate</text>
+      <x>92</x>
+      <y>437</y>
+      <width>105</width>
+      <height>30</height>
+      <horizontal_alignment>2</horizontal_alignment>
+      <vertical_alignment>1</vertical_alignment>
+    </widget>
+    <widget type="textentry" version="3.0.0">
+      <name>Text Entry_6</name>
+      <pv_name>$(P)$(R)TSTIFF:MinCallbackTime</pv_name>
+      <x>117</x>
+      <y>227</y>
+      <width>80</width>
+      <height>30</height>
+    </widget>
+    <widget type="textupdate" version="2.0.0">
+      <name>Text Update_140</name>
+      <pv_name>$(P)$(R)TSTIFF:MinCallbackTime_RBV</pv_name>
+      <x>202</x>
+      <y>227</y>
+      <width>80</width>
+      <height>30</height>
+      <vertical_alignment>1</vertical_alignment>
+      <border_alarm_sensitive>false</border_alarm_sensitive>
+    </widget>
+    <widget type="label" version="2.0.0">
+      <name>Label_138</name>
+      <text>Callback Time</text>
+      <x>7</x>
+      <y>227</y>
+      <width>105</width>
+      <height>30</height>
+      <horizontal_alignment>2</horizontal_alignment>
+      <vertical_alignment>1</vertical_alignment>
+    </widget>
+    <widget type="textupdate" version="2.0.0">
+      <name>Text Update_141</name>
+      <pv_name>$(P)$(R)TSTIFF:PluginType_RBV</pv_name>
+      <x>117</x>
+      <y>17</y>
+      <width>165</width>
+      <height>30</height>
+      <horizontal_alignment>1</horizontal_alignment>
+      <vertical_alignment>1</vertical_alignment>
+      <border_alarm_sensitive>false</border_alarm_sensitive>
+    </widget>
+    <widget type="textupdate" version="2.0.0">
+      <name>Text Update_142</name>
+      <pv_name>$(P)$(R)TSTIFF:PortName_RBV</pv_name>
+      <x>117</x>
+      <y>52</y>
+      <width>165</width>
+      <height>30</height>
+      <horizontal_alignment>1</horizontal_alignment>
+      <vertical_alignment>1</vertical_alignment>
+      <border_alarm_sensitive>false</border_alarm_sensitive>
+    </widget>
+    <widget type="label" version="2.0.0">
+      <name>Label_139</name>
+      <text>Type</text>
+      <x>7</x>
+      <y>17</y>
+      <width>105</width>
+      <height>30</height>
+      <horizontal_alignment>2</horizontal_alignment>
+      <vertical_alignment>1</vertical_alignment>
+    </widget>
+    <widget type="label" version="2.0.0">
+      <name>Label_140</name>
+      <text>Port Name</text>
+      <x>7</x>
+      <y>52</y>
+      <width>105</width>
+      <height>30</height>
+      <horizontal_alignment>2</horizontal_alignment>
+      <vertical_alignment>1</vertical_alignment>
+    </widget>
+    <widget type="textupdate" version="2.0.0">
+      <name>Text Update_143</name>
+      <pv_name>$(P)$(R)TSTIFF:NDArrayPort_RBV</pv_name>
+      <x>117</x>
+      <y>87</y>
+      <width>165</width>
+      <height>30</height>
+      <horizontal_alignment>1</horizontal_alignment>
+      <vertical_alignment>1</vertical_alignment>
+      <border_alarm_sensitive>false</border_alarm_sensitive>
+    </widget>
+    <widget type="label" version="2.0.0">
+      <name>Label_141</name>
+      <text>NDArray Port</text>
+      <x>7</x>
+      <y>87</y>
+      <width>105</width>
+      <height>30</height>
+      <horizontal_alignment>2</horizontal_alignment>
+      <vertical_alignment>1</vertical_alignment>
+    </widget>
+    <widget type="label" version="2.0.0">
+      <name>Label_142</name>
+      <text>NDArray Addr</text>
+      <x>7</x>
+      <y>122</y>
+      <width>105</width>
+      <height>30</height>
+      <horizontal_alignment>2</horizontal_alignment>
+      <vertical_alignment>1</vertical_alignment>
+    </widget>
+    <widget type="textupdate" version="2.0.0">
+      <name>Text Update_144</name>
+      <pv_name>$(P)$(R)TSTIFF:NDArrayAddress_RBV</pv_name>
+      <x>117</x>
+      <y>122</y>
+      <width>165</width>
+      <height>30</height>
+      <horizontal_alignment>1</horizontal_alignment>
+      <vertical_alignment>1</vertical_alignment>
+      <border_alarm_sensitive>false</border_alarm_sensitive>
+    </widget>
+    <widget type="action_button" version="3.0.0">
+      <name>Action Button_7</name>
+      <actions>
+        <action type="open_display">
+          <description>Details</description>
+          <file>../../adcore/ADApp/op/bob/autoconvert/NDFileTIFF.bob</file>
+          <macros>
+            <R>$(R)TSTIFF:</R>
+          </macros>
+          <target>tab</target>
+        </action>
+      </actions>
+      <x>202</x>
+      <y>472</y>
+      <width>80</width>
+      <tooltip>$(actions)</tooltip>
+    </widget>
+    <widget type="textupdate" version="2.0.0">
+      <name>Text Update_145</name>
+      <pv_name>$(P)$(R)TSTIFF:BlockingCallbacks_RBV</pv_name>
+      <x>202</x>
+      <y>262</y>
+      <width>80</width>
+      <height>30</height>
+      <vertical_alignment>1</vertical_alignment>
+    </widget>
+    <widget type="label" version="2.0.0">
+      <name>Label_143</name>
+      <text>Blocking Callbacks</text>
+      <x>57</x>
+      <y>262</y>
+      <width>140</width>
+      <height>30</height>
+      <horizontal_alignment>2</horizontal_alignment>
+      <vertical_alignment>1</vertical_alignment>
     </widget>
   </widget>
 </display>
