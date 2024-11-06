@@ -488,7 +488,8 @@ record(sseq, "$(P)$(T)TSStop") {
 }
 record(calcout, "$(P)$(T)TSCheck") {
   field(INPA, "$(P)$(T)TSROIS:TSAcquiring")
-  field(CALC, "A=1")
+  field(INPB, "$(P)$(T)TSStopCtrl_RBV")
+  field(CALC, "(A=1)||(B=0)")
   field(OOPT, "When Non-zero")
   field(DOPT, "Use CALC")
   field(OUT, "$(P)$(T)TSStopStart.ABORT PP")
@@ -514,6 +515,26 @@ record(sseq, "$(P)$(T)TSStartStop") {
 record(longin, "$(P)$(T)TSProgressBar") {
   field(INP, "$(P)$(T)TSROIS:TSCurrentPoint CP MS")
   field(LOPR, "0")
+}
+
+# ///
+# /// Control the automatic output of the NDArray objects for the TS data
+# /// when we stop acquisition.
+# ///
+record(bo, "$(P)$(T)TSStopCtrl") {
+  field(PINI, "YES")
+  field(DTYP, "asynInt32")
+  field(OUT,  "@asyn($(T_PORT),$(T_ADDR),$(T_TIMEOUT=1))ADTED_TS_STOP_CTRL")
+  field(ZNAM, "Disable")
+  field(ONAM, "Enable")
+  info(autosaveFields, "VAL")
+}
+record(bi, "$(P)$(T)TSStopCtrl_RBV") {
+  field(DTYP, "asynInt32")
+  field(INP,  "@asyn($(T_PORT),$(T_ADDR),$(T_TIMEOUT=1))ADTED_TS_STOP_CTRL")
+  field(ZNAM, "Disabled")
+  field(ONAM, "Enabled")
+  field(SCAN, "I/O Intr")
 }
 
 #####################################################################

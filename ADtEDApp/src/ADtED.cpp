@@ -239,6 +239,7 @@ ADtED::ADtED(const char *portName, int maxSizeX, int maxSizeY, int maxSize1D, in
   createParam(ADtEDDataT1SelectString,      asynParamInt32,    &ADtEDDataT1Select);  
   createParam(ADtED1DArrayResetString,      asynParamInt32,    &ADtED1DArrayReset);
   createParam(ADtED2DArrayResetString,      asynParamInt32,    &ADtED2DArrayReset);
+  createParam(ADtEDDataTSStopCtrlString,    asynParamInt32,    &ADtEDDataTSStopCtrl);
   createParam(ADtEDData2DSaveString,        asynParamInt32,    &ADtEDData2DSave);
   createParam(ADtEDDataTSSaveString,        asynParamInt32,    &ADtEDDataTSSave);
   
@@ -371,6 +372,7 @@ ADtED::ADtED(const char *portName, int maxSizeX, int maxSizeY, int maxSize1D, in
   paramStatus = ((setIntegerParam(ADtEDDataCount, 0) == asynSuccess) && paramStatus);
   paramStatus = ((setIntegerParam(ADtEDDataTSTrigger, 0) == asynSuccess) && paramStatus);
   paramStatus = ((setIntegerParam(ADtEDDataT1Select, 0) == asynSuccess) && paramStatus);
+  paramStatus = ((setIntegerParam(ADtEDDataTSStopCtrl, 0) == asynSuccess) && paramStatus);
   paramStatus = ((setIntegerParam(ADtEDData2DSave, 0) == asynSuccess) && paramStatus);
   paramStatus = ((setIntegerParam(ADtEDDataTSSave, 0) == asynSuccess) && paramStatus);
   // Channel params (0-based)
@@ -2094,6 +2096,7 @@ void ADtED::generateNDArrays(NDDataType_t dataType, const std::vector<T> &vec_1d
   epicsInt32 size_y = 0;
   epicsInt32 size_2d = 0;
   epicsInt32 size_ts = 0;
+  epicsInt32 stopctrl_ts = 0;
   epicsInt32 save_2d = 0;
   epicsInt32 save_ts = 0;
   string functionName(s_className + "::" + __func__);  
@@ -2107,6 +2110,7 @@ void ADtED::generateNDArrays(NDDataType_t dataType, const std::vector<T> &vec_1d
   getIntegerParam(ADSizeY, &size_y);
   getIntegerParam(ADtED2DSize, &size_2d);
   getIntegerParam(ADtEDTSSize, &size_ts);
+  getIntegerParam(ADtEDDataTSStopCtrl, &stopctrl_ts);
   getIntegerParam(ADtEDData2DSave, &save_2d);
   getIntegerParam(ADtEDDataTSSave, &save_ts);
   
@@ -2116,7 +2120,7 @@ void ADtED::generateNDArrays(NDDataType_t dataType, const std::vector<T> &vec_1d
   if (alloc_2d) {
     generateNDArray(size_x, size_y, NDUInt32, vec_2d, 0, arrayCounter, e_asyn_addr::addr_2d, nowTime);
   }
-  if (alloc_ts && (trigger_ts || stopping)) {
+  if (alloc_ts && (trigger_ts || (stopping && stopctrl_ts))) {
     cout << functionName << ". Generating time sliced 2D arrays..." << endl;
     for (int ts=0; ts<size_ts; ++ts) {
       int offset = ts * size_2d;

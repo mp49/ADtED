@@ -109,6 +109,7 @@
 #define ADtEDDataT1SelectString      "ADTED_T1_SELECT"
 #define ADtED1DArrayResetString      "ADTED_1D_RESET"
 #define ADtED2DArrayResetString      "ADTED_2D_RESET"
+#define ADtEDDataTSStopCtrlString    "ADTED_TS_STOP_CTRL"
 #define ADtEDData2DSaveString        "ADTED_2D_SAVE"
 #define ADtEDDataTSSaveString        "ADTED_TS_SAVE"
 
@@ -337,6 +338,7 @@ class ADtED : public ADDriver {
   int ADtEDDataT1Select;            
   int ADtED1DArrayReset;
   int ADtED2DArrayReset;
+  int ADtEDDataTSStopCtrl;
   int ADtEDData2DSave;
   int ADtEDDataTSSave;
 
