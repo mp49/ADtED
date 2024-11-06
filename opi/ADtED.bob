@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!--Saved on 2024-11-06 17:32:41 by mkp-->
+<!--Saved on 2024-11-06 18:01:40 by mkp-->
 <display version="2.0.0">
   <name>$(BL) ADtED Details</name>
   <width>2200</width>
@@ -2103,7 +2103,6 @@
         <color name="Write_Background" red="128" green="255" blue="255">
         </color>
       </background_color>
-      <border_alarm_sensitive>false</border_alarm_sensitive>
     </widget>
     <widget type="textupdate" version="2.0.0">
       <name>Text Update_42</name>
@@ -2114,7 +2113,6 @@
       <height>30</height>
       <horizontal_alignment>1</horizontal_alignment>
       <vertical_alignment>1</vertical_alignment>
-      <border_alarm_sensitive>false</border_alarm_sensitive>
     </widget>
     <widget type="textentry" version="3.0.0">
       <name>Text Entry_32</name>
@@ -2278,7 +2276,6 @@
         <color name="Write_Background" red="128" green="255" blue="255">
         </color>
       </background_color>
-      <border_alarm_sensitive>false</border_alarm_sensitive>
     </widget>
     <widget type="textupdate" version="2.0.0">
       <name>Text Update_189</name>
@@ -2289,7 +2286,6 @@
       <height>30</height>
       <horizontal_alignment>1</horizontal_alignment>
       <vertical_alignment>1</vertical_alignment>
-      <border_alarm_sensitive>false</border_alarm_sensitive>
     </widget>
     <widget type="textentry" version="3.0.0">
       <name>Text Entry_35</name>

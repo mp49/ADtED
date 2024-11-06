@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!--Saved on 2024-11-04 17:43:09 by mkp-->
+<!--Saved on 2024-11-06 18:08:28 by mkp-->
 <display version="2.0.0">
   <name>$(BL) ADtED User</name>
-  <width>2000</width>
+  <width>2400</width>
   <height>1200</height>
   <grid_step_x>5</grid_step_x>
   <grid_step_y>5</grid_step_y>
@@ -1349,9 +1349,9 @@
   <widget type="group" version="3.0.0">
     <name>Define Time Slice Parameters</name>
     <x>1620</x>
-    <y>665</y>
+    <y>320</y>
     <width>310</width>
-    <height>315</height>
+    <height>345</height>
     <font>
       <font name="Default Bold" family="Liberation Sans" style="BOLD" size="14.0">
       </font>
@@ -1456,6 +1456,226 @@
       <x>62</x>
       <y>122</y>
       <width>110</width>
+      <height>30</height>
+      <horizontal_alignment>2</horizontal_alignment>
+      <vertical_alignment>1</vertical_alignment>
+    </widget>
+  </widget>
+  <widget type="group" version="3.0.0">
+    <name>Time Sliced 2D File Saving</name>
+    <x>1620</x>
+    <y>45</y>
+    <width>680</width>
+    <height>275</height>
+    <font>
+      <font name="Default Bold" family="Liberation Sans" style="BOLD" size="14.0">
+      </font>
+    </font>
+    <widget type="label" version="2.0.0">
+      <name>Label_67</name>
+      <text>Save on Stop</text>
+      <x>7</x>
+      <y>17</y>
+      <height>30</height>
+      <horizontal_alignment>2</horizontal_alignment>
+      <vertical_alignment>1</vertical_alignment>
+    </widget>
+    <widget type="textupdate" version="2.0.0">
+      <name>Text Update_189</name>
+      <pv_name>$(P)$(R)TSSave_RBV</pv_name>
+      <x>112</x>
+      <y>17</y>
+      <width>120</width>
+      <height>30</height>
+      <horizontal_alignment>1</horizontal_alignment>
+      <vertical_alignment>1</vertical_alignment>
+    </widget>
+    <widget type="textentry" version="3.0.0">
+      <name>Text Entry_35</name>
+      <pv_name>$(P)$(R)TSTIFF:FilePath</pv_name>
+      <x>112</x>
+      <y>52</y>
+      <width>515</width>
+      <height>30</height>
+      <format>6</format>
+    </widget>
+    <widget type="textupdate" version="2.0.0">
+      <name>Text Update_190</name>
+      <pv_name>$(P)$(R)TSTIFF:FilePathExists_RBV</pv_name>
+      <x>562</x>
+      <y>17</y>
+      <width>65</width>
+      <height>30</height>
+      <horizontal_alignment>1</horizontal_alignment>
+      <vertical_alignment>1</vertical_alignment>
+      <border_alarm_sensitive>false</border_alarm_sensitive>
+    </widget>
+    <widget type="label" version="2.0.0">
+      <name>Label_68</name>
+      <text>File Path Exists</text>
+      <x>437</x>
+      <y>17</y>
+      <width>120</width>
+      <height>30</height>
+      <horizontal_alignment>2</horizontal_alignment>
+      <vertical_alignment>1</vertical_alignment>
+    </widget>
+    <widget type="label" version="2.0.0">
+      <name>Label_69</name>
+      <text>File Path</text>
+      <x>7</x>
+      <y>52</y>
+      <height>30</height>
+      <horizontal_alignment>2</horizontal_alignment>
+      <vertical_alignment>1</vertical_alignment>
+    </widget>
+    <widget type="label" version="2.0.0">
+      <name>Label_70</name>
+      <text>File Name</text>
+      <x>7</x>
+      <y>87</y>
+      <height>30</height>
+      <horizontal_alignment>2</horizontal_alignment>
+      <vertical_alignment>1</vertical_alignment>
+    </widget>
+    <widget type="textentry" version="3.0.0">
+      <name>Text Entry_36</name>
+      <pv_name>$(P)$(R)TSTIFF:FileName</pv_name>
+      <x>112</x>
+      <y>87</y>
+      <width>310</width>
+      <height>30</height>
+      <format>6</format>
+    </widget>
+    <widget type="textentry" version="3.0.0">
+      <name>Text Entry_37</name>
+      <pv_name>$(P)$(R)TSTIFF:FileNumber</pv_name>
+      <x>562</x>
+      <y>87</y>
+      <width>65</width>
+      <height>30</height>
+    </widget>
+    <widget type="label" version="2.0.0">
+      <name>Label_71</name>
+      <text>Next File Number</text>
+      <x>437</x>
+      <y>87</y>
+      <width>120</width>
+      <height>30</height>
+      <horizontal_alignment>2</horizontal_alignment>
+      <vertical_alignment>1</vertical_alignment>
+    </widget>
+    <widget type="textupdate" version="2.0.0">
+      <name>Text Update_191</name>
+      <pv_name>$(P)$(R)TSTIFF:WriteStatus</pv_name>
+      <x>112</x>
+      <y>122</y>
+      <width>120</width>
+      <height>30</height>
+      <horizontal_alignment>1</horizontal_alignment>
+      <vertical_alignment>1</vertical_alignment>
+      <border_alarm_sensitive>false</border_alarm_sensitive>
+    </widget>
+    <widget type="textupdate" version="2.0.0">
+      <name>Text Update_192</name>
+      <pv_name>$(P)$(R)TSTIFF:WriteMessage</pv_name>
+      <x>237</x>
+      <y>122</y>
+      <width>390</width>
+      <height>30</height>
+      <format>6</format>
+      <horizontal_alignment>1</horizontal_alignment>
+      <vertical_alignment>1</vertical_alignment>
+      <border_alarm_sensitive>false</border_alarm_sensitive>
+    </widget>
+    <widget type="label" version="2.0.0">
+      <name>Label_72</name>
+      <text>Write Status</text>
+      <x>7</x>
+      <y>122</y>
+      <height>30</height>
+      <horizontal_alignment>2</horizontal_alignment>
+      <vertical_alignment>1</vertical_alignment>
+    </widget>
+    <widget type="textupdate" version="2.0.0">
+      <name>Text Update_193</name>
+      <pv_name>$(P)$(R)TSTIFF:FullFileName_RBV</pv_name>
+      <x>112</x>
+      <y>157</y>
+      <width>515</width>
+      <height>30</height>
+      <format>6</format>
+      <vertical_alignment>1</vertical_alignment>
+      <border_alarm_sensitive>false</border_alarm_sensitive>
+    </widget>
+    <widget type="label" version="2.0.0">
+      <name>Label_73</name>
+      <text>Last File Name</text>
+      <x>7</x>
+      <y>157</y>
+      <height>30</height>
+      <horizontal_alignment>2</horizontal_alignment>
+      <vertical_alignment>1</vertical_alignment>
+    </widget>
+    <widget type="progressbar" version="2.0.0">
+      <name>Progress Bar_2</name>
+      <pv_name>$(P)$(R)TSSaveBar</pv_name>
+      <x>112</x>
+      <y>192</y>
+      <width>390</width>
+      <height>30</height>
+      <fill_color>
+        <color red="0" green="200" blue="0">
+        </color>
+      </fill_color>
+      <rules>
+        <rule name="Color Rule" prop_id="fill_color" out_exp="false">
+          <exp bool_exp="pv0&lt;pv1">
+            <value>
+              <color name="Button_Background" red="210" green="210" blue="210">
+              </color>
+            </value>
+          </exp>
+          <pv_name>$(P)$(R)TSSaveBar</pv_name>
+          <pv_name>$(P)$(R)TSSaveBar.HOPR</pv_name>
+        </rule>
+      </rules>
+    </widget>
+    <widget type="textupdate" version="2.0.0">
+      <name>Text Update_198</name>
+      <pv_name>$(P)$(R)TSSize_RBV</pv_name>
+      <x>572</x>
+      <y>192</y>
+      <width>55</width>
+      <height>30</height>
+      <horizontal_alignment>1</horizontal_alignment>
+      <vertical_alignment>1</vertical_alignment>
+    </widget>
+    <widget type="textupdate" version="2.0.0">
+      <name>Text Update_199</name>
+      <pv_name>$(P)$(R)TSTIFF:ArrayCounter_RBV</pv_name>
+      <x>507</x>
+      <y>192</y>
+      <width>55</width>
+      <height>30</height>
+      <horizontal_alignment>1</horizontal_alignment>
+      <vertical_alignment>1</vertical_alignment>
+    </widget>
+    <widget type="label" version="2.0.0">
+      <name>Label_83</name>
+      <text>/</text>
+      <x>562</x>
+      <y>192</y>
+      <width>10</width>
+      <height>30</height>
+      <horizontal_alignment>1</horizontal_alignment>
+      <vertical_alignment>1</vertical_alignment>
+    </widget>
+    <widget type="label" version="2.0.0">
+      <name>Label_91</name>
+      <text>Save Progress</text>
+      <x>7</x>
+      <y>192</y>
       <height>30</height>
       <horizontal_alignment>2</horizontal_alignment>
       <vertical_alignment>1</vertical_alignment>
