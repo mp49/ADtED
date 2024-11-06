@@ -621,6 +621,7 @@ record(bo, "$(P)$(T)TSSave") {
   field(OUT,  "@asyn($(T_PORT),$(T_ADDR),$(T_TIMEOUT=1))ADTED_TS_SAVE")
   field(ZNAM, "Disable")
   field(ONAM, "Enable")
+  field(ZSV, "MINOR")
   info(autosaveFields, "VAL")
 }
 record(bi, "$(P)$(T)TSSave_RBV") {
@@ -628,6 +629,7 @@ record(bi, "$(P)$(T)TSSave_RBV") {
   field(INP,  "@asyn($(T_PORT),$(T_ADDR),$(T_TIMEOUT=1))ADTED_TS_SAVE")
   field(ZNAM, "Disabled")
   field(ONAM, "Enabled")
+  field(ZSV, "MINOR")
   field(SCAN, "I/O Intr")
 }
 

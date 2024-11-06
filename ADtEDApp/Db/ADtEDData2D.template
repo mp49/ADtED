@@ -250,6 +250,7 @@ record(bo, "$(P)$(T)2DSave") {
   field(OUT,  "@asyn($(T_PORT),$(T_ADDR),$(T_TIMEOUT=1))ADTED_2D_SAVE")
   field(ZNAM, "Disable")
   field(ONAM, "Enable")
+  field(ZSV, "MINOR")
   info(autosaveFields, "VAL")
 }
 record(bi, "$(P)$(T)2DSave_RBV") {
@@ -257,6 +258,7 @@ record(bi, "$(P)$(T)2DSave_RBV") {
   field(INP,  "@asyn($(T_PORT),$(T_ADDR),$(T_TIMEOUT=1))ADTED_2D_SAVE")
   field(ZNAM, "Disabled")
   field(ONAM, "Enabled")
+  field(ZSV, "MINOR")
   field(SCAN, "I/O Intr")
 }
 
