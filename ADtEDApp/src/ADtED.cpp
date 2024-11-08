@@ -1761,8 +1761,6 @@ void ADtED::eventTask(void)
       
         setIntegerParam(ADStatus, ADStatusAcquire);
         setStringParam(ADStatusMessage, "Acquiring Events");
-        // Send a start frame event
-        epicsEventSignal(this->m_startFrame);
         callParamCallbacks();
 
         // Read the channel PV names
@@ -1802,9 +1800,9 @@ void ADtED::eventTask(void)
               p_Monitor[channel]->start();
             }
           }
-        } else {
-          epicsEventSignal(this->m_stopFrame);    
-        }       
+          // Send a start frame event
+          epicsEventSignal(this->m_startFrame);
+        }
       }
     } // End of if (eventStatus == epicsEventWaitOK)
     
