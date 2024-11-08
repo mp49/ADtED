@@ -894,7 +894,9 @@ asynStatus ADtED::writeOctet(asynUser *pasynUser, const char *value,
                 functionName.c_str(), e.what());
       status = asynError;
       }
-  } 
+  } else {
+    status = ADDriver::writeOctet(pasynUser, value, nChars, nActual);
+  }
   
   if (status != asynSuccess) {
     callParamCallbacks(addr);
