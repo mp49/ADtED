@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!--Saved on 2024-11-08 11:09:40 by mkp-->
+<!--Saved on 2024-11-08 18:59:50 by mkp-->
 <display version="2.0.0">
   <name>$(BL) ADtED Details</name>
   <width>2200</width>
@@ -2562,6 +2562,56 @@ They provide a way to modify the image orientation, binning and size. Increasing
       <y>47</y>
       <width>175</width>
       <height>30</height>
+      <vertical_alignment>1</vertical_alignment>
+    </widget>
+  </widget>
+  <widget type="group" version="3.0.0">
+    <name>File Metadata XML File</name>
+    <x>1320</x>
+    <y>945</y>
+    <width>700</width>
+    <height>120</height>
+    <font>
+      <font name="Default Bold" family="Liberation Sans" style="BOLD" size="14.0">
+      </font>
+    </font>
+    <widget type="textentry" version="3.0.0">
+      <name>Text Entry_39</name>
+      <pv_name>$(P)$(R)NDAttributesFile</pv_name>
+      <x>132</x>
+      <y>12</y>
+      <width>515</width>
+      <height>30</height>
+      <format>6</format>
+    </widget>
+    <widget type="label" version="2.0.0">
+      <name>Label_136</name>
+      <text>Filename</text>
+      <x>17</x>
+      <y>12</y>
+      <width>110</width>
+      <height>30</height>
+      <horizontal_alignment>2</horizontal_alignment>
+      <vertical_alignment>1</vertical_alignment>
+    </widget>
+    <widget type="textupdate" version="2.0.0">
+      <name>Text Update_203</name>
+      <pv_name>$(P)$(R)NDAttributesStatus</pv_name>
+      <x>132</x>
+      <y>47</y>
+      <width>120</width>
+      <height>30</height>
+      <horizontal_alignment>1</horizontal_alignment>
+      <vertical_alignment>1</vertical_alignment>
+    </widget>
+    <widget type="label" version="2.0.0">
+      <name>Label_138</name>
+      <text>File Status</text>
+      <x>17</x>
+      <y>47</y>
+      <width>110</width>
+      <height>30</height>
+      <horizontal_alignment>2</horizontal_alignment>
       <vertical_alignment>1</vertical_alignment>
     </widget>
   </widget>
