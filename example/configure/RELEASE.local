@@ -1,0 +1,11 @@
+
+ASYN       = /home/controls/common/asyn/main
+ADCORE     = /home/controls/common/adcore/fix_tiff
+ADSUPPORT  = /home/controls/common/adsupport/main
+ADTED      = /home/controls/common/adted/main
+BUSY	   = /home/controls/common/busy/main
+CALC	   = /home/controls/common/calc/main
+AUTOSAVE   = /home/controls/common/autosave/main
+IOCSTATS   = /home/controls/common/ioc-stats/main
+
+EPICS_BASE = /home/controls/common/base/main
