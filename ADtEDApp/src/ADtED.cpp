@@ -2176,21 +2176,20 @@ void ADtED::generateNDArray(size_t sizex, size_t sizey, NDDataType_t dataType, c
     dims[1] = sizey;
     size = sizex * sizey;
   }
-  
   if ((pNDArray = this->pNDArrayPool->alloc(ndims, dims, dataType, 0, NULL)) == NULL) {
     asynPrint(this->pasynUserSelf, ASYN_TRACE_ERROR,
 	      "%s. ERROR: failed to create NDArray. dims[0]: %zu, dims[1]: %zu\n",
 	      functionName.c_str(), dims[0], dims[1]);
   } else {
     pNDArray->uniqueId = arrayCounter;
-    getAttributes(pNDArray->pAttributeList);
     lock();
+    getAttributes(pNDArray->pAttributeList);
     updateNDArrayTimestamp(pNDArray, nowTime);
     memcpy(pNDArray->pData, arrayData.data()+offset, size * sizeof(T));
     unlock();
     doCallbacksGenericPointer(pNDArray, NDArrayData, static_cast<int>(addr));
     pNDArray->release();
-  }	 
+  }
 }
 
 /**
