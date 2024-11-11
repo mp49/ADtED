@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!--Saved on 2024-11-08 18:59:50 by mkp-->
+<!--Saved on 2024-11-11 17:08:12 by mkp-->
 <display version="2.0.0">
   <name>$(BL) ADtED Details</name>
   <width>2200</width>
@@ -470,7 +470,7 @@
     <x>5</x>
     <y>865</y>
     <width>440</width>
-    <height>305</height>
+    <height>310</height>
     <font>
       <font name="Default Bold" family="Liberation Sans" style="BOLD" size="14.0">
       </font>
@@ -776,7 +776,7 @@
     <x>445</x>
     <y>250</y>
     <width>440</width>
-    <height>920</height>
+    <height>925</height>
     <font>
       <font name="Default Bold" family="Liberation Sans" style="BOLD" size="14.0">
       </font>
@@ -2567,10 +2567,10 @@ They provide a way to modify the image orientation, binning and size. Increasing
   </widget>
   <widget type="group" version="3.0.0">
     <name>File Metadata XML File</name>
-    <x>1320</x>
+    <x>885</x>
     <y>945</y>
-    <width>700</width>
-    <height>120</height>
+    <width>1135</width>
+    <height>230</height>
     <font>
       <font name="Default Bold" family="Liberation Sans" style="BOLD" size="14.0">
       </font>
@@ -2580,13 +2580,13 @@ They provide a way to modify the image orientation, binning and size. Increasing
       <pv_name>$(P)$(R)NDAttributesFile</pv_name>
       <x>132</x>
       <y>12</y>
-      <width>515</width>
+      <width>600</width>
       <height>30</height>
       <format>6</format>
     </widget>
     <widget type="label" version="2.0.0">
       <name>Label_136</name>
-      <text>Filename</text>
+      <text>Main Driver</text>
       <x>17</x>
       <y>12</y>
       <width>110</width>
@@ -2597,21 +2597,177 @@ They provide a way to modify the image orientation, binning and size. Increasing
     <widget type="textupdate" version="2.0.0">
       <name>Text Update_203</name>
       <pv_name>$(P)$(R)NDAttributesStatus</pv_name>
-      <x>132</x>
-      <y>47</y>
-      <width>120</width>
+      <x>827</x>
+      <y>12</y>
+      <width>185</width>
       <height>30</height>
       <horizontal_alignment>1</horizontal_alignment>
       <vertical_alignment>1</vertical_alignment>
     </widget>
     <widget type="label" version="2.0.0">
-      <name>Label_138</name>
-      <text>File Status</text>
+      <name>Label_139</name>
+      <text>Read Status</text>
+      <x>737</x>
+      <y>12</y>
+      <width>85</width>
+      <height>30</height>
+      <horizontal_alignment>2</horizontal_alignment>
+      <vertical_alignment>1</vertical_alignment>
+    </widget>
+    <widget type="textentry" version="3.0.0">
+      <name>Text Entry_40</name>
+      <pv_name>$(P)$(R)2DSROI:NDAttributesFile</pv_name>
+      <x>132</x>
+      <y>47</y>
+      <width>600</width>
+      <height>30</height>
+      <format>6</format>
+    </widget>
+    <widget type="label" version="2.0.0">
+      <name>Label_140</name>
+      <text>Read Status</text>
+      <x>737</x>
+      <y>47</y>
+      <width>85</width>
+      <height>30</height>
+      <horizontal_alignment>2</horizontal_alignment>
+      <vertical_alignment>1</vertical_alignment>
+    </widget>
+    <widget type="textupdate" version="2.0.0">
+      <name>Text Update_204</name>
+      <pv_name>$(P)$(R)2DSROI:NDAttributesStatus</pv_name>
+      <x>827</x>
+      <y>47</y>
+      <width>185</width>
+      <height>30</height>
+      <horizontal_alignment>1</horizontal_alignment>
+      <vertical_alignment>1</vertical_alignment>
+    </widget>
+    <widget type="textentry" version="3.0.0">
+      <name>Text Entry_41</name>
+      <pv_name>$(P)$(R)2DTIFF:NDAttributesFile</pv_name>
+      <x>132</x>
+      <y>82</y>
+      <width>600</width>
+      <height>30</height>
+      <format>6</format>
+    </widget>
+    <widget type="textentry" version="3.0.0">
+      <name>Text Entry_42</name>
+      <pv_name>$(P)$(R)TSSROI:NDAttributesFile</pv_name>
+      <x>132</x>
+      <y>117</y>
+      <width>600</width>
+      <height>30</height>
+      <format>6</format>
+    </widget>
+    <widget type="textentry" version="3.0.0">
+      <name>Text Entry_43</name>
+      <pv_name>$(P)$(R)TSTIFF:NDAttributesFile</pv_name>
+      <x>132</x>
+      <y>152</y>
+      <width>600</width>
+      <height>30</height>
+      <format>6</format>
+    </widget>
+    <widget type="label" version="2.0.0">
+      <name>Label_141</name>
+      <text>2D ROI Plugin</text>
       <x>17</x>
       <y>47</y>
       <width>110</width>
       <height>30</height>
       <horizontal_alignment>2</horizontal_alignment>
+      <vertical_alignment>1</vertical_alignment>
+    </widget>
+    <widget type="label" version="2.0.0">
+      <name>Label_142</name>
+      <text>2D TIFF Plugin</text>
+      <x>17</x>
+      <y>82</y>
+      <width>110</width>
+      <height>30</height>
+      <horizontal_alignment>2</horizontal_alignment>
+      <vertical_alignment>1</vertical_alignment>
+    </widget>
+    <widget type="label" version="2.0.0">
+      <name>Label_143</name>
+      <text>TS ROI Plugin</text>
+      <x>17</x>
+      <y>117</y>
+      <width>110</width>
+      <height>30</height>
+      <horizontal_alignment>2</horizontal_alignment>
+      <vertical_alignment>1</vertical_alignment>
+    </widget>
+    <widget type="label" version="2.0.0">
+      <name>Label_144</name>
+      <text>TS TIFF Plugin</text>
+      <x>17</x>
+      <y>152</y>
+      <width>110</width>
+      <height>30</height>
+      <horizontal_alignment>2</horizontal_alignment>
+      <vertical_alignment>1</vertical_alignment>
+    </widget>
+    <widget type="label" version="2.0.0">
+      <name>Label_145</name>
+      <text>Read Status</text>
+      <x>737</x>
+      <y>82</y>
+      <width>85</width>
+      <height>30</height>
+      <horizontal_alignment>2</horizontal_alignment>
+      <vertical_alignment>1</vertical_alignment>
+    </widget>
+    <widget type="textupdate" version="2.0.0">
+      <name>Text Update_205</name>
+      <pv_name>$(P)$(R)2DTIFF:NDAttributesStatus</pv_name>
+      <x>827</x>
+      <y>82</y>
+      <width>185</width>
+      <height>30</height>
+      <horizontal_alignment>1</horizontal_alignment>
+      <vertical_alignment>1</vertical_alignment>
+    </widget>
+    <widget type="label" version="2.0.0">
+      <name>Label_146</name>
+      <text>Read Status</text>
+      <x>737</x>
+      <y>117</y>
+      <width>85</width>
+      <height>30</height>
+      <horizontal_alignment>2</horizontal_alignment>
+      <vertical_alignment>1</vertical_alignment>
+    </widget>
+    <widget type="textupdate" version="2.0.0">
+      <name>Text Update_206</name>
+      <pv_name>$(P)$(R)TSSROI:NDAttributesStatus</pv_name>
+      <x>827</x>
+      <y>117</y>
+      <width>185</width>
+      <height>30</height>
+      <horizontal_alignment>1</horizontal_alignment>
+      <vertical_alignment>1</vertical_alignment>
+    </widget>
+    <widget type="label" version="2.0.0">
+      <name>Label_147</name>
+      <text>Read Status</text>
+      <x>737</x>
+      <y>152</y>
+      <width>85</width>
+      <height>30</height>
+      <horizontal_alignment>2</horizontal_alignment>
+      <vertical_alignment>1</vertical_alignment>
+    </widget>
+    <widget type="textupdate" version="2.0.0">
+      <name>Text Update_207</name>
+      <pv_name>$(P)$(R)TSTIFF:NDAttributesStatus</pv_name>
+      <x>827</x>
+      <y>152</y>
+      <width>185</width>
+      <height>30</height>
+      <horizontal_alignment>1</horizontal_alignment>
       <vertical_alignment>1</vertical_alignment>
     </widget>
   </widget>
