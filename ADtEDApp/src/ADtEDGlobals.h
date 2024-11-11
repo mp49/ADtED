@@ -5,8 +5,10 @@
 #define ADTED_NSEC_TO_SEC 1E9
 #define ADTED_MSEC_TO_SEC 1E3
 #define ADTED_DEFAULT_UPDATE_PERIOD 100 //milliseconds
+#define ADTED_TS_IDX_2D -1
+#define ADTED_TS_IDX_TS 0
 
-//PVAccess related params. Used in ADnED.cpp.
+//PVAccess related params.
 #define ADTED_PV_TIMEOUT 2.0
 #define ADTED_PV_PRIORITY epics::pvAccess::ChannelProvider::PRIORITY_DEFAULT
 #define ADTED_PV_PROVIDER "pva"

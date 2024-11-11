@@ -15,6 +15,7 @@
   <Attribute name="TimeSliceSize"     type="PARAM"  source="ADTED_TS_SIZE"            datatype="INT"     description=""/>
   <Attribute name="TimeSliceBin"      type="PARAM"  source="ADTED_TS_BINSIZE"         datatype="DOUBLE"  description=""/>
   <Attribute name="TimeSliceStart"    type="PARAM"  source="ADTED_TS_START"           datatype="DOUBLE"  description=""/>
+  <Attribute name="TimeSliceIndex"    type="PARAM"  source="ADTED_TS_IDX"             datatype="INT"     description=""/>
   <Attribute name="BadTimeStamp"      type="PARAM"  source="ADTED_BAD_TIMESTAMP"      datatype="INT"     description=""/>
   <Attribute name="MissingPackets"    type="PARAM"  source="ADTED_SEQ_ID_NUM_MISSING" datatype="INT"     description=""/>
   

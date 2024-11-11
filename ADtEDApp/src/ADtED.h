@@ -82,6 +82,7 @@
 #define ADtEDTSStartString           "ADTED_TS_START"
 #define ADtEDTSBinSizeString         "ADTED_TS_BINSIZE"
 #define ADtEDTSSizeString            "ADTED_TS_SIZE"
+#define ADtEDTSIdxString             "ADTED_TS_IDX"
 #define ADtED1DMaxSizeString         "ADTED_1D_MAXSIZE"
 #define ADtEDTSMaxSizeString         "ADTED_TS_MAXSIZE"
 #define ADtED1DOffsetString          "ADTED_1D_OFFSET"
@@ -215,6 +216,8 @@ class ADtED : public ADDriver {
   static const epicsInt32 s_ADTED_MAX_STRING_SIZE;
   static const epicsInt32 s_ADTED_MAX_ADDR;
   static const epicsInt32 s_ADTED_MAX_CHANNELS;
+  static const epicsInt32 s_ADTED_TS_IDX_2D;
+  static const epicsInt32 s_ADTED_TS_IDX_TS;
   static const epicsUInt32 s_ADTED_NSEC_TO_SEC;
   static const epicsUInt32 s_ADTED_MSEC_TO_SEC;
   static const epicsFloat64 s_ADTED_DEFAULT_UPDATE_PERIOD;
@@ -313,6 +316,7 @@ class ADtED : public ADDriver {
   int ADtEDTSStart;
   int ADtEDTSBinSize;
   int ADtEDTSSize;
+  int ADtEDTSIdx;
   int ADtED1DMaxSize;
   int ADtEDTSMaxSize;
   int ADtED1DOffset;

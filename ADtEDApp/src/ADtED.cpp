@@ -108,6 +108,8 @@ using tEDChannel::tEDMonitorRequester;
 const epicsInt32 ADtED::s_ADTED_MAX_STRING_SIZE = ADTED_MAX_STRING_SIZE;
 const epicsInt32 ADtED::s_ADTED_MAX_ADDR = ADTED_MAX_ADDR;
 const epicsInt32 ADtED::s_ADTED_MAX_CHANNELS = ADTED_MAX_CHANNELS;
+const epicsInt32 ADtED::s_ADTED_TS_IDX_2D = ADTED_TS_IDX_2D;
+const epicsInt32 ADtED::s_ADTED_TS_IDX_TS = ADTED_TS_IDX_TS;
 const epicsUInt32 ADtED::s_ADTED_NSEC_TO_SEC = ADTED_NSEC_TO_SEC;
 const epicsUInt32 ADtED::s_ADTED_MSEC_TO_SEC = ADTED_MSEC_TO_SEC;
 const epicsFloat64 ADtED::s_ADTED_DEFAULT_UPDATE_PERIOD = ADTED_DEFAULT_UPDATE_PERIOD;
@@ -214,6 +216,7 @@ ADtED::ADtED(const char *portName, int maxSizeX, int maxSizeY, int maxSize1D, in
   createParam(ADtEDTSStartString,           asynParamFloat64,  &ADtEDTSStart);
   createParam(ADtEDTSBinSizeString,         asynParamFloat64,  &ADtEDTSBinSize);
   createParam(ADtEDTSSizeString,            asynParamInt32,    &ADtEDTSSize);
+  createParam(ADtEDTSIdxString,             asynParamInt32,    &ADtEDTSIdx);
   createParam(ADtED1DMaxSizeString,         asynParamInt32,    &ADtED1DMaxSize);
   createParam(ADtEDTSMaxSizeString,         asynParamInt32,    &ADtEDTSMaxSize);
   createParam(ADtED1DOffsetString,          asynParamFloat64,  &ADtED1DOffset);
@@ -354,6 +357,7 @@ ADtED::ADtED(const char *portName, int maxSizeX, int maxSizeY, int maxSize1D, in
   paramStatus = ((setDoubleParam(ADtEDTSStart, 0.0) == asynSuccess) && paramStatus);
   paramStatus = ((setDoubleParam(ADtEDTSBinSize, 0.0) == asynSuccess) && paramStatus);
   paramStatus = ((setIntegerParam(ADtEDTSSize, 0) == asynSuccess) && paramStatus);
+  paramStatus = ((setIntegerParam(ADtEDTSIdx, 0) == asynSuccess) && paramStatus);
   paramStatus = ((setIntegerParam(ADtED1DMaxSize, m_maxSize1D) == asynSuccess) && paramStatus);
   paramStatus = ((setIntegerParam(ADtEDTSMaxSize, m_maxSizeTS) == asynSuccess) && paramStatus);
   paramStatus = ((setDoubleParam(ADtED1DOffset, 0) == asynSuccess) && paramStatus);
@@ -647,6 +651,7 @@ asynStatus ADtED::writeInt32(asynUser *pasynUser, epicsInt32 value)
       epicsTimeGetCurrent(&currentTime);
       if (count && alloc_ts) {
 	int offset = size_x * size_y * value;
+        setIntegerParam(ADtEDTSIdx, s_ADTED_TS_IDX_2D); 
 	if ((data_type == NDUInt16) && (checkArrays(m_DataInt32_1D, m_DataInt32_2D, m_DataInt16_TS) == asynSuccess)) {
 	  generateNDArray(size_x, size_y, NDUInt16, m_DataInt16_TS, offset, arrayCounter, e_asyn_addr::addr_t1, currentTime);
 	} else if ((data_type == NDUInt32) && (checkArrays(m_DataInt32_1D, m_DataInt32_2D, m_DataInt32_TS) == asynSuccess)) {
@@ -714,6 +719,7 @@ asynStatus ADtED::writeInt32(asynUser *pasynUser, epicsInt32 value)
 	getIntegerParam(ADtEDTSSize, &size_ts);
 	for (int ts=0; ts<size_ts; ++ts) {
 	  int offset = ts * size_2d;
+          setIntegerParam(ADtEDTSIdx, s_ADTED_TS_IDX_TS+ts); 
 	  if ((data_type == NDUInt16) && (checkArrays(m_DataInt32_1D, m_DataInt32_2D, m_DataInt16_TS) == asynSuccess)) {
 	    generateNDArray(size_x, size_y, NDUInt16, m_DataInt16_TS, offset, arrayCounter, e_asyn_addr::addr_ts, currentTime);
 	  } else if ((data_type == NDUInt32) && (checkArrays(m_DataInt32_1D, m_DataInt32_2D, m_DataInt32_TS) == asynSuccess)) {
@@ -2134,6 +2140,7 @@ void ADtED::generateNDArrays(NDDataType_t dataType, const std::vector<T> &vec_1d
   }
   if (alloc_2d && stopping && save_2d) {
     cout << functionName << ". Saving fully integrated 2D array..." << endl;
+    setIntegerParam(ADtEDTSIdx, s_ADTED_TS_IDX_2D);
     generateNDArray(size_x, size_y, NDUInt32, vec_2d, 0, arrayCounter, e_asyn_addr::addr_2d_save, nowTime);
     cout << functionName << ". Saved fully integrated 2D array." << endl;
   }
@@ -2141,6 +2148,7 @@ void ADtED::generateNDArrays(NDDataType_t dataType, const std::vector<T> &vec_1d
     cout << functionName << ". Saving time sliced 2D arrays..." << endl;
     for (int ts=0; ts<size_ts; ++ts) {
       int offset = ts * size_2d;
+      setIntegerParam(ADtEDTSIdx, s_ADTED_TS_IDX_TS+ts);
       generateNDArray(size_x, size_y, dataType, vec_ts, offset, arrayCounter, e_asyn_addr::addr_ts_save, nowTime);
     }
     cout << functionName << ". Saved time sliced 2D arrays." << endl;
