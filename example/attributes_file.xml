@@ -1,0 +1,7 @@
+<?xml version="1.0" standalone="no" ?>
+<Attributes>
+
+  <!-- TIFF plugin parameters -->
+  <Attribute name="FileNameStr"  type="PARAM"  source="FILE_NAME"  datatype="STRING"  description="File Name"/>
+ 
+</Attributes>

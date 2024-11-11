@@ -1,10 +1,21 @@
 <?xml version="1.0" standalone="no" ?>
 <Attributes>
-  <Attribute name="Manufacturer" type="PARAM" source="MANUFACTURER" datatype="STRING" description="Manufacturer"/>
-  <Attribute name="Model" type="PARAM" source="MODEL" datatype="STRING" description="Model"/>
-  <Attribute name="SizeX" type="PARAM" source="SIZE_X" datatype="INT" description="Size X"/>
-  <Attribute name="SizeY" type="PARAM" source="SIZE_Y" datatype="INT" description="Size Y"/>
-  <Attribute name="IntegratedPCharge" type="PARAM" source="ADTED_PCHARGE_INT" datatype="DOUBLE" description="Integrated pCharge"/>
-  <Attribute name="AcquireTimer" type="PARAM" source="ADTED_ACQUIRE_TIMER" datatype="DOUBLE" description="Acquire Timer"/>
-  <Attribute name="NotPausedTimer" type="PARAM" source="ADTED_NOTPAUSED_TIMER" datatype="DOUBLE" description="Not Paused Timer"/>
+
+  <!-- Driver parameters -->
+  <!-- Base -->
+  <Attribute name="ManufacturerStr"   type="PARAM"  source="MANUFACTURER"             datatype="STRING"  description=""/>
+  <Attribute name="ModelStr"          type="PARAM"  source="MODEL"                    datatype="STRING"  description=""/>
+  <Attribute name="SensorSizeX"       type="PARAM"  source="SIZE_X"                   datatype="INT"     description=""/>
+  <Attribute name="SensorSizeY"       type="PARAM"  source="SIZE_Y"                   datatype="INT"     description=""/>
+  <!-- ADtED -->
+  <Attribute name="TotalCounts"       type="PARAM"  source="ADTED_COUNT_TOTAL"        datatype="INT64"   description=""/>
+  <Attribute name="IntegratedPCharge" type="PARAM"  source="ADTED_PCHARGE_INT"        datatype="DOUBLE"  description=""/>
+  <Attribute name="AcquireTimer"      type="PARAM"  source="ADTED_ACQUIRE_TIMER"      datatype="DOUBLE"  description=""/>
+  <Attribute name="NotPausedTimer"    type="PARAM"  source="ADTED_NOTPAUSED_TIMER"    datatype="DOUBLE"  description=""/>
+  <Attribute name="TimeSliceSize"     type="PARAM"  source="ADTED_TS_SIZE"            datatype="INT"     description=""/>
+  <Attribute name="TimeSliceBin"      type="PARAM"  source="ADTED_TS_BINSIZE"         datatype="DOUBLE"  description=""/>
+  <Attribute name="TimeSliceStart"    type="PARAM"  source="ADTED_TS_START"           datatype="DOUBLE"  description=""/>
+  <Attribute name="BadTimeStamp"      type="PARAM"  source="ADTED_BAD_TIMESTAMP"      datatype="INT"     description=""/>
+  <Attribute name="MissingPackets"    type="PARAM"  source="ADTED_SEQ_ID_NUM_MISSING" datatype="INT"     description=""/>
+  
 </Attributes>

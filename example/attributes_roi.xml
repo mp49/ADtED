@@ -1,0 +1,16 @@
+<?xml version="1.0" standalone="no" ?>
+<Attributes>
+
+  <!-- ROI plugin parameters -->
+  <Attribute name="MinX"        type="PARAM"  source="DIM0_MIN"      datatype="INT"     description=""/>
+  <Attribute name="MinY"        type="PARAM"  source="DIM1_MIN"      datatype="INT"     description=""/>
+  <Attribute name="SizeX"       type="PARAM"  source="DIM0_SIZE"     datatype="INT"     description=""/>
+  <Attribute name="SizeY"       type="PARAM"  source="DIM1_SIZE"     datatype="INT"     description=""/>
+  <Attribute name="BinX"        type="PARAM"  source="DIM0_BIN"      datatype="INT"     description=""/>
+  <Attribute name="BinY"        type="PARAM"  source="DIM1_BIN"      datatype="INT"     description=""/>
+  <Attribute name="ReverseX"    type="PARAM"  source="DIM0_REVERSE"  datatype="INT"     description=""/>
+  <Attribute name="ReverseY"    type="PARAM"  source="DIM1_REVERSE"  datatype="INT"     description=""/>
+  <Attribute name="DivisorCtrl" type="PARAM"  source="ENABLE_SCALE"  datatype="INT"     description=""/>
+  <Attribute name="Divisor"     type="PARAM"  source="SCALE_VALUE"   datatype="DOUBLE"  description=""/>
+ 
+</Attributes>
