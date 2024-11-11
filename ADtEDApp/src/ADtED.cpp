@@ -2201,7 +2201,7 @@ void ADtED::generateNDArray(size_t sizex, size_t sizey, NDDataType_t dataType, c
 void ADtED::updateNDArrayTimestamp(NDArray *pNDArray, const epicsTimeStamp &nowTime)
 { 
   pNDArray->timeStamp = nowTime.secPastEpoch + (static_cast<epicsFloat64>(nowTime.nsec) / s_ADTED_NSEC_TO_SEC);
-  pNDArray->pAttributeList->add("TIMESTAMP", "Host Timestamp", NDAttrFloat64, &(pNDArray->timeStamp));
+  pNDArray->pAttributeList->add("Timestamp", "Host Timestamp", NDAttrFloat64, &(pNDArray->timeStamp));
   updateTimeStamp(&pNDArray->epicsTS);
   setDoubleParam(NDTimeStamp, pNDArray->timeStamp);
 }
