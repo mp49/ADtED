@@ -1,9 +1,0 @@
-# For RHEL7 we need to specify C++11
-
-KVER=$(shell uname -r | cut -f1 -d.)
-
-ifeq ($(KVER), 3)
-  USR_CXXFLAGS += -std=c++11
-endif
-
-
