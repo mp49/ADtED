@@ -952,6 +952,7 @@ asynStatus ADtED::allocArray(void)
   int size_1d = 0;
   int size_2d = 0;
   int size_ts = 0;
+  int size_2d_for_ts = 0;
   int alloc_1d = 0;
   int alloc_2d = 0;
   int alloc_ts = 0;
@@ -968,6 +969,7 @@ asynStatus ADtED::allocArray(void)
   size_1d = std::max(1, std::min(size_1d, static_cast<int32_t>(m_maxSize1D)));
   size_2d = std::max(1, std::min(size_2d, static_cast<int32_t>(m_maxSizeX*m_maxSizeY)));
   size_ts = std::max(1, std::min(size_ts, static_cast<int32_t>(m_maxSizeTS)));
+  size_2d_for_ts = size_2d;
 
   if (alloc_1d == 0) size_1d = 0;
   if (alloc_2d == 0) size_2d = 0;
@@ -984,11 +986,11 @@ asynStatus ADtED::allocArray(void)
     array_size = resizeArray(m_DataInt32_2D, size_2d, NDArraySize);
     printf("%s: 2D Array Size: %ld\n", functionName.c_str(), array_size);
     if (data_type == NDUInt16) {
-      array_size = resizeArray(m_DataInt16_TS, size_2d*size_ts, ADtEDTSArraySize);
+      array_size = resizeArray(m_DataInt16_TS, size_2d_for_ts*size_ts, ADtEDTSArraySize);
       printf("%s: TS Array Size: %ld\n", functionName.c_str(), array_size);
       resizeArray(m_DataInt32_TS, 0, 0);
     } else if (data_type == NDUInt32) {
-      array_size = resizeArray(m_DataInt32_TS, size_2d*size_ts, ADtEDTSArraySize);
+      array_size = resizeArray(m_DataInt32_TS, size_2d_for_ts*size_ts, ADtEDTSArraySize);
       printf("%s: TS Array Size: %ld\n", functionName.c_str(), array_size);
       resizeArray(m_DataInt16_TS, 0, 0);
     }
@@ -1520,20 +1522,20 @@ void ADtED::integrateData(epics::pvData::uint32 pixelsLength,
 	    tofInt = static_cast<epicsUInt32>(std::floor(tof));
 	  }
 	  if (tofInt < vec_size_1d) {
-	    vec_1d[tofInt]++;
+	    ++vec_1d[tofInt];
 	  }
 	}
 	
 	if (mappedPixelIndex < static_cast<epicsUInt32>(size_2d)) {
 	  // 2D pixel data
 	  if (alloc_2d == 1) {
-	    vec_2d[mappedPixelIndex]++;
+	    ++vec_2d[mappedPixelIndex];
 	  }
 	  // 2D pixel time-series data
 	  if (alloc_ts == 1) {
 	    ts_offset = static_cast<epicsUInt32>(std::floor((tof * ts_scale) - ts_startoffset));
 	    if (ts_offset < static_cast<epicsUInt32>(ts_size)) {
-	      vec_ts[(ts_offset*size_2d)+mappedPixelIndex]++;
+	      ++vec_ts[(ts_offset*size_2d)+mappedPixelIndex];
 	    }
 	  } 
 	}
