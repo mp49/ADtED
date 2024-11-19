@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!--Saved on 2024-11-19 11:12:59 by mkp-->
+<!--Saved on 2024-11-19 11:24:45 by mkp-->
 <display version="2.0.0">
   <name>$(BL) ADtED Details</name>
   <width>2200</width>
@@ -2157,6 +2157,7 @@ They provide a way to modify the image orientation, binning and size. Increasing
     <widget type="fileselector" version="2.0.0">
       <name>File Selector_1</name>
       <pv_name>$(P)$(R)2DTIFF:FilePath</pv_name>
+      <component>1</component>
       <x>582</x>
       <y>52</y>
       <width>65</width>
@@ -2392,6 +2393,7 @@ They provide a way to modify the image orientation, binning and size. Increasing
     <widget type="fileselector" version="2.0.0">
       <name>File Selector</name>
       <pv_name>$(P)$(R)TSTIFF:FilePath</pv_name>
+      <component>1</component>
       <x>582</x>
       <y>52</y>
       <width>65</width>
