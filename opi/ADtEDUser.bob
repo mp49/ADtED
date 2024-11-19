@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!--Saved on 2024-11-06 18:08:28 by mkp-->
+<!--Saved on 2024-11-19 13:35:34 by mkp-->
 <display version="2.0.0">
   <name>$(BL) ADtED User</name>
   <width>2400</width>
@@ -849,7 +849,7 @@
       <actions>
         <action type="open_display">
           <description>...</description>
-          <file>ADtEDPlot2D.bob</file>
+          <file>ADtEDPlot1D.bob</file>
           <target>tab</target>
         </action>
       </actions>
