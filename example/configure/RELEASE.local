@@ -1,11 +1,11 @@
 
-ASYN       = /home/controls/common/asyn/main
-ADCORE     = /home/controls/common/adcore/main
-ADSUPPORT  = /home/controls/common/adsupport/main
-ADTED      = /home/controls/common/adted/main
-BUSY	   = /home/controls/common/busy/main
-CALC	   = /home/controls/common/calc/main
-AUTOSAVE   = /home/controls/common/autosave/main
-IOCSTATS   = /home/controls/common/ioc-stats/main
+ASYN       = /home/controls/prod/common/asyn/rel4-44-1_20231024
+ADCORE     = /home/controls/prod/common/adcore/rel_vendor_20241119
+ADSUPPORT  = /home/controls/prod/common/adsupport/rel1-10_20230322
+ADTED      = /home/controls/common/adted/rel
+BUSY	   = /home/controls/prod/common/busy/rel1-7-3_20231025
+CALC	   = /home/controls/prod/common/calc/rel3-7-4_20230323
+AUTOSAVE   = /home/controls/prod/common/autosave/rel5-10-2_20230322
+IOCSTATS   = /home/controls/prod/common/ioc-stats/rel3.1.16_20230322
 
-EPICS_BASE = /home/controls/common/base/main
+EPICS_BASE = /home/controls/prod/common/base/rel7.0.7_20230322
