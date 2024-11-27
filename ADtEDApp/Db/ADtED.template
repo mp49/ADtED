@@ -261,7 +261,7 @@ record(mbbi, "$(P)$(T)AllocSpaceStatus_RBV")
 # /// start process. The standard Acquire record blocks until we stop.
 # /// It initially resets the downstream plugins.
 # ///
-# /// The start will also start/stop any ongoing time series
+# /// The start will also stop/erase any ongoing time series
 # /// output, which will clear that data.
 # ///
 record(bo, "$(P)$(T)Start") {
@@ -280,7 +280,7 @@ record(sseq, "$(P)$(T)StartSeq") {
   field(WAIT1, "Wait")
   field(WAIT2, "Wait")
   field(DOL1, "1")
-  field(LNK1, "$(P)$(T)TSStartStop.PROC CA")
+  field(LNK1, "$(P)$(T)TSStopErase.PROC CA")
   field(DOL2, "1")
   field(LNK2, "$(P)$(T)StartBusy CA")
   field(FLNK, "$(P)$(T)ClearPause")
