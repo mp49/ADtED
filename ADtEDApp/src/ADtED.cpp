@@ -23,12 +23,12 @@
  *
  * e_asyn_addr::addr_1d/2d/t1 are periodically output during acquisition
  * for the purpose of 1D and 2D visualization. The user can select which 
- * single time-slice array is out for the addr_t1 address.
+ * single time-slice array is output for the addr_t1 address.
  *
  * e_asyn_addr::addr_ts is used to output the entire series of time-sliced 
  * 2D images for the purpose of time-series data analysis. This can be 
  * manually triggered during acquisition and is automatic at the end of 
- * acqusition.
+ * acquisition.
  *
  * e_asyn_addr::addr_2d_save is used to output the fully integrated 
  * 2D image for the purpose of file saving. This is optionally automatic 
