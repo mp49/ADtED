@@ -730,6 +730,9 @@ asynStatus ADtED::writeInt32(asynUser *pasynUser, epicsInt32 value)
 	printf("%s. %s. Done.\n", functionName.c_str(), msg.c_str());
       }
     }
+  } else {
+    // Call base class in case we are setting a base class parameter
+    status = ADDriver::writeInt32(pasynUser, value);
   }
   
   if (m_dataAlloc) {
