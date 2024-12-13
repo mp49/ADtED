@@ -194,7 +194,7 @@ class ADtED : public ADDriver {
 			 const std::vector<E> &vec_ts);
 
   template <typename T>
-  size_t resizeArray(std::vector<T> &vec, int size, int asynParam);
+  size_t resizeArray(std::vector<T> &vec, uint64_t size, int asynParam);
 
   template <typename T, typename E>
   void generateNDArrays(NDDataType_t dataType, const std::vector<T> &vec_1d, const std::vector<T> &vec_2d,

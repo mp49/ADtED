@@ -23,12 +23,12 @@
  *
  * e_asyn_addr::addr_1d/2d/t1 are periodically output during acquisition
  * for the purpose of 1D and 2D visualization. The user can select which 
- * single time-slice array is out for the addr_t1 address.
+ * single time-slice array is output for the addr_t1 address.
  *
  * e_asyn_addr::addr_ts is used to output the entire series of time-sliced 
  * 2D images for the purpose of time-series data analysis. This can be 
  * manually triggered during acquisition and is automatic at the end of 
- * acqusition.
+ * acquisition.
  *
  * e_asyn_addr::addr_2d_save is used to output the fully integrated 
  * 2D image for the purpose of file saving. This is optionally automatic 
@@ -730,6 +730,9 @@ asynStatus ADtED::writeInt32(asynUser *pasynUser, epicsInt32 value)
 	printf("%s. %s. Done.\n", functionName.c_str(), msg.c_str());
       }
     }
+  } else {
+    // Call base class in case we are setting a base class parameter
+    status = ADDriver::writeInt32(pasynUser, value);
   }
   
   if (m_dataAlloc) {
@@ -952,11 +955,12 @@ asynStatus ADtED::allocArray(void)
   int size_1d = 0;
   int size_2d = 0;
   int size_ts = 0;
-  int size_2d_for_ts = 0;
   int alloc_1d = 0;
   int alloc_2d = 0;
   int alloc_ts = 0;
   int data_type = 0;
+  uint64_t size_2d_for_ts = 0;
+  uint64_t size_ts_full = 0;
   getIntegerParam(ADtED1DSize, &size_1d);
   getIntegerParam(ADtED2DSize, &size_2d);
   getIntegerParam(ADtEDTSSize, &size_ts);
@@ -985,12 +989,13 @@ asynStatus ADtED::allocArray(void)
     printf("%s: 1D Array Size: %ld\n", functionName.c_str(), array_size);
     array_size = resizeArray(m_DataInt32_2D, size_2d, NDArraySize);
     printf("%s: 2D Array Size: %ld\n", functionName.c_str(), array_size);
+    size_ts_full = size_2d_for_ts * static_cast<uint64_t>(size_ts);
     if (data_type == NDUInt16) {
-      array_size = resizeArray(m_DataInt16_TS, size_2d_for_ts*size_ts, ADtEDTSArraySize);
+      array_size = resizeArray(m_DataInt16_TS, size_ts_full, ADtEDTSArraySize);
       printf("%s: TS Array Size: %ld\n", functionName.c_str(), array_size);
       resizeArray(m_DataInt32_TS, 0, 0);
     } else if (data_type == NDUInt32) {
-      array_size = resizeArray(m_DataInt32_TS, size_2d_for_ts*size_ts, ADtEDTSArraySize);
+      array_size = resizeArray(m_DataInt32_TS, size_ts_full, ADtEDTSArraySize);
       printf("%s: TS Array Size: %ld\n", functionName.c_str(), array_size);
       resizeArray(m_DataInt16_TS, 0, 0);
     }
@@ -1022,7 +1027,7 @@ asynStatus ADtED::allocArray(void)
  * \return The vector size after resizing 
  */
 template <typename T> 
-size_t ADtED::resizeArray(std::vector<T> &vec, int size, int asynParam)
+size_t ADtED::resizeArray(std::vector<T> &vec, uint64_t size, int asynParam)
 {
   string functionName(s_className + "::" + __func__);
   
@@ -1040,6 +1045,9 @@ size_t ADtED::resizeArray(std::vector<T> &vec, int size, int asynParam)
 	      "%s. Unsupported parameter data type for array size.\n",
 	      functionName.c_str());
     }
+  }
+  if (vec.size() != size) {
+    throw std::length_error("Failed to allocate memory");
   }
   return vec.size();
 }

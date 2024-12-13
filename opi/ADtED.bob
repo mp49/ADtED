@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!--Saved on 2024-11-19 11:24:45 by mkp-->
+<!--Saved on 2024-12-12 20:46:12 by mkp-->
 <display version="2.0.0">
   <name>$(BL) ADtED Details</name>
   <width>2200</width>
-  <height>1200</height>
+  <height>1240</height>
   <grid_step_x>5</grid_step_x>
   <grid_step_y>5</grid_step_y>
   <widget type="label" version="2.0.0">
@@ -2109,7 +2109,6 @@ They provide a way to modify the image orientation, binning and size. Increasing
       <height>30</height>
       <horizontal_alignment>1</horizontal_alignment>
       <vertical_alignment>1</vertical_alignment>
-      <border_alarm_sensitive>false</border_alarm_sensitive>
     </widget>
     <widget type="textupdate" version="2.0.0">
       <name>Text Update_187</name>
@@ -2291,7 +2290,6 @@ They provide a way to modify the image orientation, binning and size. Increasing
       <height>30</height>
       <horizontal_alignment>1</horizontal_alignment>
       <vertical_alignment>1</vertical_alignment>
-      <border_alarm_sensitive>false</border_alarm_sensitive>
     </widget>
     <widget type="textupdate" version="2.0.0">
       <name>Text Update_192</name>
@@ -2836,5 +2834,19 @@ They provide a way to modify the image orientation, binning and size. Increasing
       <width>65</width>
       <height>30</height>
     </widget>
+  </widget>
+  <widget type="action_button" version="3.0.0">
+    <name>Action Button_6</name>
+    <actions>
+      <action type="open_display">
+        <description>ADBase Expert Display</description>
+        <file>../../adcore/ADApp/op/bob/autoconvert/ADBase.bob</file>
+        <target>tab</target>
+      </action>
+    </actions>
+    <x>35</x>
+    <y>1185</y>
+    <width>165</width>
+    <tooltip>$(actions)</tooltip>
   </widget>
 </display>
