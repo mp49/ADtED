@@ -203,7 +203,7 @@ class ADtED : public ADDriver {
 
   template <typename T>
   void generateNDArray(size_t sizex, size_t sizey, NDDataType_t dataType,
-		       const std::vector<T> &arrayData, int offset,
+		       const std::vector<T> &arrayData, epicsUInt64 offset,
 		       int arrayCounter, e_asyn_addr addr, const epicsTimeStamp &nowTime);
 
   template <typename T, typename E>

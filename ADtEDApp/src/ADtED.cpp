@@ -1460,8 +1460,9 @@ void ADtED::integrateData(epics::pvData::uint32 pixelsLength,
   epicsInt32 soctrl_1d = 0;
   epicsInt32 pixelMapCtrl = 0;
   epicsUInt32 tofInt = 0;
-  epicsUInt32 ts_offset = 0;
   epicsUInt32 mappedPixelIndex = 0;
+  epicsUInt64 ts_offset = 0;
+  epicsUInt64 ts_offset_full = 0;
   epicsFloat64 tof = 0.0;
   epicsFloat64 offset_1d = 0.0;
   epicsFloat64 scale_1d = 0.0;
@@ -1541,9 +1542,10 @@ void ADtED::integrateData(epics::pvData::uint32 pixelsLength,
 	  }
 	  // 2D pixel time-series data
 	  if (alloc_ts == 1) {
-	    ts_offset = static_cast<epicsUInt32>(std::floor((tof * ts_scale) - ts_startoffset));
-	    if (ts_offset < static_cast<epicsUInt32>(ts_size)) {
-	      ++vec_ts[(ts_offset*size_2d)+mappedPixelIndex];
+	    ts_offset = static_cast<epicsUInt64>(std::floor((tof * ts_scale) - ts_startoffset));
+	    if (ts_offset < static_cast<epicsUInt64>(ts_size)) {
+              ts_offset_full = ts_offset * static_cast<epicsUInt64>(size_2d);
+	      ++vec_ts[ts_offset_full + mappedPixelIndex];
 	    }
 	  } 
 	}
@@ -2139,13 +2141,13 @@ void ADtED::generateNDArrays(NDDataType_t dataType, const std::vector<T> &vec_1d
   if (alloc_ts && (trigger_ts || (stopping && stopctrl_ts))) {
     cout << functionName << ". Generating time sliced 2D arrays..." << endl;
     for (int ts=0; ts<size_ts; ++ts) {
-      int offset = ts * size_2d;
+      epicsUInt64 offset = static_cast<epicsUInt64>(ts) * static_cast<epicsUInt64>(size_2d);
       generateNDArray(size_x, size_y, dataType, vec_ts, offset, arrayCounter, e_asyn_addr::addr_ts, nowTime);
     }
     cout << functionName << ". Finished generating time sliced 2D arrays." << endl;
   }
   if (alloc_ts) {
-    int offset = size_2d * select_t1;
+    epicsUInt64 offset = static_cast<epicsUInt64>(size_2d) * static_cast<epicsUInt64>(select_t1);
     generateNDArray(size_x, size_y, dataType, vec_ts, offset, arrayCounter, e_asyn_addr::addr_t1, nowTime); 
   }
   if (alloc_2d && stopping && save_2d) {
@@ -2157,7 +2159,7 @@ void ADtED::generateNDArrays(NDDataType_t dataType, const std::vector<T> &vec_1d
   if (alloc_ts && stopping && save_ts) {
     cout << functionName << ". Saving time sliced 2D arrays..." << endl;
     for (int ts=0; ts<size_ts; ++ts) {
-      int offset = ts * size_2d;
+      epicsUInt64 offset = static_cast<epicsUInt64>(ts) * static_cast<epicsUInt64>(size_2d);
       setIntegerParam(ADtEDTSIdx, s_ADTED_TS_IDX_TS+ts);
       generateNDArray(size_x, size_y, dataType, vec_ts, offset, arrayCounter, e_asyn_addr::addr_ts_save, nowTime);
     }
@@ -2181,7 +2183,7 @@ void ADtED::generateNDArrays(NDDataType_t dataType, const std::vector<T> &vec_1d
  */
 template <typename T>
 void ADtED::generateNDArray(size_t sizex, size_t sizey, NDDataType_t dataType, const std::vector<T> &arrayData,
-			     int offset, int arrayCounter, e_asyn_addr addr, const epicsTimeStamp &nowTime)
+			     epicsUInt64 offset, int arrayCounter, e_asyn_addr addr, const epicsTimeStamp &nowTime)
 {
   NDArray *pNDArray = NULL;
   string functionName(s_className + "::" + __func__);  
