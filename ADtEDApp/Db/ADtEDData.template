@@ -210,7 +210,7 @@ record(dfanout, "$(P)$(T)P:BinXFan") {
 }
 record(longout, "$(P)$(T)P:BinXDRVH") {
   field(OMSL, "closed_loop")
-  field(DOL, "$(P)$(T)2DSizeX_RBV CP")
+  field(DOL, "$(P)$(T)SizeX_RBV CP")
   field(OUT, "$(P)$(T)P:BinX.DRVH PP")
 }
 
@@ -237,7 +237,7 @@ record(dfanout, "$(P)$(T)P:BinYFan") {
 }
 record(longout, "$(P)$(T)P:BinYDRVH") {
   field(OMSL, "closed_loop")
-  field(DOL, "$(P)$(T)2DSizeY_RBV CP")
+  field(DOL, "$(P)$(T)SizeY_RBV CP")
   field(OUT, "$(P)$(T)P:BinY.DRVH PP")
 }
 
@@ -310,7 +310,7 @@ record(dfanout, "$(P)$(T)P:MinXFan") {
 }
 record(longout, "$(P)$(T)P:MinXDRVH") {
   field(OMSL, "closed_loop")
-  field(DOL, "$(P)$(T)2DSizeX_RBV CP")
+  field(DOL, "$(P)$(T)SizeX_RBV CP")
   field(OUT, "$(P)$(T)P:MinX.DRVH PP")
 }
 
@@ -337,7 +337,7 @@ record(dfanout, "$(P)$(T)P:MinYFan") {
 }
 record(longout, "$(P)$(T)P:MinYDRVH") {
   field(OMSL, "closed_loop")
-  field(DOL, "$(P)$(T)2DSizeX_RBV CP")
+  field(DOL, "$(P)$(T)SizeX_RBV CP")
   field(OUT, "$(P)$(T)P:MinY.DRVH PP")
 }
 
@@ -364,7 +364,7 @@ record(dfanout, "$(P)$(T)P:SizeXFan") {
 }
 record(longout, "$(P)$(T)P:SizeXDRVH") {
   field(OMSL, "closed_loop")
-  field(DOL, "$(P)$(T)2DSizeX_RBV CP")
+  field(DOL, "$(P)$(T)SizeX_RBV CP")
   field(OUT, "$(P)$(T)P:SizeX.DRVH PP")
 }
 
@@ -391,9 +391,46 @@ record(dfanout, "$(P)$(T)P:SizeYFan") {
 }
 record(longout, "$(P)$(T)P:SizeYDRVH") {
   field(OMSL, "closed_loop")
-  field(DOL, "$(P)$(T)2DSizeX_RBV CP")
+  field(DOL, "$(P)$(T)SizeY_RBV CP")
   field(OUT, "$(P)$(T)P:SizeY.DRVH PP")
 }
+
+######################################################################
+# This provides a way to set the above global ROI parameters based
+# on the current position of the 1st 2D ROI (that is generally
+# displayed on the UI). Also provided is a record to reset the
+# underlying ROI plugins to be full size.
+
+record(bo, "$(P)$(T)SyncROI") {
+  field(FLNK, "$(P)$(T)SyncROISeq")
+}
+record(seq, "$(P)$(T)SyncROISeq") {
+  field(DESC, "Sync the main 2D ROI")
+  field(DOL0, "$(P)$(T)2DROIS:1:MinX")
+  field(LNK0, "$(P)$(T)P:MinX PP")
+  field(DOL1, "$(P)$(T)2DROIS:1:MinY")
+  field(LNK1, "$(P)$(T)P:MinY PP")
+  field(DOL2, "$(P)$(T)2DROIS:1:SizeX")
+  field(LNK2, "$(P)$(T)P:SizeX PP")
+  field(DOL3, "$(P)$(T)2DROIS:1:SizeY")
+  field(LNK3, "$(P)$(T)P:SizeY PP")
+}
+
+record(bo, "$(P)$(T)ResetROI") {
+  field(FLNK, "$(P)$(T)ResetROISeq")
+}
+record(seq, "$(P)$(T)ResetROISeq") {
+  field(DESC, "Reset the ROI plugins")
+  field(DOL0, "0")
+  field(LNK0, "$(P)$(T)P:MinX PP")
+  field(DOL1, "0")
+  field(LNK1, "$(P)$(T)P:MinY PP")
+  field(DOL2, "$(P)$(T)SizeX_RBV")
+  field(LNK2, "$(P)$(T)P:SizeX PP")
+  field(DOL3, "$(P)$(T)SizeY_RBV")
+  field(LNK3, "$(P)$(T)P:SizeY PP")
+}
+
 
 ######################################################################
 # The following provides a restricted choice for $(P)$(T)DataType
