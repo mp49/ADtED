@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!--Saved on 2024-12-05 13:53:32 by mkp-->
+<!--Saved on 2024-12-19 13:16:31 by mkp-->
 <display version="2.0.0">
   <name>$(BL) ADtED User</name>
   <width>2400</width>
@@ -599,7 +599,7 @@
         </action>
       </actions>
       <x>572</x>
-      <y>547</y>
+      <y>537</y>
       <width>30</width>
       <tooltip>$(actions)</tooltip>
     </widget>
@@ -708,6 +708,54 @@
       <format>2</format>
       <precision>3</precision>
       <vertical_alignment>1</vertical_alignment>
+    </widget>
+    <widget type="action_button" version="3.0.0">
+      <name>Action Button_3</name>
+      <actions>
+        <action type="write_pv">
+          <description>Sync</description>
+          <pv_name>$(pv_name)</pv_name>
+          <value>1</value>
+        </action>
+      </actions>
+      <pv_name>$(P)$(R)SyncROI</pv_name>
+      <x>432</x>
+      <y>537</y>
+      <width>50</width>
+      <background_color>
+        <color name="Write_Background" red="128" green="255" blue="255">
+        </color>
+      </background_color>
+      <tooltip>$(actions)</tooltip>
+    </widget>
+    <widget type="label" version="2.0.0">
+      <name>Label_125</name>
+      <text>ROI 1</text>
+      <x>377</x>
+      <y>537</y>
+      <width>50</width>
+      <height>30</height>
+      <horizontal_alignment>2</horizontal_alignment>
+      <vertical_alignment>1</vertical_alignment>
+    </widget>
+    <widget type="action_button" version="3.0.0">
+      <name>Action Button_5</name>
+      <actions>
+        <action type="write_pv">
+          <description>Reset</description>
+          <pv_name>$(pv_name)</pv_name>
+          <value>1</value>
+        </action>
+      </actions>
+      <pv_name>$(P)$(R)ResetROI</pv_name>
+      <x>487</x>
+      <y>537</y>
+      <width>50</width>
+      <background_color>
+        <color name="Write_Background" red="128" green="255" blue="255">
+        </color>
+      </background_color>
+      <tooltip>$(actions)</tooltip>
     </widget>
   </widget>
   <widget type="group" version="3.0.0">
@@ -1044,7 +1092,7 @@
         </action>
       </actions>
       <x>572</x>
-      <y>547</y>
+      <y>537</y>
       <width>30</width>
       <tooltip>$(actions)</tooltip>
     </widget>
@@ -1351,7 +1399,7 @@
     <x>1620</x>
     <y>320</y>
     <width>310</width>
-    <height>345</height>
+    <height>195</height>
     <font>
       <font name="Default Bold" family="Liberation Sans" style="BOLD" size="14.0">
       </font>
@@ -1679,5 +1727,12 @@
       <horizontal_alignment>2</horizontal_alignment>
       <vertical_alignment>1</vertical_alignment>
     </widget>
+  </widget>
+  <widget type="group" version="3.0.0">
+    <name>Sync/Reset 2D ROI</name>
+    <x>1620</x>
+    <y>515</y>
+    <width>310</width>
+    <height>150</height>
   </widget>
 </display>
