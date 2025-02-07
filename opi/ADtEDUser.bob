@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!--Saved on 2024-12-19 16:29:11 by mkp-->
+<!--Saved on 2025-02-07 14:48:06 by zt8-->
 <display version="2.0.0">
   <name>$(BL) ADtED User</name>
   <width>2400</width>
@@ -427,6 +427,9 @@
       <y>7</y>
       <width>520</width>
       <height>480</height>
+      <color_map>
+        <name>GRAY</name>
+      </color_map>
       <rules>
         <rule name="Min Rule" prop_id="minimum" out_exp="true">
           <exp bool_exp="pv0">
@@ -947,6 +950,9 @@
       <y>7</y>
       <width>520</width>
       <height>480</height>
+      <color_map>
+        <name>GRAY</name>
+      </color_map>
       <rules>
         <rule name="Min Rule" prop_id="minimum" out_exp="true">
           <exp bool_exp="pv0">
