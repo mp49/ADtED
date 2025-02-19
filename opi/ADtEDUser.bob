@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!--Saved on 2025-02-17 16:27:59 by kg1-->
+<!--Saved on 2025-02-19 09:46:54 by kg1-->
 <display version="2.0.0">
   <name>$(BL) ADtED User</name>
   <width>2400</width>
@@ -415,7 +415,7 @@
     <x>330</x>
     <y>45</y>
     <width>645</width>
-    <height>640</height>
+    <height>620</height>
     <font>
       <font name="Default Bold" family="Liberation Sans" style="BOLD" size="14.0">
       </font>
@@ -774,7 +774,8 @@
       <pv_name>BL10:CS:tpx3:cam1:MaskRectSeq.PROC</pv_name>
       <x>432</x>
       <y>567</y>
-      <width>50</width>
+      <width>60</width>
+      <height>20</height>
       <background_color>
         <color name="Write_Background" red="128" green="255" blue="255">
         </color>
@@ -786,7 +787,7 @@
   <widget type="group" version="3.0.0">
     <name>Time of Flight Spectrum</name>
     <x>330</x>
-    <y>695</y>
+    <y>665</y>
     <width>645</width>
     <height>315</height>
     <font>
