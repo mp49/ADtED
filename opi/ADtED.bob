@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!--Saved on 2024-12-12 20:46:12 by mkp-->
+<!--Saved on 2025-05-02 13:54:18 by mkp-->
 <display version="2.0.0">
   <name>$(BL) ADtED Details</name>
   <width>2200</width>
@@ -233,7 +233,7 @@
       <width>120</width>
       <height>30</height>
       <format>2</format>
-      <precision>4</precision>
+      <precision>2</precision>
       <horizontal_alignment>1</horizontal_alignment>
       <vertical_alignment>1</vertical_alignment>
     </widget>
@@ -374,6 +374,8 @@
       <y>362</y>
       <width>120</width>
       <height>30</height>
+      <format>2</format>
+      <precision>2</precision>
       <horizontal_alignment>1</horizontal_alignment>
       <vertical_alignment>1</vertical_alignment>
     </widget>
@@ -409,7 +411,7 @@
       <width>120</width>
       <height>30</height>
       <format>2</format>
-      <precision>4</precision>
+      <precision>2</precision>
       <horizontal_alignment>1</horizontal_alignment>
       <vertical_alignment>1</vertical_alignment>
     </widget>
@@ -430,6 +432,8 @@
       <y>572</y>
       <width>120</width>
       <height>30</height>
+      <format>2</format>
+      <precision>2</precision>
       <horizontal_alignment>1</horizontal_alignment>
       <vertical_alignment>1</vertical_alignment>
     </widget>
