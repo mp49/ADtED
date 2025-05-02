@@ -221,6 +221,7 @@ class ADtED : public ADDriver {
   static const epicsUInt32 s_ADTED_NSEC_TO_SEC;
   static const epicsUInt32 s_ADTED_MSEC_TO_SEC;
   static const epicsFloat64 s_ADTED_DEFAULT_UPDATE_PERIOD;
+  static const epicsFloat64 s_ADTED_MIN_DOUBLE;
   static const std::string s_className;
 
   // Dynamic members

@@ -113,6 +113,7 @@ const epicsInt32 ADtED::s_ADTED_TS_IDX_TS = ADTED_TS_IDX_TS;
 const epicsUInt32 ADtED::s_ADTED_NSEC_TO_SEC = ADTED_NSEC_TO_SEC;
 const epicsUInt32 ADtED::s_ADTED_MSEC_TO_SEC = ADTED_MSEC_TO_SEC;
 const epicsFloat64 ADtED::s_ADTED_DEFAULT_UPDATE_PERIOD = ADTED_DEFAULT_UPDATE_PERIOD;
+const epicsFloat64 ADtED::s_ADTED_MIN_DOUBLE = ADTED_MIN_DOUBLE;
 const string ADtED::s_className = "ADtED";
 
 // C Function prototypes to tie in with EPICS
@@ -820,17 +821,37 @@ asynStatus ADtED::writeFloat64(asynUser *pasynUser, epicsFloat64 value)
   }
 
   getIntegerParam(ADStatus, &adStatus);
-  
-  if ((function == ADtEDTimeRes) ||
-      (function == ADtEDTSStart) ||
-      (function == ADtEDTSBinSize)) {
+
+  if (function == ADtEDTimeRes) {
     if (rejectDuringAcquire(function, adStatus) == asynSuccess) {
+      // Time resolution cannot be zero
+      value = std::max(s_ADTED_MIN_DOUBLE, value);
+    } else {
+      return asynError;
+    }
+  } else if (function == ADtEDTSStart) {
+    if (rejectDuringAcquire(function, adStatus) == asynSuccess) {
+      // Time series start must be positive
       value = std::max(0.0, value);
     } else {
       return asynError;
     }
-  } 
-
+  } else if (function == ADtEDTSBinSize) {
+    if (rejectDuringAcquire(function, adStatus) == asynSuccess) {
+      epicsFloat64 timeRes = 0.0;
+      getDoubleParam(ADtEDTimeRes, &timeRes);
+      if (timeRes > s_ADTED_MIN_DOUBLE) {
+        // Time series bin size cannot be smaller than time resolution
+        value = std::max(timeRes, value);
+        // Round the time series bin size to nearest time resolution
+        epicsFloat64 scale = 1.0 / timeRes;
+        value = std::round(value * scale) / scale;
+      }
+    } else {
+      return asynError;
+    }
+  }
+  
   if (status != asynSuccess) {
     callParamCallbacks(addr);
     return asynError;
