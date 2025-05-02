@@ -19,7 +19,7 @@ ADtEDCreateFactory(0)
 epicsEnvSet PORT T1
 epicsEnvSet MAXSIZEX 4096
 epicsEnvSet MAXSIZEY 4096
-epicsEnvSet MAXSIZETOF 166666
+epicsEnvSet MAXSIZETOF 333333
 epicsEnvSet MAXSIZETS 4096
 < $(ADTED)/st.cmd.config
 
