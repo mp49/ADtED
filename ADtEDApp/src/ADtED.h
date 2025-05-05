@@ -51,6 +51,8 @@
 #define ADtEDStopDelayString        "ADTED_STOP_DELAY"
 #define ADtEDPauseString            "ADTED_PAUSE"
 #define ADtEDEventDebugString       "ADTED_EVENT_DEBUG"
+#define ADtEDStopMechString         "ADTED_STOP_MECH"
+#define ADtEDStopValString          "ADTED_STOP_VAL"
 
 // Status parameters, totals, rates, status flags, timers, etc
 #define ADtEDSeqCounterString       "ADTED_SEQ_COUNTER"
@@ -166,6 +168,15 @@ class ADtED : public ADDriver {
     addr_2d_save,
     addr_ts_save
   };
+
+  // Stop mechanism options
+  // The order needs to match the mbbo/mbbi in the database. 
+  enum class e_stop_mech {
+    external = 0,
+    internal_time,
+    internal_pcharge,
+    internal_counts
+  };
   
   // Private functions
   void printPixelMap();
@@ -182,6 +193,7 @@ class ADtED : public ADDriver {
   asynStatus clearAllArrays(void);
   asynStatus clearArrays(bool clear1D, bool clear2D, bool clearTS);
   asynStatus clearData(void);
+  void checkForInternalStop(bool &eventUpdate);
   void updateParameters();
   bool updateTimestamps(int paused);
   asynStatus timestampHandler(std::tr1::shared_ptr<epics::pvData::PVStructure> const &pv_struct,
@@ -243,6 +255,7 @@ class ADtED : public ADDriver {
   double m_timeDiffSecs;
   std::vector<epicsInt32> m_pixelMap;
   bool m_dataAlloc;
+  bool m_manualStop;
   epicsUInt32 m_eventsSinceLastUpdate;
   epicsUInt32 m_countsSinceLastUpdate;
   epicsUInt64 m_totalEvents;
@@ -288,6 +301,8 @@ class ADtED : public ADDriver {
   int ADtEDStopDelay;
   int ADtEDPause;
   int ADtEDEventDebug;
+  int ADtEDStopMech;
+  int ADtEDStopVal;
   // Status parameters, totals, rates, status flags, timers, etc
   int ADtEDSeqCounter;
   int ADtEDSeqRate;
