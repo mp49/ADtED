@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!--Saved on 2025-05-02 13:54:18 by mkp-->
+<!--Saved on 2025-05-05 16:07:53 by mkp-->
 <display version="2.0.0">
   <name>$(BL) ADtED Details</name>
   <width>2200</width>
@@ -2575,7 +2575,7 @@ They provide a way to modify the image orientation, binning and size. Increasing
     </widget>
     <widget type="label" version="2.0.0">
       <name>Label_84</name>
-      <text>Generate on Stop</text>
+      <text>Control Output</text>
       <x>2</x>
       <y>82</y>
       <width>125</width>
