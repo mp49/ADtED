@@ -7,6 +7,7 @@
 #define ADTED_DEFAULT_UPDATE_PERIOD 100 //milliseconds
 #define ADTED_TS_IDX_2D -1
 #define ADTED_TS_IDX_TS 0
+#define ADTED_MIN_DOUBLE 1e-12
 
 //PVAccess related params.
 #define ADTED_PV_TIMEOUT 2.0

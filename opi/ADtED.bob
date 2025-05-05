@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!--Saved on 2024-12-12 20:46:12 by mkp-->
+<!--Saved on 2025-05-05 17:29:53 by mkp-->
 <display version="2.0.0">
   <name>$(BL) ADtED Details</name>
   <width>2200</width>
-  <height>1240</height>
+  <height>1300</height>
   <grid_step_x>5</grid_step_x>
   <grid_step_y>5</grid_step_y>
   <widget type="label" version="2.0.0">
@@ -24,7 +24,7 @@
     <x>5</x>
     <y>45</y>
     <width>440</width>
-    <height>690</height>
+    <height>750</height>
     <font>
       <font name="Default Bold" family="Liberation Sans" style="BOLD" size="14.0">
       </font>
@@ -189,7 +189,7 @@
       <name>Label_27</name>
       <text>Pulse Counter</text>
       <x>127</x>
-      <y>257</y>
+      <y>327</y>
       <width>125</width>
       <height>30</height>
       <horizontal_alignment>2</horizontal_alignment>
@@ -199,7 +199,7 @@
       <name>Text Update_18</name>
       <pv_name>$(P)$(R)PulseCounter_RBV</pv_name>
       <x>257</x>
-      <y>257</y>
+      <y>327</y>
       <width>120</width>
       <height>30</height>
       <horizontal_alignment>1</horizontal_alignment>
@@ -209,7 +209,7 @@
       <name>Text Update_19</name>
       <pv_name>$(P)$(R)PulseRate</pv_name>
       <x>257</x>
-      <y>292</y>
+      <y>362</y>
       <width>120</width>
       <height>30</height>
       <horizontal_alignment>1</horizontal_alignment>
@@ -219,7 +219,7 @@
       <name>Label_28</name>
       <text>Pulse Rate</text>
       <x>127</x>
-      <y>292</y>
+      <y>362</y>
       <width>125</width>
       <height>30</height>
       <horizontal_alignment>2</horizontal_alignment>
@@ -229,11 +229,11 @@
       <name>Text Update_20</name>
       <pv_name>$(P)$(R)EventTotal_RBV</pv_name>
       <x>257</x>
-      <y>327</y>
+      <y>397</y>
       <width>120</width>
       <height>30</height>
       <format>2</format>
-      <precision>4</precision>
+      <precision>2</precision>
       <horizontal_alignment>1</horizontal_alignment>
       <vertical_alignment>1</vertical_alignment>
     </widget>
@@ -241,7 +241,7 @@
       <name>Label_29</name>
       <text>Total Events</text>
       <x>127</x>
-      <y>327</y>
+      <y>397</y>
       <width>125</width>
       <height>30</height>
       <horizontal_alignment>2</horizontal_alignment>
@@ -279,7 +279,7 @@
       <name>Label_39</name>
       <text>Proton Charge</text>
       <x>142</x>
-      <y>397</y>
+      <y>467</y>
       <width>110</width>
       <height>30</height>
       <horizontal_alignment>2</horizontal_alignment>
@@ -289,7 +289,7 @@
       <name>Text Update_30</name>
       <pv_name>$(P)$(R)PCharge_RBV</pv_name>
       <x>257</x>
-      <y>397</y>
+      <y>467</y>
       <width>120</width>
       <height>30</height>
       <format>2</format>
@@ -300,7 +300,7 @@
       <name>Label_40</name>
       <text>Total Proton Charge</text>
       <x>62</x>
-      <y>432</y>
+      <y>502</y>
       <width>190</width>
       <height>30</height>
       <horizontal_alignment>2</horizontal_alignment>
@@ -310,7 +310,7 @@
       <name>Text Update_31</name>
       <pv_name>$(P)$(R)PChargeIntegrated_RBV</pv_name>
       <x>257</x>
-      <y>432</y>
+      <y>502</y>
       <width>120</width>
       <height>30</height>
       <format>2</format>
@@ -321,7 +321,7 @@
       <name>Label_42</name>
       <text>Total Elapsed Time</text>
       <x>62</x>
-      <y>502</y>
+      <y>572</y>
       <width>190</width>
       <height>30</height>
       <horizontal_alignment>2</horizontal_alignment>
@@ -331,7 +331,7 @@
       <name>Text Update_34</name>
       <pv_name>$(P)$(R)AcquireTimer_RBV</pv_name>
       <x>257</x>
-      <y>502</y>
+      <y>572</y>
       <width>120</width>
       <height>30</height>
       <horizontal_alignment>1</horizontal_alignment>
@@ -341,7 +341,7 @@
       <name>Label_51</name>
       <text>Not Paused Time</text>
       <x>62</x>
-      <y>467</y>
+      <y>537</y>
       <width>190</width>
       <height>30</height>
       <horizontal_alignment>2</horizontal_alignment>
@@ -351,7 +351,7 @@
       <name>Text Update_45</name>
       <pv_name>$(P)$(R)NotPausedTimer_RBV</pv_name>
       <x>257</x>
-      <y>467</y>
+      <y>537</y>
       <width>120</width>
       <height>30</height>
       <horizontal_alignment>1</horizontal_alignment>
@@ -361,7 +361,7 @@
       <name>Label_30</name>
       <text>Event Rate</text>
       <x>127</x>
-      <y>362</y>
+      <y>432</y>
       <width>125</width>
       <height>30</height>
       <horizontal_alignment>2</horizontal_alignment>
@@ -371,9 +371,11 @@
       <name>Text Update_21</name>
       <pv_name>$(P)$(R)EventRate_RBV</pv_name>
       <x>257</x>
-      <y>362</y>
+      <y>432</y>
       <width>120</width>
       <height>30</height>
+      <format>2</format>
+      <precision>2</precision>
       <horizontal_alignment>1</horizontal_alignment>
       <vertical_alignment>1</vertical_alignment>
     </widget>
@@ -387,7 +389,7 @@
         </action>
       </actions>
       <x>257</x>
-      <y>607</y>
+      <y>677</y>
       <width>120</width>
       <tooltip>$(actions)</tooltip>
     </widget>
@@ -395,7 +397,7 @@
       <name>Label_109</name>
       <text>Total Counts</text>
       <x>132</x>
-      <y>537</y>
+      <y>607</y>
       <width>120</width>
       <height>30</height>
       <horizontal_alignment>2</horizontal_alignment>
@@ -405,11 +407,11 @@
       <name>Text Update_83</name>
       <pv_name>$(P)$(R)CountTotal_RBV</pv_name>
       <x>257</x>
-      <y>537</y>
+      <y>607</y>
       <width>120</width>
       <height>30</height>
       <format>2</format>
-      <precision>4</precision>
+      <precision>2</precision>
       <horizontal_alignment>1</horizontal_alignment>
       <vertical_alignment>1</vertical_alignment>
     </widget>
@@ -417,7 +419,7 @@
       <name>Label_113</name>
       <text>Count Rate</text>
       <x>137</x>
-      <y>572</y>
+      <y>642</y>
       <width>115</width>
       <height>30</height>
       <horizontal_alignment>2</horizontal_alignment>
@@ -427,9 +429,11 @@
       <name>Text Update_84</name>
       <pv_name>$(P)$(R)CountRate_RBV</pv_name>
       <x>257</x>
-      <y>572</y>
+      <y>642</y>
       <width>120</width>
       <height>30</height>
+      <format>2</format>
+      <precision>2</precision>
       <horizontal_alignment>1</horizontal_alignment>
       <vertical_alignment>1</vertical_alignment>
     </widget>
@@ -464,11 +468,72 @@
       <horizontal_alignment>1</horizontal_alignment>
       <vertical_alignment>1</vertical_alignment>
     </widget>
+    <widget type="label" version="2.0.0">
+      <name>Label_115</name>
+      <text>Stop Mechanism</text>
+      <x>7</x>
+      <y>257</y>
+      <width>120</width>
+      <height>30</height>
+      <horizontal_alignment>2</horizontal_alignment>
+      <vertical_alignment>1</vertical_alignment>
+    </widget>
+    <widget type="combo" version="2.0.0">
+      <name>Combo Box_18</name>
+      <pv_name>$(P)$(R)StopMech</pv_name>
+      <x>132</x>
+      <y>257</y>
+      <width>120</width>
+      <background_color>
+        <color name="Write_Background" red="128" green="255" blue="255">
+        </color>
+      </background_color>
+    </widget>
+    <widget type="textupdate" version="2.0.0">
+      <name>Text Update_86</name>
+      <pv_name>$(P)$(R)StopMech_RBV</pv_name>
+      <x>257</x>
+      <y>257</y>
+      <width>120</width>
+      <height>30</height>
+      <horizontal_alignment>1</horizontal_alignment>
+      <vertical_alignment>1</vertical_alignment>
+    </widget>
+    <widget type="label" version="2.0.0">
+      <name>Label_116</name>
+      <text>Stop Criteria</text>
+      <x>2</x>
+      <y>292</y>
+      <width>125</width>
+      <height>30</height>
+      <horizontal_alignment>2</horizontal_alignment>
+      <vertical_alignment>1</vertical_alignment>
+    </widget>
+    <widget type="textentry" version="3.0.0">
+      <name>Text Entry_13</name>
+      <pv_name>$(P)$(R)StopVal</pv_name>
+      <x>132</x>
+      <y>292</y>
+      <width>120</width>
+      <height>30</height>
+      <format>2</format>
+    </widget>
+    <widget type="textupdate" version="2.0.0">
+      <name>Text Update_87</name>
+      <pv_name>$(P)$(R)StopVal_RBV</pv_name>
+      <x>257</x>
+      <y>292</y>
+      <width>120</width>
+      <height>30</height>
+      <format>2</format>
+      <horizontal_alignment>1</horizontal_alignment>
+      <vertical_alignment>1</vertical_alignment>
+    </widget>
   </widget>
   <widget type="group" version="3.0.0">
     <name>Channel Setup &amp; Alarms</name>
     <x>5</x>
-    <y>865</y>
+    <y>925</y>
     <width>440</width>
     <height>310</height>
     <font>
@@ -776,7 +841,7 @@
     <x>445</x>
     <y>250</y>
     <width>440</width>
-    <height>925</height>
+    <height>985</height>
     <font>
       <font name="Default Bold" family="Liberation Sans" style="BOLD" size="14.0">
       </font>
@@ -1610,7 +1675,7 @@
   <widget type="group" version="3.0.0">
     <name>Overall Alarm</name>
     <x>5</x>
-    <y>735</y>
+    <y>795</y>
     <width>440</width>
     <height>130</height>
     <font>
@@ -2571,7 +2636,7 @@ They provide a way to modify the image orientation, binning and size. Increasing
     </widget>
     <widget type="label" version="2.0.0">
       <name>Label_84</name>
-      <text>Generate on Stop</text>
+      <text>Control Output</text>
       <x>2</x>
       <y>82</y>
       <width>125</width>
@@ -2594,7 +2659,7 @@ They provide a way to modify the image orientation, binning and size. Increasing
     <x>885</x>
     <y>945</y>
     <width>1135</width>
-    <height>230</height>
+    <height>290</height>
     <font>
       <font name="Default Bold" family="Liberation Sans" style="BOLD" size="14.0">
       </font>
@@ -2845,7 +2910,7 @@ They provide a way to modify the image orientation, binning and size. Increasing
       </action>
     </actions>
     <x>35</x>
-    <y>1185</y>
+    <y>1245</y>
     <width>165</width>
     <tooltip>$(actions)</tooltip>
   </widget>

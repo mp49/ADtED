@@ -56,6 +56,14 @@
  * after the NDArray objects are produced. The plugin chains can then
  * optionally block via their own blocking callback parameters.
  * 
+ * 5/5/2025:
+ * The driver supports an internal stop mechanism, to automatically 
+ * stop acquisition and output data once a certain critera has been 
+ * met, such as time, integrated proton charge, total counts, etc. 
+ * The resolution of the internal stop mechanism depends on the 
+ * incoming data packet rate. Normal external stops are also still 
+ * supported.
+ * 
  * /author Matt Pearson
  * /date Sept 2024
  */
@@ -113,6 +121,7 @@ const epicsInt32 ADtED::s_ADTED_TS_IDX_TS = ADTED_TS_IDX_TS;
 const epicsUInt32 ADtED::s_ADTED_NSEC_TO_SEC = ADTED_NSEC_TO_SEC;
 const epicsUInt32 ADtED::s_ADTED_MSEC_TO_SEC = ADTED_MSEC_TO_SEC;
 const epicsFloat64 ADtED::s_ADTED_DEFAULT_UPDATE_PERIOD = ADTED_DEFAULT_UPDATE_PERIOD;
+const epicsFloat64 ADtED::s_ADTED_MIN_DOUBLE = ADTED_MIN_DOUBLE;
 const string ADtED::s_className = "ADtED";
 
 // C Function prototypes to tie in with EPICS
@@ -187,6 +196,8 @@ ADtED::ADtED(const char *portName, int maxSizeX, int maxSizeY, int maxSize1D, in
   createParam(ADtEDStopDelayString,         asynParamFloat64,  &ADtEDStopDelay);
   createParam(ADtEDPauseString,             asynParamInt32,    &ADtEDPause);
   createParam(ADtEDEventDebugString,        asynParamInt32,    &ADtEDEventDebug);
+  createParam(ADtEDStopMechString,          asynParamInt32,    &ADtEDStopMech);
+  createParam(ADtEDStopValString,           asynParamFloat64,  &ADtEDStopVal);
   // Status parameters, totals, rates, status flags, timers, etc
   createParam(ADtEDSeqCounterString,        asynParamInt32,    &ADtEDSeqCounter);
   createParam(ADtEDSeqRateString,           asynParamFloat64,  &ADtEDSeqRate);
@@ -274,6 +285,7 @@ ADtED::ADtED(const char *portName, int maxSizeX, int maxSizeY, int maxSize1D, in
   m_countsSinceLastUpdate = 0;
   m_totalEvents = 0;
   m_totalCounts = 0;
+  m_manualStop = false;
   
   // Create the thread that reads the events and does integration 
   status = (epicsThreadCreate("ADtEDEventTask",
@@ -338,6 +350,8 @@ ADtED::ADtED(const char *portName, int maxSizeX, int maxSizeY, int maxSize1D, in
   paramStatus = ((setDoubleParam(ADtEDStopDelay, 0.0) == asynSuccess) && paramStatus);
   paramStatus = ((setIntegerParam(ADtEDPause, 0) == asynSuccess) && paramStatus);
   paramStatus = ((setIntegerParam(ADtEDEventDebug, 0) == asynSuccess) && paramStatus);
+  paramStatus = ((setIntegerParam(ADtEDStopMech, 0) == asynSuccess) && paramStatus);
+  paramStatus = ((setDoubleParam(ADtEDStopVal, 0.0) == asynSuccess) && paramStatus);
   paramStatus = ((setIntegerParam(ADtEDPulseCounter, 0) == asynSuccess) && paramStatus);
   paramStatus = ((setIntegerParam(ADtEDEventRate, 0) == asynSuccess) && paramStatus);
   paramStatus = ((setIntegerParam(ADtEDCountRate, 0) == asynSuccess) && paramStatus);
@@ -565,6 +579,7 @@ asynStatus ADtED::writeInt32(asynUser *pasynUser, epicsInt32 value)
 	asynPrint(this->pasynUserSelf, ASYN_TRACE_FLOW, "%s start reading events.\n", functionName.c_str());
         setIntegerParam(ADtEDPause, 0);
 	setIntegerParam(ADtEDDataTSTrigger, 0);
+        m_manualStop = false;
         epicsEventSignal(this->m_startEvent);
       } else {
         // If we have tried to Start while still acquiring, we need
@@ -581,6 +596,7 @@ asynStatus ADtED::writeInt32(asynUser *pasynUser, epicsInt32 value)
       if (adStatus == ADStatusAcquire) {
         printf("%s. Stop acqusition.\n", functionName.c_str());
         setIntegerParam(ADtEDPause, 0);
+        m_manualStop = true;
         epicsEventSignal(this->m_stopEvent);
       } else {
         // If we have tried to Stop while not acquiring, or some other state,
@@ -820,17 +836,37 @@ asynStatus ADtED::writeFloat64(asynUser *pasynUser, epicsFloat64 value)
   }
 
   getIntegerParam(ADStatus, &adStatus);
-  
-  if ((function == ADtEDTimeRes) ||
-      (function == ADtEDTSStart) ||
-      (function == ADtEDTSBinSize)) {
+
+  if (function == ADtEDTimeRes) {
     if (rejectDuringAcquire(function, adStatus) == asynSuccess) {
+      // Time resolution cannot be zero
+      value = std::max(s_ADTED_MIN_DOUBLE, value);
+    } else {
+      return asynError;
+    }
+  } else if (function == ADtEDTSStart) {
+    if (rejectDuringAcquire(function, adStatus) == asynSuccess) {
+      // Time series start must be positive
       value = std::max(0.0, value);
     } else {
       return asynError;
     }
-  } 
-
+  } else if (function == ADtEDTSBinSize) {
+    if (rejectDuringAcquire(function, adStatus) == asynSuccess) {
+      epicsFloat64 timeRes = 0.0;
+      getDoubleParam(ADtEDTimeRes, &timeRes);
+      if (timeRes > s_ADTED_MIN_DOUBLE) {
+        // Time series bin size cannot be smaller than time resolution
+        value = std::max(timeRes, value);
+        // Round the time series bin size to nearest time resolution
+        epicsFloat64 scale = 1.0 / timeRes;
+        value = std::round(value * scale) / scale;
+      }
+    } else {
+      return asynError;
+    }
+  }
+  
   if (status != asynSuccess) {
     callParamCallbacks(addr);
     return asynError;
@@ -1269,6 +1305,9 @@ void ADtED::eventHandler(shared_ptr<epics::pvData::PVStructure> const &pv_struct
     
   } // end of if (!paused)
 
+  // Check for internal stop
+  checkForInternalStop(eventUpdate);
+  
   // Update parameters at slower rate.
   if (eventUpdate) {
     updateParameters();
@@ -1556,6 +1595,52 @@ void ADtED::integrateData(epics::pvData::uint32 pixelsLength,
 }
 
 /**
+ * This function is called in the main event handler routine
+ * to check if we need to perform an internal stop based on
+ * time, pCharge or some other parameter. 
+ *
+ * @param eventUpdate An internal flag used in ADtED::eventHandler 
+ */
+void ADtED::checkForInternalStop(bool &eventUpdate)
+{
+  bool stopping = false;
+  epicsInt32 stopMech = 0;
+  epicsFloat64 stopVal = 0.0;
+  epicsFloat64 acquireTime = 0.0;
+  epicsFloat64 notPausedTime = 0.0;
+  string functionName(s_className + "::" + __func__);
+
+  getIntegerParam(ADtEDStopMech, &stopMech);
+  getDoubleParam(ADtEDStopVal, &stopVal);
+  
+  if (stopMech == static_cast<epicsInt32>(e_stop_mech::internal_time)) {
+    acquireTime = m_nowTimeSecs - m_startTimeSecs;
+    notPausedTime = acquireTime - m_pauseTimeSecs;
+    if (stopVal <= notPausedTime) {
+      printf("%s. Internal Stop - Time. %g <= %g.\n", functionName.c_str(), stopVal, notPausedTime);
+      stopping = true;
+    }
+  } else if (stopMech == static_cast<epicsInt32>(e_stop_mech::internal_pcharge)) {
+    if (stopVal <= m_pChargeInt) {
+      printf("%s. Internal Stop - pCharge. %g <= %g.\n", functionName.c_str(), stopVal, m_pChargeInt);
+      stopping = true;
+    }  
+  } else if (stopMech == static_cast<epicsInt32>(e_stop_mech::internal_counts)) {
+    if (stopVal <= m_totalCounts) {
+      printf("%s. Internal Stop - Counts. %g <= %lld.\n", functionName.c_str(), stopVal, m_totalCounts);
+      stopping = true;
+    }
+  }
+
+  if (stopping) {
+    setIntegerParam(ADtEDPause, 0);
+    epicsEventSignal(this->m_stopEvent);
+    eventUpdate = true;
+  }
+}
+
+
+/**
  * This function should be called from the eventHandler callback function.
  * It updates the parameter library.
  * 
@@ -1726,6 +1811,7 @@ void ADtED::eventTask(void)
   bool acquire = false;
   bool error = true;
   epicsInt32 numChannels = 0;
+  epicsInt32 stopMech = 0;
   epicsFloat64 timeout = 0.001;
   epicsEventWaitStatus eventStatus;
   char pvName[s_ADTED_MAX_CHANNELS][s_ADTED_MAX_STRING_SIZE] = {{0}};
@@ -1835,10 +1921,13 @@ void ADtED::eventTask(void)
     }
     
 
-    // Complete start callback
+    // Complete start callback (depending on the stop mechanism)
     callParamCallbacks();
-    setIntegerParam(ADtEDStart, 0);
-    callParamCallbacks();
+    getIntegerParam(ADtEDStopMech, &stopMech);
+    if (stopMech == static_cast<epicsInt32>(e_stop_mech::external)) {
+      setIntegerParam(ADtEDStart, 0);
+      callParamCallbacks();
+    }
     unlock();
     
     while ((acquire) && (!error)) {
@@ -2060,7 +2149,7 @@ void ADtED::frameTask(void)
       
     } // end of while(acquire)
 
-    // Complete stop callback
+    // Complete stop callback (and start callback in case using internal stop mechanism)
     lock();
     int adStatus = 0;
     getIntegerParam(ADStatus, &adStatus);
@@ -2077,6 +2166,7 @@ void ADtED::frameTask(void)
       callParamCallbacks();
     }
     m_acquiring = 0;
+    setIntegerParam(ADtEDStart, 0);
     setIntegerParam(ADtEDStop, 0);
     callParamCallbacks();
     unlock();
@@ -2117,6 +2207,7 @@ void ADtED::generateNDArrays(NDDataType_t dataType, const std::vector<T> &vec_1d
   epicsInt32 stopctrl_ts = 0;
   epicsInt32 save_2d = 0;
   epicsInt32 save_ts = 0;
+  epicsInt32 stop_mech = 0;
   string functionName(s_className + "::" + __func__);  
   
   getIntegerParam(ADtEDData1DAlloc, &alloc_1d);
@@ -2131,14 +2222,15 @@ void ADtED::generateNDArrays(NDDataType_t dataType, const std::vector<T> &vec_1d
   getIntegerParam(ADtEDDataTSStopCtrl, &stopctrl_ts);
   getIntegerParam(ADtEDData2DSave, &save_2d);
   getIntegerParam(ADtEDDataTSSave, &save_ts);
-  
+  getIntegerParam(ADtEDStopMech, &stop_mech);
+    
   if (alloc_1d) {
     generateNDArray(vec_1d.size(), 0, NDUInt32, vec_1d, 0, arrayCounter, e_asyn_addr::addr_1d, nowTime);
   }
   if (alloc_2d) {
     generateNDArray(size_x, size_y, NDUInt32, vec_2d, 0, arrayCounter, e_asyn_addr::addr_2d, nowTime);
   }
-  if (alloc_ts && (trigger_ts || (stopping && stopctrl_ts))) {
+  if (alloc_ts && (trigger_ts || (stopping && stopctrl_ts && m_manualStop))) {
     cout << functionName << ". Generating time sliced 2D arrays..." << endl;
     for (int ts=0; ts<size_ts; ++ts) {
       epicsUInt64 offset = static_cast<epicsUInt64>(ts) * static_cast<epicsUInt64>(size_2d);

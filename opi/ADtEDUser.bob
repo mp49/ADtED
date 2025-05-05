@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!--Saved on 2024-12-19 13:16:31 by mkp-->
+<!--Saved on 2025-05-02 13:49:23 by mkp-->
 <display version="2.0.0">
   <name>$(BL) ADtED User</name>
   <width>2400</width>
@@ -165,7 +165,7 @@
       <width>120</width>
       <height>30</height>
       <format>2</format>
-      <precision>4</precision>
+      <precision>2</precision>
       <horizontal_alignment>1</horizontal_alignment>
       <vertical_alignment>1</vertical_alignment>
     </widget>
@@ -278,6 +278,8 @@
       <y>257</y>
       <width>120</width>
       <height>30</height>
+      <format>2</format>
+      <precision>2</precision>
       <horizontal_alignment>1</horizontal_alignment>
       <vertical_alignment>1</vertical_alignment>
     </widget>
@@ -289,7 +291,7 @@
       <width>120</width>
       <height>30</height>
       <format>2</format>
-      <precision>4</precision>
+      <precision>2</precision>
       <horizontal_alignment>1</horizontal_alignment>
       <vertical_alignment>1</vertical_alignment>
     </widget>
@@ -300,6 +302,8 @@
       <y>467</y>
       <width>120</width>
       <height>30</height>
+      <format>2</format>
+      <precision>2</precision>
       <horizontal_alignment>1</horizontal_alignment>
       <vertical_alignment>1</vertical_alignment>
     </widget>
@@ -427,6 +431,9 @@
       <y>7</y>
       <width>520</width>
       <height>480</height>
+      <color_map>
+        <name>GRAY</name>
+      </color_map>
       <rules>
         <rule name="Min Rule" prop_id="minimum" out_exp="true">
           <exp bool_exp="pv0">
@@ -727,6 +734,7 @@
         </color>
       </background_color>
       <tooltip>$(actions)</tooltip>
+      <border_alarm_sensitive>false</border_alarm_sensitive>
     </widget>
     <widget type="label" version="2.0.0">
       <name>Label_125</name>
@@ -756,6 +764,28 @@
         </color>
       </background_color>
       <tooltip>$(actions)</tooltip>
+      <border_alarm_sensitive>false</border_alarm_sensitive>
+    </widget>
+    <widget type="action_button" version="3.0.0">
+      <name>Action Button_6</name>
+      <actions>
+        <action type="write_pv">
+          <description>HWSync</description>
+          <pv_name>$(pv_name)</pv_name>
+          <value>1</value>
+        </action>
+      </actions>
+      <pv_name>BL10:CS:tpx3:cam1:MaskRectSeq.PROC</pv_name>
+      <x>432</x>
+      <y>567</y>
+      <width>60</width>
+      <height>20</height>
+      <background_color>
+        <color name="Write_Background" red="128" green="255" blue="255">
+        </color>
+      </background_color>
+      <tooltip>$(actions)</tooltip>
+      <border_alarm_sensitive>false</border_alarm_sensitive>
     </widget>
   </widget>
   <widget type="group" version="3.0.0">
@@ -945,6 +975,9 @@
       <y>7</y>
       <width>520</width>
       <height>480</height>
+      <color_map>
+        <name>GRAY</name>
+      </color_map>
       <rules>
         <rule name="Min Rule" prop_id="minimum" out_exp="true">
           <exp bool_exp="pv0">
@@ -1727,12 +1760,5 @@
       <horizontal_alignment>2</horizontal_alignment>
       <vertical_alignment>1</vertical_alignment>
     </widget>
-  </widget>
-  <widget type="group" version="3.0.0">
-    <name>Sync/Reset 2D ROI</name>
-    <x>1620</x>
-    <y>515</y>
-    <width>310</width>
-    <height>150</height>
   </widget>
 </display>

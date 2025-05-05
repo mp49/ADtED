@@ -196,7 +196,7 @@ record(ai, "$(P)$(T)PCharge_RBV")
   field(DESC, "Latest Proton Charge")
   field(DTYP, "asynFloat64")
   field(INP,  "@asyn($(T_PORT),$(T_ADDR),$(T_TIMEOUT=1))ADTED_PCHARGE")
-  field(PREC, "4")
+  field(PREC, "2")
   field(SCAN, "I/O Intr")
   field(EGU, "C")	
 }
@@ -209,7 +209,7 @@ record(ai, "$(P)$(T)PChargeIntegrated_RBV")
   field(DESC, "Integrated Proton Charge")
   field(DTYP, "asynFloat64")
   field(INP,  "@asyn($(T_PORT),$(T_ADDR),$(T_TIMEOUT=1))ADTED_PCHARGE_INT")
-  field(PREC, "4")
+  field(PREC, "2")
   field(SCAN, "I/O Intr")
   field(EGU, "C")
   field(FLNK, "$(P)$(T)PChargeIntegrated_pC")
@@ -415,6 +415,65 @@ record(ai, "$(P)$(T)StopDelay_RBV") {
   field(PREC, "0")
   field(SCAN, "I/O Intr")
   field(EGU, "ms")
+  info(archive, "Monitor, 00:00:01, VAL")   
+}
+
+# ///
+# /// Stop mechanism (External, Internal (Time, pCharge, etc)).
+# ///
+record(mbbo, "$(P)$(T)StopMech") {
+  field(DESC, "Stop Mechanism")
+  field(PINI, "YES")
+  field(DTYP, "asynInt32")
+  field(OUT, "@asyn($(T_PORT),$(T_ADDR),$(T_TIMEOUT=1))ADTED_STOP_MECH")
+  field(ZRVL, "0")
+  field(ZRST, "External")
+  field(ONVL, "1")
+  field(ONST, "Internal - Time")
+  field(TWVL, "2")
+  field(TWST, "Internal - pCharge")
+  field(THVL, "3")
+  field(THST, "Internal - Counts")
+  field(ASG, "BEAMLINE")
+  info(autosaveFields, "VAL")
+  info(archive, "Monitor, 00:00:01, VAL")
+}
+record(mbbi, "$(P)$(T)StopMech_RBV") {
+  field(DESC, "Stop Mechanism")
+  field(DTYP, "asynInt32")
+  field(INP, "@asyn($(T_PORT),$(T_ADDR),$(T_TIMEOUT=1))ADTED_STOP_MECH")
+  field(SCAN, "I/O Intr")
+  field(ZRVL, "0")
+  field(ZRST, "External")
+  field(ONVL, "1")
+  field(ONST, "Internal - Time")
+  field(TWVL, "2")
+  field(TWST, "Internal - pCharge")
+  field(THVL, "3")
+  field(THST, "Internal - Counts")
+  info(archive, "Monitor, 00:00:01, VAL")
+}
+
+# ///
+# /// Stop criteria for the internal stop mechanisms.
+# ///
+record(ao, "$(P)$(T)StopVal") {
+  field(DESC, "Internal Stop Value")
+  field(PINI, "YES")
+  field(DTYP, "asynFloat64")
+  field(OUT,  "@asyn($(T_PORT),$(T_ADDR),$(T_TIMEOUT=1))ADTED_STOP_VAL")
+  field(PREC, "2")
+  field(VAL, "0")
+  field(ASG, "BEAMLINE")
+  info(autosaveFields, "VAL")
+  info(archive, "Monitor, 00:00:01, VAL")   
+}
+record(ai, "$(P)$(T)StopVal_RBV") {
+  field(DESC, "Internal Stop Value")
+  field(DTYP, "asynFloat64")
+  field(INP,  "@asyn($(T_PORT),$(T_ADDR),$(T_TIMEOUT=1))ADTED_STOP_VAL")
+  field(PREC, "2")
+  field(SCAN, "I/O Intr")
   info(archive, "Monitor, 00:00:01, VAL")   
 }
 

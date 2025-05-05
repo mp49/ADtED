@@ -2,7 +2,7 @@
 file ADtED.template
 {
 pattern {P,         T,   T_PORT, T_ADDR, 1D_MAXSIZE, 2D_MAXSIZEX, 2D_MAXSIZEY, TS_MAXSIZE}
-	{ST99:Det:, T1:, T1,     0,      16666,      4096,         4096,         4096}
+	{ST99:Det:, T1:, T1,     0,      33333,      4096,         4096,         4096}
 }
 
 file autosave_sns.db
