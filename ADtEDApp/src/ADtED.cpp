@@ -55,17 +55,26 @@
  * When stopping acquisition the 'stop' callback is only performed 
  * after the NDArray objects are produced. The plugin chains can then
  * optionally block via their own blocking callback parameters.
- * 
- * 5/5/2025:
- * The driver supports an internal stop mechanism, to automatically 
- * stop acquisition and output data once a certain critera has been 
- * met, such as time, integrated proton charge, total counts, etc. 
- * The resolution of the internal stop mechanism depends on the 
- * incoming data packet rate. Normal external stops are also still 
- * supported.
- * 
+ *
  * /author Matt Pearson
- * /date Sept 2024
+ * /date Sept-Nov 2024
+ *
+ * Revisions:
+ * 
+ * 12/12/2024: Correctly handle 2D time-series array sizes larger than 4GB.
+ * 
+ * 05/02/2025: Added improved checks when setting 2D time-slice parameters.
+ *             Ensure time-slice bin size is not smaller than the time 
+ *             resolution, and round to the nearest time bin.
+ *  
+ * 05/05/2025: The driver now supports an internal stop mechanism, to 
+ *             automatically stop acquisition and output data once a 
+ *             certain critera has been met, such as time, integrated 
+ *             proton charge, total counts, etc. The resolution of the 
+ *             internal stop mechanism depends on the incoming data packet 
+ *             rate. Normal external stops are also still supported the 
+ *             same as before.
+ * 
  */
 
 #include <iostream>
