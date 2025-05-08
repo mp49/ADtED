@@ -99,9 +99,6 @@ record(ai, "$(P)$(R)TOFEnd_RBV") {
 
 #####################################################################
 # Read-only parameters:
-# 
-# Wavelength or energy start and end parameters
-# Axis x-axis scale (from start to end)
 
 # ///
 # /// Wavelength or energy start
@@ -135,4 +132,19 @@ record(waveform, "$(P)$(R)Scale") {
   field(FTVL, "DOUBLE")
   field(SCAN, "I/O Intr")
 }
+
+# ///
+# /// Calculation status
+# ///
+record(bi, "$(P)$(R)CalcStatus_RBV") {
+  field(DESC, "Calculation Status")
+  field(DTYP, "asynInt32")
+  field(INP, "@asyn($(PORT),$(ADDR),$(TIMEOUT=1))WE_CALC_STAT")
+  field(SCAN, "I/O Intr")
+  field(ZNAM, "Ok")
+  field(ONAM, "Error")
+  field(ZSV, "NO_ALARM")
+  field(OSV, "MAJOR")
+}
+
 
