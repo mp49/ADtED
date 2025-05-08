@@ -1,0 +1,138 @@
+#####################################################################
+#
+# areaDetector tED client template file. This is the template
+# for the custom plugin that calculates a wavelength or
+# energy spectrum from an incoming time-of-flight spectrum.
+# This should be instantiated in the ADnEDData1D.template. 
+#
+# Additional macros:
+# MAX_SIZE - The maximum size of the incoming NDArray
+#            This is needed to define the size of the
+#            waveform used for the x-axis scale. 
+# 
+# Matt Pearson
+# May 25
+#
+#####################################################################
+
+include "NDPluginBase.template"
+
+#####################################################################
+# Configure the behavior of the plugin
+
+# ///
+# /// Select a wavelength calculation or energy calculation
+# ///
+record(mbbo, "$(P)$(R)CalcType") {
+  field(DESC, "Calculation Type")
+  field(PINI, "YES")
+  field(DTYP, "asynInt32")
+  field(OUT, "@asyn($(PORT),$(ADDR),$(TIMEOUT=1))WE_CALC_TYPE")
+  field(ZRVL, "0")
+  field(ZRST, "Wavelength")
+  field(ONVL, "1")
+  field(ONST, "Energy")
+  field(ASG, "BEAMLINE")
+  info(autosaveFields, "VAL")
+  info(archive, "Monitor, 00:00:01, VAL")
+}
+record(mbbi, "$(P)$(R)CalcType_RBV") {
+  field(DESC, "Calculation Type")
+  field(DTYP, "asynInt32")
+  field(INP, "@asyn($(PORT),$(ADDR),$(TIMEOUT=1))WE_CALC_TYPE")
+  field(SCAN, "I/O Intr")
+  field(ZRVL, "0")
+  field(ZRST, "Wavelength")
+  field(ONVL, "1")
+  field(ONST, "Energy")
+  info(archive, "Monitor, 00:00:01, VAL")
+}
+
+#####################################################################
+# Define the time of flight spectrum parameters for the incoming data
+# The input NDArray size will define the number of bins so we just need
+# to define the TOF start and end.
+
+# ///
+# /// Time of flight start (milliseconds)
+# ///
+record(ao, "$(P)$(R)TOFStart") {
+  field(DESC, "TOF Start")
+  field(PINI, "YES")
+  field(DTYP, "asynFloat64")
+  field(OUT,  "@asyn($(PORT),$(ADDR),$(TIMEOUT=1))WE_TOF_START")
+  field(VAL, "0.0")
+  field(PREC, "6")
+  field(EGU, "ms")
+  field(ASG, "BEAMLINE")
+  info(autosaveFields, "VAL")
+}
+record(ai, "$(P)$(R)TOFStart_RBV") {
+  field(DTYP, "asynFloat64")
+  field(INP,  "@asyn($(PORT),$(ADDR),$(TIMEOUT=1))WE_TOF_START")
+  field(PREC, "6")
+  field(EGU, "ms")
+  field(SCAN, "I/O Intr")
+}
+
+# ///
+# /// Time of flight end (milliseconds)
+# ///
+record(ao, "$(P)$(R)TOFEnd") {
+  field(DESC, "TOF End")
+  field(PINI, "YES")
+  field(DTYP, "asynFloat64")
+  field(OUT,  "@asyn($(PORT),$(ADDR),$(TIMEOUT=1))WE_TOF_END")
+  field(VAL, "0.0")
+  field(PREC, "6")
+  field(EGU, "ms")
+  field(ASG, "BEAMLINE")
+  info(autosaveFields, "VAL")
+}
+record(ai, "$(P)$(R)TOFEnd_RBV") {
+  field(DTYP, "asynFloat64")
+  field(INP,  "@asyn($(PORT),$(ADDR),$(TIMEOUT=1))WE_TOF_END")
+  field(PREC, "6")
+  field(EGU, "ms")    
+  field(SCAN, "I/O Intr")
+}
+
+#####################################################################
+# Read-only parameters:
+# 
+# Wavelength or energy start and end parameters
+# Axis x-axis scale (from start to end)
+
+# ///
+# /// Wavelength or energy start
+# ///
+record(ai, "$(P)$(R)Start_RBV") {
+  field(DTYP, "asynFloat64")
+  field(INP,  "@asyn($(PORT),$(ADDR),$(TIMEOUT=1))WE_CALC_START")
+  field(PREC, "6")
+  field(EGU, "A")
+  field(SCAN, "I/O Intr")
+}
+
+# ///
+# /// Wavelength or energy end
+# ///
+record(ai, "$(P)$(R)End_RBV") {
+  field(DTYP, "asynFloat64")
+  field(INP,  "@asyn($(PORT),$(ADDR),$(TIMEOUT=1))WE_CALC_END")
+  field(PREC, "6")
+  field(EGU, "A")
+  field(SCAN, "I/O Intr")
+}
+
+# ///
+# /// Wavelength or energy x-axis scale array
+# ///
+record(waveform, "$(P)$(R)Scale") {
+  field(DTYP, "asynFloat64ArrayIn")
+  field(INP,  "@asyn($(PORT),$(ADDR),$(TIMEOUT=1))WE_CALC_SCALE")
+  field(NELM, "$(MAX_SIZE)")
+  field(FTVL, "DOUBLE")
+  field(SCAN, "I/O Intr")
+}
+
