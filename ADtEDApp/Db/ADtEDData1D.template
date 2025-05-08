@@ -223,7 +223,7 @@ record(bo, "$(P)$(T)1DReset") {
 
 # ///
 # /// The start position in milliseconds
-# /// This is automatically set based on $(P)$(T)1DOffset_RBV
+# /// This should usually be zero, but can be set as needed.
 # ///
 record(ao, "$(P)$(T)1DXAxis_Start") {
   field(PINI, "YES")
@@ -290,17 +290,21 @@ record(bo, "$(P)$(T)1DXAxis_Auto") {
 # ///
 # /// Calculate everything automatically
 # ///
-record(calcout, "$(P)$(T)1DXAxis_Start_Auto") {
-  field(INPA, "$(P)$(T)1DXAxis_Auto CP")
-  field(INPB, "$(P)$(T)1DOffset_RBV CP")
-  field(INPC, "1000")
-  field(CALC, "A")
-  field(OOPT, "When Non-zero")
-  field(DOPT, "Use OCAL")
-  field(OCAL, "B/C")
-  field(OUT, "$(P)$(T)1DXAxis_Start PP")
-  field(FLNK, "$(P)$(T)1DXAxis")
-}
+# Commented this out as not sure we should be automatically
+# setting the start position of the scale based on the
+# offset value. If necessary a user can set the start position
+# manually.
+#record(calcout, "$(P)$(T)1DXAxis_Start_Auto") {
+#  field(INPA, "$(P)$(T)1DXAxis_Auto CP")
+#  field(INPB, "$(P)$(T)1DOffset_RBV CP")
+#  field(INPC, "1000")
+#  field(CALC, "A")
+#  field(OOPT, "When Non-zero")
+#  field(DOPT, "Use OCAL")
+#  field(OCAL, "B/C")
+#  field(OUT, "$(P)$(T)1DXAxis_Start PP")
+#  field(FLNK, "$(P)$(T)1DXAxis")
+#}
 record(calcout, "$(P)$(T)1DXAxis_Size_Auto") {
   field(INPA, "$(P)$(T)1DXAxis_Auto CP")
   field(INPB, "$(P)$(T)1DSize_RBV CP")
