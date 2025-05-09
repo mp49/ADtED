@@ -88,9 +88,9 @@ record(sseq, "$(P)$(R)SetUnit_Seq") {
   field(STR1, "$(P)$(R)SetUnit_Cache")
   field(STR2, "$(P)$(R)SetUnit_Cache")
   field(STR3, "$(P)$(R)SetUnit_Cache")
-  field(LNK1, "$(P)$(R)Start_RBV.EGU PP")
-  field(LNK2, "$(P)$(R)End_RBV.EGU PP")
-  field(LNK3, "$(P)$(R)BinSize_RBV.EGU PP")
+  field(LNK1, "$(P)$(R)WEStart_RBV.EGU PP")
+  field(LNK2, "$(P)$(R)WEEnd_RBV.EGU PP")
+  field(LNK3, "$(P)$(R)WEBinSize_RBV.EGU PP")
 }
 
 
@@ -162,11 +162,11 @@ record(ai, "$(P)$(R)TOFBinSize_RBV") {
 # ///
 # /// Detector distance (meters)
 # ///
-record(ao, "$(P)$(R)Distance") {
+record(ao, "$(P)$(R)DetDist") {
   field(DESC, "Detector Distance")
   field(PINI, "YES")
   field(DTYP, "asynFloat64")
-  field(OUT,  "@asyn($(PORT),$(ADDR),$(TIMEOUT=1))WE_CALC_DIST")
+  field(OUT,  "@asyn($(PORT),$(ADDR),$(TIMEOUT=1))WE_DIST")
   field(VAL, "0.0")
   field(PREC, "6")
   field(DRVL, "0.0")
@@ -175,9 +175,9 @@ record(ao, "$(P)$(R)Distance") {
   field(ASG, "BEAMLINE")
   info(autosaveFields, "VAL")
 }
-record(ai, "$(P)$(R)Distance_RBV") {
+record(ai, "$(P)$(R)DetDist_RBV") {
   field(DTYP, "asynFloat64")
-  field(INP,  "@asyn($(PORT),$(ADDR),$(TIMEOUT=1))WE_CALC_DIST")
+  field(INP,  "@asyn($(PORT),$(ADDR),$(TIMEOUT=1))WE_DIST")
   field(PREC, "6")
   field(EGU, "m")    
   field(SCAN, "I/O Intr")
@@ -189,9 +189,9 @@ record(ai, "$(P)$(R)Distance_RBV") {
 # ///
 # /// Wavelength or energy start
 # ///
-record(ai, "$(P)$(R)Start_RBV") {
+record(ai, "$(P)$(R)WEStart_RBV") {
   field(DTYP, "asynFloat64")
-  field(INP,  "@asyn($(PORT),$(ADDR),$(TIMEOUT=1))WE_CALC_START")
+  field(INP,  "@asyn($(PORT),$(ADDR),$(TIMEOUT=1))WE_START")
   field(PREC, "6")
   field(EGU, "A")
   field(SCAN, "I/O Intr")
@@ -200,9 +200,9 @@ record(ai, "$(P)$(R)Start_RBV") {
 # ///
 # /// Wavelength or energy end
 # ///
-record(ai, "$(P)$(R)End_RBV") {
+record(ai, "$(P)$(R)WEEnd_RBV") {
   field(DTYP, "asynFloat64")
-  field(INP,  "@asyn($(PORT),$(ADDR),$(TIMEOUT=1))WE_CALC_END")
+  field(INP,  "@asyn($(PORT),$(ADDR),$(TIMEOUT=1))WE_END")
   field(PREC, "6")
   field(EGU, "A")
   field(SCAN, "I/O Intr")
@@ -211,9 +211,9 @@ record(ai, "$(P)$(R)End_RBV") {
 # ///
 # /// Wavelength or energy bin size
 # ///
-record(ai, "$(P)$(R)BinSize_RBV") {
+record(ai, "$(P)$(R)WEBinSize_RBV") {
   field(DTYP, "asynFloat64")
-  field(INP,  "@asyn($(PORT),$(ADDR),$(TIMEOUT=1))WE_CALC_BINSIZE")
+  field(INP,  "@asyn($(PORT),$(ADDR),$(TIMEOUT=1))WE_BINSIZE")
   field(PREC, "6")
   field(EGU, "A")
   field(SCAN, "I/O Intr")
@@ -222,9 +222,9 @@ record(ai, "$(P)$(R)BinSize_RBV") {
 # ///
 # /// Wavelength or energy x-axis scale array
 # ///
-record(waveform, "$(P)$(R)Scale") {
+record(waveform, "$(P)$(R)WEScale") {
   field(DTYP, "asynFloat64ArrayIn")
-  field(INP,  "@asyn($(PORT),$(ADDR),$(TIMEOUT=1))WE_CALC_SCALE")
+  field(INP,  "@asyn($(PORT),$(ADDR),$(TIMEOUT=1))WE_SCALE")
   field(NELM, "$(MAX_SIZE)")
   field(FTVL, "DOUBLE")
   field(SCAN, "I/O Intr")
