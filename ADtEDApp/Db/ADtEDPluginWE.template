@@ -45,13 +45,57 @@ record(mbbi, "$(P)$(R)CalcType_RBV") {
   field(ZRST, "Wavelength")
   field(ONVL, "1")
   field(ONST, "Energy")
+  field(FLNK, "$(P)$(R)SetUnit")
   info(archive, "Monitor, 00:00:01, VAL")
 }
 
+# ///
+# /// Automatically set the units (EGU) of some records
+# /// based on the calculation type
+# ///
+record(seq, "$(P)$(R)SetUnit") {
+  field(SELM, "Specified")
+  field(SELL, "$(P)$(R)CalcType_RBV")
+  field(DOL0, "1")
+  field(DOL1, "1")
+  field(LNK0, "$(P)$(R)SetUnit_A.PROC PP")
+  field(LNK1, "$(P)$(R)SetUnit_eV.PROC PP")
+}
+# ///
+# /// Set angstrom unit
+# ///
+record(stringout, "$(P)$(R)SetUnit_A") {
+  field(DESC, "Set Angstrom Unit")
+  field(VAL, "A")
+  field(OUT, "$(P)$(R)SetUnit_Cache PP")
+}
+# ///
+# /// Set eV unit
+# ///
+record(stringout, "$(P)$(R)SetUnit_eV") {
+  field(DESC, "Set Electron Volt Unit")
+  field(VAL, "eV")
+  field(OUT, "$(P)$(R)SetUnit_Cache PP")
+}
+# ///
+# /// Units string fanout
+# ///
+record(stringout, "$(P)$(R)SetUnit_Cache") {
+  field(DESC, "Desired Unit String")
+  field(OUT, "$(P)$(R)SetUnit_Seq")
+}
+record(sseq, "$(P)$(R)SetUnit_Seq") {
+  field(STR1, "$(P)$(R)SetUnit_Cache")
+  field(STR2, "$(P)$(R)SetUnit_Cache")
+  field(STR3, "$(P)$(R)SetUnit_Cache")
+  field(LNK1, "$(P)$(R)Start_RBV.EGU PP")
+  field(LNK2, "$(P)$(R)End_RBV.EGU PP")
+  field(LNK3, "$(P)$(R)BinSize_RBV.EGU PP")
+}
+
+
 #####################################################################
-# Define the time of flight spectrum parameters for the incoming data
-# The input NDArray size will define the number of bins so we just need
-# to define the TOF start and end.
+# Time of flight parameters for the input NDArray.
 
 # ///
 # /// Time of flight start (milliseconds)
@@ -63,6 +107,8 @@ record(ao, "$(P)$(R)TOFStart") {
   field(OUT,  "@asyn($(PORT),$(ADDR),$(TIMEOUT=1))WE_TOF_START")
   field(VAL, "0.0")
   field(PREC, "6")
+  field(DRVL, "0.0")
+  field(DRVH, "1000")
   field(EGU, "ms")
   field(ASG, "BEAMLINE")
   info(autosaveFields, "VAL")
@@ -85,6 +131,8 @@ record(ao, "$(P)$(R)TOFEnd") {
   field(OUT,  "@asyn($(PORT),$(ADDR),$(TIMEOUT=1))WE_TOF_END")
   field(VAL, "0.0")
   field(PREC, "6")
+  field(DRVL, "0.0")
+  field(DRVH, "1000")
   field(EGU, "ms")
   field(ASG, "BEAMLINE")
   info(autosaveFields, "VAL")
@@ -97,8 +145,46 @@ record(ai, "$(P)$(R)TOFEnd_RBV") {
   field(SCAN, "I/O Intr")
 }
 
+# ///
+# /// Calculated TOF bin size
+# ///
+record(ai, "$(P)$(R)TOFBinSize_RBV") {
+  field(DTYP, "asynFloat64")
+  field(INP,  "@asyn($(PORT),$(ADDR),$(TIMEOUT=1))WE_TOF_BINSIZE")
+  field(PREC, "6")
+  field(EGU, "ms")
+  field(SCAN, "I/O Intr")
+}
+
 #####################################################################
-# Read-only parameters:
+# Detector distance input parameter
+
+# ///
+# /// Detector distance (meters)
+# ///
+record(ao, "$(P)$(R)Distance") {
+  field(DESC, "Detector Distance")
+  field(PINI, "YES")
+  field(DTYP, "asynFloat64")
+  field(OUT,  "@asyn($(PORT),$(ADDR),$(TIMEOUT=1))WE_CALC_DIST")
+  field(VAL, "0.0")
+  field(PREC, "6")
+  field(DRVL, "0.0")
+  field(DRVH, "1000")
+  field(EGU, "m")
+  field(ASG, "BEAMLINE")
+  info(autosaveFields, "VAL")
+}
+record(ai, "$(P)$(R)Distance_RBV") {
+  field(DTYP, "asynFloat64")
+  field(INP,  "@asyn($(PORT),$(ADDR),$(TIMEOUT=1))WE_CALC_DIST")
+  field(PREC, "6")
+  field(EGU, "m")    
+  field(SCAN, "I/O Intr")
+}
+
+#####################################################################
+# Read-only data
 
 # ///
 # /// Wavelength or energy start
@@ -117,6 +203,17 @@ record(ai, "$(P)$(R)Start_RBV") {
 record(ai, "$(P)$(R)End_RBV") {
   field(DTYP, "asynFloat64")
   field(INP,  "@asyn($(PORT),$(ADDR),$(TIMEOUT=1))WE_CALC_END")
+  field(PREC, "6")
+  field(EGU, "A")
+  field(SCAN, "I/O Intr")
+}
+
+# ///
+# /// Wavelength or energy bin size
+# ///
+record(ai, "$(P)$(R)BinSize_RBV") {
+  field(DTYP, "asynFloat64")
+  field(INP,  "@asyn($(PORT),$(ADDR),$(TIMEOUT=1))WE_CALC_BINSIZE")
   field(PREC, "6")
   field(EGU, "A")
   field(SCAN, "I/O Intr")
