@@ -11,6 +11,8 @@
 #ifndef ADTED_PLUGIN_WE_H
 #define ADTED_PLUGIN_WE_H
 
+#include <string.h>
+
 #include "NDPluginDriver.h"
 #include "ADtEDGlobals.h"
 
@@ -56,6 +58,11 @@ class NDPLUGIN_API ADtEDPluginWE : public NDPluginDriver {
     int ADTEDPluginWEEnd;
     int ADTEDPluginWEBinSize;
     int ADTEDPluginWEScale;
+
+ private:
+
+    // Static data members
+    static const std::string s_className;
     
 };
 
