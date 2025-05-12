@@ -63,6 +63,18 @@ class NDPLUGIN_API ADtEDPluginWE : public NDPluginDriver {
 
     // Static data members
     static const std::string s_className;
+    static const epicsFloat64 s_ADTED_MSEC_TO_SEC;
+    
+    // Calculation type.
+    // The order needs to match the mbbo & mbbi in the database. 
+    enum class e_calc_type {
+      wavelength = 0,
+      energy
+    };
+
+    // Private functions
+    asynStatus calcWavelength(epicsFloat64 tof, epicsFloat64 &wavelength);
+    asynStatus calcEnergy(epicsFloat64 tof, epicsFloat64 &energy);
     
 };
 

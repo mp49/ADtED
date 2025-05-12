@@ -77,6 +77,14 @@ substitute "NDARRAY_ADDR=0"
 substitute "ENABLED=1"
 include "NDPva.template"
 
+substitute "R=$(T)1DW:"
+substitute "PORT=$(T_PORT).1DW"
+substitute "ADDR=0"
+substitute "NDARRAY_PORT=$(T_PORT)"
+substitute "NDARRAY_ADDR=0"
+substitute "ENABLED=1"
+include "ADtEDPluginWE.template"
+
 #####################################################################
 # Reset 1D Plugins
 

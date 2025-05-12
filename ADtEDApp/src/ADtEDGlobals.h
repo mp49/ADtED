@@ -9,6 +9,10 @@
 #define ADTED_TS_IDX_TS 0
 #define ADTED_MIN_DOUBLE 1e-12
 
+// These are used by ADtEDPluginWE
+#define ADTED_CALC_WAVELENGTH 3956.03401
+#define ADTED_CALC_ENERGY 0.0818042094
+
 //PVAccess related params.
 #define ADTED_PV_TIMEOUT 2.0
 #define ADTED_PV_PRIORITY epics::pvAccess::ChannelProvider::PRIORITY_DEFAULT

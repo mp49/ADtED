@@ -4,7 +4,7 @@
  * This plugin is deisgned to read a time-of-flight (TOF) spectrum 
  * from an incoming NDArray object and calculate the resulting neutron
  * wavelength or energy spectrum. The plugin will export the calculated 
- * histogram as an NDArray object (same szie as the input NDArray) and 
+ * histogram as an NDArray object (same size as the input NDArray) and 
  * publishes calculated metadata (for example wavelength start and end
  * values) as additional parameters.   
  * 
@@ -29,6 +29,7 @@ using std::endl;
 using std::string;
 
 const string ADtEDPluginWE::s_className = "ADtEDPluginWE";
+const epicsFloat64 ADtEDPluginWE::s_ADTED_MSEC_TO_SEC = ADTED_MSEC_TO_SEC;
 
 ADtEDPluginWE::ADtEDPluginWE(const char *portName, int queueSize, int blockingCallbacks,
                              const char *NDArrayPort, int NDArrayAddr,
@@ -42,6 +43,8 @@ ADtEDPluginWE::ADtEDPluginWE(const char *portName, int queueSize, int blockingCa
 {
 
   string functionName(s_className + "::" + __func__);
+
+  cout << "Initializing " << functionName << endl;
   
   // Create parameters
   // Calculation setup and status
@@ -77,8 +80,8 @@ ADtEDPluginWE::ADtEDPluginWE(const char *portName, int queueSize, int blockingCa
     asynPrint(this->pasynUserSelf, ASYN_TRACE_ERROR,
 	      "%s. unable to initialize driver parameters.\n", functionName.c_str());
     return;
-  } 
-
+  }
+  
   connectToArrayPort();
   callParamCallbacks();
   
@@ -89,13 +92,127 @@ ADtEDPluginWE::ADtEDPluginWE(const char *portName, int queueSize, int blockingCa
 
 /**
  * Callback function that is called by the NDArray driver with new NDArray data.
-
+ * 
  * \param pArray The NDArray from the callback.
  */
 void ADtEDPluginWE::processCallbacks(NDArray *pArray)
 {
+  // This function is called with the mutex already held, so it 
+  // will unlock when performing time consuming operations. It 
+  // also copies the input NDArray data because it modifies the 
+  // data and NDAttribute data.
 
+  size_t numBins = 0;
+  epicsInt32 calcType = 0;
+  epicsFloat64 tofStart = 0.0;
+  epicsFloat64 tofEnd = 0.0;
+  epicsFloat64 tofBinSize = 0.0;   
+  epicsFloat64 outputStart = 0.0;
+  epicsFloat64 outputEnd = 0.0;
+  epicsFloat64 outputBinSize = 0.0;
+  asynStatus status = asynError;
+  NDArray *pArrayOut = NULL;
+  NDArrayInfo *pInfo = NULL;
+
+  string functionName(s_className + "::" + __func__);
+  
+  // Call base class method
+  NDPluginDriver::beginProcessCallbacks(pArray);
+
+  // Copy the NDArray because we going to modify the data
+  this->pNDArrayPool->copy(pArray, pArrayOut, true);
+
+  if (pArrayOut != NULL) {
+    pArrayOut->getInfo(pInfo);
+    if (pInfo == NULL) {
+      asynPrint(this->pasynUserSelf, ASYN_TRACE_ERROR,
+                "%s. falied to read input NDArray info.\n", functionName.c_str());
+    } else {
+      numBins = pInfo->nElements;
+      if (numBins == 0) {
+        asynPrint(this->pasynUserSelf, ASYN_TRACE_ERROR,
+                "%s. NDArray numBins is zero.\n", functionName.c_str());
+        
+      } else {
+        status = asynSuccess;
+      }
+    }
+  }
+
+  if (status == asynSuccess) {
+
+    // Read input data
+    getDoubleParam(ADTEDPluginWETOFStart, &tofStart);
+    getDoubleParam(ADTEDPluginWETOFEnd, &tofEnd);
+    tofBinSize = (tofEnd - tofStart) / numBins;
+    tofStart = tofStart / s_ADTED_MSEC_TO_SEC;
+    tofEnd = tofEnd / s_ADTED_MSEC_TO_SEC;
+    
+    // Calculate output start and end and bin size  
+    getIntegerParam(ADTEDPluginWECalcType, &calcType);
+    if (calcType == static_cast<epicsInt32>(e_calc_type::wavelength)) {
+      calcWavelength(tofStart, outputStart);
+      calcWavelength(tofEnd, outputEnd);
+      outputBinSize = (outputEnd - outputStart) / numBins;
+    } else if (calcType == static_cast<epicsInt32>(e_calc_type::energy)) {
+      calcEnergy(tofStart, outputStart);
+      calcEnergy(tofEnd, outputEnd);
+      outputBinSize = (outputEnd - outputStart) / numBins;
+    } else {
+      asynPrint(this->pasynUserSelf, ASYN_TRACE_ERROR,
+                "%s. unknown calculation type.\n", functionName.c_str());
+      status = asynError;
+    }
+
+    setDoubleParam(ADTEDPluginWETOFEnd, tofBinSize);
+    setDoubleParam(ADTEDPluginWEStart, outputStart);
+    setDoubleParam(ADTEDPluginWEEnd, outputEnd);
+    setDoubleParam(ADTEDPluginWEBinSize, outputBinSize);
+
+    setParamStatus(ADTEDPluginWEStart, status);
+    setParamStatus(ADTEDPluginWEEnd, status);
+    setParamStatus(ADTEDPluginWEBinSize, status);
+    
+    // Call base class method
+    if (pArrayOut != NULL) {
+      NDPluginDriver::endProcessCallbacks(pArrayOut, false, true);
+    }
+  }
+  
+  callParamCallbacks();
+  
 }
+
+/**
+ * Calculate wavelength from time of flight
+ * 
+ * \param tof The input TOF (in seconds)
+ * \param wavelength The output wavelength (in Angstroms)
+ *
+ * \return asynStatus
+ */
+asynStatus calcWavelength(epicsFloat64 tof, epicsFloat64 &wavelength)
+{
+
+  return asynSuccess;
+}
+
+
+/**
+ * Calculate energy from time of flight
+ * 
+ * \param tof The input TOF (in seconds)
+ * \param energy The output energy (in electron volts, eV)
+ *
+ * \return asynStatus
+ */
+asynStatus calcEnergy(epicsFloat64 tof, epicsFloat64 &energy)
+{
+
+
+  return asynSuccess;
+}
+
 
 
 /**
@@ -106,9 +223,9 @@ extern "C" int ADtEDPluginWEConfigure(const char *portName, int queueSize, int b
                                       int maxBuffers, size_t maxMemory,
                                       int priority, int stackSize, int maxThreads)
 {
-    ADtEDPluginWE *pPlugin = new ADtEDPluginWE(portName, queueSize, blockingCallbacks, NDArrayPort, NDArrayAddr,
-                                               maxBuffers, maxMemory, priority, stackSize, maxThreads);
-    return pPlugin->start();
+  ADtEDPluginWE *pPlugin = new ADtEDPluginWE(portName, queueSize, blockingCallbacks, NDArrayPort, NDArrayAddr,
+                                              maxBuffers, maxMemory, priority, stackSize, maxThreads);
+  return pPlugin->start();
 }
 
 /* EPICS iocsh shell commands */
@@ -135,10 +252,10 @@ static const iocshArg * const initArgs[] = {&initArg0,
 static const iocshFuncDef initFuncDef = {"ADtEDPluginWEConfigure",10,initArgs};
 static void initCallFunc(const iocshArgBuf *args)
 {
-  ADtEDPluginWE(args[0].sval, args[1].ival, args[2].ival,
-                args[3].sval, args[4].ival, args[5].ival,
-                args[6].ival, args[7].ival, args[8].ival,
-                args[9].ival);
+  ADtEDPluginWEConfigure(args[0].sval, args[1].ival, args[2].ival,
+                         args[3].sval, args[4].ival, args[5].ival,
+                         args[6].ival, args[7].ival, args[8].ival,
+                         args[9].ival);
 }
 
 extern "C" void ADtEDPluginWERegister(void)
