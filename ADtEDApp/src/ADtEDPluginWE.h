@@ -72,6 +72,13 @@ class NDPLUGIN_API ADtEDPluginWE : public NDPluginDriver {
       energy
     };
 
+    // Calculation status.
+    // The order needs to match the mbbo & mbbi in the database. 
+    enum class e_calc_stat {
+      ok = 0,
+      error
+    };
+
     // Private functions
     asynStatus calcWavelength(epicsFloat64 tof, epicsFloat64 &wavelength);
     asynStatus calcEnergy(epicsFloat64 tof, epicsFloat64 &energy);

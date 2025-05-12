@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!--Saved on 2024-11-05 10:30:07 by mkp-->
+<!--Saved on 2025-05-12 15:02:36 by mkp-->
 <display version="2.0.0">
   <name>$(BL) ADtED Timepix 1D Plugins</name>
   <width>1400</width>
-  <height>800</height>
+  <height>1400</height>
   <grid_step_x>5</grid_step_x>
   <grid_step_y>5</grid_step_y>
   <widget type="group" version="3.0.0">
@@ -1386,6 +1386,343 @@
       <pv_name>$(P)$(R)1DROIS:BlockingCallbacks_RBV</pv_name>
       <x>202</x>
       <y>262</y>
+      <width>80</width>
+      <height>30</height>
+      <vertical_alignment>1</vertical_alignment>
+    </widget>
+  </widget>
+  <widget type="group" version="3.0.0">
+    <name>Calculation Plugin Control &amp; Information</name>
+    <x>5</x>
+    <y>745</y>
+    <width>340</width>
+    <height>700</height>
+    <font>
+      <font name="Default Bold" family="Liberation Sans" style="BOLD" size="14.0">
+      </font>
+    </font>
+    <widget type="label" version="2.0.0">
+      <name>Label_43</name>
+      <text>Control</text>
+      <x>7</x>
+      <y>157</y>
+      <width>105</width>
+      <height>30</height>
+      <horizontal_alignment>2</horizontal_alignment>
+      <vertical_alignment>1</vertical_alignment>
+    </widget>
+    <widget type="combo" version="2.0.0">
+      <name>Combo Box_17</name>
+      <pv_name>$(P)$(R)1DW:EnableCallbacks</pv_name>
+      <x>117</x>
+      <y>157</y>
+      <width>80</width>
+      <background_color>
+        <color name="Write_Background" red="128" green="255" blue="255">
+        </color>
+      </background_color>
+      <border_alarm_sensitive>false</border_alarm_sensitive>
+    </widget>
+    <widget type="textupdate" version="2.0.0">
+      <name>Text Update_38</name>
+      <pv_name>$(P)$(R)1DW:EnableCallbacks_RBV</pv_name>
+      <x>202</x>
+      <y>157</y>
+      <width>80</width>
+      <height>30</height>
+      <vertical_alignment>1</vertical_alignment>
+      <border_alarm_sensitive>false</border_alarm_sensitive>
+    </widget>
+    <widget type="label" version="2.0.0">
+      <name>Label_67</name>
+      <text>Output</text>
+      <x>7</x>
+      <y>192</y>
+      <width>105</width>
+      <height>30</height>
+      <horizontal_alignment>2</horizontal_alignment>
+      <vertical_alignment>1</vertical_alignment>
+    </widget>
+    <widget type="combo" version="2.0.0">
+      <name>Combo Box_18</name>
+      <pv_name>$(P)$(R)1DW:ArrayCallbacks</pv_name>
+      <x>117</x>
+      <y>192</y>
+      <width>80</width>
+      <background_color>
+        <color name="Write_Background" red="128" green="255" blue="255">
+        </color>
+      </background_color>
+      <border_alarm_sensitive>false</border_alarm_sensitive>
+    </widget>
+    <widget type="textupdate" version="2.0.0">
+      <name>Text Update_51</name>
+      <pv_name>$(P)$(R)1DW:ArrayCallbacks_RBV</pv_name>
+      <x>202</x>
+      <y>192</y>
+      <width>80</width>
+      <height>30</height>
+      <vertical_alignment>1</vertical_alignment>
+      <border_alarm_sensitive>false</border_alarm_sensitive>
+    </widget>
+    <widget type="textupdate" version="2.0.0">
+      <name>Text Update_103</name>
+      <pv_name>$(P)$(R)1DW:QueueSize_RBV</pv_name>
+      <x>202</x>
+      <y>297</y>
+      <width>80</width>
+      <height>30</height>
+      <vertical_alignment>1</vertical_alignment>
+    </widget>
+    <widget type="textupdate" version="2.0.0">
+      <name>Text Update_104</name>
+      <pv_name>$(P)$(R)1DW:QueueFree</pv_name>
+      <x>202</x>
+      <y>332</y>
+      <width>80</width>
+      <height>30</height>
+      <vertical_alignment>1</vertical_alignment>
+    </widget>
+    <widget type="textupdate" version="2.0.0">
+      <name>Text Update_105</name>
+      <pv_name>$(P)$(R)1DW:QueueUse</pv_name>
+      <x>202</x>
+      <y>367</y>
+      <width>80</width>
+      <height>30</height>
+      <vertical_alignment>1</vertical_alignment>
+    </widget>
+    <widget type="textupdate" version="2.0.0">
+      <name>Text Update_106</name>
+      <pv_name>$(P)$(R)1DW:ExecutionTime_RBV</pv_name>
+      <x>202</x>
+      <y>402</y>
+      <width>80</width>
+      <height>30</height>
+      <vertical_alignment>1</vertical_alignment>
+    </widget>
+    <widget type="textupdate" version="2.0.0">
+      <name>Text Update_107</name>
+      <pv_name>$(P)$(R)1DW:ArrayRate_RBV</pv_name>
+      <x>202</x>
+      <y>437</y>
+      <width>80</width>
+      <height>30</height>
+      <vertical_alignment>1</vertical_alignment>
+    </widget>
+    <widget type="label" version="2.0.0">
+      <name>Label_68</name>
+      <text>Queue Size</text>
+      <x>92</x>
+      <y>297</y>
+      <width>105</width>
+      <height>30</height>
+      <horizontal_alignment>2</horizontal_alignment>
+      <vertical_alignment>1</vertical_alignment>
+    </widget>
+    <widget type="label" version="2.0.0">
+      <name>Label_69</name>
+      <text>Queue Free</text>
+      <x>92</x>
+      <y>332</y>
+      <width>105</width>
+      <height>30</height>
+      <horizontal_alignment>2</horizontal_alignment>
+      <vertical_alignment>1</vertical_alignment>
+    </widget>
+    <widget type="label" version="2.0.0">
+      <name>Label_78</name>
+      <text>Queue Use</text>
+      <x>92</x>
+      <y>367</y>
+      <width>105</width>
+      <height>30</height>
+      <horizontal_alignment>2</horizontal_alignment>
+      <vertical_alignment>1</vertical_alignment>
+    </widget>
+    <widget type="label" version="2.0.0">
+      <name>Label_103</name>
+      <text>Execution Time</text>
+      <x>92</x>
+      <y>402</y>
+      <width>105</width>
+      <height>30</height>
+      <horizontal_alignment>2</horizontal_alignment>
+      <vertical_alignment>1</vertical_alignment>
+    </widget>
+    <widget type="label" version="2.0.0">
+      <name>Label_104</name>
+      <text>Array Rate</text>
+      <x>92</x>
+      <y>437</y>
+      <width>105</width>
+      <height>30</height>
+      <horizontal_alignment>2</horizontal_alignment>
+      <vertical_alignment>1</vertical_alignment>
+    </widget>
+    <widget type="action_button" version="3.0.0">
+      <name>Action Button_4</name>
+      <actions>
+        <action type="open_display">
+          <description>Details</description>
+          <file>ADtEDPluginWE.bob</file>
+          <macros>
+            <R>$(R)1DW:</R>
+          </macros>
+          <target>tab</target>
+        </action>
+      </actions>
+      <x>202</x>
+      <y>507</y>
+      <width>80</width>
+      <tooltip>$(actions)</tooltip>
+    </widget>
+    <widget type="textentry" version="3.0.0">
+      <name>Text Entry_4</name>
+      <pv_name>$(P)$(R)1DW:MinCallbackTime</pv_name>
+      <x>117</x>
+      <y>227</y>
+      <width>80</width>
+      <height>30</height>
+    </widget>
+    <widget type="textupdate" version="2.0.0">
+      <name>Text Update_108</name>
+      <pv_name>$(P)$(R)1DW:MinCallbackTime_RBV</pv_name>
+      <x>202</x>
+      <y>227</y>
+      <width>80</width>
+      <height>30</height>
+      <vertical_alignment>1</vertical_alignment>
+      <border_alarm_sensitive>false</border_alarm_sensitive>
+    </widget>
+    <widget type="label" version="2.0.0">
+      <name>Label_105</name>
+      <text>Callback Time</text>
+      <x>7</x>
+      <y>227</y>
+      <width>105</width>
+      <height>30</height>
+      <horizontal_alignment>2</horizontal_alignment>
+      <vertical_alignment>1</vertical_alignment>
+    </widget>
+    <widget type="textupdate" version="2.0.0">
+      <name>Text Update_109</name>
+      <pv_name>$(P)$(R)1DW:PluginType_RBV</pv_name>
+      <x>117</x>
+      <y>17</y>
+      <width>165</width>
+      <height>30</height>
+      <horizontal_alignment>1</horizontal_alignment>
+      <vertical_alignment>1</vertical_alignment>
+      <border_alarm_sensitive>false</border_alarm_sensitive>
+    </widget>
+    <widget type="textupdate" version="2.0.0">
+      <name>Text Update_110</name>
+      <pv_name>$(P)$(R)1DW:PortName_RBV</pv_name>
+      <x>117</x>
+      <y>52</y>
+      <width>165</width>
+      <height>30</height>
+      <horizontal_alignment>1</horizontal_alignment>
+      <vertical_alignment>1</vertical_alignment>
+      <border_alarm_sensitive>false</border_alarm_sensitive>
+    </widget>
+    <widget type="label" version="2.0.0">
+      <name>Label_106</name>
+      <text>Type</text>
+      <x>7</x>
+      <y>17</y>
+      <width>105</width>
+      <height>30</height>
+      <horizontal_alignment>2</horizontal_alignment>
+      <vertical_alignment>1</vertical_alignment>
+    </widget>
+    <widget type="label" version="2.0.0">
+      <name>Label_107</name>
+      <text>Port Name</text>
+      <x>7</x>
+      <y>52</y>
+      <width>105</width>
+      <height>30</height>
+      <horizontal_alignment>2</horizontal_alignment>
+      <vertical_alignment>1</vertical_alignment>
+    </widget>
+    <widget type="textupdate" version="2.0.0">
+      <name>Text Update_111</name>
+      <pv_name>$(P)$(R)1DW:NDArrayPort_RBV</pv_name>
+      <x>117</x>
+      <y>87</y>
+      <width>165</width>
+      <height>30</height>
+      <horizontal_alignment>1</horizontal_alignment>
+      <vertical_alignment>1</vertical_alignment>
+      <border_alarm_sensitive>false</border_alarm_sensitive>
+    </widget>
+    <widget type="label" version="2.0.0">
+      <name>Label_108</name>
+      <text>NDArray Port</text>
+      <x>7</x>
+      <y>87</y>
+      <width>105</width>
+      <height>30</height>
+      <horizontal_alignment>2</horizontal_alignment>
+      <vertical_alignment>1</vertical_alignment>
+    </widget>
+    <widget type="label" version="2.0.0">
+      <name>Label_109</name>
+      <text>NDArray Addr</text>
+      <x>7</x>
+      <y>122</y>
+      <width>105</width>
+      <height>30</height>
+      <horizontal_alignment>2</horizontal_alignment>
+      <vertical_alignment>1</vertical_alignment>
+    </widget>
+    <widget type="textupdate" version="2.0.0">
+      <name>Text Update_112</name>
+      <pv_name>$(P)$(R)1DW:NDArrayAddress_RBV</pv_name>
+      <x>117</x>
+      <y>122</y>
+      <width>165</width>
+      <height>30</height>
+      <horizontal_alignment>1</horizontal_alignment>
+      <vertical_alignment>1</vertical_alignment>
+      <border_alarm_sensitive>false</border_alarm_sensitive>
+    </widget>
+    <widget type="label" version="2.0.0">
+      <name>Label_110</name>
+      <text>Blocking Callbacks</text>
+      <x>42</x>
+      <y>262</y>
+      <width>155</width>
+      <height>30</height>
+      <horizontal_alignment>2</horizontal_alignment>
+      <vertical_alignment>1</vertical_alignment>
+    </widget>
+    <widget type="textupdate" version="2.0.0">
+      <name>Text Update_113</name>
+      <pv_name>$(P)$(R)1DW:BlockingCallbacks_RBV</pv_name>
+      <x>202</x>
+      <y>262</y>
+      <width>80</width>
+      <height>30</height>
+      <vertical_alignment>1</vertical_alignment>
+    </widget>
+    <widget type="label" version="2.0.0">
+      <name>Label_111</name>
+      <text>Calculation Type</text>
+      <x>72</x>
+      <y>472</y>
+      <width>125</width>
+      <height>30</height>
+      <horizontal_alignment>2</horizontal_alignment>
+      <vertical_alignment>1</vertical_alignment>
+    </widget>
+    <widget type="textupdate" version="2.0.0">
+      <name>Text Update_114</name>
+      <pv_name>$(P)$(R)1DW:CalcType_RBV</pv_name>
+      <x>202</x>
+      <y>472</y>
       <width>80</width>
       <height>30</height>
       <vertical_alignment>1</vertical_alignment>

@@ -112,7 +112,7 @@ void ADtEDPluginWE::processCallbacks(NDArray *pArray)
   epicsFloat64 outputBinSize = 0.0;
   asynStatus status = asynError;
   NDArray *pArrayOut = NULL;
-  NDArrayInfo *pInfo = NULL;
+  NDArrayInfo_t arrayInfo = {0};
 
   string functionName(s_className + "::" + __func__);
   
@@ -120,25 +120,33 @@ void ADtEDPluginWE::processCallbacks(NDArray *pArray)
   NDPluginDriver::beginProcessCallbacks(pArray);
 
   // Copy the NDArray because we going to modify the data
-  this->pNDArrayPool->copy(pArray, pArrayOut, true);
+  pArrayOut = this->pNDArrayPool->copy(pArray, NULL, true);
 
   if (pArrayOut != NULL) {
-    pArrayOut->getInfo(pInfo);
-    if (pInfo == NULL) {
-      asynPrint(this->pasynUserSelf, ASYN_TRACE_ERROR,
-                "%s. falied to read input NDArray info.\n", functionName.c_str());
-    } else {
-      numBins = pInfo->nElements;
-      if (numBins == 0) {
+
+    // This plugin only works for 1-D data
+    if (pArrayOut->ndims == 1) { 
+      if (pArrayOut->getInfo(&arrayInfo) != ND_SUCCESS) {
         asynPrint(this->pasynUserSelf, ASYN_TRACE_ERROR,
-                "%s. NDArray numBins is zero.\n", functionName.c_str());
-        
+                  "%s. falied to read input NDArray info.\n", functionName.c_str());
       } else {
-        status = asynSuccess;
+        numBins = arrayInfo.nElements;
+        if (numBins == 0) {
+          asynPrint(this->pasynUserSelf, ASYN_TRACE_ERROR,
+                    "%s. NDArray numBins is zero.\n", functionName.c_str());
+          
+        } else {
+          asynPrint(this->pasynUserSelf, ASYN_TRACE_FLOW,
+                    "%s. numBins: %d\n", functionName.c_str(), static_cast<epicsUInt32>(numBins));
+          status = asynSuccess;
+        }
       }
     }
+  } else {
+    asynPrint(this->pasynUserSelf, ASYN_TRACE_ERROR,
+              "%s. falied to copy NDArray.\n", functionName.c_str());
   }
-
+  
   if (status == asynSuccess) {
 
     // Read input data
@@ -178,6 +186,12 @@ void ADtEDPluginWE::processCallbacks(NDArray *pArray)
       NDPluginDriver::endProcessCallbacks(pArrayOut, false, true);
     }
   }
+
+  if (status == asynSuccess) {
+    setIntegerParam(ADTEDPluginWECalcStat, static_cast<epicsInt32>(e_calc_stat::ok));
+  } else {
+    setIntegerParam(ADTEDPluginWECalcStat, static_cast<epicsInt32>(e_calc_stat::error));
+  }
   
   callParamCallbacks();
   
@@ -191,7 +205,7 @@ void ADtEDPluginWE::processCallbacks(NDArray *pArray)
  *
  * \return asynStatus
  */
-asynStatus calcWavelength(epicsFloat64 tof, epicsFloat64 &wavelength)
+asynStatus ADtEDPluginWE::calcWavelength(epicsFloat64 tof, epicsFloat64 &wavelength)
 {
 
   return asynSuccess;
@@ -206,7 +220,7 @@ asynStatus calcWavelength(epicsFloat64 tof, epicsFloat64 &wavelength)
  *
  * \return asynStatus
  */
-asynStatus calcEnergy(epicsFloat64 tof, epicsFloat64 &energy)
+asynStatus ADtEDPluginWE::calcEnergy(epicsFloat64 tof, epicsFloat64 &energy)
 {
 
 

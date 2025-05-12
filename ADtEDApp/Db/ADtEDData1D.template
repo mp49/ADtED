@@ -83,6 +83,7 @@ substitute "ADDR=0"
 substitute "NDARRAY_PORT=$(T_PORT)"
 substitute "NDARRAY_ADDR=0"
 substitute "ENABLED=1"
+substitute "MAX_SIZE=$(1D_MAXSIZE)"
 include "ADtEDPluginWE.template"
 
 #####################################################################
