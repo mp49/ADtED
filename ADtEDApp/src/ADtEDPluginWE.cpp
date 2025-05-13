@@ -172,7 +172,7 @@ void ADtEDPluginWE::processCallbacks(NDArray *pArray)
       status = asynError;
     }
 
-    setDoubleParam(ADTEDPluginWETOFEnd, tofBinSize);
+    setDoubleParam(ADTEDPluginWETOFBinSize, tofBinSize);
     setDoubleParam(ADTEDPluginWEStart, outputStart);
     setDoubleParam(ADTEDPluginWEEnd, outputEnd);
     setDoubleParam(ADTEDPluginWEBinSize, outputBinSize);
