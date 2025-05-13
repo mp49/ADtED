@@ -64,6 +64,9 @@ class NDPLUGIN_API ADtEDPluginWE : public NDPluginDriver {
     // Static data members
     static const std::string s_className;
     static const epicsFloat64 s_ADTED_MSEC_TO_SEC;
+    static const epicsFloat64 s_ADTED_WAVELENGTH_FACTOR;
+    static const epicsFloat64 s_ADTED_ENERGY_FACTOR;
+    static const epicsFloat64 s_ADTED_MIN_DOUBLE;
     
     // Calculation type.
     // The order needs to match the mbbo & mbbi in the database. 

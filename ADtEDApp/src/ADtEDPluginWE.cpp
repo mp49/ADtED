@@ -30,6 +30,9 @@ using std::string;
 
 const string ADtEDPluginWE::s_className = "ADtEDPluginWE";
 const epicsFloat64 ADtEDPluginWE::s_ADTED_MSEC_TO_SEC = ADTED_MSEC_TO_SEC;
+const epicsFloat64 ADtEDPluginWE::s_ADTED_WAVELENGTH_FACTOR = ADTED_WAVELENGTH_FACTOR;
+const epicsFloat64 ADtEDPluginWE::s_ADTED_ENERGY_FACTOR = ADTED_ENERGY_FACTOR;
+const epicsFloat64 ADtEDPluginWE::s_ADTED_MIN_DOUBLE = ADTED_MIN_DOUBLE;
 
 ADtEDPluginWE::ADtEDPluginWE(const char *portName, int queueSize, int blockingCallbacks,
                              const char *NDArrayPort, int NDArrayAddr,
@@ -207,10 +210,19 @@ void ADtEDPluginWE::processCallbacks(NDArray *pArray)
  */
 asynStatus ADtEDPluginWE::calcWavelength(epicsFloat64 tof, epicsFloat64 &wavelength)
 {
+  asynStatus status = asynSuccess;
+  epicsFloat64 distance = 0.0;
+  
+  getDoubleParam(ADTEDPluginWECalcDist, &distance);
 
-  return asynSuccess;
+  if (distance > s_ADTED_MIN_DOUBLE) {
+    wavelength = (tof * s_ADTED_WAVELENGTH_FACTOR) / distance;
+  } else {
+    status = asynError;
+  }
+  
+  return status;
 }
-
 
 /**
  * Calculate energy from time of flight
@@ -222,9 +234,14 @@ asynStatus ADtEDPluginWE::calcWavelength(epicsFloat64 tof, epicsFloat64 &wavelen
  */
 asynStatus ADtEDPluginWE::calcEnergy(epicsFloat64 tof, epicsFloat64 &energy)
 {
+  asynStatus status = asynSuccess;
+  epicsFloat64 wavelength = 0.0;
 
+  if ((status = calcWavelength(tof, wavelength)) == asynSuccess) {
+    energy = s_ADTED_ENERGY_FACTOR / (wavelength * wavelength); 
+  }
 
-  return asynSuccess;
+  return status;
 }
 
 
