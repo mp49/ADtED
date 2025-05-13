@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!--Saved on 2025-05-12 15:38:14 by mkp-->
+<!--Saved on 2025-05-13 13:06:14 by mkp-->
 <display version="2.0.0">
   <name>ADtEDPluginWE</name>
   <x>452</x>
@@ -207,49 +207,29 @@
   </widget>
   <widget type="label" version="2.0.0">
     <name>Label_4</name>
-    <text>Calculated Start</text>
-    <x>520</x>
+    <text>Output Start</text>
+    <x>405</x>
     <y>260</y>
     <width>120</width>
     <height>25</height>
     <horizontal_alignment>2</horizontal_alignment>
-    <vertical_alignment>1</vertical_alignment>
-  </widget>
-  <widget type="textupdate" version="2.0.0">
-    <name>Text Update_4</name>
-    <pv_name>$(P)$(R)WEStart_RBV</pv_name>
-    <x>645</x>
-    <y>260</y>
-    <width>90</width>
-    <height>25</height>
-    <horizontal_alignment>1</horizontal_alignment>
     <vertical_alignment>1</vertical_alignment>
   </widget>
   <widget type="label" version="2.0.0">
     <name>Label_5</name>
-    <text>Calculated End</text>
-    <x>520</x>
+    <text>Output End</text>
+    <x>405</x>
     <y>290</y>
     <width>120</width>
     <height>25</height>
     <horizontal_alignment>2</horizontal_alignment>
     <vertical_alignment>1</vertical_alignment>
   </widget>
-  <widget type="textupdate" version="2.0.0">
-    <name>Text Update_5</name>
-    <pv_name>$(P)$(R)WEEnd_RBV</pv_name>
-    <x>645</x>
-    <y>290</y>
-    <width>90</width>
-    <height>25</height>
-    <horizontal_alignment>1</horizontal_alignment>
-    <vertical_alignment>1</vertical_alignment>
-  </widget>
   <widget type="label" version="2.0.0">
     <name>Label_6</name>
-    <text>Calculated Bin Size</text>
+    <text>Output Bin Size</text>
     <x>480</x>
-    <y>320</y>
+    <y>350</y>
     <width>160</width>
     <height>25</height>
     <horizontal_alignment>2</horizontal_alignment>
@@ -259,7 +239,7 @@
     <name>Text Update_6</name>
     <pv_name>$(P)$(R)WEBinSize_RBV</pv_name>
     <x>645</x>
-    <y>320</y>
+    <y>350</y>
     <width>90</width>
     <height>25</height>
     <horizontal_alignment>1</horizontal_alignment>
@@ -308,6 +288,70 @@
     <pv_name>$(P)$(R)CalcStatus_RBV</pv_name>
     <x>645</x>
     <y>230</y>
+    <width>90</width>
+    <height>25</height>
+    <horizontal_alignment>1</horizontal_alignment>
+    <vertical_alignment>1</vertical_alignment>
+  </widget>
+  <widget type="textentry" version="3.0.0">
+    <name>Text Entry_3</name>
+    <pv_name>$(P)$(R)WEStart</pv_name>
+    <x>530</x>
+    <y>260</y>
+    <width>110</width>
+    <height>25</height>
+  </widget>
+  <widget type="textupdate" version="2.0.0">
+    <name>Text Update_9</name>
+    <pv_name>$(P)$(R)WEStart_RBV</pv_name>
+    <x>645</x>
+    <y>260</y>
+    <width>90</width>
+    <height>25</height>
+    <horizontal_alignment>1</horizontal_alignment>
+    <vertical_alignment>1</vertical_alignment>
+  </widget>
+  <widget type="textentry" version="3.0.0">
+    <name>Text Entry_4</name>
+    <pv_name>$(P)$(R)WEEnd</pv_name>
+    <x>530</x>
+    <y>290</y>
+    <width>110</width>
+    <height>25</height>
+  </widget>
+  <widget type="textupdate" version="2.0.0">
+    <name>Text Update_10</name>
+    <pv_name>$(P)$(R)WEEnd_RBV</pv_name>
+    <x>645</x>
+    <y>290</y>
+    <width>90</width>
+    <height>25</height>
+    <horizontal_alignment>1</horizontal_alignment>
+    <vertical_alignment>1</vertical_alignment>
+  </widget>
+  <widget type="label" version="2.0.0">
+    <name>Label_9</name>
+    <text>Output Num Bins</text>
+    <x>405</x>
+    <y>320</y>
+    <width>120</width>
+    <height>25</height>
+    <horizontal_alignment>2</horizontal_alignment>
+    <vertical_alignment>1</vertical_alignment>
+  </widget>
+  <widget type="textentry" version="3.0.0">
+    <name>Text Entry_5</name>
+    <pv_name>$(P)$(R)WENumBins</pv_name>
+    <x>530</x>
+    <y>320</y>
+    <width>110</width>
+    <height>25</height>
+  </widget>
+  <widget type="textupdate" version="2.0.0">
+    <name>Text Update_11</name>
+    <pv_name>$(P)$(R)WENumBins_RBV</pv_name>
+    <x>645</x>
+    <y>320</y>
     <width>90</width>
     <height>25</height>
     <horizontal_alignment>1</horizontal_alignment>

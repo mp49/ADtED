@@ -28,9 +28,12 @@
 #define ADTEDPluginWETOFEndString     "WE_TOF_END"
 #define ADTEDPluginWETOFBinSizeString "WE_TOF_BINSIZE"
 
-// Calculated results
+// Define the output data range
 #define ADTEDPluginWEStartString      "WE_START"
 #define ADTEDPluginWEEndString        "WE_END"
+#define ADTEDPluginWENumBinsString    "WE_NUMBINS"
+
+// Calculated parameters
 #define ADTEDPluginWEBinSizeString    "WE_BINSIZE"
 #define ADTEDPluginWEScaleString      "WE_SCALE"
 
@@ -56,6 +59,7 @@ class NDPLUGIN_API ADtEDPluginWE : public NDPluginDriver {
     int ADTEDPluginWETOFBinSize;
     int ADTEDPluginWEStart;
     int ADTEDPluginWEEnd;
+    int ADTEDPluginWENumBins;
     int ADTEDPluginWEBinSize;
     int ADTEDPluginWEScale;
 
@@ -85,6 +89,10 @@ class NDPLUGIN_API ADtEDPluginWE : public NDPluginDriver {
     // Private functions
     asynStatus calcWavelength(epicsFloat64 tof, epicsFloat64 &wavelength);
     asynStatus calcEnergy(epicsFloat64 tof, epicsFloat64 &energy);
+
+    // Private data
+    std::vector<epicsUInt32> m_Data;
+    epicsInt32 m_OutputBins;
     
 };
 

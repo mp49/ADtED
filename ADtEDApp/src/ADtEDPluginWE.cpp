@@ -16,6 +16,7 @@
 #include <iostream>
 #include <string>
 #include <stdexcept>
+#include <cmath>
 
 #include <iocsh.h>
 #include <epicsExport.h>
@@ -60,9 +61,12 @@ ADtEDPluginWE::ADtEDPluginWE(const char *portName, int queueSize, int blockingCa
   createParam(ADTEDPluginWETOFEndString,     asynParamFloat64, &ADTEDPluginWETOFEnd);
   createParam(ADTEDPluginWETOFBinSizeString, asynParamFloat64, &ADTEDPluginWETOFBinSize);
 
-  // Calculated results
+  // Define the output data range
   createParam(ADTEDPluginWEStartString,   asynParamFloat64,      &ADTEDPluginWEStart);
   createParam(ADTEDPluginWEEndString,     asynParamFloat64,      &ADTEDPluginWEEnd);
+  createParam(ADTEDPluginWENumBinsString, asynParamInt32,        &ADTEDPluginWENumBins);
+
+  // Calculated results
   createParam(ADTEDPluginWEBinSizeString, asynParamFloat64,      &ADTEDPluginWEBinSize);
   createParam(ADTEDPluginWEScaleString,   asynParamFloat64Array, &ADTEDPluginWEScale);
 
@@ -77,6 +81,7 @@ ADtEDPluginWE::ADtEDPluginWE(const char *portName, int queueSize, int blockingCa
   paramStatus = ((setDoubleParam(ADTEDPluginWETOFBinSize, 0.0) == asynSuccess) && paramStatus);
   paramStatus = ((setDoubleParam(ADTEDPluginWEStart, 0.0) == asynSuccess) && paramStatus);
   paramStatus = ((setDoubleParam(ADTEDPluginWEEnd, 0.0) == asynSuccess) && paramStatus);
+  paramStatus = ((setIntegerParam(ADTEDPluginWENumBins, 0) == asynSuccess) && paramStatus);
   paramStatus = ((setDoubleParam(ADTEDPluginWEBinSize, 0.0) == asynSuccess) && paramStatus);
 
   if (!paramStatus) {
@@ -84,6 +89,8 @@ ADtEDPluginWE::ADtEDPluginWE(const char *portName, int queueSize, int blockingCa
 	      "%s. unable to initialize driver parameters.\n", functionName.c_str());
     return;
   }
+
+  m_OutputBins = 0;
   
   connectToArrayPort();
   callParamCallbacks();
@@ -105,15 +112,16 @@ void ADtEDPluginWE::processCallbacks(NDArray *pArray)
   // also copies the input NDArray data because it modifies the 
   // data and NDAttribute data.
 
-  size_t numBins = 0;
+  size_t inputNumBins = 0;
   epicsInt32 calcType = 0;
+  epicsInt32 outputNumBins = 0.0;
   epicsFloat64 tofStart = 0.0;
   epicsFloat64 tofEnd = 0.0;
   epicsFloat64 tofBinSize = 0.0;   
   epicsFloat64 outputStart = 0.0;
   epicsFloat64 outputEnd = 0.0;
   epicsFloat64 outputBinSize = 0.0;
-  asynStatus status = asynError;
+  asynStatus status = asynSuccess;
   NDArray *pArrayOut = NULL;
   NDArrayInfo_t arrayInfo = {0};
 
@@ -122,32 +130,63 @@ void ADtEDPluginWE::processCallbacks(NDArray *pArray)
   // Call base class method
   NDPluginDriver::beginProcessCallbacks(pArray);
 
-  // Copy the NDArray because we going to modify the data
-  pArrayOut = this->pNDArrayPool->copy(pArray, NULL, true);
-
-  if (pArrayOut != NULL) {
-
+  if (pArray != NULL) {
     // This plugin only works for 1-D data
-    if (pArrayOut->ndims == 1) { 
-      if (pArrayOut->getInfo(&arrayInfo) != ND_SUCCESS) {
+    if (pArray->ndims == 1) { 
+      if (pArray->getInfo(&arrayInfo) != ND_SUCCESS) {
         asynPrint(this->pasynUserSelf, ASYN_TRACE_ERROR,
                   "%s. falied to read input NDArray info.\n", functionName.c_str());
+        status = asynError;
       } else {
-        numBins = arrayInfo.nElements;
-        if (numBins == 0) {
+        inputNumBins = arrayInfo.nElements;
+        if (inputNumBins == 0) {
           asynPrint(this->pasynUserSelf, ASYN_TRACE_ERROR,
-                    "%s. NDArray numBins is zero.\n", functionName.c_str());
+                    "%s. NDArray inputNumBins is zero.\n", functionName.c_str());
+          status = asynError;
           
         } else {
           asynPrint(this->pasynUserSelf, ASYN_TRACE_FLOW,
-                    "%s. numBins: %d\n", functionName.c_str(), static_cast<epicsUInt32>(numBins));
-          status = asynSuccess;
+                    "%s. inputNumBins: %d\n", functionName.c_str(), static_cast<epicsUInt32>(inputNumBins));
         }
       }
     }
   } else {
     asynPrint(this->pasynUserSelf, ASYN_TRACE_ERROR,
-              "%s. falied to copy NDArray.\n", functionName.c_str());
+              "%s. falied to read input NDArray.\n", functionName.c_str());
+    status = asynError;
+  }
+
+  // Figure out if we need to resize our output data array
+  getIntegerParam(ADTEDPluginWENumBins, &outputNumBins);
+  if (outputNumBins != m_OutputBins) {
+    try {
+      m_Data.resize(outputNumBins, 0);
+      m_Data.shrink_to_fit();
+    } catch (std::exception &e) {
+      asynPrint(this->pasynUserSelf, ASYN_TRACE_ERROR,
+                "%s. failed to allocate output data array. %s\n", functionName.c_str(), e.what());
+      status = asynError;
+    }
+    if (outputNumBins != static_cast<epicsInt32>(m_Data.size())) {
+      asynPrint(this->pasynUserSelf, ASYN_TRACE_ERROR,
+                "%s. incorrect size output data array.\n", functionName.c_str());
+      
+    } else {
+      m_OutputBins = m_Data.size();
+      cout << functionName << ". Resized output data array to " << m_OutputBins << " elements." << endl;
+    }
+  }
+
+  try {
+    std::fill(m_Data.begin(), m_Data.end(), 0);
+  } catch (std::exception &e) {
+    asynPrint(this->pasynUserSelf, ASYN_TRACE_ERROR,
+                "%s. failed to clear output data array. %s\n", functionName.c_str(), e.what());
+    status = asynError;
+  }
+
+  if (outputNumBins == 0) {
+    status = asynError;
   }
   
   if (status == asynSuccess) {
@@ -155,40 +194,50 @@ void ADtEDPluginWE::processCallbacks(NDArray *pArray)
     // Read input data
     getDoubleParam(ADTEDPluginWETOFStart, &tofStart);
     getDoubleParam(ADTEDPluginWETOFEnd, &tofEnd);
-    tofBinSize = (tofEnd - tofStart) / numBins;
-    tofStart = tofStart / s_ADTED_MSEC_TO_SEC;
-    tofEnd = tofEnd / s_ADTED_MSEC_TO_SEC;
+    getDoubleParam(ADTEDPluginWEStart, &outputStart);
+    getDoubleParam(ADTEDPluginWEEnd, &outputEnd);
     
-    // Calculate output start and end and bin size  
+    tofBinSize = (tofEnd - tofStart) / inputNumBins;
+    outputBinSize = (outputEnd - outputStart) / outputNumBins;
+
+    setDoubleParam(ADTEDPluginWETOFBinSize, tofBinSize);
+    setDoubleParam(ADTEDPluginWEBinSize, outputBinSize);
+
+    epicsFloat64 tof = 0.0;
+    epicsFloat64 wavelength = 0.0;
     getIntegerParam(ADTEDPluginWECalcType, &calcType);
     if (calcType == static_cast<epicsInt32>(e_calc_type::wavelength)) {
+      for (int i=0; i<inputNumBins; ++i) {
+        tof = (tofStart + (i*tofBinSize)) / s_ADTED_MSEC_TO_SEC;
+        calcWavelength(tof, wavelength);
+        if ((wavelength >= outputStart) && (wavelength < outputEnd)) {
+          wavelength = std::floor(wavelength / outputBinSize);
+          //Fix this logic
+          //m_Data[wavelength] = pArray->pData[i];
+        } 
+      }
+      
       calcWavelength(tofStart, outputStart);
       calcWavelength(tofEnd, outputEnd);
-      outputBinSize = (outputEnd - outputStart) / numBins;
+      
     } else if (calcType == static_cast<epicsInt32>(e_calc_type::energy)) {
       calcEnergy(tofStart, outputStart);
       calcEnergy(tofEnd, outputEnd);
-      outputBinSize = (outputEnd - outputStart) / numBins;
+      
     } else {
       asynPrint(this->pasynUserSelf, ASYN_TRACE_ERROR,
                 "%s. unknown calculation type.\n", functionName.c_str());
       status = asynError;
     }
-
-    setDoubleParam(ADTEDPluginWETOFBinSize, tofBinSize);
-    setDoubleParam(ADTEDPluginWEStart, outputStart);
-    setDoubleParam(ADTEDPluginWEEnd, outputEnd);
-    setDoubleParam(ADTEDPluginWEBinSize, outputBinSize);
-
-    setParamStatus(ADTEDPluginWEStart, status);
-    setParamStatus(ADTEDPluginWEEnd, status);
-    setParamStatus(ADTEDPluginWEBinSize, status);
-    
+     
     // Call base class method
-    if (pArrayOut != NULL) {
-      NDPluginDriver::endProcessCallbacks(pArrayOut, false, true);
-    }
+    //if (pArrayOut != NULL) {
+    //  NDPluginDriver::endProcessCallbacks(pArrayOut, false, true);
+    //}
   }
+
+  setParamStatus(ADTEDPluginWETOFBinSize, status);
+  setParamStatus(ADTEDPluginWEBinSize, status);
 
   if (status == asynSuccess) {
     setIntegerParam(ADTEDPluginWECalcStat, static_cast<epicsInt32>(e_calc_stat::ok));

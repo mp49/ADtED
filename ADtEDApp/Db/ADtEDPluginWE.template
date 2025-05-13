@@ -184,11 +184,24 @@ record(ai, "$(P)$(R)DetDist_RBV") {
 }
 
 #####################################################################
-# Read-only data
+# Define output array parameters
 
 # ///
 # /// Wavelength or energy start
 # ///
+record(ao, "$(P)$(R)WEStart") {
+  field(DESC, "Wavelength or Energy Start")
+  field(PINI, "YES")
+  field(DTYP, "asynFloat64")
+  field(OUT,  "@asyn($(PORT),$(ADDR),$(TIMEOUT=1))WE_START")
+  field(VAL, "0.0")
+  field(PREC, "6")
+  field(DRVL, "0.0")
+  field(DRVH, "10000")
+  field(EGU, "A")
+  field(ASG, "BEAMLINE")
+  info(autosaveFields, "VAL")
+}
 record(ai, "$(P)$(R)WEStart_RBV") {
   field(DTYP, "asynFloat64")
   field(INP,  "@asyn($(PORT),$(ADDR),$(TIMEOUT=1))WE_START")
@@ -200,6 +213,19 @@ record(ai, "$(P)$(R)WEStart_RBV") {
 # ///
 # /// Wavelength or energy end
 # ///
+record(ao, "$(P)$(R)WEEnd") {
+  field(DESC, "Wavelength or Energy End")
+  field(PINI, "YES")
+  field(DTYP, "asynFloat64")
+  field(OUT,  "@asyn($(PORT),$(ADDR),$(TIMEOUT=1))WE_END")
+  field(VAL, "0.0")
+  field(PREC, "6")
+  field(DRVL, "0.0")
+  field(DRVH, "10000")
+  field(EGU, "A")
+  field(ASG, "BEAMLINE")
+  info(autosaveFields, "VAL")
+}
 record(ai, "$(P)$(R)WEEnd_RBV") {
   field(DTYP, "asynFloat64")
   field(INP,  "@asyn($(PORT),$(ADDR),$(TIMEOUT=1))WE_END")
@@ -209,7 +235,27 @@ record(ai, "$(P)$(R)WEEnd_RBV") {
 }
 
 # ///
-# /// Wavelength or energy bin size
+# /// Wavelength or energy number of bins
+# ///
+record(longout, "$(P)$(R)WENumBins") {
+  field(DESC, "Wavelength or Energy NumBins")
+  field(PINI, "YES")
+  field(DTYP, "asynInt32")
+  field(OUT,  "@asyn($(PORT),$(ADDR),$(TIMEOUT=1))WE_NUMBINS")
+  field(VAL, "0")
+  field(DRVL, "0")
+  field(DRVH, "$(MAX_SIZE)")
+  field(ASG, "BEAMLINE")
+  info(autosaveFields, "VAL")
+}
+record(longin, "$(P)$(R)WENumBins_RBV") {
+  field(DTYP, "asynInt32")
+  field(INP,  "@asyn($(PORT),$(ADDR),$(TIMEOUT=1))WE_NUMBINS")
+  field(SCAN, "I/O Intr")
+}
+
+# ///
+# /// Wavelength or energy calculated bin size
 # ///
 record(ai, "$(P)$(R)WEBinSize_RBV") {
   field(DTYP, "asynFloat64")
