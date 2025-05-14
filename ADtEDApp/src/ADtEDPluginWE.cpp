@@ -3,10 +3,9 @@
  *
  * This plugin is deisgned to read a time-of-flight (TOF) spectrum 
  * from an incoming NDArray object and calculate the resulting neutron
- * wavelength or energy spectrum. The plugin will export the calculated 
- * histogram as an NDArray object (same size as the input NDArray) and 
- * publishes calculated metadata (for example wavelength start and end
- * values) as additional parameters.   
+ * wavelength or energy spectrum. It can also just output the same TOF
+ * data but as a sub-array or re-binned data. The plugin will export the 
+ * calculated histogram as an NDArray object 
  * 
  * /author Matt Pearson
  * /date Matt 2025
