@@ -245,7 +245,7 @@ void ADtEDPluginWE::processCallbacks(NDArray *pArray)
               functionName.c_str(), dims[0]);
     } else {
       pArrayOut->uniqueId = pArray->uniqueId;
-      //updateTimestamps(pArrayOut, nowTime);      
+      pArrayOut->timeStamp = pArray->timeStamp;
       memcpy(pArrayOut->pData, m_Data.data(), outputNumBins * sizeof(NDUInt32));
     }
     setIntegerParam(ADTEDPluginWEIndex, pArrayOut->uniqueId);
