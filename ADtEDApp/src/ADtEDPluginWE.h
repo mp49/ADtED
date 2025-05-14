@@ -36,6 +36,7 @@
 // Calculated parameters
 #define ADTEDPluginWEBinSizeString    "WE_BINSIZE"
 #define ADTEDPluginWEScaleString      "WE_SCALE"
+#define ADTEDPluginWEIndexString      "WE_INDEX"
 
 
 class NDPLUGIN_API ADtEDPluginWE : public NDPluginDriver {
@@ -62,6 +63,7 @@ class NDPLUGIN_API ADtEDPluginWE : public NDPluginDriver {
     int ADTEDPluginWENumBins;
     int ADTEDPluginWEBinSize;
     int ADTEDPluginWEScale;
+    int ADTEDPluginWEIndex;
 
  private:
 
@@ -94,7 +96,6 @@ class NDPLUGIN_API ADtEDPluginWE : public NDPluginDriver {
     // Private data
     std::vector<epicsUInt32> m_Data;
     epicsInt32 m_OutputBins;
-    epicsInt32 m_OutputID;
     
 };
 

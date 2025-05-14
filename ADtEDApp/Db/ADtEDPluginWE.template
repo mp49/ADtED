@@ -297,6 +297,16 @@ record(waveform, "$(P)$(R)WEScale") {
 }
 
 # ///
+# /// Output NDArray uniqueID index
+# ///
+record(longin, "$(P)$(R)WEIndex_RBV") {
+  field(DESC, "Output Array Index")
+  field(DTYP, "asynInt32")
+  field(INP,  "@asyn($(PORT),$(ADDR),$(TIMEOUT=1))WE_INDEX")
+  field(SCAN, "I/O Intr")
+}
+
+# ///
 # /// Calculation status
 # ///
 record(bi, "$(P)$(R)CalcStatus_RBV") {

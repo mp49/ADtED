@@ -68,6 +68,7 @@ ADtEDPluginWE::ADtEDPluginWE(const char *portName, int queueSize, int blockingCa
   // Calculated results
   createParam(ADTEDPluginWEBinSizeString, asynParamFloat64,      &ADTEDPluginWEBinSize);
   createParam(ADTEDPluginWEScaleString,   asynParamFloat64Array, &ADTEDPluginWEScale);
+  createParam(ADTEDPluginWEIndexString,   asynParamInt32,        &ADTEDPluginWEIndex);
 
   // Set default parameters
   bool paramStatus = true; 
@@ -82,6 +83,7 @@ ADtEDPluginWE::ADtEDPluginWE(const char *portName, int queueSize, int blockingCa
   paramStatus = ((setDoubleParam(ADTEDPluginWEEnd, 0.0) == asynSuccess) && paramStatus);
   paramStatus = ((setIntegerParam(ADTEDPluginWENumBins, 0) == asynSuccess) && paramStatus);
   paramStatus = ((setDoubleParam(ADTEDPluginWEBinSize, 0.0) == asynSuccess) && paramStatus);
+  paramStatus = ((setIntegerParam(ADTEDPluginWEIndex, 0) == asynSuccess) && paramStatus);
 
   if (!paramStatus) {
     asynPrint(this->pasynUserSelf, ASYN_TRACE_ERROR,
@@ -90,7 +92,6 @@ ADtEDPluginWE::ADtEDPluginWE(const char *portName, int queueSize, int blockingCa
   }
 
   m_OutputBins = 0;
-  m_OutputID = 0;
   
   connectToArrayPort();
   callParamCallbacks();
@@ -238,25 +239,26 @@ void ADtEDPluginWE::processCallbacks(NDArray *pArray)
     size_t dims[1] = {outputNumBins};
     epicsTimeStamp nowTime = {0};
     epicsTimeGetCurrent(&nowTime);
-    ++m_OutputID;
     if ((pArrayOut = this->pNDArrayPool->alloc(ndims, dims, NDUInt32, 0, NULL)) == NULL) {
     asynPrint(this->pasynUserSelf, ASYN_TRACE_ERROR,
               "%s. ERROR: failed to create NDArray. dims[0]: %zu\n",
               functionName.c_str(), dims[0]);
     } else {
-      pArrayOut->uniqueId = m_OutputID;
+      pArrayOut->uniqueId = pArray->uniqueId;
       //updateTimestamps(pArrayOut, nowTime);      
       memcpy(pArrayOut->pData, m_Data.data(), outputNumBins * sizeof(NDUInt32));
     }
+    setIntegerParam(ADTEDPluginWEIndex, pArrayOut->uniqueId);
     
     // Call base class method
     if (pArrayOut != NULL) {
       NDPluginDriver::endProcessCallbacks(pArrayOut, false, true);
     }
   }
-
+  
   setParamStatus(ADTEDPluginWETOFBinSize, status);
   setParamStatus(ADTEDPluginWEBinSize, status);
+  setParamStatus(ADTEDPluginWEIndex, status);
 
   if (status == asynSuccess) {
     setIntegerParam(ADTEDPluginWECalcStat, static_cast<epicsInt32>(e_calc_stat::ok));
