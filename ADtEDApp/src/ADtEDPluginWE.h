@@ -75,7 +75,8 @@ class NDPLUGIN_API ADtEDPluginWE : public NDPluginDriver {
     // Calculation type.
     // The order needs to match the mbbo & mbbi in the database. 
     enum class e_calc_type {
-      wavelength = 0,
+      tof = 0,
+      wavelength,
       energy
     };
 

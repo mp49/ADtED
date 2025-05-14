@@ -28,10 +28,12 @@ record(mbbo, "$(P)$(R)CalcType") {
   field(PINI, "YES")
   field(DTYP, "asynInt32")
   field(OUT, "@asyn($(PORT),$(ADDR),$(TIMEOUT=1))WE_CALC_TYPE")
-  field(ZRVL, "0")
-  field(ZRST, "Wavelength")
+  field(ZRVL, "0")        
+  field(ZRST, "TOF")     
   field(ONVL, "1")
-  field(ONST, "Energy")
+  field(ONST, "Wavelength")
+  field(TWVL, "2")
+  field(TWST, "Energy")
   field(ASG, "BEAMLINE")
   info(autosaveFields, "VAL")
   info(archive, "Monitor, 00:00:01, VAL")
@@ -41,10 +43,12 @@ record(mbbi, "$(P)$(R)CalcType_RBV") {
   field(DTYP, "asynInt32")
   field(INP, "@asyn($(PORT),$(ADDR),$(TIMEOUT=1))WE_CALC_TYPE")
   field(SCAN, "I/O Intr")
-  field(ZRVL, "0")
-  field(ZRST, "Wavelength")
+  field(ZRVL, "0")        
+  field(ZRST, "TOF")     
   field(ONVL, "1")
-  field(ONST, "Energy")
+  field(ONST, "Wavelength")
+  field(TWVL, "2")
+  field(TWST, "Energy")
   field(FLNK, "$(P)$(R)SetUnit")
   info(archive, "Monitor, 00:00:01, VAL")
 }
@@ -58,8 +62,18 @@ record(seq, "$(P)$(R)SetUnit") {
   field(SELL, "$(P)$(R)CalcType_RBV")
   field(DOL0, "1")
   field(DOL1, "1")
-  field(LNK0, "$(P)$(R)SetUnit_A.PROC PP")
-  field(LNK1, "$(P)$(R)SetUnit_eV.PROC PP")
+  field(DOL2, "1")
+  field(LNK0, "$(P)$(R)SetUnit_ms.PROC PP")
+  field(LNK1, "$(P)$(R)SetUnit_A.PROC PP")
+  field(LNK2, "$(P)$(R)SetUnit_eV.PROC PP")
+}
+# ///
+# /// Set milliseconds unit
+# ///
+record(stringout, "$(P)$(R)SetUnit_ms") {
+  field(DESC, "Set Milliseconds Unit")
+  field(VAL, "ms")
+  field(OUT, "$(P)$(R)SetUnit_Cache PP")
 }
 # ///
 # /// Set angstrom unit
@@ -82,15 +96,21 @@ record(stringout, "$(P)$(R)SetUnit_eV") {
 # ///
 record(stringout, "$(P)$(R)SetUnit_Cache") {
   field(DESC, "Desired Unit String")
-  field(OUT, "$(P)$(R)SetUnit_Seq")
+  field(FLNK, "$(P)$(R)SetUnit_Seq")
 }
 record(sseq, "$(P)$(R)SetUnit_Seq") {
-  field(STR1, "$(P)$(R)SetUnit_Cache")
-  field(STR2, "$(P)$(R)SetUnit_Cache")
-  field(STR3, "$(P)$(R)SetUnit_Cache")
-  field(LNK1, "$(P)$(R)WEStart_RBV.EGU PP")
-  field(LNK2, "$(P)$(R)WEEnd_RBV.EGU PP")
-  field(LNK3, "$(P)$(R)WEBinSize_RBV.EGU PP")
+  field(DOL1, "$(P)$(R)SetUnit_Cache")
+  field(DOL2, "$(P)$(R)SetUnit_Cache")
+  field(DOL3, "$(P)$(R)SetUnit_Cache")
+  field(DOL4, "$(P)$(R)SetUnit_Cache")
+  field(DOL5, "$(P)$(R)SetUnit_Cache")
+  field(DOL6, "$(P)$(R)SetUnit_Cache")
+  field(LNK1, "$(P)$(R)WEStart.EGU PP")
+  field(LNK2, "$(P)$(R)WEEnd.EGU PP")
+  field(LNK3, "$(P)$(R)WEBinSize.EGU PP")
+  field(LNK4, "$(P)$(R)WEStart_RBV.EGU PP")
+  field(LNK5, "$(P)$(R)WEEnd_RBV.EGU PP")
+  field(LNK6, "$(P)$(R)WEBinSize_RBV.EGU PP")
 }
 
 

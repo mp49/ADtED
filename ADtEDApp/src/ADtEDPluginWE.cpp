@@ -203,33 +203,41 @@ void ADtEDPluginWE::processCallbacks(NDArray *pArray)
     setDoubleParam(ADTEDPluginWETOFBinSize, tofBinSize);
     setDoubleParam(ADTEDPluginWEBinSize, outputBinSize);
 
+    epicsInt32 outputBin = 0;
     epicsFloat64 tof = 0.0;
-    epicsFloat64 wavelength = 0.0;
+    epicsFloat64 output = 0.0;
+    epicsFloat64 tofBinHalf = tofBinSize/2.0;
+    
     getIntegerParam(ADTEDPluginWECalcType, &calcType);
-    if (calcType == static_cast<epicsInt32>(e_calc_type::wavelength)) {
-      for (int i=0; i<inputNumBins; ++i) {
-        tof = (tofStart + (i*tofBinSize)) / s_ADTED_MSEC_TO_SEC;
-        calcWavelength(tof, wavelength);
-        if ((wavelength >= outputStart) && (wavelength < outputEnd)) {
-          wavelength = std::floor(wavelength / outputBinSize);
-          //Fix this logic
-          //m_Data[wavelength] = pArray->pData[i];
-        } 
+    
+    
+    for (size_t i=0; i<inputNumBins; ++i) {
+      // Take the middle TOF value for each bin to use for the calculation
+      tof = (tofStart + (i*tofBinSize) + tofBinHalf) / s_ADTED_MSEC_TO_SEC;
+      if (calcType == static_cast<epicsInt32>(e_calc_type::tof)) {
+        output = tof * s_ADTED_MSEC_TO_SEC;
+      } else if (calcType == static_cast<epicsInt32>(e_calc_type::wavelength)) {
+        calcWavelength(tof, output);
+      } else if (calcType == static_cast<epicsInt32>(e_calc_type::energy)) {
+        calcEnergy(tof, output);
+      } else {
+        asynPrint(this->pasynUserSelf, ASYN_TRACE_ERROR,
+                  "%s. unknown calculation type.\n", functionName.c_str());
+        status = asynError;
+        break;
       }
-      
-      calcWavelength(tofStart, outputStart);
-      calcWavelength(tofEnd, outputEnd);
-      
-    } else if (calcType == static_cast<epicsInt32>(e_calc_type::energy)) {
-      calcEnergy(tofStart, outputStart);
-      calcEnergy(tofEnd, outputEnd);
-      
-    } else {
-      asynPrint(this->pasynUserSelf, ASYN_TRACE_ERROR,
-                "%s. unknown calculation type.\n", functionName.c_str());
-      status = asynError;
+      // Get corresponding bin for the output array & copy the integrated data
+      if ((output >= outputStart) && (output < outputEnd)) {
+        outputBin = std::floor((output/outputBinSize) - (outputStart/outputBinSize));
+        // Copy the integrated data
+        m_Data[outputBin] = static_cast<epicsUInt32*>(pArray->pData)[i];
+      } 
     }
-     
+
+    for (int i=0; i<m_Data.size(); ++i) {
+      cout << i << ", " << static_cast<epicsUInt32*>(pArray->pData)[i] << ", " << m_Data[i] << endl;
+    }
+    
     // Call base class method
     //if (pArrayOut != NULL) {
     //  NDPluginDriver::endProcessCallbacks(pArrayOut, false, true);
