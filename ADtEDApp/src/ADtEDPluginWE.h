@@ -94,6 +94,7 @@ class NDPLUGIN_API ADtEDPluginWE : public NDPluginDriver {
     // Private data
     std::vector<epicsUInt32> m_Data;
     epicsInt32 m_OutputBins;
+    epicsInt32 m_OutputID;
     
 };
 

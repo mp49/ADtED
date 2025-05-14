@@ -90,6 +90,7 @@ ADtEDPluginWE::ADtEDPluginWE(const char *portName, int queueSize, int blockingCa
   }
 
   m_OutputBins = 0;
+  m_OutputID = 0;
   
   connectToArrayPort();
   callParamCallbacks();
@@ -121,7 +122,6 @@ void ADtEDPluginWE::processCallbacks(NDArray *pArray)
   epicsFloat64 outputEnd = 0.0;
   epicsFloat64 outputBinSize = 0.0;
   asynStatus status = asynSuccess;
-  NDArray *pArrayOut = NULL;
   NDArrayInfo_t arrayInfo = {0};
 
   string functionName(s_className + "::" + __func__);
@@ -209,7 +209,6 @@ void ADtEDPluginWE::processCallbacks(NDArray *pArray)
     
     getIntegerParam(ADTEDPluginWECalcType, &calcType);
     
-    
     for (size_t i=0; i<inputNumBins; ++i) {
       // Take the middle TOF value for each bin to use for the calculation
       tof = (tofStart + (i*tofBinSize) + tofBinHalf) / s_ADTED_MSEC_TO_SEC;
@@ -233,14 +232,27 @@ void ADtEDPluginWE::processCallbacks(NDArray *pArray)
       } 
     }
 
-    for (int i=0; i<m_Data.size(); ++i) {
-      cout << i << ", " << static_cast<epicsUInt32*>(pArray->pData)[i] << ", " << m_Data[i] << endl;
+    // Generate output NDArray
+    NDArray *pArrayOut = NULL;
+    int ndims = 1;
+    size_t dims[1] = {outputNumBins};
+    epicsTimeStamp nowTime = {0};
+    epicsTimeGetCurrent(&nowTime);
+    ++m_OutputID;
+    if ((pArrayOut = this->pNDArrayPool->alloc(ndims, dims, NDUInt32, 0, NULL)) == NULL) {
+    asynPrint(this->pasynUserSelf, ASYN_TRACE_ERROR,
+              "%s. ERROR: failed to create NDArray. dims[0]: %zu\n",
+              functionName.c_str(), dims[0]);
+    } else {
+      pArrayOut->uniqueId = m_OutputID;
+      //updateTimestamps(pArrayOut, nowTime);      
+      memcpy(pArrayOut->pData, m_Data.data(), outputNumBins * sizeof(NDUInt32));
     }
     
     // Call base class method
-    //if (pArrayOut != NULL) {
-    //  NDPluginDriver::endProcessCallbacks(pArrayOut, false, true);
-    //}
+    if (pArrayOut != NULL) {
+      NDPluginDriver::endProcessCallbacks(pArrayOut, false, true);
+    }
   }
 
   setParamStatus(ADTEDPluginWETOFBinSize, status);
@@ -299,8 +311,6 @@ asynStatus ADtEDPluginWE::calcEnergy(epicsFloat64 tof, epicsFloat64 &energy)
 
   return status;
 }
-
-
 
 /**
  * Functions to tie into IOC shell
