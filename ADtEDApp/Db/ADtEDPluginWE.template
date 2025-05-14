@@ -105,17 +105,38 @@ record(sseq, "$(P)$(R)SetUnit_Seq") {
   field(DOL4, "$(P)$(R)SetUnit_Cache")
   field(DOL5, "$(P)$(R)SetUnit_Cache")
   field(DOL6, "$(P)$(R)SetUnit_Cache")
+  field(DOL7, "$(P)$(R)SetUnit_Cache")
   field(LNK1, "$(P)$(R)WEStart.EGU PP")
   field(LNK2, "$(P)$(R)WEEnd.EGU PP")
   field(LNK3, "$(P)$(R)WEBinSize.EGU PP")
   field(LNK4, "$(P)$(R)WEStart_RBV.EGU PP")
   field(LNK5, "$(P)$(R)WEEnd_RBV.EGU PP")
   field(LNK6, "$(P)$(R)WEBinSize_RBV.EGU PP")
+  field(LNK7, "$(P)$(R)WERange_RBV PP")
 }
 
 
 #####################################################################
 # Time of flight parameters for the input NDArray.
+
+# ///
+# /// Automatically set the time of flight start and end parameters
+# ///
+record(calcout, "$(P)$(R)TOFStartCalc") {
+  field(INPA, "$(P)$(T)1DXAxis_Start CP")
+  field(CALC, "A")
+  field(DOPT, "Use CALC")
+  field(OOPT, "Every Time")
+  field(OUT, "$(P)$(R)TOFStart PP")
+}
+record(calcout, "$(P)$(R)TOFEndCalc") {
+  field(INPA, "$(P)$(T)1DXAxis_Start CP")
+  field(INPB, "$(P)$(T)1DXAxis_Size CP")
+  field(CALC, "A+B")
+  field(DOPT, "Use CALC")
+  field(OOPT, "Every Time")
+  field(OUT, "$(P)$(R)TOFEnd PP")
+}
 
 # ///
 # /// Time of flight start (milliseconds)
@@ -228,6 +249,7 @@ record(ai, "$(P)$(R)WEStart_RBV") {
   field(PREC, "6")
   field(EGU, "A")
   field(SCAN, "I/O Intr")
+  field(FLNK, "$(P)$(R)WERange_RBV")  
 }
 
 # ///
@@ -252,6 +274,7 @@ record(ai, "$(P)$(R)WEEnd_RBV") {
   field(PREC, "6")
   field(EGU, "A")
   field(SCAN, "I/O Intr")
+  field(FLNK, "$(P)$(R)WERange_RBV")
 }
 
 # ///
@@ -283,6 +306,16 @@ record(ai, "$(P)$(R)WEBinSize_RBV") {
   field(PREC, "6")
   field(EGU, "A")
   field(SCAN, "I/O Intr")
+}
+
+# ///
+# /// Wavelength or energy calculated range
+# ///
+record(calc, "$(P)$(R)WERange_RBV") {
+  field(INPA, "$(P)$(R)WEStart_RBV")
+  field(INPB, "$(P)$(R)WEEnd_RBV")
+  field(PREC, "6")
+  field(EGU, "A")
 }
 
 # ///
