@@ -186,6 +186,8 @@ void ADtEDPluginWE::processCallbacks(NDArray *pArray)
   }
 
   if (outputNumBins == 0) {
+    asynPrint(this->pasynUserSelf, ASYN_TRACE_ERROR,
+              "%s. output data array size is zero.\n", functionName.c_str());
     status = asynError;
   }
   
@@ -229,7 +231,9 @@ void ADtEDPluginWE::processCallbacks(NDArray *pArray)
       if ((output >= outputStart) && (output < outputEnd)) {
         outputBin = std::floor((output/outputBinSize) - (outputStart/outputBinSize));
         // Copy the integrated data
-        m_Data[outputBin] = static_cast<epicsUInt32*>(pArray->pData)[i];
+        if (outputBin < static_cast<epicsInt32>(m_Data.size())) {
+          m_Data[outputBin] = static_cast<epicsUInt32*>(pArray->pData)[i];
+        } 
       } 
     }
 
