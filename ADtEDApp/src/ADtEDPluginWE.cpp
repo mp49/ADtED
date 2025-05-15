@@ -94,6 +94,7 @@ ADtEDPluginWE::ADtEDPluginWE(const char *portName, int queueSize, int blockingCa
   }
 
   m_OutputBins = 0;
+  m_BinSize = 0.0;
   
   connectToArrayPort();
   callParamCallbacks();
@@ -167,7 +168,9 @@ void ADtEDPluginWE::processCallbacks(NDArray *pArray)
   if (outputNumBins != m_OutputBins) {
     try {
       m_Data.resize(outputNumBins, 0);
+      m_Scale.resize(outputNumBins, 0);
       m_Data.shrink_to_fit();
+      m_Scale.shrink_to_fit();
     } catch (std::exception &e) {
       asynPrint(this->pasynUserSelf, ASYN_TRACE_ERROR,
                 "%s. failed to allocate output data array. %s\n", functionName.c_str(), e.what());
@@ -219,6 +222,16 @@ void ADtEDPluginWE::processCallbacks(NDArray *pArray)
     setDoubleParam(ADTEDPluginWEBinSize, outputBinSize);
     setDoubleParam(ADTEDPluginWEEndActual, outputEnd);
 
+    // Re-calculate the scale array
+    if (m_BinSize != outputBinSize) {
+      std::fill(m_Scale.begin(), m_Scale.end(), 0);
+      for (int i=0; i<m_Scale.size(); ++i) {
+        m_Scale[i] = outputStart + i*outputBinSize;
+      }
+      m_BinSize = outputBinSize;
+      doCallbacksFloat64Array(m_Scale.data(), m_Scale.size(), ADTEDPluginWEScale, 0);
+    }
+    
     epicsInt32 outputBin = 0;
     epicsFloat64 tof = 0.0;
     epicsFloat64 output = 0.0;
