@@ -232,7 +232,7 @@ void ADtEDPluginWE::processCallbacks(NDArray *pArray)
         outputBin = std::floor((output/outputBinSize) - (outputStart/outputBinSize));
         // Copy the integrated data
         if (outputBin < static_cast<epicsInt32>(m_Data.size())) {
-          m_Data[outputBin] = static_cast<epicsUInt32*>(pArray->pData)[i];
+          m_Data[outputBin] += static_cast<epicsUInt32*>(pArray->pData)[i];
         } 
       } 
     }
