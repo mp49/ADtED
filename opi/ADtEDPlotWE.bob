@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!--Saved on 2025-05-15 10:43:01 by mkp-->
+<!--Saved on 2025-05-15 13:55:11 by mkp-->
 <display version="2.0.0">
   <name>$(BL) ADtED 1D $(NAME) Plot</name>
   <width>1500</width>
@@ -659,7 +659,7 @@
     <x>1090</x>
     <y>285</y>
     <width>320</width>
-    <height>280</height>
+    <height>470</height>
     <font>
       <font name="Default Bold" family="Liberation Sans" style="BOLD" size="14.0">
       </font>
@@ -803,6 +803,26 @@
       <pv_name>$(P)$(R)$(C):WENumBins_RBV</pv_name>
       <x>177</x>
       <y>157</y>
+      <width>90</width>
+      <height>30</height>
+      <horizontal_alignment>1</horizontal_alignment>
+      <vertical_alignment>1</vertical_alignment>
+    </widget>
+    <widget type="label" version="2.0.0">
+      <name>Label_12</name>
+      <text>Actual End</text>
+      <x>102</x>
+      <y>227</y>
+      <width>70</width>
+      <height>30</height>
+      <horizontal_alignment>2</horizontal_alignment>
+      <vertical_alignment>1</vertical_alignment>
+    </widget>
+    <widget type="textupdate" version="2.0.0">
+      <name>Text Update_13</name>
+      <pv_name>$(P)$(R)$(C):WEEndActual_RBV</pv_name>
+      <x>177</x>
+      <y>227</y>
       <width>90</width>
       <height>30</height>
       <horizontal_alignment>1</horizontal_alignment>
