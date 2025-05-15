@@ -360,17 +360,17 @@ record(bo, "$(P)$(T)1DXAxis_Auto") {
 # setting the start position of the scale based on the
 # offset value. If necessary a user can set the start position
 # manually.
-#record(calcout, "$(P)$(T)1DXAxis_Start_Auto") {
-#  field(INPA, "$(P)$(T)1DXAxis_Auto CP")
-#  field(INPB, "$(P)$(T)1DOffset_RBV CP")
-#  field(INPC, "1000")
-#  field(CALC, "A")
-#  field(OOPT, "When Non-zero")
-#  field(DOPT, "Use OCAL")
-#  field(OCAL, "B/C")
-#  field(OUT, "$(P)$(T)1DXAxis_Start PP")
-#  field(FLNK, "$(P)$(T)1DXAxis")
-#}
+record(calcout, "$(P)$(T)1DXAxis_Start_Auto") {
+  field(INPA, "$(P)$(T)1DXAxis_Auto CP")
+  field(INPB, "$(P)$(T)1DOffset_RBV CP")
+  field(INPC, "1000")
+  field(CALC, "A")
+  field(OOPT, "When Non-zero")
+  field(DOPT, "Use OCAL")
+  field(OCAL, "-B/C")
+  field(OUT, "$(P)$(T)1DXAxis_Start PP")
+  field(FLNK, "$(P)$(T)1DXAxis")
+}
 record(calcout, "$(P)$(T)1DXAxis_Size_Auto") {
   field(INPA, "$(P)$(T)1DXAxis_Auto CP")
   field(INPB, "$(P)$(T)1DSize_RBV CP")
