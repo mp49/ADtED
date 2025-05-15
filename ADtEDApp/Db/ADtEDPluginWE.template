@@ -322,7 +322,7 @@ record(ai, "$(P)$(R)WEBinSize_RBV") {
 record(calc, "$(P)$(R)WERange_RBV") {
   field(DESC, "Calculated Output Range")
   field(INPA, "$(P)$(R)WEStart_RBV")
-  field(INPB, "$(P)$(R)WEEnd_RBV")
+  field(INPB, "$(P)$(R)WEEndActual_RBV")
   field(CALC, "B-A")
   field(PREC, "6")
   field(EGU, "A")  
