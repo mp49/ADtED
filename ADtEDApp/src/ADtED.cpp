@@ -1962,7 +1962,9 @@ void ADtED::eventTask(void)
 	setStringParam(ADStatusMessage, "Generating Final Arrays");
         epicsEventSignal(this->m_stopFrame);
 
-	// Zero the event rate params and channel packet rate
+	// Update parameters one last time, then zero the event
+        // rate params and channel packet rate
+        updateParameters();
 	setIntegerParam(ADtEDEventRate, 0);
 	setIntegerParam(ADtEDCountRate, 0);
 	m_eventsSinceLastUpdate = 0;
