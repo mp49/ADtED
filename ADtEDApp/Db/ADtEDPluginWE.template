@@ -112,7 +112,7 @@ record(sseq, "$(P)$(R)SetUnit_Seq") {
   field(LNK4, "$(P)$(R)WEStart_RBV.EGU PP")
   field(LNK5, "$(P)$(R)WEEnd_RBV.EGU PP")
   field(LNK6, "$(P)$(R)WEBinSize_RBV.EGU PP")
-  field(LNK7, "$(P)$(R)WERange_RBV PP")
+  field(LNK7, "$(P)$(R)WERange_RBV.EGU PP")
 }
 
 
@@ -312,10 +312,12 @@ record(ai, "$(P)$(R)WEBinSize_RBV") {
 # /// Wavelength or energy calculated range
 # ///
 record(calc, "$(P)$(R)WERange_RBV") {
+  field(DESC, "Calculated Output Range")
   field(INPA, "$(P)$(R)WEStart_RBV")
   field(INPB, "$(P)$(R)WEEnd_RBV")
+  field(CALC, "B-A")
   field(PREC, "6")
-  field(EGU, "A")
+  field(EGU, "A")  
 }
 
 # ///
