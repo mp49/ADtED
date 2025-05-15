@@ -276,6 +276,14 @@ record(ai, "$(P)$(R)WEEnd_RBV") {
   field(SCAN, "I/O Intr")
   field(FLNK, "$(P)$(R)WERange_RBV")
 }
+record(ai, "$(P)$(R)WEEndActual_RBV") {
+  field(DTYP, "asynFloat64")
+  field(INP,  "@asyn($(PORT),$(ADDR),$(TIMEOUT=1))WE_END_ACTUAL")
+  field(PREC, "6")
+  field(EGU, "A")
+  field(SCAN, "I/O Intr")
+  field(FLNK, "$(P)$(R)WERange_RBV")
+}
 
 # ///
 # /// Wavelength or energy number of bins

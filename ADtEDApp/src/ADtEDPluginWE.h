@@ -31,6 +31,7 @@
 // Define the output data range
 #define ADTEDPluginWEStartString      "WE_START"
 #define ADTEDPluginWEEndString        "WE_END"
+#define ADTEDPluginWEEndActualString  "WE_END_ACTUAL"
 #define ADTEDPluginWENumBinsString    "WE_NUMBINS"
 
 // Calculated parameters
@@ -60,6 +61,7 @@ class NDPLUGIN_API ADtEDPluginWE : public NDPluginDriver {
     int ADTEDPluginWETOFBinSize;
     int ADTEDPluginWEStart;
     int ADTEDPluginWEEnd;
+    int ADTEDPluginWEEndActual;
     int ADTEDPluginWENumBins;
     int ADTEDPluginWEBinSize;
     int ADTEDPluginWEScale;

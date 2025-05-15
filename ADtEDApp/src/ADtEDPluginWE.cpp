@@ -61,9 +61,10 @@ ADtEDPluginWE::ADtEDPluginWE(const char *portName, int queueSize, int blockingCa
   createParam(ADTEDPluginWETOFBinSizeString, asynParamFloat64, &ADTEDPluginWETOFBinSize);
 
   // Define the output data range
-  createParam(ADTEDPluginWEStartString,   asynParamFloat64,      &ADTEDPluginWEStart);
-  createParam(ADTEDPluginWEEndString,     asynParamFloat64,      &ADTEDPluginWEEnd);
-  createParam(ADTEDPluginWENumBinsString, asynParamInt32,        &ADTEDPluginWENumBins);
+  createParam(ADTEDPluginWEStartString,     asynParamFloat64,      &ADTEDPluginWEStart);
+  createParam(ADTEDPluginWEEndString,       asynParamFloat64,      &ADTEDPluginWEEnd);
+  createParam(ADTEDPluginWEEndActualString, asynParamFloat64,      &ADTEDPluginWEEndActual);
+  createParam(ADTEDPluginWENumBinsString,   asynParamInt32,        &ADTEDPluginWENumBins);
 
   // Calculated results
   createParam(ADTEDPluginWEBinSizeString, asynParamFloat64,      &ADTEDPluginWEBinSize);
@@ -81,6 +82,7 @@ ADtEDPluginWE::ADtEDPluginWE(const char *portName, int queueSize, int blockingCa
   paramStatus = ((setDoubleParam(ADTEDPluginWETOFBinSize, 0.0) == asynSuccess) && paramStatus);
   paramStatus = ((setDoubleParam(ADTEDPluginWEStart, 0.0) == asynSuccess) && paramStatus);
   paramStatus = ((setDoubleParam(ADTEDPluginWEEnd, 0.0) == asynSuccess) && paramStatus);
+  paramStatus = ((setDoubleParam(ADTEDPluginWEEndActual, 0.0) == asynSuccess) && paramStatus);
   paramStatus = ((setIntegerParam(ADTEDPluginWENumBins, 0) == asynSuccess) && paramStatus);
   paramStatus = ((setDoubleParam(ADTEDPluginWEBinSize, 0.0) == asynSuccess) && paramStatus);
   paramStatus = ((setIntegerParam(ADTEDPluginWEIndex, 0) == asynSuccess) && paramStatus);
@@ -149,6 +151,10 @@ void ADtEDPluginWE::processCallbacks(NDArray *pArray)
                     "%s. inputNumBins: %d\n", functionName.c_str(), static_cast<epicsUInt32>(inputNumBins));
         }
       }
+    } else {
+      asynPrint(this->pasynUserSelf, ASYN_TRACE_ERROR,
+                    "%s. plugin only valid for 1D data.\n", functionName.c_str());
+      status = asynError;
     }
   } else {
     asynPrint(this->pasynUserSelf, ASYN_TRACE_ERROR,
@@ -202,8 +208,16 @@ void ADtEDPluginWE::processCallbacks(NDArray *pArray)
     tofBinSize = (tofEnd - tofStart) / inputNumBins;
     outputBinSize = (outputEnd - outputStart) / outputNumBins;
 
+    // Need to ensure the output bin size is a multiple of the input
+    // bin size, otherwise we'll observe aliasing effects in
+    // the output data.
+    epicsFloat64 scale = 1.0 / tofBinSize;
+    outputBinSize = std::round(outputBinSize * scale) / scale;
+    outputEnd = outputStart + (outputNumBins * outputBinSize);
+    
     setDoubleParam(ADTEDPluginWETOFBinSize, tofBinSize);
     setDoubleParam(ADTEDPluginWEBinSize, outputBinSize);
+    setDoubleParam(ADTEDPluginWEEndActual, outputEnd);
 
     epicsInt32 outputBin = 0;
     epicsFloat64 tof = 0.0;
