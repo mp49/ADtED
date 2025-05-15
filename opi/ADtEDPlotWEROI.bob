@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!--Saved on 2024-10-25 17:01:31 by mkp-->
+<!--Saved on 2025-05-15 10:43:25 by mkp-->
 <display version="2.0.0">
-  <name>$(BL) ADtED Timepix 1D ROI</name>
+  <name>$(BL) ADtED Timepix $(NAME) ROI</name>
   <width>1200</width>
   <height>400</height>
   <grid_step_x>5</grid_step_x>
