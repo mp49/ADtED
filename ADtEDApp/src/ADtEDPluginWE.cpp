@@ -8,7 +8,7 @@
  * calculated histogram as an NDArray object 
  * 
  * /author Matt Pearson
- * /date Matt 2025
+ * /date May 2025
  * 
  */
 
