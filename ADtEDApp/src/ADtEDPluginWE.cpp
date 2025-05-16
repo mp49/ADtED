@@ -94,6 +94,8 @@ ADtEDPluginWE::ADtEDPluginWE(const char *portName, int queueSize, int blockingCa
   }
 
   m_OutputBins = 0;
+  m_Start = 0.0;
+  m_End = 0.0;
   m_BinSize = 0.0;
   
   connectToArrayPort();
@@ -203,6 +205,7 @@ void ADtEDPluginWE::processCallbacks(NDArray *pArray)
   if (status == asynSuccess) {
 
     // Read input data
+    getIntegerParam(ADTEDPluginWECalcType, &calcType);
     getDoubleParam(ADTEDPluginWETOFStart, &tofStart);
     getDoubleParam(ADTEDPluginWETOFEnd, &tofEnd);
     getDoubleParam(ADTEDPluginWEStart, &outputStart);
@@ -214,7 +217,14 @@ void ADtEDPluginWE::processCallbacks(NDArray *pArray)
     // Need to ensure the output bin size is a multiple of the input
     // bin size, otherwise we'll observe aliasing effects in
     // the output data.
-    epicsFloat64 scale = 1.0 / tofBinSize;
+    epicsFloat64 scale = 0.0;
+    if (calcType == static_cast<epicsInt32>(e_calc_type::tof)) {
+      scale = 1.0 / tofBinSize;
+    } else if (calcType == static_cast<epicsInt32>(e_calc_type::wavelength)) {
+      epicsFloat64 wavelengthBinSize = 0.0;
+      calcWavelength((tofBinSize/s_ADTED_MSEC_TO_SEC), wavelengthBinSize);
+      scale = 1.0 / wavelengthBinSize;
+    }
     outputBinSize = std::round(outputBinSize * scale) / scale;
     outputEnd = outputStart + (outputNumBins * outputBinSize);
     
@@ -223,12 +233,15 @@ void ADtEDPluginWE::processCallbacks(NDArray *pArray)
     setDoubleParam(ADTEDPluginWEEndActual, outputEnd);
 
     // Re-calculate the scale array
-    if (m_BinSize != outputBinSize) {
+    if ((m_Start != outputStart) || (m_End != outputEnd) || (m_BinSize != outputBinSize)) {
       std::fill(m_Scale.begin(), m_Scale.end(), 0);
       for (int i=0; i<m_Scale.size(); ++i) {
         m_Scale[i] = outputStart + i*outputBinSize;
       }
+      m_Start = outputStart;
+      m_End = outputEnd;
       m_BinSize = outputBinSize;
+      
       doCallbacksFloat64Array(m_Scale.data(), m_Scale.size(), ADTEDPluginWEScale, 0);
     }
     
@@ -236,8 +249,6 @@ void ADtEDPluginWE::processCallbacks(NDArray *pArray)
     epicsFloat64 tof = 0.0;
     epicsFloat64 output = 0.0;
     epicsFloat64 tofBinHalf = tofBinSize/2.0;
-    
-    getIntegerParam(ADTEDPluginWECalcType, &calcType);
     
     for (size_t i=0; i<inputNumBins; ++i) {
       // Take the middle TOF value for each bin to use for the calculation

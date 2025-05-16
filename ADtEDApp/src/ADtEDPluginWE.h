@@ -99,6 +99,8 @@ class NDPLUGIN_API ADtEDPluginWE : public NDPluginDriver {
     std::vector<epicsUInt32> m_Data;
     std::vector<epicsFloat64> m_Scale;
     epicsInt32 m_OutputBins;
+    epicsFloat64 m_Start;
+    epicsFloat64 m_End;
     epicsFloat64 m_BinSize;
     
 };
