@@ -114,9 +114,7 @@ ADtEDPluginWE::ADtEDPluginWE(const char *portName, int queueSize, int blockingCa
 void ADtEDPluginWE::processCallbacks(NDArray *pArray)
 {
   // This function is called with the mutex already held, so it 
-  // will unlock when performing time consuming operations. It 
-  // also copies the input NDArray data because it modifies the 
-  // data and NDAttribute data.
+  // will unlock when performing time consuming operations.
 
   size_t inputNumBins = 0;
   epicsInt32 calcType = 0;
@@ -135,6 +133,7 @@ void ADtEDPluginWE::processCallbacks(NDArray *pArray)
   // Call base class method
   NDPluginDriver::beginProcessCallbacks(pArray);
 
+  // Get necessary info from the input array and fail if anything is not compatible
   if (pArray != NULL) {
     // This plugin only works for 1-D data
     if (pArray->ndims == 1) { 
@@ -147,11 +146,7 @@ void ADtEDPluginWE::processCallbacks(NDArray *pArray)
         if (inputNumBins == 0) {
           asynPrint(this->pasynUserSelf, ASYN_TRACE_ERROR,
                     "%s. NDArray inputNumBins is zero.\n", functionName.c_str());
-          status = asynError;
-          
-        } else {
-          asynPrint(this->pasynUserSelf, ASYN_TRACE_FLOW,
-                    "%s. inputNumBins: %d\n", functionName.c_str(), static_cast<epicsUInt32>(inputNumBins));
+          status = asynError;   
         }
       }
     } else {
@@ -175,7 +170,7 @@ void ADtEDPluginWE::processCallbacks(NDArray *pArray)
       m_Scale.shrink_to_fit();
     } catch (std::exception &e) {
       asynPrint(this->pasynUserSelf, ASYN_TRACE_ERROR,
-                "%s. failed to allocate output data array. %s\n", functionName.c_str(), e.what());
+                "%s. failed to allocate output arrays. %s\n", functionName.c_str(), e.what());
       status = asynError;
     }
     if (outputNumBins != static_cast<epicsInt32>(m_Data.size())) {
@@ -214,72 +209,59 @@ void ADtEDPluginWE::processCallbacks(NDArray *pArray)
     tofBinSize = (tofEnd - tofStart) / inputNumBins;
     outputBinSize = (outputEnd - outputStart) / outputNumBins;
 
-    // Need to ensure the output bin size is a multiple of the input
-    // bin size, otherwise we'll observe aliasing effects in
-    // the output data.
-    epicsFloat64 scale = 0.0;
-    if (calcType == static_cast<epicsInt32>(e_calc_type::tof)) {
-      scale = 1.0 / tofBinSize;
-    } else if (calcType == static_cast<epicsInt32>(e_calc_type::wavelength)) {
-      epicsFloat64 wavelengthBinSize = 0.0;
-      calcWavelength((tofBinSize/s_ADTED_MSEC_TO_SEC), wavelengthBinSize);
-      scale = 1.0 / wavelengthBinSize;
-    } else if (calcType == static_cast<epicsInt32>(e_calc_type::energy)) {
-      // Not entirely sure how to automatically determine the bin size
-      // for energy to avoid aliasing effects. Leave it up to the user
-      // who will set the range and the number of bins.
-      scale = 1.0 / outputBinSize;
-      
+    // Correct the bin size (if possible) & re-calculate the output end.
+    try {
+      epicsFloat64 correctedBinSize = 0.0;
+      correctBinSize(calcType, tofBinSize, outputBinSize, correctedBinSize);
+      outputBinSize = correctedBinSize;
+    } catch (std::exception &e) {
+      asynPrint(this->pasynUserSelf, ASYN_TRACE_ERROR,
+                "%s. failed to correct bin size. %s.\n", functionName.c_str(), e.what());
+      status = asynError;
     }
-    outputBinSize = std::round(outputBinSize * scale) / scale;
+
+
     outputEnd = outputStart + (outputNumBins * outputBinSize);
-    
     setDoubleParam(ADTEDPluginWETOFBinSize, tofBinSize);
     setDoubleParam(ADTEDPluginWEBinSize, outputBinSize);
     setDoubleParam(ADTEDPluginWEEndActual, outputEnd);
 
     // Re-calculate the scale array
-    if ((m_Start != outputStart) || (m_End != outputEnd) || (m_BinSize != outputBinSize)) {
-      std::fill(m_Scale.begin(), m_Scale.end(), 0);
-      for (int i=0; i<m_Scale.size(); ++i) {
-        m_Scale[i] = outputStart + i*outputBinSize;
-      }
-      m_Start = outputStart;
-      m_End = outputEnd;
-      m_BinSize = outputBinSize;
+    calculateScale(outputStart, outputEnd, outputBinSize);
+
+    if (status == asynSuccess) {
+    
+      epicsInt32 outputBin = 0;
+      epicsFloat64 tof = 0.0;
+      epicsFloat64 output = 0.0;
+      epicsFloat64 tofBinHalf = tofBinSize/2.0;
       
-      doCallbacksFloat64Array(m_Scale.data(), m_Scale.size(), ADTEDPluginWEScale, 0);
-    }
-    
-    epicsInt32 outputBin = 0;
-    epicsFloat64 tof = 0.0;
-    epicsFloat64 output = 0.0;
-    epicsFloat64 tofBinHalf = tofBinSize/2.0;
-    
-    for (size_t i=0; i<inputNumBins; ++i) {
-      // Take the middle TOF value for each bin to use for the calculation
-      tof = (tofStart + (i*tofBinSize) + tofBinHalf) / s_ADTED_MSEC_TO_SEC;
-      if (calcType == static_cast<epicsInt32>(e_calc_type::tof)) {
-        output = tof * s_ADTED_MSEC_TO_SEC;
-      } else if (calcType == static_cast<epicsInt32>(e_calc_type::wavelength)) {
-        calcWavelength(tof, output);
-      } else if (calcType == static_cast<epicsInt32>(e_calc_type::energy)) {
-        calcEnergy(tof, output);
-      } else {
-        asynPrint(this->pasynUserSelf, ASYN_TRACE_ERROR,
-                  "%s. unknown calculation type.\n", functionName.c_str());
-        status = asynError;
-        break;
-      }
-      // Get corresponding bin for the output array & copy the integrated data
-      if ((output >= outputStart) && (output < outputEnd)) {
-        outputBin = std::floor((output/outputBinSize) - (outputStart/outputBinSize));
-        // Copy the integrated data
-        if (outputBin < static_cast<epicsInt32>(m_Data.size())) {
-          m_Data[outputBin] += static_cast<epicsUInt32*>(pArray->pData)[i];
+      for (size_t i=0; i<inputNumBins; ++i) {
+        // Take the middle TOF value for each bin to use for the calculation
+        tof = (tofStart + (i*tofBinSize) + tofBinHalf) / s_ADTED_MSEC_TO_SEC;
+        if (calcType == static_cast<epicsInt32>(e_calc_type::tof)) {
+          output = tof * s_ADTED_MSEC_TO_SEC;
+        } else if (calcType == static_cast<epicsInt32>(e_calc_type::wavelength)) {
+          calcWavelength(tof, output);
+        } else if (calcType == static_cast<epicsInt32>(e_calc_type::energy)) {
+          calcEnergy(tof, output);
+        } else {
+          asynPrint(this->pasynUserSelf, ASYN_TRACE_ERROR,
+                    "%s. unknown calculation type.\n", functionName.c_str());
+          status = asynError;
+          break;
+        }
+        // Get corresponding bin for the output array & copy the integrated data
+        if ((output >= outputStart) && (output < outputEnd)) {
+          outputBin = std::floor((output/outputBinSize) - (outputStart/outputBinSize));
+          // Copy the integrated data
+          if (outputBin < static_cast<epicsInt32>(m_Data.size())) {
+            m_Data[outputBin] += static_cast<epicsUInt32*>(pArray->pData)[i];
+          } 
         } 
-      } 
+      }
     }
+    
 
     // Generate output NDArray
     NDArray *pArrayOut = NULL;
@@ -360,6 +342,59 @@ asynStatus ADtEDPluginWE::calcEnergy(epicsFloat64 tof, epicsFloat64 &energy)
   }
 
   return status;
+}
+
+/**
+ * Correct the output bin size to ensure a multiple of the input bin size (if possible).
+ * This helps to avoid aliasing effects in the output data.
+ *
+ * \param calcType An integer that will map to ADtEDPluginWE::e_calc_type
+ * \param inputBinSize The bin size of the input data array (TOF in milliseconds)
+ * \param outputBinSize The desired bin size for the output data
+ * \param correctedBinSize This will be set to a new corrected bin size, if possible.
+ */
+void ADtEDPluginWE::correctBinSize(epicsInt32 calcType, epicsFloat64 inputBinSize,
+                                   epicsFloat64 outputBinSize, epicsFloat64 &correctedBinSize)
+{
+  asynStatus status = asynSuccess;
+  epicsFloat64 scale = 0.0;
+  epicsFloat64 wavelengthBinSize = 0.0;
+
+  if ((inputBinSize < s_ADTED_MIN_DOUBLE) || (outputBinSize < s_ADTED_MIN_DOUBLE)) {
+    throw std::invalid_argument("Input parameters are zero.");
+  }
+  
+  if (calcType == static_cast<epicsInt32>(e_calc_type::tof)) {
+    scale = 1.0 / inputBinSize;
+  } else if (calcType == static_cast<epicsInt32>(e_calc_type::wavelength)) {  
+    status = calcWavelength((inputBinSize/s_ADTED_MSEC_TO_SEC), wavelengthBinSize);
+    if (wavelengthBinSize > s_ADTED_MIN_DOUBLE) {
+      scale = 1.0 / wavelengthBinSize;
+    } else {
+      throw std::runtime_error("wavelengthBinSize is zero.");
+    }
+  } else if (calcType == static_cast<epicsInt32>(e_calc_type::energy)) {
+    // Not entirely sure how to automatically determine the bin size
+    // for energy to avoid aliasing effects. Leave it up to the user
+    // who will set the range and the number of bins.
+    scale = 1.0 / outputBinSize;
+  }
+  
+  correctedBinSize = std::round(outputBinSize * scale) / scale;
+}
+
+void ADtEDPluginWE::calculateScale(epicsFloat64 start, epicsFloat64 end, epicsFloat64 binSize)
+{
+  if ((m_Start != start) || (m_End != end) || (m_BinSize != binSize)) {
+    std::fill(m_Scale.begin(), m_Scale.end(), 0);
+    for (epicsUInt32 i=0; i<m_Scale.size(); ++i) {
+      m_Scale[i] = start + i*binSize;
+    }
+    m_Start = start;
+    m_End = end;
+    m_BinSize = binSize;
+    doCallbacksFloat64Array(m_Scale.data(), m_Scale.size(), ADTEDPluginWEScale, 0);
+  }
 }
 
 /**

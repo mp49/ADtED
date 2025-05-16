@@ -94,6 +94,9 @@ class NDPLUGIN_API ADtEDPluginWE : public NDPluginDriver {
     // Private functions
     asynStatus calcWavelength(epicsFloat64 tof, epicsFloat64 &wavelength);
     asynStatus calcEnergy(epicsFloat64 tof, epicsFloat64 &energy);
+    void correctBinSize(epicsInt32 calcType, epicsFloat64 inputBinSize,
+                        epicsFloat64 outputBinSize, epicsFloat64 &correctedBinSize);
+    void calculateScale(epicsFloat64 start, epicsFloat64 end, epicsFloat64 binSize);
 
     // Private data
     std::vector<epicsUInt32> m_Data;
