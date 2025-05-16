@@ -378,6 +378,14 @@ void ADtEDPluginWE::correctBinSize(epicsInt32 calcType, epicsFloat64 inputBinSiz
   correctedBinSize = std::round(outputBinSize * scale) / scale;
 }
 
+/**
+ * Build the x-axis scale array for the output NDArray and do the 
+ * array callback.
+ *
+ * \param start The start position of the output array (in engineering units)
+ * \param end The end position of the output array (in engineering units)
+ * \param binSize The bin size of the output array (in engineering units)
+ */
 void ADtEDPluginWE::calculateScale(epicsFloat64 start, epicsFloat64 end, epicsFloat64 binSize)
 {
   if ((m_Start != start) || (m_End != end) || (m_BinSize != binSize)) {
