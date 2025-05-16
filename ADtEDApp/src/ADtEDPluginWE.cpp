@@ -219,8 +219,6 @@ void ADtEDPluginWE::processCallbacks(NDArray *pArray)
                 "%s. failed to correct bin size. %s.\n", functionName.c_str(), e.what());
       status = asynError;
     }
-
-
     outputEnd = outputStart + (outputNumBins * outputBinSize);
     setDoubleParam(ADTEDPluginWETOFBinSize, tofBinSize);
     setDoubleParam(ADTEDPluginWEBinSize, outputBinSize);
@@ -254,7 +252,6 @@ void ADtEDPluginWE::processCallbacks(NDArray *pArray)
         // Get corresponding bin for the output array & copy the integrated data
         if ((output >= outputStart) && (output < outputEnd)) {
           outputBin = std::floor((output/outputBinSize) - (outputStart/outputBinSize));
-          // Copy the integrated data
           if (outputBin < static_cast<epicsInt32>(m_Data.size())) {
             m_Data[outputBin] += static_cast<epicsUInt32*>(pArray->pData)[i];
           } 
@@ -262,11 +259,10 @@ void ADtEDPluginWE::processCallbacks(NDArray *pArray)
       }
     }
     
-
     // Generate output NDArray
     NDArray *pArrayOut = NULL;
     int ndims = 1;
-    size_t dims[1] = {outputNumBins};
+    size_t dims[1] = {static_cast<size_t>(outputNumBins)};
     epicsTimeStamp nowTime = {0};
     epicsTimeGetCurrent(&nowTime);
     if ((pArrayOut = this->pNDArrayPool->alloc(ndims, dims, NDUInt32, 0, NULL)) == NULL) {
@@ -356,22 +352,21 @@ asynStatus ADtEDPluginWE::calcEnergy(epicsFloat64 tof, epicsFloat64 &energy)
 void ADtEDPluginWE::correctBinSize(epicsInt32 calcType, epicsFloat64 inputBinSize,
                                    epicsFloat64 outputBinSize, epicsFloat64 &correctedBinSize)
 {
-  asynStatus status = asynSuccess;
   epicsFloat64 scale = 0.0;
   epicsFloat64 wavelengthBinSize = 0.0;
 
   if ((inputBinSize < s_ADTED_MIN_DOUBLE) || (outputBinSize < s_ADTED_MIN_DOUBLE)) {
-    throw std::invalid_argument("Input parameters are zero.");
+    throw std::invalid_argument("Input parameters are zero");
   }
   
   if (calcType == static_cast<epicsInt32>(e_calc_type::tof)) {
     scale = 1.0 / inputBinSize;
   } else if (calcType == static_cast<epicsInt32>(e_calc_type::wavelength)) {  
-    status = calcWavelength((inputBinSize/s_ADTED_MSEC_TO_SEC), wavelengthBinSize);
+    calcWavelength((inputBinSize/s_ADTED_MSEC_TO_SEC), wavelengthBinSize);
     if (wavelengthBinSize > s_ADTED_MIN_DOUBLE) {
       scale = 1.0 / wavelengthBinSize;
     } else {
-      throw std::runtime_error("wavelengthBinSize is zero.");
+      throw std::runtime_error("wavelengthBinSize is zero");
     }
   } else if (calcType == static_cast<epicsInt32>(e_calc_type::energy)) {
     // Not entirely sure how to automatically determine the bin size
