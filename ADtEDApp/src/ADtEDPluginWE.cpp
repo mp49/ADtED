@@ -224,6 +224,12 @@ void ADtEDPluginWE::processCallbacks(NDArray *pArray)
       epicsFloat64 wavelengthBinSize = 0.0;
       calcWavelength((tofBinSize/s_ADTED_MSEC_TO_SEC), wavelengthBinSize);
       scale = 1.0 / wavelengthBinSize;
+    } else if (calcType == static_cast<epicsInt32>(e_calc_type::energy)) {
+      // Not entirely sure how to automatically determine the bin size
+      // for energy to avoid aliasing effects. Leave it up to the user
+      // who will set the range and the number of bins.
+      scale = 1.0 / outputBinSize;
+      
     }
     outputBinSize = std::round(outputBinSize * scale) / scale;
     outputEnd = outputStart + (outputNumBins * outputBinSize);
