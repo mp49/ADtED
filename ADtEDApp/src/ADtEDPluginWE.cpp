@@ -197,7 +197,7 @@ void ADtEDPluginWE::processCallbacks(NDArray *pArray)
     if (outputNumBins != static_cast<epicsInt32>(m_Data.size())) {
       asynPrint(this->pasynUserSelf, ASYN_TRACE_ERROR,
                 "%s. incorrect size output data array.\n", functionName.c_str());
-      
+      status = asynError;
     } else {
       m_OutputBins = m_Data.size();
       cout << functionName << ". Resized output data array to " << m_OutputBins << " elements." << endl;
@@ -282,20 +282,7 @@ void ADtEDPluginWE::processCallbacks(NDArray *pArray)
     
     // Generate output NDArray
     NDArray *pArrayOut = NULL;
-    int ndims = 1;
-    size_t dims[1] = {static_cast<size_t>(outputNumBins)};
-    epicsTimeStamp nowTime = {0};
-    epicsTimeGetCurrent(&nowTime);
-    if ((pArrayOut = this->pNDArrayPool->alloc(ndims, dims, NDUInt32, 0, NULL)) == NULL) {
-    asynPrint(this->pasynUserSelf, ASYN_TRACE_ERROR,
-              "%s. ERROR: failed to create NDArray. dims[0]: %zu\n",
-              functionName.c_str(), dims[0]);
-    } else {
-      pArrayOut->uniqueId = pArray->uniqueId;
-      pArrayOut->timeStamp = pArray->timeStamp;
-      memcpy(pArrayOut->pData, m_Data.data(), outputNumBins * sizeof(NDUInt32));
-    }
-    setIntegerParam(ADTEDPluginWEIndex, pArrayOut->uniqueId);
+    status = generateNDArray(outputNumBins, pArray, pArrayOut);
     
     // Call base class method
     if (pArrayOut != NULL) {
@@ -420,6 +407,42 @@ void ADtEDPluginWE::calculateScale(epicsFloat64 start, epicsFloat64 end, epicsFl
     doCallbacksFloat64Array(m_Scale.data(), m_Scale.size(), ADTEDPluginWEScale, 0);
   }
 }
+
+/**
+ * Generate an output NDArray object (NDUInt32 type). This will allocate 
+ * memory for the output NDArray and copy some metadata from the input NDArray.
+ * 
+ * \param[in] numBins The size of the output object
+ * \param[in] pInput Pointer to the input NDArray
+ * \param[out] pOutput A reference to a pointer for the output NDArray
+ *
+ * return asynStatus
+ */
+asynStatus ADtEDPluginWE::generateNDArray(epicsInt32 numBins, const NDArray* pInput, NDArray*& pOutput)
+{
+  int ndims = 1;
+  size_t dims[1] = {static_cast<size_t>(numBins)};
+  epicsTimeStamp nowTime = {0};
+  asynStatus status = asynSuccess;
+  string functionName(s_className + "::" + __func__);
+
+  epicsTimeGetCurrent(&nowTime);
+  if ((pOutput = this->pNDArrayPool->alloc(ndims, dims, NDUInt32, 0, NULL)) == NULL) {
+    asynPrint(this->pasynUserSelf, ASYN_TRACE_ERROR,
+              "%s. ERROR: failed to create NDArray. dims[0]: %zu\n",
+              functionName.c_str(), dims[0]);
+    status = asynError;
+  } else {
+    pOutput->uniqueId = pInput->uniqueId;
+    pOutput->timeStamp = pInput->timeStamp;
+    memcpy(pOutput->pData, m_Data.data(), numBins * sizeof(NDUInt32));
+    setIntegerParam(ADTEDPluginWEIndex, pOutput->uniqueId);
+  }
+
+  return status;
+}
+
+
 
 
 /**

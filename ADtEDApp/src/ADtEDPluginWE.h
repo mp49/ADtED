@@ -97,6 +97,7 @@ class NDPLUGIN_API ADtEDPluginWE : public NDPluginDriver {
     void correctBinSize(epicsInt32 calcType, epicsFloat64 inputBinSize,
                         epicsFloat64 outputBinSize, epicsFloat64 &correctedBinSize);
     void calculateScale(epicsFloat64 start, epicsFloat64 end, epicsFloat64 binSize);
+    asynStatus generateNDArray(epicsInt32 numBins, const NDArray* pInput, NDArray*& pOutput); 
 
     // Private data
     std::vector<epicsUInt32> m_Data;
