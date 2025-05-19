@@ -34,6 +34,27 @@ const epicsFloat64 ADtEDPluginWE::s_ADTED_WAVELENGTH_FACTOR = ADTED_WAVELENGTH_F
 const epicsFloat64 ADtEDPluginWE::s_ADTED_ENERGY_FACTOR = ADTED_ENERGY_FACTOR;
 const epicsFloat64 ADtEDPluginWE::s_ADTED_MIN_DOUBLE = ADTED_MIN_DOUBLE;
 
+/**
+ * Constructor for ADtEDPluginWE.
+ *
+ * \param[in] portName The name of the asyn port driver to be created.
+ * \param[in] queueSize The number of NDArrays that the input queue for this plugin can hold when
+ *            NDPluginDriverBlockingCallbacks=0.  Larger queues can decrease the number of dropped arrays,
+ *            at the expense of more NDArray buffers being allocated from the underlying driver's NDArrayPool.
+ * \param[in] blockingCallbacks Initial setting for the NDPluginDriverBlockingCallbacks flag.
+ *            0=callbacks are queued and executed by the callback thread; 1 callbacks execute in the thread
+ *            of the driver doing the callbacks.
+ * \param[in] NDArrayPort Name of asyn port driver for initial source of NDArray callbacks.
+ * \param[in] NDArrayAddr asyn port driver address for initial source of NDArray callbacks.
+ * \param[in] maxBuffers The maximum number of NDArray buffers that the NDArrayPool for this driver is
+ *            allowed to allocate. Set this to -1 to allow an unlimited number of buffers.
+ * \param[in] maxMemory The maximum amount of memory that the NDArrayPool for this driver is
+ *            allowed to allocate. Set this to -1 to allow an unlimited amount of memory.
+ * \param[in] priority The thread priority for the asyn port driver thread if ASYN_CANBLOCK is set in asynFlags.
+ * \param[in] stackSize The stack size for the asyn port driver thread if ASYN_CANBLOCK is set in asynFlags.
+ * \param[in] maxThread The maximum number of threads this driver is allowed to use. If 0 then 1 will be used.
+ *
+ */
 ADtEDPluginWE::ADtEDPluginWE(const char *portName, int queueSize, int blockingCallbacks,
                              const char *NDArrayPort, int NDArrayAddr,
                              int maxBuffers, size_t maxMemory,
@@ -109,7 +130,7 @@ ADtEDPluginWE::ADtEDPluginWE(const char *portName, int queueSize, int blockingCa
 /**
  * Callback function that is called by the NDArray driver with new NDArray data.
  * 
- * \param pArray The NDArray from the callback.
+ * \param[in] pArray The NDArray from the callback.
  */
 void ADtEDPluginWE::processCallbacks(NDArray *pArray)
 {
@@ -299,8 +320,8 @@ void ADtEDPluginWE::processCallbacks(NDArray *pArray)
 /**
  * Calculate wavelength from time of flight
  * 
- * \param tof The input TOF (in seconds)
- * \param wavelength The output wavelength (in Angstroms)
+ * \param[in] tof The input TOF (in seconds)
+ * \param[out] wavelength The output wavelength (in Angstroms)
  *
  * \return asynStatus
  */
@@ -323,8 +344,8 @@ asynStatus ADtEDPluginWE::calcWavelength(epicsFloat64 tof, epicsFloat64 &wavelen
 /**
  * Calculate energy from time of flight
  * 
- * \param tof The input TOF (in seconds)
- * \param energy The output energy (in electron volts, eV)
+ * \param[in] tof The input TOF (in seconds)
+ * \param[out] energy The output energy (in electron volts, eV)
  *
  * \return asynStatus
  */
@@ -344,10 +365,10 @@ asynStatus ADtEDPluginWE::calcEnergy(epicsFloat64 tof, epicsFloat64 &energy)
  * Correct the output bin size to ensure a multiple of the input bin size (if possible).
  * This helps to avoid aliasing effects in the output data.
  *
- * \param calcType An integer that will map to ADtEDPluginWE::e_calc_type
- * \param inputBinSize The bin size of the input data array (TOF in milliseconds)
- * \param outputBinSize The desired bin size for the output data
- * \param correctedBinSize This will be set to a new corrected bin size, if possible.
+ * \param[in] calcType An integer that will map to ADtEDPluginWE::e_calc_type
+ * \param[in] inputBinSize The bin size of the input data array (TOF in milliseconds)
+ * \param[in] outputBinSize The desired bin size for the output data
+ * \param[out] correctedBinSize This will be set to a new corrected bin size, if possible.
  */
 void ADtEDPluginWE::correctBinSize(epicsInt32 calcType, epicsFloat64 inputBinSize,
                                    epicsFloat64 outputBinSize, epicsFloat64 &correctedBinSize)
@@ -382,9 +403,9 @@ void ADtEDPluginWE::correctBinSize(epicsInt32 calcType, epicsFloat64 inputBinSiz
  * Build the x-axis scale array for the output NDArray and do the 
  * array callback.
  *
- * \param start The start position of the output array (in engineering units)
- * \param end The end position of the output array (in engineering units)
- * \param binSize The bin size of the output array (in engineering units)
+ * \param[in] start The start position of the output array (in engineering units)
+ * \param[in] end The end position of the output array (in engineering units)
+ * \param[in] binSize The bin size of the output array (in engineering units)
  */
 void ADtEDPluginWE::calculateScale(epicsFloat64 start, epicsFloat64 end, epicsFloat64 binSize)
 {
@@ -399,6 +420,7 @@ void ADtEDPluginWE::calculateScale(epicsFloat64 start, epicsFloat64 end, epicsFl
     doCallbacksFloat64Array(m_Scale.data(), m_Scale.size(), ADTEDPluginWEScale, 0);
   }
 }
+
 
 /**
  * Functions to tie into IOC shell
