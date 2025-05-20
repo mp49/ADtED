@@ -1,0 +1,704 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--Saved on 2025-05-16 09:26:57 by mkp-->
+<display version="2.0.0">
+  <name>$(BL) ADtED 1D $(NAME) Plot</name>
+  <width>1500</width>
+  <height>800</height>
+  <grid_step_x>5</grid_step_x>
+  <grid_step_y>5</grid_step_y>
+  <widget type="group" version="3.0.0">
+    <name>Array Data</name>
+    <x>5</x>
+    <y>45</y>
+    <width>1085</width>
+    <height>545</height>
+    <font>
+      <font name="Default Bold" family="Liberation Sans" style="BOLD" size="14.0">
+      </font>
+    </font>
+    <widget type="xyplot" version="3.0.0">
+      <name>X/Y Plot</name>
+      <x>2</x>
+      <y>12</y>
+      <width>1040</width>
+      <height>490</height>
+      <x_axis>
+        <title>$(NAME)</title>
+        <autoscale>true</autoscale>
+        <log_scale>false</log_scale>
+        <minimum>0.0</minimum>
+        <maximum>100.0</maximum>
+        <show_grid>false</show_grid>
+        <title_font>
+          <font name="Default Bold" family="Liberation Sans" style="BOLD" size="14.0">
+          </font>
+        </title_font>
+        <scale_font>
+          <font name="Default" family="Liberation Sans" style="REGULAR" size="14.0">
+          </font>
+        </scale_font>
+        <visible>true</visible>
+      </x_axis>
+      <y_axes>
+        <y_axis>
+          <title>Events</title>
+          <autoscale>true</autoscale>
+          <log_scale>false</log_scale>
+          <minimum>0.0</minimum>
+          <maximum>100.0</maximum>
+          <show_grid>false</show_grid>
+          <title_font>
+            <font name="Default Bold" family="Liberation Sans" style="BOLD" size="14.0">
+            </font>
+          </title_font>
+          <scale_font>
+            <font name="Default" family="Liberation Sans" style="REGULAR" size="14.0">
+            </font>
+          </scale_font>
+          <on_right>false</on_right>
+          <visible>true</visible>
+          <color>
+            <color name="Text" red="0" green="0" blue="0">
+            </color>
+          </color>
+        </y_axis>
+      </y_axes>
+      <traces>
+        <trace>
+          <name>$(traces[0].y_pv)</name>
+          <x_pv>$(P)$(R)$(C):WEScale</x_pv>
+          <y_pv>pva://$(P)$(R)$(C)PVA:Array</y_pv>
+          <err_pv></err_pv>
+          <axis>0</axis>
+          <trace_type>1</trace_type>
+          <color>
+            <color red="0" green="0" blue="255">
+            </color>
+          </color>
+          <line_width>1</line_width>
+          <line_style>0</line_style>
+          <point_type>0</point_type>
+          <point_size>10</point_size>
+          <visible>true</visible>
+        </trace>
+      </traces>
+    </widget>
+  </widget>
+  <widget type="label" version="2.0.0">
+    <name>Label</name>
+    <text>ADtED Timepix $(NAME) Plot &amp; Plugin Control - $(P)$(R)</text>
+    <x>5</x>
+    <y>5</y>
+    <width>1000</width>
+    <height>30</height>
+    <font>
+      <font name="Header 1" family="Liberation Sans" style="BOLD" size="22.0">
+      </font>
+    </font>
+    <horizontal_alignment>1</horizontal_alignment>
+    <vertical_alignment>1</vertical_alignment>
+  </widget>
+  <widget type="group" version="3.0.0">
+    <name>ROIs</name>
+    <x>5</x>
+    <y>590</y>
+    <width>670</width>
+    <height>190</height>
+    <font>
+      <font name="Default Bold" family="Liberation Sans" style="BOLD" size="14.0">
+      </font>
+    </font>
+    <widget type="label" version="2.0.0">
+      <name>Label_89</name>
+      <text>Start</text>
+      <x>112</x>
+      <y>12</y>
+      <width>60</width>
+      <height>25</height>
+      <horizontal_alignment>1</horizontal_alignment>
+      <vertical_alignment>1</vertical_alignment>
+    </widget>
+    <widget type="label" version="2.0.0">
+      <name>Label_90</name>
+      <text>Size</text>
+      <x>177</x>
+      <y>12</y>
+      <width>60</width>
+      <height>25</height>
+      <horizontal_alignment>1</horizontal_alignment>
+      <vertical_alignment>1</vertical_alignment>
+    </widget>
+    <widget type="label" version="2.0.0">
+      <name>Label_91</name>
+      <text>Min</text>
+      <x>247</x>
+      <y>12</y>
+      <width>70</width>
+      <height>25</height>
+      <horizontal_alignment>1</horizontal_alignment>
+      <vertical_alignment>1</vertical_alignment>
+    </widget>
+    <widget type="label" version="2.0.0">
+      <name>Label_92</name>
+      <text>Max</text>
+      <x>322</x>
+      <y>12</y>
+      <width>70</width>
+      <height>25</height>
+      <horizontal_alignment>1</horizontal_alignment>
+      <vertical_alignment>1</vertical_alignment>
+    </widget>
+    <widget type="label" version="2.0.0">
+      <name>Label_93</name>
+      <text>Mean</text>
+      <x>397</x>
+      <y>12</y>
+      <width>70</width>
+      <height>25</height>
+      <horizontal_alignment>1</horizontal_alignment>
+      <vertical_alignment>1</vertical_alignment>
+    </widget>
+    <widget type="label" version="2.0.0">
+      <name>Label_94</name>
+      <text>Total</text>
+      <x>472</x>
+      <y>12</y>
+      <width>70</width>
+      <height>25</height>
+      <horizontal_alignment>1</horizontal_alignment>
+      <vertical_alignment>1</vertical_alignment>
+    </widget>
+    <widget type="label" version="2.0.0">
+      <name>Label_103</name>
+      <text>1</text>
+      <x>7</x>
+      <y>37</y>
+      <width>30</width>
+      <height>30</height>
+      <horizontal_alignment>1</horizontal_alignment>
+      <vertical_alignment>1</vertical_alignment>
+    </widget>
+    <widget type="textentry" version="3.0.0">
+      <name>Text Entry_16</name>
+      <pv_name>$(P)$(R)$(C)ROIS:1:Min</pv_name>
+      <x>112</x>
+      <y>37</y>
+      <width>60</width>
+      <height>30</height>
+    </widget>
+    <widget type="textentry" version="3.0.0">
+      <name>Text Entry_17</name>
+      <pv_name>$(P)$(R)$(C)ROIS:1:Size</pv_name>
+      <x>177</x>
+      <y>37</y>
+      <width>60</width>
+      <height>30</height>
+    </widget>
+    <widget type="textupdate" version="2.0.0">
+      <name>Text Update_92</name>
+      <pv_name>$(P)$(R)$(C)ROIS:1:MinValue_RBV</pv_name>
+      <x>247</x>
+      <y>37</y>
+      <width>70</width>
+      <height>30</height>
+      <vertical_alignment>1</vertical_alignment>
+    </widget>
+    <widget type="textupdate" version="2.0.0">
+      <name>Text Update_93</name>
+      <pv_name>$(P)$(R)$(C)ROIS:1:MaxValue_RBV</pv_name>
+      <x>322</x>
+      <y>37</y>
+      <width>70</width>
+      <height>30</height>
+      <vertical_alignment>1</vertical_alignment>
+    </widget>
+    <widget type="textupdate" version="2.0.0">
+      <name>Text Update_94</name>
+      <pv_name>$(P)$(R)$(C)ROIS:1:MeanValue_RBV</pv_name>
+      <x>397</x>
+      <y>37</y>
+      <width>70</width>
+      <height>30</height>
+      <vertical_alignment>1</vertical_alignment>
+    </widget>
+    <widget type="textupdate" version="2.0.0">
+      <name>Text Update_95</name>
+      <pv_name>$(P)$(R)$(C)ROIS:1:Total_RBV</pv_name>
+      <x>472</x>
+      <y>37</y>
+      <width>70</width>
+      <height>30</height>
+      <format>2</format>
+      <precision>3</precision>
+      <vertical_alignment>1</vertical_alignment>
+    </widget>
+    <widget type="combo" version="2.0.0">
+      <name>Combo Box_19</name>
+      <pv_name>$(P)$(R)$(C)ROIS:2:Use</pv_name>
+      <x>37</x>
+      <y>72</y>
+      <width>65</width>
+      <background_color>
+        <color name="Write_Background" red="128" green="255" blue="255">
+        </color>
+      </background_color>
+      <border_alarm_sensitive>false</border_alarm_sensitive>
+    </widget>
+    <widget type="label" version="2.0.0">
+      <name>Label_104</name>
+      <text>2</text>
+      <x>7</x>
+      <y>72</y>
+      <width>30</width>
+      <height>30</height>
+      <horizontal_alignment>1</horizontal_alignment>
+      <vertical_alignment>1</vertical_alignment>
+    </widget>
+    <widget type="textentry" version="3.0.0">
+      <name>Text Entry_18</name>
+      <pv_name>$(P)$(R)$(C)ROIS:2:Min</pv_name>
+      <x>112</x>
+      <y>72</y>
+      <width>60</width>
+      <height>30</height>
+    </widget>
+    <widget type="textentry" version="3.0.0">
+      <name>Text Entry_19</name>
+      <pv_name>$(P)$(R)$(C)ROIS:2:Size</pv_name>
+      <x>177</x>
+      <y>72</y>
+      <width>60</width>
+      <height>30</height>
+    </widget>
+    <widget type="textupdate" version="2.0.0">
+      <name>Text Update_97</name>
+      <pv_name>$(P)$(R)$(C)ROIS:2:MinValue_RBV</pv_name>
+      <x>247</x>
+      <y>72</y>
+      <width>70</width>
+      <height>30</height>
+      <vertical_alignment>1</vertical_alignment>
+    </widget>
+    <widget type="textupdate" version="2.0.0">
+      <name>Text Update_98</name>
+      <pv_name>$(P)$(R)$(C)ROIS:2:MaxValue_RBV</pv_name>
+      <x>322</x>
+      <y>72</y>
+      <width>70</width>
+      <height>30</height>
+      <vertical_alignment>1</vertical_alignment>
+    </widget>
+    <widget type="textupdate" version="2.0.0">
+      <name>Text Update_99</name>
+      <pv_name>$(P)$(R)$(C)ROIS:2:MeanValue_RBV</pv_name>
+      <x>397</x>
+      <y>72</y>
+      <width>70</width>
+      <height>30</height>
+      <vertical_alignment>1</vertical_alignment>
+    </widget>
+    <widget type="textupdate" version="2.0.0">
+      <name>Text Update_100</name>
+      <pv_name>$(P)$(R)$(C)ROIS:2:Total_RBV</pv_name>
+      <x>472</x>
+      <y>72</y>
+      <width>70</width>
+      <height>30</height>
+      <format>2</format>
+      <precision>3</precision>
+      <vertical_alignment>1</vertical_alignment>
+    </widget>
+    <widget type="action_button" version="3.0.0">
+      <name>Action Button_3</name>
+      <actions>
+        <action type="open_display">
+          <description>Details</description>
+          <file>ADtEDPlotWEROI.bob</file>
+          <target>tab</target>
+        </action>
+      </actions>
+      <x>547</x>
+      <y>112</y>
+      <width>70</width>
+      <tooltip>$(actions)</tooltip>
+    </widget>
+    <widget type="combo" version="2.0.0">
+      <name>Combo Box_20</name>
+      <pv_name>$(P)$(R)$(C)ROIS:1:Use</pv_name>
+      <x>37</x>
+      <y>37</y>
+      <width>65</width>
+      <background_color>
+        <color name="Write_Background" red="128" green="255" blue="255">
+        </color>
+      </background_color>
+      <border_alarm_sensitive>false</border_alarm_sensitive>
+    </widget>
+    <widget type="label" version="2.0.0">
+      <name>Label_95</name>
+      <text>Enable</text>
+      <x>37</x>
+      <y>12</y>
+      <width>65</width>
+      <height>25</height>
+      <horizontal_alignment>1</horizontal_alignment>
+      <vertical_alignment>1</vertical_alignment>
+    </widget>
+    <widget type="label" version="2.0.0">
+      <name>Label_96</name>
+      <text>Rate</text>
+      <x>547</x>
+      <y>12</y>
+      <width>70</width>
+      <height>25</height>
+      <horizontal_alignment>1</horizontal_alignment>
+      <vertical_alignment>1</vertical_alignment>
+    </widget>
+    <widget type="textupdate" version="2.0.0">
+      <name>Text Update_96</name>
+      <pv_name>$(P)$(R)$(C)ROIS:1:Rate</pv_name>
+      <x>547</x>
+      <y>37</y>
+      <width>70</width>
+      <height>30</height>
+      <format>2</format>
+      <precision>3</precision>
+      <vertical_alignment>1</vertical_alignment>
+    </widget>
+    <widget type="textupdate" version="2.0.0">
+      <name>Text Update_101</name>
+      <pv_name>$(P)$(R)$(C)ROIS:2:Rate</pv_name>
+      <x>547</x>
+      <y>72</y>
+      <width>70</width>
+      <height>30</height>
+      <format>2</format>
+      <precision>3</precision>
+      <vertical_alignment>1</vertical_alignment>
+    </widget>
+  </widget>
+  <widget type="group" version="3.0.0">
+    <name>Acquisition &amp; Statistics</name>
+    <x>1090</x>
+    <y>45</y>
+    <width>320</width>
+    <height>240</height>
+    <font>
+      <font name="Default Bold" family="Liberation Sans" style="BOLD" size="14.0">
+      </font>
+    </font>
+    <widget type="textupdate" version="2.0.0">
+      <name>Text Update_85</name>
+      <pv_name>$(P)$(R)Count_RBV</pv_name>
+      <x>177</x>
+      <y>157</y>
+      <width>90</width>
+      <height>30</height>
+      <horizontal_alignment>1</horizontal_alignment>
+      <vertical_alignment>1</vertical_alignment>
+    </widget>
+    <widget type="label" version="2.0.0">
+      <name>Label_112</name>
+      <text>Counting Control</text>
+      <x>37</x>
+      <y>157</y>
+      <width>135</width>
+      <height>30</height>
+      <horizontal_alignment>2</horizontal_alignment>
+      <vertical_alignment>1</vertical_alignment>
+    </widget>
+    <widget type="textupdate" version="2.0.0">
+      <name>Text Update_86</name>
+      <pv_name>$(P)$(R)CountTotal_RBV</pv_name>
+      <x>177</x>
+      <y>87</y>
+      <width>90</width>
+      <height>30</height>
+      <format>2</format>
+      <precision>4</precision>
+      <horizontal_alignment>1</horizontal_alignment>
+      <vertical_alignment>1</vertical_alignment>
+    </widget>
+    <widget type="label" version="2.0.0">
+      <name>Label_113</name>
+      <text>Count Rate</text>
+      <x>37</x>
+      <y>122</y>
+      <width>135</width>
+      <height>30</height>
+      <horizontal_alignment>2</horizontal_alignment>
+      <vertical_alignment>1</vertical_alignment>
+    </widget>
+    <widget type="textupdate" version="2.0.0">
+      <name>Text Update_87</name>
+      <pv_name>$(P)$(R)CountRate_RBV</pv_name>
+      <x>177</x>
+      <y>122</y>
+      <width>90</width>
+      <height>30</height>
+      <horizontal_alignment>1</horizontal_alignment>
+      <vertical_alignment>1</vertical_alignment>
+    </widget>
+    <widget type="label" version="2.0.0">
+      <name>Label_114</name>
+      <text>Total Counts</text>
+      <x>37</x>
+      <y>87</y>
+      <width>135</width>
+      <height>30</height>
+      <horizontal_alignment>2</horizontal_alignment>
+      <vertical_alignment>1</vertical_alignment>
+    </widget>
+    <widget type="textupdate" version="2.0.0">
+      <name>Text Update_88</name>
+      <pv_name>$(P)$(R)DetectorState_RBV</pv_name>
+      <x>82</x>
+      <y>52</y>
+      <width>90</width>
+      <height>30</height>
+      <horizontal_alignment>1</horizontal_alignment>
+      <vertical_alignment>1</vertical_alignment>
+    </widget>
+    <widget type="textupdate" version="2.0.0">
+      <name>Text Update_89</name>
+      <pv_name>$(P)$(R)Pause</pv_name>
+      <x>177</x>
+      <y>52</y>
+      <width>90</width>
+      <height>30</height>
+      <horizontal_alignment>1</horizontal_alignment>
+      <vertical_alignment>1</vertical_alignment>
+    </widget>
+    <widget type="action_button" version="3.0.0">
+      <name>Action Button_8</name>
+      <actions>
+        <action type="write_pv">
+          <description>Stop</description>
+          <pv_name>$(pv_name)</pv_name>
+          <value>1</value>
+        </action>
+      </actions>
+      <pv_name>$(P)$(R)Stop</pv_name>
+      <x>177</x>
+      <y>17</y>
+      <width>90</width>
+      <background_color>
+        <color name="Write_Background" red="128" green="255" blue="255">
+        </color>
+      </background_color>
+      <rules>
+        <rule name="Enable Rule" prop_id="enabled" out_exp="false">
+          <exp bool_exp="pv0==1">
+            <value>true</value>
+          </exp>
+          <pv_name>$(P)$(R)DetectorState_RBV</pv_name>
+        </rule>
+      </rules>
+      <tooltip>$(actions)</tooltip>
+      <enabled>false</enabled>
+    </widget>
+    <widget type="action_button" version="3.0.0">
+      <name>Action Button_7</name>
+      <actions>
+        <action type="write_pv">
+          <description>Start</description>
+          <pv_name>$(pv_name)</pv_name>
+          <value>1</value>
+        </action>
+      </actions>
+      <pv_name>$(P)$(R)Start</pv_name>
+      <x>82</x>
+      <y>17</y>
+      <width>90</width>
+      <background_color>
+        <color name="Write_Background" red="128" green="255" blue="255">
+        </color>
+      </background_color>
+      <rules>
+        <rule name="Enable Rule" prop_id="enabled" out_exp="false">
+          <exp bool_exp="(pv0==0)||(pv0==6)">
+            <value>true</value>
+          </exp>
+          <pv_name>$(P)$(R)DetectorState_RBV</pv_name>
+        </rule>
+      </rules>
+      <tooltip>$(actions)</tooltip>
+      <enabled>false</enabled>
+    </widget>
+  </widget>
+  <widget type="group" version="3.0.0">
+    <name>Calculation Parameters</name>
+    <x>1090</x>
+    <y>285</y>
+    <width>320</width>
+    <height>305</height>
+    <font>
+      <font name="Default Bold" family="Liberation Sans" style="BOLD" size="14.0">
+      </font>
+    </font>
+    <widget type="textupdate" version="2.0.0">
+      <name>Text Update</name>
+      <pv_name>$(P)$(R)$(C):CalcType_RBV</pv_name>
+      <x>177</x>
+      <y>17</y>
+      <width>90</width>
+      <height>30</height>
+      <horizontal_alignment>1</horizontal_alignment>
+      <vertical_alignment>1</vertical_alignment>
+    </widget>
+    <widget type="label" version="2.0.0">
+      <name>Label_1</name>
+      <text>Calculation Type</text>
+      <x>52</x>
+      <y>17</y>
+      <width>120</width>
+      <height>30</height>
+      <horizontal_alignment>2</horizontal_alignment>
+      <vertical_alignment>1</vertical_alignment>
+    </widget>
+    <widget type="textupdate" version="2.0.0">
+      <name>Text Update_7</name>
+      <pv_name>$(P)$(R)$(C):DetDist_RBV</pv_name>
+      <x>177</x>
+      <y>52</y>
+      <width>90</width>
+      <height>30</height>
+      <horizontal_alignment>1</horizontal_alignment>
+      <vertical_alignment>1</vertical_alignment>
+    </widget>
+    <widget type="label" version="2.0.0">
+      <name>Label_8</name>
+      <text>Detector Distance</text>
+      <x>52</x>
+      <y>52</y>
+      <width>120</width>
+      <height>30</height>
+      <horizontal_alignment>2</horizontal_alignment>
+      <vertical_alignment>1</vertical_alignment>
+    </widget>
+    <widget type="label" version="2.0.0">
+      <name>Label_5</name>
+      <text>Start</text>
+      <x>7</x>
+      <y>87</y>
+      <width>70</width>
+      <height>30</height>
+      <horizontal_alignment>2</horizontal_alignment>
+      <vertical_alignment>1</vertical_alignment>
+    </widget>
+    <widget type="label" version="2.0.0">
+      <name>Label_6</name>
+      <text>End</text>
+      <x>7</x>
+      <y>122</y>
+      <width>70</width>
+      <height>30</height>
+      <horizontal_alignment>2</horizontal_alignment>
+      <vertical_alignment>1</vertical_alignment>
+    </widget>
+    <widget type="label" version="2.0.0">
+      <name>Label_7</name>
+      <text>Bin Size</text>
+      <x>102</x>
+      <y>192</y>
+      <width>70</width>
+      <height>30</height>
+      <horizontal_alignment>2</horizontal_alignment>
+      <vertical_alignment>1</vertical_alignment>
+    </widget>
+    <widget type="textupdate" version="2.0.0">
+      <name>Text Update_6</name>
+      <pv_name>$(P)$(R)$(C):WEBinSize_RBV</pv_name>
+      <x>177</x>
+      <y>192</y>
+      <width>90</width>
+      <height>30</height>
+      <horizontal_alignment>1</horizontal_alignment>
+      <vertical_alignment>1</vertical_alignment>
+    </widget>
+    <widget type="textentry" version="3.0.0">
+      <name>Text Entry_3</name>
+      <pv_name>$(P)$(R)$(C):WEStart</pv_name>
+      <x>82</x>
+      <y>87</y>
+      <width>90</width>
+      <height>30</height>
+    </widget>
+    <widget type="textupdate" version="2.0.0">
+      <name>Text Update_9</name>
+      <pv_name>$(P)$(R)$(C):WEStart_RBV</pv_name>
+      <x>177</x>
+      <y>87</y>
+      <width>90</width>
+      <height>30</height>
+      <horizontal_alignment>1</horizontal_alignment>
+      <vertical_alignment>1</vertical_alignment>
+    </widget>
+    <widget type="textentry" version="3.0.0">
+      <name>Text Entry_4</name>
+      <pv_name>$(P)$(R)$(C):WEEnd</pv_name>
+      <x>82</x>
+      <y>122</y>
+      <width>90</width>
+      <height>30</height>
+    </widget>
+    <widget type="textupdate" version="2.0.0">
+      <name>Text Update_10</name>
+      <pv_name>$(P)$(R)$(C):WEEnd_RBV</pv_name>
+      <x>177</x>
+      <y>122</y>
+      <width>90</width>
+      <height>30</height>
+      <horizontal_alignment>1</horizontal_alignment>
+      <vertical_alignment>1</vertical_alignment>
+    </widget>
+    <widget type="label" version="2.0.0">
+      <name>Label_10</name>
+      <text>Num Bins</text>
+      <x>7</x>
+      <y>157</y>
+      <width>70</width>
+      <height>30</height>
+      <horizontal_alignment>2</horizontal_alignment>
+      <vertical_alignment>1</vertical_alignment>
+    </widget>
+    <widget type="textentry" version="3.0.0">
+      <name>Text Entry_5</name>
+      <pv_name>$(P)$(R)$(C):WENumBins</pv_name>
+      <x>82</x>
+      <y>157</y>
+      <width>90</width>
+      <height>30</height>
+    </widget>
+    <widget type="textupdate" version="2.0.0">
+      <name>Text Update_11</name>
+      <pv_name>$(P)$(R)$(C):WENumBins_RBV</pv_name>
+      <x>177</x>
+      <y>157</y>
+      <width>90</width>
+      <height>30</height>
+      <horizontal_alignment>1</horizontal_alignment>
+      <vertical_alignment>1</vertical_alignment>
+    </widget>
+    <widget type="label" version="2.0.0">
+      <name>Label_12</name>
+      <text>Actual End</text>
+      <x>102</x>
+      <y>227</y>
+      <width>70</width>
+      <height>30</height>
+      <horizontal_alignment>2</horizontal_alignment>
+      <vertical_alignment>1</vertical_alignment>
+    </widget>
+    <widget type="textupdate" version="2.0.0">
+      <name>Text Update_13</name>
+      <pv_name>$(P)$(R)$(C):WEEndActual_RBV</pv_name>
+      <x>177</x>
+      <y>227</y>
+      <width>90</width>
+      <height>30</height>
+      <horizontal_alignment>1</horizontal_alignment>
+      <vertical_alignment>1</vertical_alignment>
+    </widget>
+  </widget>
+</display>

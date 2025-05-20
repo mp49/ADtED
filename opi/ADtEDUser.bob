@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!--Saved on 2025-05-02 13:49:23 by mkp-->
+<!--Saved on 2025-05-19 11:26:23 by mkp-->
 <display version="2.0.0">
   <name>$(BL) ADtED User</name>
   <width>2400</width>
@@ -789,176 +789,6 @@
     </widget>
   </widget>
   <widget type="group" version="3.0.0">
-    <name>Time of Flight Spectrum</name>
-    <x>330</x>
-    <y>665</y>
-    <width>645</width>
-    <height>315</height>
-    <font>
-      <font name="Default Bold" family="Liberation Sans" style="BOLD" size="14.0">
-      </font>
-    </font>
-    <widget type="xyplot" version="3.0.0">
-      <name>X/Y Plot</name>
-      <x>7</x>
-      <y>12</y>
-      <width>580</width>
-      <height>215</height>
-      <x_axis>
-        <title>Time of Flight (ms)</title>
-        <autoscale>true</autoscale>
-        <log_scale>false</log_scale>
-        <minimum>0.0</minimum>
-        <maximum>100.0</maximum>
-        <show_grid>false</show_grid>
-        <title_font>
-          <font name="Default Bold" family="Liberation Sans" style="BOLD" size="14.0">
-          </font>
-        </title_font>
-        <scale_font>
-          <font name="Default" family="Liberation Sans" style="REGULAR" size="14.0">
-          </font>
-        </scale_font>
-        <visible>true</visible>
-      </x_axis>
-      <y_axes>
-        <y_axis>
-          <title>Events</title>
-          <autoscale>true</autoscale>
-          <log_scale>false</log_scale>
-          <minimum>0.0</minimum>
-          <maximum>100.0</maximum>
-          <show_grid>false</show_grid>
-          <title_font>
-            <font name="Default Bold" family="Liberation Sans" style="BOLD" size="14.0">
-            </font>
-          </title_font>
-          <scale_font>
-            <font name="Default" family="Liberation Sans" style="REGULAR" size="14.0">
-            </font>
-          </scale_font>
-          <on_right>false</on_right>
-          <visible>true</visible>
-          <color>
-            <color name="Text" red="0" green="0" blue="0">
-            </color>
-          </color>
-        </y_axis>
-      </y_axes>
-      <traces>
-        <trace>
-          <name>$(traces[0].y_pv)</name>
-          <x_pv>$(P)$(R)1DXAxis.VALA</x_pv>
-          <y_pv>pva://$(P)$(R)1DPVA:Array</y_pv>
-          <err_pv></err_pv>
-          <axis>0</axis>
-          <trace_type>1</trace_type>
-          <color>
-            <color red="0" green="0" blue="255">
-            </color>
-          </color>
-          <line_width>1</line_width>
-          <line_style>0</line_style>
-          <point_type>0</point_type>
-          <point_size>10</point_size>
-          <visible>true</visible>
-        </trace>
-      </traces>
-    </widget>
-    <widget type="textupdate" version="2.0.0">
-      <name>Text Update_98</name>
-      <pv_name>$(P)$(R)1DROIS:1:Total_RBV</pv_name>
-      <x>307</x>
-      <y>242</y>
-      <width>80</width>
-      <height>30</height>
-      <format>2</format>
-      <precision>3</precision>
-      <vertical_alignment>1</vertical_alignment>
-    </widget>
-    <widget type="label" version="2.0.0">
-      <name>Label_118</name>
-      <text>ROI 1 Start</text>
-      <x>2</x>
-      <y>242</y>
-      <width>85</width>
-      <height>30</height>
-      <horizontal_alignment>2</horizontal_alignment>
-      <vertical_alignment>1</vertical_alignment>
-    </widget>
-    <widget type="textentry" version="3.0.0">
-      <name>Text Entry_26</name>
-      <pv_name>$(P)$(R)1DROIS:1:Min</pv_name>
-      <x>92</x>
-      <y>242</y>
-      <width>60</width>
-      <height>30</height>
-    </widget>
-    <widget type="textentry" version="3.0.0">
-      <name>Text Entry_27</name>
-      <pv_name>$(P)$(R)1DROIS:1:Size</pv_name>
-      <x>197</x>
-      <y>242</y>
-      <width>60</width>
-      <height>30</height>
-    </widget>
-    <widget type="label" version="2.0.0">
-      <name>Label_119</name>
-      <text>Size</text>
-      <x>152</x>
-      <y>242</y>
-      <width>40</width>
-      <height>30</height>
-      <horizontal_alignment>2</horizontal_alignment>
-      <vertical_alignment>1</vertical_alignment>
-    </widget>
-    <widget type="label" version="2.0.0">
-      <name>Label_120</name>
-      <text>Total</text>
-      <x>262</x>
-      <y>242</y>
-      <width>40</width>
-      <height>30</height>
-      <horizontal_alignment>2</horizontal_alignment>
-      <vertical_alignment>1</vertical_alignment>
-    </widget>
-    <widget type="action_button" version="3.0.0">
-      <name>Action Button_9</name>
-      <actions>
-        <action type="open_display">
-          <description>...</description>
-          <file>ADtEDPlot1D.bob</file>
-          <target>tab</target>
-        </action>
-      </actions>
-      <x>572</x>
-      <y>242</y>
-      <width>30</width>
-      <tooltip>$(actions)</tooltip>
-    </widget>
-    <widget type="label" version="2.0.0">
-      <name>Label_135</name>
-      <text>Rate</text>
-      <x>392</x>
-      <y>242</y>
-      <width>40</width>
-      <height>30</height>
-      <horizontal_alignment>2</horizontal_alignment>
-      <vertical_alignment>1</vertical_alignment>
-    </widget>
-    <widget type="textupdate" version="2.0.0">
-      <name>Text Update_170</name>
-      <pv_name>$(P)$(R)1DROIS:1:Rate</pv_name>
-      <x>437</x>
-      <y>242</y>
-      <width>80</width>
-      <height>30</height>
-      <format>2</format>
-      <precision>3</precision>
-      <vertical_alignment>1</vertical_alignment>
-    </widget>
-  </widget>
-  <widget type="group" version="3.0.0">
     <name>Single Time Slice Array Data</name>
     <x>975</x>
     <y>45</y>
@@ -1248,7 +1078,7 @@
     <x>975</x>
     <y>665</y>
     <width>645</width>
-    <height>315</height>
+    <height>350</height>
     <font>
       <font name="Default Bold" family="Liberation Sans" style="BOLD" size="14.0">
       </font>
@@ -1256,9 +1086,9 @@
     <widget type="xyplot" version="3.0.0">
       <name>X/Y Plot_1</name>
       <x>2</x>
-      <y>12</y>
-      <width>580</width>
-      <height>215</height>
+      <y>27</y>
+      <width>595</width>
+      <height>245</height>
       <x_axis>
         <title>Time Slice Index</title>
         <autoscale>true</autoscale>
@@ -1330,7 +1160,7 @@
         </action>
       </actions>
       <x>572</x>
-      <y>242</y>
+      <y>282</y>
       <width>30</width>
       <tooltip>$(actions)</tooltip>
     </widget>
@@ -1345,7 +1175,7 @@
       </actions>
       <pv_name>$(P)$(R)TSGo</pv_name>
       <x>27</x>
-      <y>242</y>
+      <y>282</y>
       <width>95</width>
       <background_color>
         <color name="Write_Background" red="128" green="255" blue="255">
@@ -1366,7 +1196,7 @@
       <name>Text Update_167</name>
       <pv_name>$(P)$(R)TSROIS:TSAcquiring</pv_name>
       <x>132</x>
-      <y>242</y>
+      <y>282</y>
       <width>60</width>
       <height>30</height>
       <horizontal_alignment>1</horizontal_alignment>
@@ -1376,7 +1206,7 @@
       <name>Progress Bar</name>
       <pv_name>$(P)$(R)TSProgressBar</pv_name>
       <x>342</x>
-      <y>242</y>
+      <y>282</y>
       <width>215</width>
       <height>30</height>
       <fill_color>
@@ -1400,7 +1230,7 @@
       <name>Text Update_165</name>
       <pv_name>$(P)$(R)TSROIS:TSCurrentPoint</pv_name>
       <x>202</x>
-      <y>242</y>
+      <y>282</y>
       <width>60</width>
       <height>30</height>
       <horizontal_alignment>1</horizontal_alignment>
@@ -1410,7 +1240,7 @@
       <name>Text Update_166</name>
       <pv_name>$(P)$(R)TSROIS:TSNumPoints</pv_name>
       <x>272</x>
-      <y>242</y>
+      <y>282</y>
       <width>60</width>
       <height>30</height>
       <horizontal_alignment>1</horizontal_alignment>
@@ -1420,7 +1250,7 @@
       <name>Label_127</name>
       <text>/</text>
       <x>262</x>
-      <y>242</y>
+      <y>282</y>
       <width>10</width>
       <height>30</height>
       <horizontal_alignment>1</horizontal_alignment>
@@ -1760,5 +1590,519 @@
       <horizontal_alignment>2</horizontal_alignment>
       <vertical_alignment>1</vertical_alignment>
     </widget>
+  </widget>
+  <widget type="tabs" version="2.0.0">
+    <name>Tabs</name>
+    <tabs>
+      <tab>
+        <name>Time of Flight</name>
+        <children>
+          <widget type="xyplot" version="3.0.0">
+            <name>X/Y Plot</name>
+            <x>8</x>
+            <y>7</y>
+            <width>625</width>
+            <height>245</height>
+            <x_axis>
+              <title>Time of Flight (ms)</title>
+              <autoscale>true</autoscale>
+              <log_scale>false</log_scale>
+              <minimum>0.0</minimum>
+              <maximum>100.0</maximum>
+              <show_grid>false</show_grid>
+              <title_font>
+                <font name="Default Bold" family="Liberation Sans" style="BOLD" size="14.0">
+                </font>
+              </title_font>
+              <scale_font>
+                <font name="Default" family="Liberation Sans" style="REGULAR" size="14.0">
+                </font>
+              </scale_font>
+              <visible>true</visible>
+            </x_axis>
+            <y_axes>
+              <y_axis>
+                <title>Events</title>
+                <autoscale>true</autoscale>
+                <log_scale>false</log_scale>
+                <minimum>0.0</minimum>
+                <maximum>100.0</maximum>
+                <show_grid>false</show_grid>
+                <title_font>
+                  <font name="Default Bold" family="Liberation Sans" style="BOLD" size="14.0">
+                  </font>
+                </title_font>
+                <scale_font>
+                  <font name="Default" family="Liberation Sans" style="REGULAR" size="14.0">
+                  </font>
+                </scale_font>
+                <on_right>false</on_right>
+                <visible>true</visible>
+                <color>
+                  <color name="Text" red="0" green="0" blue="0">
+                  </color>
+                </color>
+              </y_axis>
+            </y_axes>
+            <traces>
+              <trace>
+                <name>$(traces[0].y_pv)</name>
+                <x_pv>$(P)$(R)1DXAxis.VALA</x_pv>
+                <y_pv>pva://$(P)$(R)1DPVA:Array</y_pv>
+                <err_pv></err_pv>
+                <axis>0</axis>
+                <trace_type>1</trace_type>
+                <color>
+                  <color red="0" green="0" blue="255">
+                  </color>
+                </color>
+                <line_width>1</line_width>
+                <line_style>0</line_style>
+                <point_type>0</point_type>
+                <point_size>10</point_size>
+                <visible>true</visible>
+              </trace>
+            </traces>
+          </widget>
+          <widget type="textupdate" version="2.0.0">
+            <name>Text Update_98</name>
+            <pv_name>$(P)$(R)1DROIS:1:Total_RBV</pv_name>
+            <x>318</x>
+            <y>262</y>
+            <width>80</width>
+            <height>30</height>
+            <format>2</format>
+            <precision>3</precision>
+            <vertical_alignment>1</vertical_alignment>
+          </widget>
+          <widget type="label" version="2.0.0">
+            <name>Label_118</name>
+            <text>ROI 1 Start</text>
+            <x>13</x>
+            <y>262</y>
+            <width>85</width>
+            <height>30</height>
+            <horizontal_alignment>2</horizontal_alignment>
+            <vertical_alignment>1</vertical_alignment>
+          </widget>
+          <widget type="textentry" version="3.0.0">
+            <name>Text Entry_26</name>
+            <pv_name>$(P)$(R)1DROIS:1:Min</pv_name>
+            <x>103</x>
+            <y>262</y>
+            <width>60</width>
+            <height>30</height>
+          </widget>
+          <widget type="textentry" version="3.0.0">
+            <name>Text Entry_27</name>
+            <pv_name>$(P)$(R)1DROIS:1:Size</pv_name>
+            <x>208</x>
+            <y>262</y>
+            <width>60</width>
+            <height>30</height>
+          </widget>
+          <widget type="label" version="2.0.0">
+            <name>Label_119</name>
+            <text>Size</text>
+            <x>163</x>
+            <y>262</y>
+            <width>40</width>
+            <height>30</height>
+            <horizontal_alignment>2</horizontal_alignment>
+            <vertical_alignment>1</vertical_alignment>
+          </widget>
+          <widget type="label" version="2.0.0">
+            <name>Label_120</name>
+            <text>Total</text>
+            <x>273</x>
+            <y>262</y>
+            <width>40</width>
+            <height>30</height>
+            <horizontal_alignment>2</horizontal_alignment>
+            <vertical_alignment>1</vertical_alignment>
+          </widget>
+          <widget type="action_button" version="3.0.0">
+            <name>Action Button_9</name>
+            <actions>
+              <action type="open_display">
+                <description>...</description>
+                <file>ADtEDPlot1D.bob</file>
+                <target>tab</target>
+              </action>
+            </actions>
+            <x>583</x>
+            <y>262</y>
+            <width>30</width>
+            <tooltip>$(actions)</tooltip>
+          </widget>
+          <widget type="label" version="2.0.0">
+            <name>Label_135</name>
+            <text>Rate</text>
+            <x>403</x>
+            <y>262</y>
+            <width>40</width>
+            <height>30</height>
+            <horizontal_alignment>2</horizontal_alignment>
+            <vertical_alignment>1</vertical_alignment>
+          </widget>
+          <widget type="textupdate" version="2.0.0">
+            <name>Text Update_170</name>
+            <pv_name>$(P)$(R)1DROIS:1:Rate</pv_name>
+            <x>448</x>
+            <y>262</y>
+            <width>80</width>
+            <height>30</height>
+            <format>2</format>
+            <precision>3</precision>
+            <vertical_alignment>1</vertical_alignment>
+          </widget>
+        </children>
+      </tab>
+      <tab>
+        <name>Wavelength</name>
+        <children>
+          <widget type="xyplot" version="3.0.0">
+            <name>X/Y Plot_3</name>
+            <x>8</x>
+            <y>7</y>
+            <width>615</width>
+            <height>245</height>
+            <x_axis>
+              <title>Wavelength (A)</title>
+              <autoscale>true</autoscale>
+              <log_scale>false</log_scale>
+              <minimum>0.0</minimum>
+              <maximum>100.0</maximum>
+              <show_grid>false</show_grid>
+              <title_font>
+                <font name="Default Bold" family="Liberation Sans" style="BOLD" size="14.0">
+                </font>
+              </title_font>
+              <scale_font>
+                <font name="Default" family="Liberation Sans" style="REGULAR" size="14.0">
+                </font>
+              </scale_font>
+              <visible>true</visible>
+            </x_axis>
+            <y_axes>
+              <y_axis>
+                <title>Events</title>
+                <autoscale>true</autoscale>
+                <log_scale>false</log_scale>
+                <minimum>0.0</minimum>
+                <maximum>100.0</maximum>
+                <show_grid>false</show_grid>
+                <title_font>
+                  <font name="Default Bold" family="Liberation Sans" style="BOLD" size="14.0">
+                  </font>
+                </title_font>
+                <scale_font>
+                  <font name="Default" family="Liberation Sans" style="REGULAR" size="14.0">
+                  </font>
+                </scale_font>
+                <on_right>false</on_right>
+                <visible>true</visible>
+                <color>
+                  <color name="Text" red="0" green="0" blue="0">
+                  </color>
+                </color>
+              </y_axis>
+            </y_axes>
+            <traces>
+              <trace>
+                <name>$(traces[0].y_pv)</name>
+                <x_pv>$(P)$(R)1W:WEScale</x_pv>
+                <y_pv>pva://$(P)$(R)1WPVA:Array</y_pv>
+                <err_pv></err_pv>
+                <axis>0</axis>
+                <trace_type>1</trace_type>
+                <color>
+                  <color red="0" green="0" blue="255">
+                  </color>
+                </color>
+                <line_width>1</line_width>
+                <line_style>0</line_style>
+                <point_type>0</point_type>
+                <point_size>10</point_size>
+                <visible>true</visible>
+              </trace>
+            </traces>
+          </widget>
+          <widget type="textupdate" version="2.0.0">
+            <name>Text Update_172</name>
+            <pv_name>$(P)$(R)1WROIS:1:Total_RBV</pv_name>
+            <x>318</x>
+            <y>262</y>
+            <width>80</width>
+            <height>30</height>
+            <format>2</format>
+            <precision>3</precision>
+            <vertical_alignment>1</vertical_alignment>
+          </widget>
+          <widget type="label" version="2.0.0">
+            <name>Label_137</name>
+            <text>ROI 1 Start</text>
+            <x>13</x>
+            <y>262</y>
+            <width>85</width>
+            <height>30</height>
+            <horizontal_alignment>2</horizontal_alignment>
+            <vertical_alignment>1</vertical_alignment>
+          </widget>
+          <widget type="textentry" version="3.0.0">
+            <name>Text Entry_32</name>
+            <pv_name>$(P)$(R)1WROIS:1:Min</pv_name>
+            <x>103</x>
+            <y>262</y>
+            <width>60</width>
+            <height>30</height>
+          </widget>
+          <widget type="textentry" version="3.0.0">
+            <name>Text Entry_33</name>
+            <pv_name>$(P)$(R)1WROIS:1:Size</pv_name>
+            <x>208</x>
+            <y>262</y>
+            <width>60</width>
+            <height>30</height>
+          </widget>
+          <widget type="label" version="2.0.0">
+            <name>Label_138</name>
+            <text>Size</text>
+            <x>163</x>
+            <y>262</y>
+            <width>40</width>
+            <height>30</height>
+            <horizontal_alignment>2</horizontal_alignment>
+            <vertical_alignment>1</vertical_alignment>
+          </widget>
+          <widget type="label" version="2.0.0">
+            <name>Label_139</name>
+            <text>Total</text>
+            <x>273</x>
+            <y>262</y>
+            <width>40</width>
+            <height>30</height>
+            <horizontal_alignment>2</horizontal_alignment>
+            <vertical_alignment>1</vertical_alignment>
+          </widget>
+          <widget type="action_button" version="3.0.0">
+            <name>Action Button_14</name>
+            <actions>
+              <action type="open_display">
+                <description>...</description>
+                <file>ADtEDPlotWE.bob</file>
+                <macros>
+                  <NAME>Wavelength (A)</NAME>
+                  <C>1W</C>
+                </macros>
+                <target>tab</target>
+              </action>
+            </actions>
+            <x>583</x>
+            <y>262</y>
+            <width>30</width>
+            <tooltip>$(actions)</tooltip>
+          </widget>
+          <widget type="label" version="2.0.0">
+            <name>Label_140</name>
+            <text>Rate</text>
+            <x>403</x>
+            <y>262</y>
+            <width>40</width>
+            <height>30</height>
+            <horizontal_alignment>2</horizontal_alignment>
+            <vertical_alignment>1</vertical_alignment>
+          </widget>
+          <widget type="textupdate" version="2.0.0">
+            <name>Text Update_173</name>
+            <pv_name>$(P)$(R)1WROIS:1:Rate</pv_name>
+            <x>448</x>
+            <y>262</y>
+            <width>80</width>
+            <height>30</height>
+            <format>2</format>
+            <precision>3</precision>
+            <vertical_alignment>1</vertical_alignment>
+          </widget>
+        </children>
+      </tab>
+      <tab>
+        <name>Energy</name>
+        <children>
+          <widget type="xyplot" version="3.0.0">
+            <name>X/Y Plot_4</name>
+            <x>8</x>
+            <y>7</y>
+            <width>615</width>
+            <height>245</height>
+            <x_axis>
+              <title>Energy (eV)</title>
+              <autoscale>true</autoscale>
+              <log_scale>false</log_scale>
+              <minimum>0.0</minimum>
+              <maximum>100.0</maximum>
+              <show_grid>false</show_grid>
+              <title_font>
+                <font name="Default Bold" family="Liberation Sans" style="BOLD" size="14.0">
+                </font>
+              </title_font>
+              <scale_font>
+                <font name="Default" family="Liberation Sans" style="REGULAR" size="14.0">
+                </font>
+              </scale_font>
+              <visible>true</visible>
+            </x_axis>
+            <y_axes>
+              <y_axis>
+                <title>Events</title>
+                <autoscale>true</autoscale>
+                <log_scale>false</log_scale>
+                <minimum>0.0</minimum>
+                <maximum>100.0</maximum>
+                <show_grid>false</show_grid>
+                <title_font>
+                  <font name="Default Bold" family="Liberation Sans" style="BOLD" size="14.0">
+                  </font>
+                </title_font>
+                <scale_font>
+                  <font name="Default" family="Liberation Sans" style="REGULAR" size="14.0">
+                  </font>
+                </scale_font>
+                <on_right>false</on_right>
+                <visible>true</visible>
+                <color>
+                  <color name="Text" red="0" green="0" blue="0">
+                  </color>
+                </color>
+              </y_axis>
+            </y_axes>
+            <traces>
+              <trace>
+                <name>$(traces[0].y_pv)</name>
+                <x_pv>$(P)$(R)1E:WEScale</x_pv>
+                <y_pv>pva://$(P)$(R)1EPVA:Array</y_pv>
+                <err_pv></err_pv>
+                <axis>0</axis>
+                <trace_type>1</trace_type>
+                <color>
+                  <color red="0" green="0" blue="255">
+                  </color>
+                </color>
+                <line_width>1</line_width>
+                <line_style>0</line_style>
+                <point_type>0</point_type>
+                <point_size>10</point_size>
+                <visible>true</visible>
+              </trace>
+            </traces>
+          </widget>
+          <widget type="textupdate" version="2.0.0">
+            <name>Text Update_174</name>
+            <pv_name>$(P)$(R)1EROIS:1:Total_RBV</pv_name>
+            <x>318</x>
+            <y>262</y>
+            <width>80</width>
+            <height>30</height>
+            <format>2</format>
+            <precision>3</precision>
+            <vertical_alignment>1</vertical_alignment>
+          </widget>
+          <widget type="label" version="2.0.0">
+            <name>Label_141</name>
+            <text>ROI 1 Start</text>
+            <x>13</x>
+            <y>262</y>
+            <width>85</width>
+            <height>30</height>
+            <horizontal_alignment>2</horizontal_alignment>
+            <vertical_alignment>1</vertical_alignment>
+          </widget>
+          <widget type="textentry" version="3.0.0">
+            <name>Text Entry_34</name>
+            <pv_name>$(P)$(R)1EROIS:1:Min</pv_name>
+            <x>103</x>
+            <y>262</y>
+            <width>60</width>
+            <height>30</height>
+          </widget>
+          <widget type="textentry" version="3.0.0">
+            <name>Text Entry_38</name>
+            <pv_name>$(P)$(R)1EROIS:1:Size</pv_name>
+            <x>208</x>
+            <y>262</y>
+            <width>60</width>
+            <height>30</height>
+          </widget>
+          <widget type="label" version="2.0.0">
+            <name>Label_142</name>
+            <text>Size</text>
+            <x>163</x>
+            <y>262</y>
+            <width>40</width>
+            <height>30</height>
+            <horizontal_alignment>2</horizontal_alignment>
+            <vertical_alignment>1</vertical_alignment>
+          </widget>
+          <widget type="label" version="2.0.0">
+            <name>Label_143</name>
+            <text>Total</text>
+            <x>273</x>
+            <y>262</y>
+            <width>40</width>
+            <height>30</height>
+            <horizontal_alignment>2</horizontal_alignment>
+            <vertical_alignment>1</vertical_alignment>
+          </widget>
+          <widget type="action_button" version="3.0.0">
+            <name>Action Button_15</name>
+            <actions>
+              <action type="open_display">
+                <description>...</description>
+                <file>ADtEDPlotWE.bob</file>
+                <macros>
+                  <NAME>Energy (eV)</NAME>
+                  <C>1E</C>
+                </macros>
+                <target>tab</target>
+              </action>
+            </actions>
+            <x>583</x>
+            <y>262</y>
+            <width>30</width>
+            <tooltip>$(actions)</tooltip>
+          </widget>
+          <widget type="label" version="2.0.0">
+            <name>Label_144</name>
+            <text>Rate</text>
+            <x>403</x>
+            <y>262</y>
+            <width>40</width>
+            <height>30</height>
+            <horizontal_alignment>2</horizontal_alignment>
+            <vertical_alignment>1</vertical_alignment>
+          </widget>
+          <widget type="textupdate" version="2.0.0">
+            <name>Text Update_175</name>
+            <pv_name>$(P)$(R)1EROIS:1:Rate</pv_name>
+            <x>448</x>
+            <y>262</y>
+            <width>80</width>
+            <height>30</height>
+            <format>2</format>
+            <precision>3</precision>
+            <vertical_alignment>1</vertical_alignment>
+          </widget>
+        </children>
+      </tab>
+    </tabs>
+    <x>330</x>
+    <y>665</y>
+    <width>640</width>
+    <height>345</height>
+    <font>
+      <font name="Default Bold" family="Liberation Sans" style="BOLD" size="14.0">
+      </font>
+    </font>
+    <active_tab>2</active_tab>
   </widget>
 </display>

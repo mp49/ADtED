@@ -78,11 +78,145 @@ substitute "ENABLED=1"
 include "NDPva.template"
 
 #####################################################################
+# Plugins for wavelength plot (listens to NDArray address 0 on port $(T_PORT))
+
+substitute "R=$(T)1W:"
+substitute "PORT=$(T_PORT).1W"
+substitute "ADDR=0"
+substitute "NDARRAY_PORT=$(T_PORT)"
+substitute "NDARRAY_ADDR=0"
+substitute "ENABLED=1"
+substitute "MAX_SIZE=$(1D_MAXSIZE)"
+include "ADtEDPluginWE.template"
+
+substitute "R=$(T)1WROIS:"
+substitute "PORT=$(T_PORT).1WROIS"
+substitute "ADDR=0"
+substitute "NDARRAY_PORT=$(T_PORT).1W"
+substitute "NDARRAY_ADDR=0"
+substitute "ENABLED=1"
+# Set NCHANS to 1 since we do not need the
+# NDROIStats time series for 1D data statistics.
+substitute "NCHANS=1"
+include "NDROIStat.template"
+
+substitute "SIZE1=$(P)$(T)1W:WERange_RBV"
+substitute "SIZE2=$(P)$(T)1W:WENumBins_RBV"
+substitute "SIZE3=$(P)$(T)1W:WEStart_RBV"
+substitute "PREC=3"
+substitute "RTOP=$(T)1WROIS:"
+substitute "R=$(T)1WROIS:0:"
+substitute "ADDR=0"
+include "NDROIStatN.template"
+include "NDROIStatN1DExtra.template"
+substitute "R=$(T)1WROIS:1:"
+substitute "ADDR=1"
+include "NDROIStatN.template"
+include "NDROIStatN1DExtra.template"
+substitute "R=$(T)1WROIS:2:"
+substitute "ADDR=2"
+include "NDROIStatN.template"
+include "NDROIStatN1DExtra.template"
+substitute "R=$(T)1WROIS:3:"
+substitute "ADDR=3"
+include "NDROIStatN.template"
+include "NDROIStatN1DExtra.template"
+substitute "R=$(T)1WROIS:4:"
+substitute "ADDR=4"
+include "NDROIStatN.template"
+include "NDROIStatN1DExtra.template"
+
+substitute "R=$(T)1WCOD:"
+substitute "PORT=$(T_PORT).1WCOD"
+substitute "ADDR=0"
+substitute "NDARRAY_PORT=$(T_PORT).1W"
+substitute "NDARRAY_ADDR=0"
+substitute "ENABLED=1"
+include "NDCodec.template"
+
+substitute "R=$(T)1WPVA:"
+substitute "PORT=$(T_PORT).1WPVA"
+substitute "ADDR=0"
+substitute "NDARRAY_PORT=$(T_PORT).1WCOD"
+substitute "NDARRAY_ADDR=0"
+substitute "ENABLED=1"
+include "NDPva.template"
+
+#####################################################################
+# Plugins for energy plot (listens to NDArray address 0 on port $(T_PORT))
+
+substitute "R=$(T)1E:"
+substitute "PORT=$(T_PORT).1E"
+substitute "ADDR=0"
+substitute "NDARRAY_PORT=$(T_PORT)"
+substitute "NDARRAY_ADDR=0"
+substitute "ENABLED=1"
+substitute "MAX_SIZE=$(1D_MAXSIZE)"
+include "ADtEDPluginWE.template"
+
+substitute "R=$(T)1EROIS:"
+substitute "PORT=$(T_PORT).1EROIS"
+substitute "ADDR=0"
+substitute "NDARRAY_PORT=$(T_PORT).1E"
+substitute "NDARRAY_ADDR=0"
+substitute "ENABLED=1"
+# Set NCHANS to 1 since we do not need the
+# NDROIStats time series for 1D data statistics.
+substitute "NCHANS=1"
+include "NDROIStat.template"
+
+substitute "SIZE1=$(P)$(T)1E:WERange_RBV"
+substitute "SIZE2=$(P)$(T)1E:WENumBins_RBV"
+substitute "SIZE3=$(P)$(T)1E:WEStart_RBV"
+substitute "PREC=3"
+substitute "RTOP=$(T)1EROIS:"
+substitute "R=$(T)1EROIS:0:"
+substitute "ADDR=0"
+include "NDROIStatN.template"
+include "NDROIStatN1DExtra.template"
+substitute "R=$(T)1EROIS:1:"
+substitute "ADDR=1"
+include "NDROIStatN.template"
+include "NDROIStatN1DExtra.template"
+substitute "R=$(T)1EROIS:2:"
+substitute "ADDR=2"
+include "NDROIStatN.template"
+include "NDROIStatN1DExtra.template"
+substitute "R=$(T)1EROIS:3:"
+substitute "ADDR=3"
+include "NDROIStatN.template"
+include "NDROIStatN1DExtra.template"
+substitute "R=$(T)1EROIS:4:"
+substitute "ADDR=4"
+include "NDROIStatN.template"
+include "NDROIStatN1DExtra.template"
+
+substitute "R=$(T)1ECOD:"
+substitute "PORT=$(T_PORT).1ECOD"
+substitute "ADDR=0"
+substitute "NDARRAY_PORT=$(T_PORT).1E"
+substitute "NDARRAY_ADDR=0"
+substitute "ENABLED=1"
+include "NDCodec.template"
+
+substitute "R=$(T)1EPVA:"
+substitute "PORT=$(T_PORT).1EPVA"
+substitute "ADDR=0"
+substitute "NDARRAY_PORT=$(T_PORT).1ECOD"
+substitute "NDARRAY_ADDR=0"
+substitute "ENABLED=1"
+include "NDPva.template"
+
+
+
+#####################################################################
 # Reset 1D Plugins
 
 record(dfanout, "$(P)$(T)Reset1DPlugins") {
   field(VAL, "1")
   field(OUTA, "$(P)$(T)1DROIS:ResetAll PP")
+  field(OUTA, "$(P)$(T)1WROIS:ResetAll PP")
+  field(OUTA, "$(P)$(T)1EROIS:ResetAll PP")
 }
 
 #####################################################################
@@ -92,8 +226,19 @@ record(stringout, "$(P)$(T)1DROIS:Reserve") {
   field(PINI, "YES")
   field(VAL, "Reserved")
   field(OUT, "$(P)$(T)1DROIS:0:Name PP")
+  field(FLNK, "$(P)$(T)1WROIS:Reserve")
 }
-
+record(stringout, "$(P)$(T)1WROIS:Reserve") {
+  field(PINI, "YES")
+  field(VAL, "Reserved")
+  field(OUT, "$(P)$(T)1WROIS:0:Name PP")
+  field(FLNK, "$(P)$(T)1EROIS:Reserve")
+}
+record(stringout, "$(P)$(T)1EROIS:Reserve") {
+  field(PINI, "YES")
+  field(VAL, "Reserved")
+  field(OUT, "$(P)$(T)1EROIS:0:Name PP")
+}
 
 #####################################################################
 
@@ -223,7 +368,7 @@ record(bo, "$(P)$(T)1DReset") {
 
 # ///
 # /// The start position in milliseconds
-# /// This is automatically set based on $(P)$(T)1DOffset_RBV
+# /// This should usually be zero, but can be set as needed.
 # ///
 record(ao, "$(P)$(T)1DXAxis_Start") {
   field(PINI, "YES")
@@ -293,22 +438,24 @@ record(bo, "$(P)$(T)1DXAxis_Auto") {
 record(calcout, "$(P)$(T)1DXAxis_Start_Auto") {
   field(INPA, "$(P)$(T)1DXAxis_Auto CP")
   field(INPB, "$(P)$(T)1DOffset_RBV CP")
-  field(INPC, "1000")
+  field(INPC, "$(P)$(T)1DScale_RBV CP")
+  field(INPD, "1000")
   field(CALC, "A")
   field(OOPT, "When Non-zero")
   field(DOPT, "Use OCAL")
-  field(OCAL, "B/C")
+  field(OCAL, "-(B/C)/D")
   field(OUT, "$(P)$(T)1DXAxis_Start PP")
   field(FLNK, "$(P)$(T)1DXAxis")
 }
 record(calcout, "$(P)$(T)1DXAxis_Size_Auto") {
   field(INPA, "$(P)$(T)1DXAxis_Auto CP")
   field(INPB, "$(P)$(T)1DSize_RBV CP")
-  field(INPC, "1000")
+  field(INPC, "$(P)$(T)1DScale_RBV CP")
+  field(INPD, "1000")
   field(CALC, "A")
   field(OOPT, "When Non-zero")
   field(DOPT, "Use OCAL")
-  field(OCAL, "B/C")
+  field(OCAL, "(B/C)/D")
   field(OUT, "$(P)$(T)1DXAxis_Size PP")
   field(FLNK, "$(P)$(T)1DXAxis_NumBins_Auto")
 }
