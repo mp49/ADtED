@@ -69,3 +69,13 @@ record(calc, "$(P)$(R)Rate") {
   field(EGU,  "c/s")
   field(SCAN, "1 second")
 }
+
+record(calc, "$(P)$(R)RateAv") {
+  field(INPA, "$(P)$(R)Total_RBV") 
+  field(INPB, "$(P)$(T)NotPausedTimer_RBV")         
+  field(CALC, "(B>0.1)?A/B:0")
+  field(PREC, "0")
+  field(EGU, "c/s")
+  field(SCAN, "1 second")
+}
+

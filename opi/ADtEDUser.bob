@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!--Saved on 2025-05-20 11:43:02 by mkp-->
+<!--Saved on 2025-08-15 17:24:21 by mkp-->
 <display version="2.0.0">
   <name>$(BL) ADtED User</name>
   <width>2400</width>
@@ -24,7 +24,7 @@
     <x>5</x>
     <y>45</y>
     <width>325</width>
-    <height>620</height>
+    <height>650</height>
     <font>
       <font name="Default Bold" family="Liberation Sans" style="BOLD" size="14.0">
       </font>
@@ -306,6 +306,10 @@
       <precision>2</precision>
       <horizontal_alignment>1</horizontal_alignment>
       <vertical_alignment>1</vertical_alignment>
+      <tooltip>$(pv_name)
+$(pv_value)
+
+Instantaneous count rate (will be zero when not acquiring data)</tooltip>
     </widget>
     <widget type="label" version="2.0.0">
       <name>Label_109</name>
@@ -321,7 +325,7 @@
       <name>Text Update_85</name>
       <pv_name>$(P)$(R)Count_RBV</pv_name>
       <x>152</x>
-      <y>502</y>
+      <y>537</y>
       <width>120</width>
       <height>30</height>
       <horizontal_alignment>1</horizontal_alignment>
@@ -331,7 +335,7 @@
       <name>Label_112</name>
       <text>Counting Control</text>
       <x>32</x>
-      <y>502</y>
+      <y>537</y>
       <width>115</width>
       <height>30</height>
       <horizontal_alignment>2</horizontal_alignment>
@@ -357,15 +361,41 @@
         </action>
       </actions>
       <x>152</x>
-      <y>537</y>
+      <y>572</y>
       <width>120</width>
       <tooltip>$(actions)</tooltip>
+    </widget>
+    <widget type="label" version="2.0.0">
+      <name>Label_116</name>
+      <text>Average Count Rate</text>
+      <x>7</x>
+      <y>502</y>
+      <width>140</width>
+      <height>30</height>
+      <horizontal_alignment>2</horizontal_alignment>
+      <vertical_alignment>1</vertical_alignment>
+    </widget>
+    <widget type="textupdate" version="2.0.0">
+      <name>Text Update_86</name>
+      <pv_name>$(P)$(R)CountRateAv</pv_name>
+      <x>152</x>
+      <y>502</y>
+      <width>120</width>
+      <height>30</height>
+      <format>2</format>
+      <precision>2</precision>
+      <horizontal_alignment>1</horizontal_alignment>
+      <vertical_alignment>1</vertical_alignment>
+      <tooltip>$(pv_name)
+$(pv_value)
+
+Average count rate and the average for the most recent acquisition</tooltip>
     </widget>
   </widget>
   <widget type="group" version="3.0.0">
     <name>Overall Alarm</name>
     <x>5</x>
-    <y>665</y>
+    <y>695</y>
     <width>325</width>
     <height>130</height>
     <font>
@@ -419,7 +449,7 @@
     <x>330</x>
     <y>45</y>
     <width>645</width>
-    <height>620</height>
+    <height>650</height>
     <font>
       <font name="Default Bold" family="Liberation Sans" style="BOLD" size="14.0">
       </font>
@@ -684,6 +714,10 @@
       <format>2</format>
       <precision>3</precision>
       <vertical_alignment>1</vertical_alignment>
+      <tooltip>$(pv_name)
+$(pv_value)
+
+Instantaneous count rate (will be zero when not acquiring data)</tooltip>
     </widget>
     <widget type="label" version="2.0.0">
       <name>Label_133</name>
@@ -715,6 +749,10 @@
       <format>2</format>
       <precision>3</precision>
       <vertical_alignment>1</vertical_alignment>
+      <tooltip>$(pv_name)
+$(pv_value)
+
+Instantaneous count rate (will be zero when not acquiring data)</tooltip>
     </widget>
     <widget type="action_button" version="3.0.0">
       <name>Action Button_3</name>
@@ -777,9 +815,8 @@
       </actions>
       <pv_name>BL10:CS:tpx3:cam1:MaskRectSeq.PROC</pv_name>
       <x>432</x>
-      <y>567</y>
-      <width>60</width>
-      <height>20</height>
+      <y>572</y>
+      <width>105</width>
       <background_color>
         <color name="Write_Background" red="128" green="255" blue="255">
         </color>
@@ -787,13 +824,63 @@
       <tooltip>$(actions)</tooltip>
       <border_alarm_sensitive>false</border_alarm_sensitive>
     </widget>
+    <widget type="label" version="2.0.0">
+      <name>Label_136</name>
+      <text>Avg Rate</text>
+      <x>12</x>
+      <y>572</y>
+      <width>70</width>
+      <height>30</height>
+      <horizontal_alignment>2</horizontal_alignment>
+      <vertical_alignment>1</vertical_alignment>
+    </widget>
+    <widget type="textupdate" version="2.0.0">
+      <name>Text Update_171</name>
+      <pv_name>$(P)$(R)2DROIS:1:RateAv</pv_name>
+      <x>87</x>
+      <y>572</y>
+      <width>80</width>
+      <height>30</height>
+      <format>2</format>
+      <precision>3</precision>
+      <vertical_alignment>1</vertical_alignment>
+      <tooltip>$(pv_name)
+$(pv_value)
+
+Average count rate and the average for the most recent acquisition</tooltip>
+    </widget>
+    <widget type="label" version="2.0.0">
+      <name>Label_145</name>
+      <text>Avg Rate</text>
+      <x>182</x>
+      <y>572</y>
+      <width>75</width>
+      <height>30</height>
+      <horizontal_alignment>2</horizontal_alignment>
+      <vertical_alignment>1</vertical_alignment>
+    </widget>
+    <widget type="textupdate" version="2.0.0">
+      <name>Text Update_176</name>
+      <pv_name>$(P)$(R)2DROIS:2:RateAv</pv_name>
+      <x>262</x>
+      <y>572</y>
+      <width>80</width>
+      <height>30</height>
+      <format>2</format>
+      <precision>3</precision>
+      <vertical_alignment>1</vertical_alignment>
+      <tooltip>$(pv_name)
+$(pv_value)
+
+Average count rate and the average for the most recent acquisition</tooltip>
+    </widget>
   </widget>
   <widget type="group" version="3.0.0">
     <name>Single Time Slice Array Data</name>
     <x>975</x>
     <y>45</y>
     <width>645</width>
-    <height>620</height>
+    <height>650</height>
     <font>
       <font name="Default Bold" family="Liberation Sans" style="BOLD" size="14.0">
       </font>
@@ -1076,7 +1163,7 @@
   <widget type="group" version="3.0.0">
     <name>Time Slice Total Counts (ROI1)</name>
     <x>975</x>
-    <y>665</y>
+    <y>695</y>
     <width>645</width>
     <height>350</height>
     <font>
@@ -2096,7 +2183,7 @@
       </tab>
     </tabs>
     <x>330</x>
-    <y>665</y>
+    <y>695</y>
     <width>640</width>
     <height>345</height>
     <font>
