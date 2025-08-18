@@ -109,6 +109,19 @@ record(int64in, "$(P)$(T)CountTotal_RBV") {
 }
 
 # ///
+# /// Average count rate calculation
+# ///
+record(calc, "$(P)$(T)CountRateAv") {
+  field(INPA, "$(P)$(T)CountTotal_RBV NMS") 
+  field(INPB, "$(P)$(T)NotPausedTimer_RBV NMS")         
+  field(CALC, "(B>0.1)?A/B:0")
+  field(PREC, "0")
+  field(EGU, "c/s")
+  field(SCAN, "1 second")
+  info(archive, "Scan, 00:00:10, VAL")
+}
+
+# ///
 # /// Control data integration and NDArray production for $(D) data
 # ///
 record(bo, "$(P)$(T)Count") {

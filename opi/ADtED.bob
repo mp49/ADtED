@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!--Saved on 2025-05-16 17:21:34 by mkp-->
+<!--Saved on 2025-08-18 10:00:15 by mkp-->
 <display version="2.0.0">
   <name>$(BL) ADtED Details</name>
   <width>2200</width>
-  <height>1300</height>
+  <height>1330</height>
   <grid_step_x>5</grid_step_x>
   <grid_step_y>5</grid_step_y>
   <widget type="label" version="2.0.0">
@@ -24,7 +24,7 @@
     <x>5</x>
     <y>45</y>
     <width>440</width>
-    <height>750</height>
+    <height>785</height>
     <font>
       <font name="Default Bold" family="Liberation Sans" style="BOLD" size="14.0">
       </font>
@@ -389,7 +389,7 @@
         </action>
       </actions>
       <x>257</x>
-      <y>677</y>
+      <y>712</y>
       <width>120</width>
       <tooltip>$(actions)</tooltip>
     </widget>
@@ -436,6 +436,11 @@
       <precision>2</precision>
       <horizontal_alignment>1</horizontal_alignment>
       <vertical_alignment>1</vertical_alignment>
+      <tooltip>$(pv_name)
+$(pv_value)
+
+Instantaneous count rate (will be zero when not acquiring data)
+</tooltip>
     </widget>
     <widget type="label" version="2.0.0">
       <name>Label_114</name>
@@ -529,13 +534,39 @@
       <horizontal_alignment>1</horizontal_alignment>
       <vertical_alignment>1</vertical_alignment>
     </widget>
+    <widget type="label" version="2.0.0">
+      <name>Label_117</name>
+      <text>Average Count Rate</text>
+      <x>112</x>
+      <y>677</y>
+      <width>140</width>
+      <height>30</height>
+      <horizontal_alignment>2</horizontal_alignment>
+      <vertical_alignment>1</vertical_alignment>
+    </widget>
+    <widget type="textupdate" version="2.0.0">
+      <name>Text Update_88</name>
+      <pv_name>$(P)$(R)CountRateAv</pv_name>
+      <x>257</x>
+      <y>677</y>
+      <width>120</width>
+      <height>30</height>
+      <format>2</format>
+      <precision>2</precision>
+      <horizontal_alignment>1</horizontal_alignment>
+      <vertical_alignment>1</vertical_alignment>
+      <tooltip>$(pv_name)
+$(pv_value)
+
+Average count rate and the average for the most recent acquisition</tooltip>
+    </widget>
   </widget>
   <widget type="group" version="3.0.0">
     <name>Channel Setup &amp; Alarms</name>
     <x>5</x>
-    <y>925</y>
+    <y>960</y>
     <width>440</width>
-    <height>310</height>
+    <height>300</height>
     <font>
       <font name="Default Bold" family="Liberation Sans" style="BOLD" size="14.0">
       </font>
@@ -925,7 +956,7 @@
     <x>445</x>
     <y>310</y>
     <width>440</width>
-    <height>985</height>
+    <height>950</height>
     <font>
       <font name="Default Bold" family="Liberation Sans" style="BOLD" size="14.0">
       </font>
@@ -1759,7 +1790,7 @@
   <widget type="group" version="3.0.0">
     <name>Overall Alarm</name>
     <x>5</x>
-    <y>795</y>
+    <y>830</y>
     <width>440</width>
     <height>130</height>
     <font>
@@ -2743,7 +2774,7 @@ They provide a way to modify the image orientation, binning and size. Increasing
     <x>885</x>
     <y>945</y>
     <width>1135</width>
-    <height>290</height>
+    <height>315</height>
     <font>
       <font name="Default Bold" family="Liberation Sans" style="BOLD" size="14.0">
       </font>
@@ -2994,7 +3025,7 @@ They provide a way to modify the image orientation, binning and size. Increasing
       </action>
     </actions>
     <x>35</x>
-    <y>1245</y>
+    <y>1270</y>
     <width>165</width>
     <tooltip>$(actions)</tooltip>
   </widget>
