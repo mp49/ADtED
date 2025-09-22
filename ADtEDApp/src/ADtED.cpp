@@ -1128,17 +1128,17 @@ asynStatus ADtED::checkArrays(const std::vector<T> &vec_1d, const std::vector<T>
   getIntegerParam(ADtEDDataTSAlloc, &alloc_ts);
 
   if (alloc_1d == 1) {
-    if (vec_1d.size() != static_cast<epicsUInt32>(size_1d)) {
+    if (vec_1d.size() != static_cast<std::size_t>(size_1d)) {
       status = asynError;
     }
   }
   if (alloc_2d == 1) {
-    if (vec_2d.size() != static_cast<epicsUInt32>(size_2d)) {
+    if (vec_2d.size() != static_cast<std::size_t>(size_2d)) {
       status = asynError;
     }
   }
   if (alloc_ts == 1) {
-    if (vec_ts.size() != static_cast<epicsUInt32>(size_2d*size_ts)) {
+    if (vec_ts.size() != static_cast<std::size_t>(size_2d)*static_cast<std::size_t>(size_ts)) {
       status = asynError;
     }
   }
